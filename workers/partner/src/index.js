@@ -199,6 +199,14 @@ export class PartnerStore extends DurableObject {
         version INTEGER NOT NULL, passed_at INTEGER NOT NULL
       )
     `);
+    // One-time backfill (t697s3608): set Mark's Karts owner_email only if it is still empty.
+    // Matches both shop id and slug so no other shop is touched. Leaves a filled owner_email alone.
+    this.sql.exec(
+      "UPDATE shops SET owner_email=? WHERE id=? AND slug=? AND (owner_email IS NULL OR owner_email='')",
+      'msearcy22@gmail.com',
+      'ff7a9dd8c05912bd',
+      'markskarts',
+    );
   }
   ensureReports() {
     // Renter problem reports (cart, what happened, optional note, contact, photo). Kept 90 days.
