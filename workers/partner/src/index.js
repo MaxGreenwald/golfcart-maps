@@ -486,7 +486,7 @@ export class PartnerStore extends DurableObject {
         const sh = inv && this.one('SELECT * FROM shops WHERE id=?', inv.shop_id);
         const problem = claimProblem(inv, sh, now());
         if (problem) return J({ error: CLAIM_MESSAGES[problem], code: problem }, problem === 'invalid' ? 404 : 410);
-        return J({ invite: { valid: true, expires_at: Number(inv.expires_at) || inv.created_at + CLAIM_TTL_S, shop: { id: sh.id, slug: sh.slug, name: sh.name } } });
+        return J({ invite: { valid: true, expires_at: Number(inv.expires_at) || inv.created_at + CLAIM_TTL_S, shop: this.shopRow(sh) } });
       }
       if (path.startsWith('/invite/') && method === 'POST') {
         // Everything after the hash runs without an await, so the DO's input gate makes the
