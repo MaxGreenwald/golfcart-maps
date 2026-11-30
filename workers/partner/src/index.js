@@ -15,6 +15,7 @@ import { sendMail, mailState } from '../../../lib/partner_mail.js';
 import { sendSms, smsProvider } from '../../../lib/partner_sms.js';
 import { cleanReport, reportPhotoKey, reportEmail, reportRow, REPORT_KINDS, REPORT_KEEP_DAYS, REPORTS_PER_CODE_DAY } from '../../../lib/partner_reports.js';
 import { parseCarts, fleetPlan, cleanCartLabel, cartOrder } from '../../../lib/partner_fleet.js';
+import { CLAIM_TTL_S, CLAIM_MESSAGES, sha256Hex, botAuthorized, cleanClaimToken, claimProblem, signOAuthState, readOAuthState } from '../../../lib/partner_claim.js';
 
 const J = (o, s = 200, extra = {}) => new Response(JSON.stringify(o), {
   status: s,
@@ -147,6 +148,11 @@ export class PartnerStore extends DurableObject {
     const plCols = this.sql.exec('PRAGMA table_info(places)').toArray().map(c => c.name);
     if (!plCols.includes('template_id')) this.sql.exec('ALTER TABLE places ADD COLUMN template_id TEXT');
     if (!cols.includes('page_template_id')) this.sql.exec('ALTER TABLE shops ADD COLUMN page_template_id TEXT');
+    // Claim links (t701s3633): 14-day expiry, admin revoke/reissue, which account claimed it.
+    const invCols = this.sql.exec('PRAGMA table_info(invites)').toArray().map(c => c.name);
+    if (!invCols.includes('expires_at')) this.sql.exec('ALTER TABLE invites ADD COLUMN expires_at INTEGER');
+    if (!invCols.includes('revoked_at')) this.sql.exec('ALTER TABLE invites ADD COLUMN revoked_at INTEGER');
+    if (!invCols.includes('claimed_email')) this.sql.exec("ALTER TABLE invites ADD COLUMN claimed_email TEXT DEFAULT ''");
     // Rental-day bookings (renter contact + return time). Rows are deleted 30 days after return.
     this.sql.exec(`
       CREATE TABLE IF NOT EXISTS bookings(
@@ -426,32 +432,71 @@ export class PartnerStore extends DurableObject {
         }
         return J({ shop: this.shopRow(this.one('SELECT * FROM shops WHERE id=?', sid), { rental: true }), pushed });
       }
+      // Claim links (t701s3633). Making a link revokes the shop's open links, so a reissue
+      // turns the old one off. Only the SHA-256 of the token is stored.
       if (path.match(/^\/shops\/[^/]+\/invite$/) && method === 'POST') {
         const sid = path.split('/')[2];
         const sh = this.one('SELECT * FROM shops WHERE id=?', sid);
         if (!sh) return J({ error: 'not found' }, 404);
+        if (sh.owner_email) return J({ error: CLAIM_MESSAGES.owned, code: 'owned' }, 409);
+        const note = String(body.email || '').trim().toLowerCase().slice(0, 200);
+        const token = randomToken(24);
+        const t = now();
+        const revoked = this.q('UPDATE invites SET revoked_at=? WHERE shop_id=? AND used_at IS NULL AND revoked_at IS NULL RETURNING token', t, sid).length;
+        this.sql.exec('INSERT INTO invites(token,shop_id,email,created_at,expires_at) VALUES(?,?,?,?,?)', await sha256Hex(token), sid, note, t, t + CLAIM_TTL_S);
+        // path works with the Worker alone (no portal page change needed); portal_path is the
+        // portal page form, which also works once the portal page with claim support is live.
+        return J({ invite_token: token, shop_id: sid, expires_at: t + CLAIM_TTL_S, revoked_previous: revoked, path: `/api/partner/claim/${token}`, portal_path: `/partner?invite=${token}` }, 201);
+      }
+      if (path.match(/^\/shops\/[^/]+\/invite\/revoke$/) && method === 'POST') {
+        const sid = path.split('/')[2];
+        if (!this.one('SELECT id FROM shops WHERE id=?', sid)) return J({ error: 'not found' }, 404);
+        const revoked = this.q('UPDATE invites SET revoked_at=? WHERE shop_id=? AND used_at IS NULL AND revoked_at IS NULL RETURNING token', now(), sid).length;
+        return J({ ok: true, shop_id: sid, revoked });
+      }
+      if (path.match(/^\/shops\/[^/]+\/owner$/) && method === 'GET') {
+        const sid = path.split('/')[2];
+        const sh = this.shopRow(this.one('SELECT * FROM shops WHERE id=?', sid));
+        if (!sh) return J({ error: 'not found' }, 404);
+        const t = now();
+        const open = this.q('SELECT created_at, expires_at FROM invites WHERE shop_id=? AND used_at IS NULL AND revoked_at IS NULL ORDER BY created_at DESC', sid)
+          .filter(r => (Number(r.expires_at) || Number(r.created_at) + CLAIM_TTL_S) > t);
+        return J({ shop: { id: sh.id, slug: sh.slug, name: sh.name, owner_email: sh.owner_email, disabled: sh.disabled }, open_claim_links: open.length });
+      }
+      if (path.match(/^\/shops\/[^/]+\/owner$/) && method === 'POST') {
+        const sid = path.split('/')[2];
+        if (!this.one('SELECT id FROM shops WHERE id=?', sid)) return J({ error: 'not found' }, 404);
         const email = String(body.email || '').trim().toLowerCase();
-        if (!email || !email.includes('@')) return J({ error: 'Valid email required' }, 400);
-        const token = randomToken(16);
-        this.sql.exec('INSERT INTO invites(token,shop_id,email,created_at) VALUES(?,?,?,?)', token, sid, email, now());
-        // MVP: invite link only (no outbound email from this worker). Documented in research/.
-        return J({ invite_token: token, email, shop_id: sid, path: `/partner?invite=${token}` }, 201);
+        if (email && (!email.includes('@') || email.length > 200 || /\s/.test(email))) return J({ error: 'Valid email required (or empty to clear)' }, 400);
+        this.sql.exec('UPDATE shops SET owner_email=? WHERE id=?', email, sid);
+        const sh = this.one('SELECT id, slug, name, owner_email FROM shops WHERE id=?', sid);
+        return J({ shop: { id: sh.id, slug: sh.slug, name: sh.name, owner_email: sh.owner_email || '' } });
       }
       if (path.startsWith('/invite/') && method === 'GET') {
-        const token = path.slice('/invite/'.length);
-        const inv = this.one('SELECT * FROM invites WHERE token=?', token);
-        if (!inv || inv.used_at) return J({ error: 'Invite invalid or used' }, 404);
-        const sh = this.shopRow(this.one('SELECT * FROM shops WHERE id=?', inv.shop_id));
-        return J({ invite: { token, email: inv.email, shop: sh } });
+        const token = cleanClaimToken(path.slice('/invite/'.length));
+        const inv = token ? this.one('SELECT * FROM invites WHERE token IN (?,?)', await sha256Hex(token), token) : null;
+        const sh = inv && this.one('SELECT * FROM shops WHERE id=?', inv.shop_id);
+        const problem = claimProblem(inv, sh, now());
+        if (problem) return J({ error: CLAIM_MESSAGES[problem], code: problem }, problem === 'invalid' ? 404 : 410);
+        return J({ invite: { valid: true, expires_at: Number(inv.expires_at) || inv.created_at + CLAIM_TTL_S, shop: { id: sh.id, slug: sh.slug, name: sh.name } } });
       }
       if (path.startsWith('/invite/') && method === 'POST') {
-        const token = path.slice('/invite/'.length);
-        const inv = this.one('SELECT * FROM invites WHERE token=?', token);
-        if (!inv || inv.used_at) return J({ error: 'Invite invalid or used' }, 404);
+        // Everything after the hash runs without an await, so the DO's input gate makes the
+        // check, the used_at stamp and the owner write one atomic step: one link, one owner.
+        const token = cleanClaimToken(path.slice('/invite/'.length));
+        const hashed = token ? await sha256Hex(token) : '';
         const email = String(body.email || '').trim().toLowerCase();
-        if (email !== inv.email) return J({ error: 'Sign in with the invited email' }, 403);
-        this.sql.exec('UPDATE invites SET used_at=? WHERE token=?', now(), token);
-        this.sql.exec('UPDATE shops SET owner_email=? WHERE id=? AND (owner_email IS NULL OR owner_email="")', email, inv.shop_id);
+        if (!email || !email.includes('@')) return J({ error: 'sign in first' }, 401);
+        const inv = token ? this.one('SELECT * FROM invites WHERE token IN (?,?)', hashed, token) : null;
+        const sh = inv && this.one('SELECT * FROM shops WHERE id=?', inv.shop_id);
+        const problem = claimProblem(inv, sh, now());
+        if (problem) return J({ error: CLAIM_MESSAGES[problem], code: problem }, problem === 'invalid' ? 404 : problem === 'owned' ? 409 : 410);
+        const t = now();
+        const won = this.q('UPDATE invites SET used_at=?, claimed_email=? WHERE token=? AND used_at IS NULL AND revoked_at IS NULL RETURNING token', t, email, inv.token);
+        if (!won.length) return J({ error: CLAIM_MESSAGES.used, code: 'used' }, 410);
+        const set = this.q("UPDATE shops SET owner_email=? WHERE id=? AND (owner_email IS NULL OR owner_email='') RETURNING id", email, inv.shop_id);
+        if (!set.length) return J({ error: CLAIM_MESSAGES.owned, code: 'owned' }, 409);
+        this.sql.exec('UPDATE invites SET revoked_at=? WHERE shop_id=? AND used_at IS NULL AND revoked_at IS NULL', t, inv.shop_id);
         return J({ shop: this.shopRow(this.one('SELECT * FROM shops WHERE id=?', inv.shop_id)) });
       }
       if (path === '/shop-by-owner' && method === 'GET') {
@@ -1049,8 +1094,9 @@ export default {
       const email = String(body.email || env.DEV_AUTH_EMAIL).trim().toLowerCase();
       const allowed = new Set([...supers(env), String(env.DEV_AUTH_EMAIL).toLowerCase()]);
       if (body.invite) {
-        const inv = await (await doFetch('/invite/' + body.invite)).json();
-        if (inv.invite) allowed.add(String(inv.invite.email).toLowerCase());
+        // Claim links bind any account (t701s3633), so a valid link allows the typed email.
+        const inv = await (await doFetch('/invite/' + encodeURIComponent(String(body.invite)))).json();
+        if (inv.invite) allowed.add(email);
       }
       if (body.expect) allowed.add(String(body.expect).toLowerCase());
       const owned = await (await doFetch('/shop-by-owner?email=' + encodeURIComponent(email))).json();
@@ -1066,7 +1112,10 @@ export default {
       if (!googleReady(env)) return J({ error: 'Google OAuth not configured', use: '/auth/dev' }, 501);
       const o = originOf(req, env);
       const redirect = o + '/api/partner/auth/callback';
+      // The nonce goes in an HttpOnly cookie; the signed state also carries ?invite= so a claim
+      // link survives the Google round trip (t701s3633).
       const st = randomToken(12);
+      const state = await signOAuthState(env.PARTNER_SESSION_SECRET, { nonce: st, invite: u.searchParams.get('invite') || '', nowS: now() });
       const url = new URL('https://accounts.google.com/o/oauth2/v2/auth');
       url.searchParams.set('client_id', env.GOOGLE_CLIENT_ID);
       url.searchParams.set('redirect_uri', redirect);
@@ -1074,7 +1123,7 @@ export default {
       url.searchParams.set('scope', 'openid email profile');
       url.searchParams.set('access_type', 'online');
       url.searchParams.set('prompt', 'select_account');
-      url.searchParams.set('state', st);
+      url.searchParams.set('state', state);
       return new Response(null, {
         status: 302,
         headers: {
@@ -1091,7 +1140,8 @@ export default {
       const code = u.searchParams.get('code');
       const st = u.searchParams.get('state');
       const cst = (/(?:^|;\s*)gcm_oauth_st=([^;]+)/.exec(req.headers.get('cookie') || '') || [])[1];
-      if (!code || !st || st !== cst) return TEXT('Bad OAuth state', 400);
+      const state = code && st ? await readOAuthState(env.PARTNER_SESSION_SECRET, st, cst, now()) : null;
+      if (!state) return TEXT('Bad OAuth state', 400);
       const redirect = o + '/api/partner/auth/callback';
       const tokRes = await fetch('https://oauth2.googleapis.com/token', {
         method: 'POST',
@@ -1112,13 +1162,62 @@ export default {
       const email = String(ui.email || '').toLowerCase();
       if (!email) return TEXT('No email from Google', 400);
       const token = await signSession(env, { email, name: ui.name || '', exp: now() + 14 * 86400 });
+      let landing = o + '/partner';
+      if (state.invite) {
+        // Auto-accept the claim link carried in state, then land on the portal.
+        if (supers(env).has(email)) landing += '?claim_error=super';
+        else {
+          const r = await doFetch('/invite/' + state.invite, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email }) });
+          const j = await r.json().catch(() => ({}));
+          if (r.ok) {
+            console.log(JSON.stringify({ audit: 'shop_claimed', email, shop_id: j.shop && j.shop.id }));
+            landing += '?claimed=1';
+          } else landing += '?claim_error=' + encodeURIComponent(j.code || 'invalid');
+        }
+      }
       const headers = new Headers({
-        location: o + '/partner',
+        location: landing,
         'cache-control': 'no-store',
       });
       headers.append('set-cookie', setCookie(token));
       headers.append('set-cookie', 'gcm_oauth_st=; Max-Age=0; Path=/; HttpOnly; Secure; SameSite=Lax');
       return new Response(null, { status: 302, headers });
+    }
+
+    // ---- Claim link entry (t701s3633) ----
+    // /api/partner/claim/<token> needs nothing from the portal page: a valid link goes straight to
+    // Google sign-in with the token in the signed state, and the callback claims the shop.
+    if (req.method === 'GET' && u.pathname.startsWith('/claim/')) {
+      const o = originOf(req, env);
+      const token = cleanClaimToken(u.pathname.slice('/claim/'.length));
+      const peek = token ? await doFetch('/invite/' + token) : null;
+      const pj = peek ? await peek.json().catch(() => ({})) : {};
+      const to = peek && peek.ok
+        ? (googleReady(env) ? o + '/api/partner/auth/start?invite=' + token : o + '/partner?invite=' + token)
+        : o + '/partner?claim_error=' + encodeURIComponent(pj.code || 'invalid');
+      return new Response(null, { status: 302, headers: { location: to, 'cache-control': 'no-store', 'referrer-policy': 'no-referrer' } });
+    }
+
+    // ---- Bot admin token (t701s3633) ----
+    // Bearer BOT_ADMIN_TOKEN reaches only these routes: read one shop, make (reissue) or revoke
+    // a claim link, and set or clear owner_email. It is never a session, so no other admin route
+    // accepts it.
+    if (u.pathname.startsWith('/bot/')) {
+      if (!(await botAuthorized(env, req.headers.get('authorization')))) return J({ error: 'unauthorized' }, 401);
+      const m = /^\/bot\/shops\/([a-f0-9]{8,64})(\/claim-link|\/claim-link\/revoke|\/owner)?$/.exec(u.pathname);
+      if (!m) return J({ error: 'not found' }, 404);
+      const sid = m[1], sub = m[2] || '';
+      const audit = action => console.log(JSON.stringify({ audit: 'bot_admin', action, shop_id: sid }));
+      const post = (p, b) => doFetch(p, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b || {}) });
+      if (!sub && req.method === 'GET') return doFetch('/shops/' + sid + '/owner');
+      if (sub === '/claim-link' && req.method === 'POST') { audit('claim_link'); return post('/shops/' + sid + '/invite', {}); }
+      if (sub === '/claim-link/revoke' && req.method === 'POST') { audit('claim_link_revoke'); return post('/shops/' + sid + '/invite/revoke'); }
+      if (sub === '/owner' && req.method === 'POST') {
+        let b = {}; try { b = await req.json(); } catch { b = {}; }
+        audit(b.email ? 'set_owner' : 'clear_owner');
+        return post('/shops/' + sid + '/owner', { email: String(b.email || '') });
+      }
+      return J({ error: 'method not allowed' }, 405);
     }
 
     // ---- Authed API ----
@@ -1146,15 +1245,24 @@ export default {
       const sid = u.pathname.split('/')[3];
       return doFetch('/shops/' + sid + '/invite', { method: 'POST', headers: { 'content-type': 'application/json' }, body: await req.text() });
     }
+    if (u.pathname.match(/^\/admin\/shops\/[^/]+\/invite\/revoke$/) && req.method === 'POST') {
+      if (!isSuper) return J({ error: 'forbidden' }, 403);
+      const sid = u.pathname.split('/')[3];
+      return doFetch('/shops/' + sid + '/invite/revoke', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' });
+    }
 
     if (u.pathname === '/invite/peek' && req.method === 'GET') {
-      const token = u.searchParams.get('token') || '';
+      const token = cleanClaimToken(u.searchParams.get('token'));
+      if (!token) return J({ error: 'This claim link is not valid. Ask Golf Cart Maps for a new one.', code: 'invalid' }, 404);
       return doFetch('/invite/' + token);
     }
     if (u.pathname === '/invite/accept' && req.method === 'POST') {
       if (!sess) return J({ error: 'sign in first' }, 401);
-      const body = await req.json();
-      return doFetch('/invite/' + body.token, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: sess.email }) });
+      if (isSuper) return J({ error: CLAIM_MESSAGES.super, code: 'super' }, 400);
+      let body = {}; try { body = await req.json(); } catch { body = {}; }
+      const token = cleanClaimToken(body.token);
+      if (!token) return J({ error: CLAIM_MESSAGES.invalid, code: 'invalid' }, 404);
+      return doFetch('/invite/' + token, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: sess.email }) });
     }
 
     async function ownedShops(sess) {

@@ -13,6 +13,9 @@
 #   wrangler r2 bucket create gcm-partner-media
 #   wrangler r2 bucket create gcm-partner-media-preview
 # Binding name is MEDIA. Without the binding, logo and stop uploads return 503.
+# Bot admin token (t701s3633): wrangler secret put BOT_ADMIN_TOKEN. Bearer token for /bot/* only
+# (read one shop, claim link make/revoke, set owner_email). Local copy for scripts/partner_admin.py
+# lives outside the repo, chmod 600. Never put it in [vars].
 # Vars:
 #   DEV_AUTH_EMAIL           if set and Google secrets missing, /auth/dev accepts this email
 #   SUPER_ADMINS             comma emails (default max@golfcartmap.com,maxgreenwald.assistant@gmail.com)
