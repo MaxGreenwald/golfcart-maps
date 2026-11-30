@@ -327,15 +327,16 @@ function loginView() {
   return `<div id="login" class="card">
     <h2>Sign in</h2>
     <p class="muted">Shop owners use Google (Gmail). Super admin: Max’s allowlisted emails.</p>
-    ${me && me.google ? `<p><a class="btn" href="/api/partner/auth/start">Continue with Google</a></p>` : ''}
+    ${invite ? `<p class="msg">You opened a shop claim link. Sign in with the Google account you want to manage this shop with.</p>` : ''}
+    ${me && me.google ? `<p><a class="btn" id="googleStart" href="/api/partner/auth/start">Continue with Google</a></p>` : ''}
     ${dev ? `<div>
       <p class="msg">Mock login is on (DEV_AUTH_EMAIL). Google OAuth secrets are not set on this preview.</p>
       <label>Email</label>
       <input id="devEmail" value="${esc(me.dev_auth && !invite ? 'maxgreenwald.assistant@gmail.com' : '')}" placeholder="you@gmail.com">
-      ${invite ? `<input type="hidden" id="inviteTok" value="${esc(invite)}"><p class="muted">Invite token present — use the invited email.</p>` : ''}
+      ${invite ? `<input type="hidden" id="inviteTok" value="${esc(invite)}"><p class="muted">Claim link present. Any email can claim this shop.</p>` : ''}
       <p style="margin-top:12px"><button class="btn" id="devLogin" type="button">Sign in (mock)</button></p>
     </div>` : (!me || !me.google) ? `<p class="msg err">Neither Google OAuth nor DEV_AUTH_EMAIL is available. Set worker secrets — see research/partner_portal_mvp.md.</p>` : ''}
-    ${invite ? `<p class="muted">After sign-in you’ll accept invite <code>${esc(invite.slice(0, 8))}…</code></p>` : ''}
+    ${invite ? `<p class="muted">After sign-in this shop is linked to your account.</p>` : ''}
   </div>`;
 }
 
@@ -346,7 +347,8 @@ function superView() {
     <td><span class="pill ${s.disabled ? 'off' : ''}">${s.disabled ? 'disabled' : 'active'}</span></td>
     <td>
       <button class="btn" data-open-shop="${esc(s.id)}" data-shop-name="${esc(s.name)}" type="button">Edit shop</button>
-      <button class="btn alt" data-invite="${esc(s.id)}" type="button">Invite</button>
+      ${s.owner_email ? '' : `<button class="btn alt" data-invite="${esc(s.id)}" type="button">Copy claim link</button>
+      <button class="btn alt" data-revoke-invite="${esc(s.id)}" type="button">Revoke link</button>`}
       <button class="btn warn" data-toggle="${esc(s.id)}" data-off="${s.disabled ? 0 : 1}" type="button">${s.disabled ? 'Enable' : 'Disable'}</button>
       <a class="btn alt" href="/p/${esc(s.slug)}" target="_blank" rel="noopener">Brand page</a>
     </td>
@@ -1469,6 +1471,10 @@ async function runRouteCheck() {
 }
 
 function bindLogin() {
+  // A claim link (?invite=) rides through Google sign-in in the signed OAuth state (t701s3633).
+  const gs = $('#googleStart');
+  const inviteQ = new URLSearchParams(location.search).get('invite');
+  if (gs && inviteQ) gs.href = '/api/partner/auth/start?invite=' + encodeURIComponent(inviteQ);
   const btn = $('#devLogin');
   if (!btn) return;
   btn.onclick = async () => {
@@ -1510,14 +1516,20 @@ function bindApp() {
     state.actingShop = null; state.msg = ''; state.err = '';
     await refreshSuper();
   };
+  // Claim links (t701s3633): a new link turns off the shop's old one. Single use, 14 days,
+  // the first Google account to sign in through it becomes the owner.
   document.querySelectorAll('[data-invite]').forEach(b => b.onclick = async () => {
-    const email = prompt('Owner email (Gmail)');
-    if (!email) return;
     try {
-      const j = await api('/admin/shops/' + b.dataset.invite + '/invite', { method: 'POST', body: JSON.stringify({ email }) });
+      const j = await api('/admin/shops/' + b.dataset.invite + '/invite', { method: 'POST', body: JSON.stringify({}) });
       const link = location.origin + j.path;
-      flash(true, 'Invite link (copy to owner — email send not wired): ' + link);
+      flash(true, 'Claim link (single use, expires in 14 days; any older link is now off): ' + link);
       try { await navigator.clipboard.writeText(link); } catch (_) {}
+    } catch (e) { flash(false, e.message); }
+  });
+  document.querySelectorAll('[data-revoke-invite]').forEach(b => b.onclick = async () => {
+    try {
+      const j = await api('/admin/shops/' + b.dataset.revokeInvite + '/invite/revoke', { method: 'POST', body: '{}' });
+      flash(true, j.revoked ? 'Claim link turned off.' : 'No open claim link to turn off.');
     } catch (e) { flash(false, e.message); }
   });
   document.querySelectorAll('[data-toggle]').forEach(b => b.onclick = async () => {
@@ -1852,15 +1864,32 @@ $('#logoutBtn').onclick = async () => {
   render();
 };
 
+const CLAIM_ERRORS = {
+  invalid: 'This claim link is not valid. Ask Golf Cart Maps for a new one.',
+  revoked: 'This claim link was replaced or turned off. Ask Golf Cart Maps for a new one.',
+  used: 'This claim link was already used.',
+  expired: 'This claim link expired. Ask Golf Cart Maps for a new one.',
+  owned: 'This shop already has an owner. Ask Golf Cart Maps if you need access.',
+  super: "Admins cannot claim a shop. Sign in with the shop owner's Google account.",
+};
+
 async function boot() {
   await loadMe();
-  const invite = new URLSearchParams(location.search).get('invite');
+  const qs = new URLSearchParams(location.search);
+  const invite = qs.get('invite');
+  if (qs.get('claimed') === '1') {
+    history.replaceState({}, '', '/partner');
+    state.msg = 'Shop claimed. Welcome to your portal.';
+  } else if (qs.get('claim_error')) {
+    history.replaceState({}, '', '/partner');
+    state.err = CLAIM_ERRORS[qs.get('claim_error')] || CLAIM_ERRORS.invalid;
+  }
   if (me.user && invite) {
     try {
       await api('/invite/accept', { method: 'POST', body: JSON.stringify({ token: invite }) });
       history.replaceState({}, '', '/partner');
-      flash(true, 'Invite accepted');
-    } catch (e) { state.err = e.message; }
+      state.msg = 'Shop claimed. Welcome to your portal.';
+    } catch (e) { history.replaceState({}, '', '/partner'); state.err = e.message; }
   }
   if (!me.user) { render(); return; }
   if (me.user.super) {

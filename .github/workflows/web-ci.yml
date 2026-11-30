@@ -55,6 +55,8 @@ jobs:
         run: node --test tests/partner_access.test.mjs
       - name: Partner Worker harness (real Worker code on node:sqlite)
         run: node --test tests/partner_worker_harness.test.mjs
+      - name: Partner self-serve claim links + bot admin token (node --test)
+        run: node --test tests/partner_claim.test.mjs
       - name: Mark's Karts owner_email backfill (empty field only)
         run: node --test tests/partner_markskarts_owner.test.mjs
       - name: Rules quiz (questions from the road rule, all-right grading, Worker re-grade and pass record)
