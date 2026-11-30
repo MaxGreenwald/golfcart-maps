@@ -16,6 +16,7 @@ export async function resolve(spec, ctx, next) {
 }`));
 
 const { default: worker, PartnerStore } = await import('../workers/partner/src/index.js');
+export { PartnerStore };
 
 function sqlFor(db) {
   return {
