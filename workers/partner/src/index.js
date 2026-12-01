@@ -289,7 +289,7 @@ export class PartnerStore extends DurableObject {
     const row = {
       id: r.id, slug: r.slug, name: r.name, region_id: r.region_id,
       blurb: r.blurb || '', logo_url: r.logo_url || '', color: r.color || '',
-      owner_email: r.owner_email || '', disabled: !!r.disabled, created_at: r.created_at,
+      disabled: !!r.disabled, created_at: r.created_at,
       vehicle: shopVehicle(r.vehicle),
       return_by: r.return_by || '',
       range_mi: Number(r.range_mi) > 0 ? Number(r.range_mi) : 0,
@@ -299,6 +299,9 @@ export class PartnerStore extends DurableObject {
       page_template_id: r.page_template_id || '',
       remind_min: remindMinutes(r),
     };
+    // Public / renter / brand-page answers omit owner_email (Max t630u). Owner, admin, and
+    // bot routes keep it, as do internal DO helpers that send mail to the owner.
+    if (!(opts && opts.public)) row.owner_email = r.owner_email || '';
     if (opts && opts.rental) row.rental = rentalFromRow(r.rental_json);
     row.quiz_on = !!r.quiz_on;
     if (opts && opts.rental) row.sales = sales.fromRow(r.sales_json);
@@ -486,7 +489,7 @@ export class PartnerStore extends DurableObject {
         const sh = inv && this.one('SELECT * FROM shops WHERE id=?', inv.shop_id);
         const problem = claimProblem(inv, sh, now());
         if (problem) return J({ error: CLAIM_MESSAGES[problem], code: problem }, problem === 'invalid' ? 404 : 410);
-        return J({ invite: { valid: true, expires_at: Number(inv.expires_at) || inv.created_at + CLAIM_TTL_S, shop: this.shopRow(sh) } });
+        return J({ invite: { valid: true, expires_at: Number(inv.expires_at) || inv.created_at + CLAIM_TTL_S, shop: this.shopRow(sh, { public: true }) } });
       }
       if (path.startsWith('/invite/') && method === 'POST') {
         // Everything after the hash runs without an await, so the DO's input gate makes the
@@ -972,7 +975,7 @@ export class PartnerStore extends DurableObject {
         const c = this.one('SELECT * FROM codes WHERE code=?', code);
         const sh = c && this.one('SELECT * FROM shops WHERE id=? AND disabled=0', c.shop_id);
         if (!c || !sh) return J({ error: 'Invalid access code' }, 403);
-        const shop = this.shopRow(sh);
+        const shop = this.shopRow(sh, { public: true });
         if (c.expires_at && c.expires_at < now()) return J({ error: 'Code expired', shop }, 403);
         if (!c.multi_use && c.uses > 0) return J({ error: 'Code already used', shop }, 403);
         if (c.max_uses > 0 && c.uses >= c.max_uses) return J({ error: 'Code use limit reached', shop }, 403);
@@ -985,7 +988,7 @@ export class PartnerStore extends DurableObject {
         const slug = normalizeSlug(parts[0]);
         const sh = this.one('SELECT * FROM shops WHERE slug=? AND disabled=0', slug);
         if (!sh) return J({ error: 'not found' }, 404);
-        const shop = this.shopRow(sh);
+        const shop = this.shopRow(sh, { public: true });
         if (parts[1] === 'sales') {
           // Dealer sales page: public brand, sales card and the shop's places. No codes or rides.
           const sl = sales.fromRow(sh.sales_json);

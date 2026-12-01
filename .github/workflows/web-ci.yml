@@ -59,6 +59,8 @@ jobs:
         run: node --test tests/partner_claim.test.mjs
       - name: Mark's Karts owner_email backfill (empty field only)
         run: node --test tests/partner_markskarts_owner.test.mjs
+      - name: Public partner responses omit owner_email (node --test)
+        run: node --test tests/partner_public_owner_email.test.mjs
       - name: Rules quiz (questions from the road rule, all-right grading, Worker re-grade and pass record)
         run: node --test tests/partner_quiz.test.mjs
       - name: Copy a ride or page to another location (pins stay in town)
