@@ -88,7 +88,7 @@ test('a claim link works once, binds any account, and lands the owner in their s
   assert.equal(peek.status, 200);
   assert.equal(peek.body.invite.valid, true);
   assert.equal(peek.body.invite.shop.id, sid);
-  assert.equal(peek.body.invite.shop.owner_email, '');
+  assert.equal('owner_email' in peek.body.invite.shop, false);
   const owner = await p.login('anyone@gmail.com');
   const ok = await p.call('/invite/accept', { as: owner, json: { token: tok } });
   assert.equal(ok.status, 200);
