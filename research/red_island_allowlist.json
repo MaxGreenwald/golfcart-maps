@@ -4625,6 +4625,46 @@
    "kind": "gap",
    "status": "unreviewed",
    "cite": []
+  },
+  {
+   "region": "staug",
+   "road": "Rolling Hills Drive",
+   "at": [
+    29.85262,
+    -81.33734
+   ],
+   "m": 764,
+   "mph": [
+    40
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "St. Johns County Public Works sign inventory (R2-1): Rolling Hills Drive signs read 40 mph (SN0114434 and neighbors); the 25 mph sides are assumed, no sign inside 15 m"
+   ]
+  },
+  {
+   "region": "staug",
+   "road": "Lewis Speedway",
+   "at": [
+    29.93963,
+    -81.3396
+   ],
+   "m": 83,
+   "mph": [
+    45
+   ],
+   "sides": [
+    35
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "St. Johns County Public Works sign inventory (R2-1): Lewis Speedway sign reads 45 mph on this stretch, 35 mph on both sides"
+   ]
   }
  ]
 }
