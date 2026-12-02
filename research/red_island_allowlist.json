@@ -3643,27 +3643,6 @@
   },
   {
    "region": "siesta",
-   "road": "17th Street",
-   "at": [
-    27.35223,
-    -82.5303
-   ],
-   "m": 22,
-   "mph": [
-    99
-   ],
-   "sides": [
-    25,
-    35
-   ],
-   "kind": "gap",
-   "status": "unreviewed",
-   "cite": [
-    "no posted limit; short gap; review before prod"
-   ]
-  },
-  {
-   "region": "siesta",
    "road": "Higel Avenue",
    "at": [
     27.28827,

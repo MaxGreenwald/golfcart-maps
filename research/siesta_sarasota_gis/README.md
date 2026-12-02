@@ -17,7 +17,7 @@ Built with `scripts/rebuild_delta.py`, not a plain rebuild. The Siesta OSM cache
 | | miles |
 |---|---|
 | Closed to LSVs | 3.15 |
-| Opened | 0.23 |
+| Opened | 0.25 |
 | Source or speed only (no legal change) | 43.6 |
 | Assumed (`i`) share of miles | 72.8% to 71.3% |
 
@@ -26,7 +26,7 @@ Closed:
 - Midnight Pass Rd, south of Sanderling Rd (27.227 to 27.243): 1.33 mi, layer posts 40 (was assumed 25).
 - Washington Blvd 0.62 mi (layer 45/50; Mapillary read 30/35), Higel Ave 0.35 mi (layer 40; one stretch OSM-tagged 30, rest assumed 25), 17th St 0.24 mi (layer 45, was assumed 25), Kestral Park Way N 0.14 mi (layer 40; OSM tag 20), Bahia Vista St 0.05 mi.
 
-Opened: Southgate Circle 0.23 mi (was assumed 99; layer 35 on 2 or more features).
+Opened: Southgate Circle 0.23 mi (was assumed 99; layer 35 on 2 or more features) and a 22 m piece of 17th St (no limit of its own; the patched neighbours now give 35 on both sides, so the builder's same-road heal gives it 35, code `n`). The stale allowlist entry for that piece is removed.
 
 Rules (scripts/build_region.py `gis_line_for`, scripts/gis_lines.py): non-local classes only (primary, secondary, tertiary, unclassified); a segment takes a layer speed only when 60% of its sample points sit within 12 m of a layer line running the same way, every matched feature carries the same speed, and the OSM name and layer name share a core word. Over 35 closes. At or under 35 sets the speed. A closed segment opens only when it was assumed (`i`) and 2 or more layer features agree. Mapillary, OSM-tag or Street View evidence over 35 is never overruled by a layer value of 35 or less. Where such evidence and the layer both sit at 35 or less but differ (25 vs 30), the sign-backed value stays. Existing ordinance bans and speed_names win over the layer.
 
