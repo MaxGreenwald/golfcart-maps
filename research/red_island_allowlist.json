@@ -4604,6 +4604,27 @@
    "kind": "gap",
    "status": "unreviewed",
    "cite": []
+  },
+  {
+   "region": "venice",
+   "road": "Shamrock Drive",
+   "at": [
+    27.05188,
+    -82.43346
+   ],
+   "m": 210,
+   "mph": [
+    45
+   ],
+   "sides": [
+    25,
+    30
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "Sarasota County GIS Street layer, field speedlimit: SHAMROCK DR OBJECTID 7477 and 32282 post 45 mph from 27.05283 to 27.05128; OBJECTIDs 12, 167, 232, 410, 486, 7273 post 30 mph north of it (research/venice_sarasota_gis/street_speed_extract.json)"
+   ]
   }
  ]
 }
