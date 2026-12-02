@@ -1,7 +1,7 @@
 """Venice, FL: Sarasota County Street GIS posted speeds applied to every non-local road (research/regions/venice.json "gis_lines").
 Layer https://ags3.scgov.net/server/rest/services/Hosted/Street/FeatureServer/0, field speedlimit,
 extract research/venice_sarasota_gis/street_speed_extract.json (queried 2026-12-01).
-Closed by the layer (were assumed 25 'i'): Honore Avenue 45, Knights Trail Road 45, Border Road 40, Shamrock Drive 45 (west piece),
+Closed by the layer (were assumed 25 'i'): Honore Avenue 45, Knights Trail Road 45 (4.6 mi), Border Road 40 (1.6 mi), Shamrock Drive 45 (west piece),
 plus Tamiami Trail and East Venice Avenue stretches that OSM tags 35 and the layer posts 45."""
 import glob, json, math, os, sys, unittest
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
@@ -25,7 +25,7 @@ class T(unittest.TestCase):
         ex = J(EXTRACT); self.assertEqual(ex["source"], LAYER); self.assertEqual(ex["speed_field"], "speedlimit"); self.assertGreater(len(ex["features"]), 300)
 
     def test_roads_the_layer_closes(self):
-        for rd, mph, lo, hi in (("Honore Avenue", 45, 1.8, 2.0), ("Knights Trail Road", 45, 1.0, 1.15), ("Border Road", 40, 0.8, 0.9)):
+        for rd, mph, lo, hi in (("Honore Avenue", 45, 1.8, 2.0), ("Knights Trail Road", 45, 4.5, 4.7), ("Border Road", 40, 1.5, 1.7)):
             ss = road(rd); self.assertTrue(ss, rd)
             closed = [s for s in ss if s[2] == mph]
             for s in closed: self.assertEqual(s[3], "v", rd); self.assertTrue(src(s)[1].startswith(PREFIX)); self.assertIn("posted %d mph" % mph, src(s)[1])
