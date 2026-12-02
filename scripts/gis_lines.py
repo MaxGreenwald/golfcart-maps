@@ -3,7 +3,7 @@
 One implementation shared by scripts/build_region.py ("gis_lines" in research/regions/<id>.json) and the tests.
 An extract (research/<dir>/street_speed_extract.json) holds the layer's features inside the region:
   {"source": layer url, "features": [{"id": objectid, "name": "MIDNIGHT PASS RD", "mph": 40, "coords": [[lon, lat], ...]}, ...]}
-match(coords) -> None or {"mph", "ids", "names", "n"}: the segment's sample points (vertices and edge midpoints, at most 7) each take the
+match(coords) -> None or {"mph", "ids", "names", "n"}: the segment's sample points (edge midpoints, plus one about every 100 m on long edges; at most 12) each take the
 nearest feature within RADIUS_M whose direction is within about 30 degrees of the segment's; at least 60% of samples must match and
 every matched feature must carry the same speed. Anything else stays unmatched (a layer that disagrees with itself is not used)."""
 import json, math, collections
@@ -47,10 +47,11 @@ class Index:
         if len(coords) < 2: return None
         smp = []
         for i in range(len(coords) - 1):
-            a, b = coords[i], coords[i+1]
-            smp.append((((a[0] + b[0]) / 2, (a[1] + b[1]) / 2), self._dir(a, b)))
-        if len(smp) > 7:
-            step = (len(smp) - 1) / 6; smp = [smp[round(i * step)] for i in range(7)]
+            a, b = coords[i], coords[i+1]; d = self._dir(a, b)
+            ln = math.hypot((b[0]-a[0]) * self.kx, (b[1]-a[1]) * self.ky); n = max(1, min(12, int(ln // 100) + 1))   # long edges: a point about every 100 m
+            for j in range(n): t = (j + 0.5) / n; smp.append(((a[0] + (b[0]-a[0]) * t, a[1] + (b[1]-a[1]) * t), d))
+        if len(smp) > 12:
+            step = (len(smp) - 1) / 11; smp = [smp[round(i * step)] for i in range(12)]
         hit = []
         for p, d1 in smp:
             best = (RADIUS_M + 1e-9, None)
