@@ -16,7 +16,7 @@ REG = next(r for r in json.load(open(os.path.join(ROOT, "public/data/regions.jso
 S, W, N, E = REG["bbox"]
 cfgp = os.path.join(ROOT, "research/regions", RID + ".json")
 CFG = json.load(open(cfgp)) if os.path.exists(cfgp) else {}
-OUT = os.path.join(ROOT, "public/data", RID)
+OUT = os.environ.get("GCM_OUT_DIR") or os.path.join(ROOT, "public/data", RID)   # GCM_OUT_DIR: build elsewhere (scripts/rebuild_delta.py)
 d = json.load(open(os.path.join(ROOT, "cache", RID + "_osm.json")))
 CARTV = {"yes", "designated", "permissive"}
 ROADS = set("motorway motorway_link trunk trunk_link primary primary_link secondary secondary_link tertiary tertiary_link unclassified residential living_street service".split())
@@ -242,6 +242,31 @@ def speed_name(t, mid):
         if ("east_of" in o and lo <= o["east_of"]) or ("west_of" in o and lo >= o["west_of"]): continue
         return o
     return None
+# Official county street-line speed layers (research/regions/<id>.json "gis_lines"), see scripts/gis_lines.py. Per segment, non-residential
+# classes only: a layer speed over 35 closes the segment; at or under 35 sets the speed (confirm), and opens a closed one only when the
+# segment was assumed (code 'i') and 2+ layer features agree. Independent evidence over 35 (OSM tag, Mapillary, Street View) is never overruled.
+import gis_lines as _GL, urllib.parse
+GLI = [(_GL.Index(os.path.join(ROOT, gl["extract"]), (S + N) / 2), gl) for gl in CFG.get("gis_lines", [])]
+GL_CONFLICT = []; GL_SMALLDIFF = []
+GL_NAMEMISS = {}
+def gis_line_for(gcoords, hw, cur_mph, cur_code, osm_name=""):
+    for ix_, gl in GLI:
+        if not re.search(gl.get("classes", "^(primary|secondary|tertiary|unclassified)$"), hw): continue
+        m_ = ix_.match(gcoords)
+        if not m_: continue
+        if not _GL.names_agree(osm_name, m_["names"]): GL_NAMEMISS[(osm_name, tuple(m_["names"]), m_["mph"])] = GL_NAMEMISS.get((osm_name, tuple(m_["names"]), m_["mph"]), 0) + 1; continue
+        if m_["mph"] <= 35 and cur_mph is not None and cur_mph > 35:
+            if cur_code != "i" or m_["n"] < 2:
+                if cur_code in ("m", "o", "t", "s"): GL_CONFLICT.append((m_["names"], m_["mph"], cur_mph, cur_code))
+                continue
+        if m_["mph"] <= 35 and cur_mph is not None and cur_mph <= 35 and cur_mph != m_["mph"] and cur_code in ("m", "o", "t", "s"):
+            GL_SMALLDIFF.append((m_["names"][0], m_["mph"], cur_mph, cur_code)); continue   # 25/30 layer values can be defaults: never lower or raise a sign-backed limit under 35
+        nm_ = "/".join(m_["names"])[:60]
+        # one source per road and speed (not per segment, to keep index.json small); the URL re-runs the layer query for that road
+        qf_, sf_ = gl.get("name_field"), gl.get("speed_field")   # optional: link to the layer query for this road and speed
+        qu_ = gl["url"] + "/query?" + urllib.parse.urlencode({"where": "%s='%s' AND %s=%d" % (qf_, m_["names"][0].replace("'", "''"), sf_, m_["mph"]), "outFields": "*", "f": "html"}) if qf_ and sf_ else gl["url"]
+        return m_["mph"], qu_, f'{gl["name"]}: {nm_} posted {m_["mph"]} mph'
+    return None
 CONF = []
 CHG = {"dot": 0, "dot_block": 0, "dot_open": 0, "desig_only_block": 0}
 names, out, sources, sidx, nidx, nids = [], [], [], {}, {}, {}
@@ -365,6 +390,9 @@ for wi, w in enumerate(wl):
         ow = 1 if t.get("oneway") in ("yes", "1") else (-1 if t.get("oneway") == "-1" else 0)
         if t.get("junction") == "roundabout" and ow == 0: ow = 1
         ss, ssi, scode = s, si, code
+        if GLI and hw in ROADS and not lban and w["id"] not in OV and w["id"] not in SVS and not (spn and speed_name(t, g[sg[len(sg)//2]])) and not (wi in DOT and not (wi in mly and mly[wi][2] >= 2)) and src != "cartpath":
+            gl_ = gis_line_for([(g[k]["lon"], g[k]["lat"]) for k in sg], hw, ss, scode, t.get("name", ""))
+            if gl_: ss, ssi, scode = gl_[0], src_i(gl_[1], gl_[2]), "v"; CHG["gis_lines"] = CHG.get("gis_lines", 0) + 1
         if hw in ROADS and not lban and w["id"] not in OV:   # per-segment bans: only the stretch of the way inside the banned range
             q_ = g[sg[len(sg)//2]]
             for b in CFG.get("bans", []):
@@ -443,6 +471,9 @@ idx = json.dumps({"meta": meta, "names": names, "sources": sources}, separators=
 pp = os.path.join(ROOT, "cache", RID + "_osm_pois.json")
 pois = json.load(open(pp)) if os.path.exists(pp) else []
 pj = json.dumps(pois, separators=(",", ":")); open(os.path.join(OUT, "pois.json"), "w").write(pj)
+if GLI: print("gis_lines: name mismatches skipped:", sorted(GL_NAMEMISS.items(), key=lambda kv: -kv[1])[:30])
+if GLI: print("gis_lines: layer differs from a sign/tag-backed limit but both are <=35 (kept as is):", len(GL_SMALLDIFF), sorted({(n, m, c, k) for n, m, c, k in GL_SMALLDIFF})[:20])
+if GLI: print("gis_lines: %d segments set from the county layer; %d segments where the layer (<=35) disagrees with independent evidence over 35 (kept closed): %s" % (CHG.get("gis_lines", 0), len(GL_CONFLICT), sorted({(n[0], m, c, k) for n, m, c, k in GL_CONFLICT})[:40]))
 print(json.dumps(stats), "tiles", len(tiles), "raw MB %.2f gz MB %.2f index KB %.1f (gz %.1f) pois KB %.1f (gz %.1f)" % (raw/1e6, gz/1e6, len(idx)/1e3, len(gzip.compress(idx.encode()))/1e3, len(pj)/1e3, len(gzip.compress(pj.encode()))/1e3))
 # ---- post-build data validation (red islands vs baseline, ring codes); VALIDATE=warn to report only ----
 import validate_data as _VD
