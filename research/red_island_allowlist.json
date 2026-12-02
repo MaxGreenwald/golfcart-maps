@@ -2,6 +2,27 @@
  "_note": "Same-road red islands (scripts/islands.py) that CI accepts, matched by region + road + within 150 m. status: 'real' = checked by a person (cite = the evidence), 'source-confirmed' = red because an official/DOT list, two agreeing sources or 2+ Mapillary signs say 40+ (cite = that source; still worth a look), 'unreviewed' = no limit of its own or one source, but a side of the road is only ASSUMED <=35, so the builder won't heal it automatically. To clear one: fix the data (override/speed_names) or check it and set status 'real' with a cite. Never add an island here just to make CI pass without looking at it.",
  "islands": [
   {
+   "region": "venice",
+   "road": "Shamrock Drive",
+   "at": [
+    27.05188,
+    -82.43346
+   ],
+   "m": 210,
+   "mph": [
+    45
+   ],
+   "sides": [
+    25,
+    30
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "Sarasota County GIS Street layer, field speedlimit: SHAMROCK DR OBJECTID 7477 and 32282 post 45 mph from 27.05283 to 27.05128; OBJECTIDs 12, 167, 232, 410, 486, 7273 post 30 mph north of it (research/venice_sarasota_gis/street_speed_extract.json)"
+   ]
+  },
+  {
    "region": "sd",
    "road": "7th Street",
    "at": [
