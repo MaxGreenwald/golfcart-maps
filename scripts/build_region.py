@@ -335,7 +335,7 @@ for wi, w in enumerate(wl):
         ow = 1 if t.get("oneway") in ("yes", "1") else (-1 if t.get("oneway") == "-1" else 0)
         if t.get("junction") == "roundabout" and ow == 0: ow = 1
         ss, ssi, scode = s, si, code
-        if GLI and hw in ROADS and not lban and w["id"] not in OV and w["id"] not in SVS and not spn and not (wi in DOT and not (wi in mly and mly[wi][2] >= 2)) and src != "cartpath":
+        if GLI and hw in ROADS and not lban and w["id"] not in OV and w["id"] not in SVS and not (spn and speed_name(t, g[sg[len(sg)//2]])) and not (wi in DOT and not (wi in mly and mly[wi][2] >= 2)) and src != "cartpath":
             gl_ = gis_line_for([(g[k]["lon"], g[k]["lat"]) for k in sg], hw, ss, scode, t.get("name", ""))
             if gl_: ss, ssi, scode = gl_[0], src_i(gl_[1], gl_[2]), "v"; CHG["gis_lines"] = CHG.get("gis_lines", 0) + 1
         if hw in ROADS and not lban and w["id"] not in OV:   # per-segment bans: only the stretch of the way inside the banned range
