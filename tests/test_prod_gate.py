@@ -142,13 +142,13 @@ class ProdGate(unittest.TestCase):
         self.assertIn("no unpushed or local-only commits", proc.stderr)
 
     def test_worker_no_max_ok_exits_1_before_wrangler(self):
-        for name in ("partner", "analytics"):
+        for name in ("partner", "analytics", "reports"):
             proc = self.run_script(
                 os.path.join(ROOT, "scripts/deploy_worker.sh"), ["production", name], ROOT
             )
             self.assert_refused_before_wrangler(proc, "--max-ok", "NO-MAX-OK worker %s real" % name)
         d = self.make_repo("worker-aligned")
-        for name in ("partner", "analytics"):
+        for name in ("partner", "analytics", "reports"):
             proc = self.run_script(
                 os.path.join(d, "scripts/deploy_worker.sh"), ["production", name], d
             )
@@ -157,7 +157,7 @@ class ProdGate(unittest.TestCase):
 
     def test_worker_ahead_of_origin_exits_1_before_wrangler(self):
         d = self.make_repo("worker-ahead", ahead=True)
-        for name in ("partner", "analytics"):
+        for name in ("partner", "analytics", "reports"):
             proc = self.run_script(
                 os.path.join(d, "scripts/deploy_worker.sh"),
                 ["production", name, "--max-ok", "card-456"],

@@ -121,3 +121,18 @@ test('every data-ev used by the site generators is on the allowlist', async () =
     for (const m of fs.readFileSync(f, 'utf8').matchAll(/data-ev=["'\\]*([a-z_]+)/g)) assert.ok(EVENTS[m[1]], `${f}: ${m[1]} not in EVENTS`);
   }
 });
+
+test('route_failed keeps only the reason and start/end cells on a 0.01 degree grid', () => {
+  const r = sanitize({ ...base, e: 'route_failed', p: { from: '32.96,-117.27', to: '32.72,-117.16', reason: 'no_legal_route', lat: 32.9595, name: 'Max' } });
+  assert.deepEqual(r.props, { from: '32.96,-117.27', to: '32.72,-117.16', reason: 'no_legal_route' });
+  // anything more precise than the grid, or not a cell at all, is dropped rather than rounded here
+  for (const bad of ['32.9595,-117.2655', '32.96,-117.2655', '32.96', 'Del Mar Plaza', '999.00,-117.27', '32.96,-181.00', '32.96, -117.27', 5, null])
+    assert.ok(!('from' in sanitize({ ...base, e: 'route_failed', p: { from: bad } }).props), String(bad));
+  assert.deepEqual(sanitize({ ...base, e: 'route_failed', p: { reason: 'because I said so' } }).props, {});
+  assert.equal(sanitize({ ...base, e: 'route_failed', t: 'sd' }).town, 'sd');
+});
+
+test('only route_failed may carry cells; other events never keep from/to', () => {
+  for (const e of Object.keys(EVENTS)) if (e !== 'route_failed') assert.ok(!EVENTS[e].includes('from') && !EVENTS[e].includes('to'), e);
+  assert.deepEqual(sanitize({ ...base, e: 'route_searched', p: { ok: false, from: '32.96,-117.27' } }).props, { ok: false });
+});
