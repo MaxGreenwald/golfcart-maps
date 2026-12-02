@@ -29,6 +29,33 @@ def fetch(base, days):
         return json.load(r)
 
 
+def fetch_failed(base, days):
+    """Failed route searches (/failed-searches). None when the Worker is older than that route or unreachable."""
+    req = urllib.request.Request(f"{base}/failed-searches?days={days}", headers={"x-stats-key": key(), "user-agent": "gcm-dashboard"})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return json.load(r)
+    except Exception:
+        return None
+
+
+def failed_section(f, towns):
+    """Markdown for the failed-search section. towns = /stats towns (for the failure rate per town)."""
+    if f is None:
+        return ["## Failed searches", "", "_not available yet (the analytics Worker has no /failed-searches route)_", ""]
+    searched = {t.get("town"): t.get("routes_searched") or 0 for t in (towns or [])}
+    by_town = [{**t, "rate": pct(t["failed"], searched.get(t["town"], 0))} for t in f.get("by_town") or []]
+    md = ["## Failed searches", "",
+          f"Searches that found no route in the last {f.get('days')} days: **{f.get('total', 0)}**"
+          + (" (capped; read fewer than all)" if f.get("truncated") else ""), "",
+          "By reason:", "", table(f.get("by_reason"), [("reason", "reason"), ("searches", "n")]),
+          "By town:", "", table(by_town, [("town", "town"), ("failed", "failed"), ("no legal route", "no_legal_route"), ("share of that town's searches", "rate")]),
+          "Most repeated start and end areas (0.01 degree cells, about 0.7 mi; latitude,longitude):", "",
+          table(f.get("top_routes"), [("from", "from"), ("to", "to"), ("searches", "n")]),
+          "Daily:", "", table(f.get("daily"), [("day", "day"), ("failed", "failed")])]
+    return md
+
+
 def table(rows, cols, empty="_none yet_"):
     if not rows: return empty + "\n"
     out = ["| " + " | ".join(h for h, _ in cols) + " |", "|" + "---|" * len(cols)]
@@ -45,7 +72,7 @@ def exclude_line(s):
     return []
 
 
-def render(s, env, base, today):
+def render(s, env, base, today, failed=False):
     t, d = s.get("totals") or {}, s.get("daily") or []
     srch = sum(x.get("routes_searched") or 0 for x in d); found = sum(x.get("routes_found") or 0 for x in d)
     done = sum(x.get("routes_completed") or 0 for x in d)
@@ -75,6 +102,8 @@ def render(s, env, base, today):
            "## Referrers", "", table(s.get("referrers"), [("referrer host", "ref"), ("sessions", "sessions")]),
            "## First touch (how installs first arrived)", "", table(s.get("first_touch"), [("first-touch source", "ft_source"), ("installs", "installs")]),
            "## Events", "", table(merge_aliases(s.get("events")), [("event", "event"), ("count", "n"), ("installs", "installs")])]
+    if failed is not False:   # False = the caller did not ask (older callers and tests); None = asked but unavailable
+        md += failed_section(failed, s.get("towns"))
     return "\n".join(md)
 
 
@@ -98,7 +127,7 @@ def main():
     a = ap.parse_args()
     env = "production" if a.prod else "preview"; base = a.url or URLS[env]
     today = datetime.datetime.now(ZoneInfo("America/Los_Angeles")).date().isoformat()
-    md = render(fetch(base, a.days), env, base, today)
+    md = render(fetch(base, a.days), env, base, today, failed=fetch_failed(base, a.days))
     out = a.out or f"/workspace/gcm/dashboard/{today}.md"
     os.makedirs(os.path.dirname(out), exist_ok=True); open(out, "w").write(md)
     print(out)
