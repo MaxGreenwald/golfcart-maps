@@ -8,7 +8,7 @@ import json, sys, re, argparse, urllib.request, urllib.parse, datetime, time
 ap = argparse.ArgumentParser()
 ap.add_argument("url"); ap.add_argument("out"); ap.add_argument("--bbox", required=True); ap.add_argument("--speed", required=True)
 ap.add_argument("--name", required=True); ap.add_argument("--id", required=True); ap.add_argument("--where", default="1=1")
-ap.add_argument("--keep-class", default=""); ap.add_argument("--keep-over", type=int, default=35); ap.add_argument("--date", default="")
+ap.add_argument("--keep-class", default=""); ap.add_argument("--keep-same-name", action="store_true", help="also keep same-named stretches of a kept road (opt-in: can make a long way read mixed speeds)"); ap.add_argument("--keep-over", type=int, default=35); ap.add_argument("--date", default="")
 a = ap.parse_args()
 S, W, N, E = map(float, a.bbox.split(","))
 feats, off = [], 0
@@ -30,7 +30,7 @@ def usable(p):
 keepnames = set()   # a road kept for one stretch brings its same-named stretches, whatever their layer class
 for f in feats:
     p = f["properties"]; v = usable(p)
-    if v is not None and (any(re.search(rx, str(p.get(k) or "")) for k, rx in keep) or v > a.keep_over): keepnames.add((p.get(a.name) or "").strip().upper())
+    if a.keep_same_name and v is not None and (any(re.search(rx, str(p.get(k) or "")) for k, rx in keep) or v > a.keep_over): keepnames.add((p.get(a.name) or "").strip().upper())
 for f in feats:
     p = f["properties"]; g = f.get("geometry")
     if not g: continue
@@ -38,7 +38,7 @@ for f in feats:
     except (TypeError, ValueError): nospeed += 1; continue
     if not 5 <= v <= 80 or v % 5: nospeed += 1; continue
     byclass = any(re.search(rx, str(p.get(k) or "")) for k, rx in keep)
-    byname = (p.get(a.name) or "").strip().upper() in keepnames and not byclass and not v > a.keep_over
+    byname = (p.get(a.name) or "").strip().upper() in keepnames and not byclass and not v > a.keep_over and a.keep_same_name
     if not (byclass or byname or v > a.keep_over): continue
     kept_class += byclass; kept_over += (not byclass and not byname); kept_name += byname
     parts = g["coordinates"] if g["type"] == "MultiLineString" else [g["coordinates"]]
