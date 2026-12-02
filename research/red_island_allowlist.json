@@ -3664,23 +3664,23 @@
   },
   {
    "region": "siesta",
-   "road": "17th Street",
+   "road": "Higel Avenue",
    "at": [
-    27.35223,
-    -82.5303
+    27.28827,
+    -82.55899
    ],
-   "m": 22,
+   "m": 192,
    "mph": [
-    99
+    40
    ],
    "sides": [
     25,
-    35
+    30
    ],
-   "kind": "gap",
-   "status": "unreviewed",
+   "kind": "confirmed",
+   "status": "source-confirmed",
    "cite": [
-    "no posted limit; short gap; review before prod"
+    "Sarasota County GIS Street layer, field speedlimit: HIGEL AVE/SIESTA DR posted 40 mph on this stretch (OBJECTIDs in research/siesta_sarasota_gis/street_speed_extract.json); the 25 and 30 mph sides are assumed or Mapillary, so the 40 stretch near Siesta Drive is the county's own value"
    ]
   },
   {
