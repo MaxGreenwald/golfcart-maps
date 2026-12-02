@@ -5,9 +5,10 @@ Build the region twice from the same cache and the same code, once before and on
 `GCM_OUT_DIR=<dir> VALIDATE=warn python3 scripts/build_region.py <id>`. Every segment whose speed, source code, legal flag or source
 differs between the two builds is then patched into public/data/<id> (matched on road name + first point + last point + point count);
 all other committed segments stay byte-for-byte as they were, so none of the cache drift since the data was built reaches the PR.
+Then scripts/islands.py heal() runs over the committed tiles, as at the end of a build, so a patched neighbour cannot leave a stretch with no limit between two known limits.
 Segments the committed tiles do not hold (geometry drift), or whose committed speed/code is not what the before build gives (cache drift), are listed and skipped."""
 import glob, json, os, sys, collections
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, ".."); sys.path.insert(0, HERE)
 rid, bdir, adir = sys.argv[1:4]; dry = "--dry-run" in sys.argv
 def load(d):
     ix = json.load(open(os.path.join(d, "index.json"))); T = {}
@@ -40,6 +41,12 @@ for k, a in A.items():
         if len(t) > 1: c.append(t[1])
         if len(t) > 2: c.append(cs(t[2]))
     patched += 1
+# The builder's last pass: a short stretch with no limit of its own between two known limits on the same road takes that limit
+# (scripts/islands.py). A patched neighbour can make a committed stretch healable, so run the same rule over the committed tiles.
+import islands as ISL
+flat = [s for segs in cT.values() for s in segs]
+healed = ISL.heal(flat, cix["names"], cix["sources"])
+for h in healed: print("  healed after patch:", h)
 print(f"{rid}: {changed} segments differ between the two builds; {patched} patched into committed tiles, {missing} not found in them, {drift} left alone because the committed speed/code differs from the before build", dict(miss) or "", dict(drifted) or "")
 if not dry:
     for fn, segs in cT.items(): open(os.path.join(cdir, "tiles", fn), "w").write(json.dumps(segs, separators=(",", ":")))
