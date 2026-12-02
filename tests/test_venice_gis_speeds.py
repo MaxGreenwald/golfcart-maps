@@ -125,14 +125,15 @@ class VeniceGisSpeeds(unittest.TestCase):
             else:
                 open_s.append(s)
                 self.assertLessEqual(s[2], 35, (la, lo, s[2], s[3]))
-                self.assertEqual((s[2], s[3]), (25, "i"), (la, lo))
+                # still LSV-legal; since the gis_lines pass (research/regions/venice.json) the speed is the county's own where the layer has one
+                self.assertTrue((s[2], s[3]) == (25, "i") or (s[3] == "v" and self.idx["sources"][s[8]][0].startswith(GIS_URL)), (la, lo, s[2], s[3]))
         self.assertEqual(len(closed), 20)
         self.assertGreater(sum(miles(s) for s in closed), 2.0)
         self.assertLess(sum(miles(s) for s in closed), 2.1)
         self.assertGreater(len(open_s), 20)
         # Edmondson west-side piece is included; the short east-side stub at 27.1229,-82.41715 stays open
         self.assertTrue(any(abs(mid(s)[1] - 27.1229) < 1e-5 and mid(s)[0] < -82.41722 and s[2] == 40 for s in closed))
-        self.assertTrue(any(abs(mid(s)[1] - 27.1229) < 1e-5 and mid(s)[0] > -82.4172 and s[2] == 25 for s in open_s))
+        self.assertTrue(any(abs(mid(s)[1] - 27.1229) < 1e-5 and mid(s)[0] > -82.4172 and s[2] <= 35 for s in open_s))
 
     def test_laurel_eastern_mainline_is_40_or_45_and_not_lsv_legal(self):
         closed40, closed45 = [], []
@@ -159,7 +160,7 @@ class VeniceGisSpeeds(unittest.TestCase):
         for nm, s in self.rows:
             if nm != "Laurel Road East":
                 continue
-            if s[1] == "secondary" and s[2] == 99 and s[3] == "i":
+            if s[1] == "secondary" and s[2] > 35 and s[3] in "iv":   # was 99 'i'; the layer now gives 40/45 (still closed)
                 sec99.append(s)
             if s[1] in ("residential", "service") and s[2] == 25 and s[3] == "i":
                 side25.append(s)
@@ -177,10 +178,10 @@ class VeniceGisSpeeds(unittest.TestCase):
     def test_center_and_albee_unchanged(self):
         center = [s for nm, s in self.rows if nm == "Center Road"]
         self.assertEqual(len(center), 68)
-        self.assertTrue(all(s[2] == 25 and s[3] == "i" for s in center))
+        self.assertTrue(all(s[2] <= 35 and s[3] in "iv" for s in center))   # still LSV-legal (layer: 30/35 where it has a value)
         albee = [s for nm, s in self.rows if nm == "Albee Farm Road"]
         self.assertEqual(len(albee), 34)
-        self.assertTrue(all(s[2] == 99 and s[3] == "i" for s in albee))
+        self.assertTrue(all(s[2] > 35 and s[3] in "iv" for s in albee))   # still closed (layer: 40)
 
     def test_tiles_match_speed_names_rules(self):
         """A later build_region.py run of these rules must not reopen the closed stretches."""
