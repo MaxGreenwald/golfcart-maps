@@ -3,6 +3,7 @@
 //   POST /e                      one event (JSON, see lib/analytics.js). Always 204.
 //   GET  /stats?days=30          JSON summary for the dashboard   (header x-stats-key or ?k=)
 //   GET  /shop-stats?shop=&days=  one partner shop's activity     (same key; not public)
+//   GET  /failed-searches?days=30 route_failed rows by reason, town and start/end cell (same key; not public)
 // /stats and /shop-stats drop denylisted install ids and internal/test/simulator traffic (lib/analytics_exclude.js).
 // Each event is checked once when stored (internal_rows, excluded_iids); a change to that file
 // re-flags stored events on the next wake after deploy, so the filter still covers events already stored.
@@ -15,6 +16,7 @@ import { DurableObject } from 'cloudflare:workers';
 import { sanitize } from '../../../lib/analytics.js';
 import { computeStats, topIidsByTown } from '../../../lib/analytics_stats.js';
 import { computeShopStats } from '../../../lib/shop_stats.js';
+import { computeFailedSearches } from '../../../lib/failed_searches.js';
 import { ensureSchema, insertEvent, purgeOld } from '../../../lib/analytics_store.js';
 
 export const STATS_TTL_MS = 5 * 60 * 1000;
@@ -48,6 +50,7 @@ export class Events extends DurableObject {
     return body;
   }
   shopStats(shop, days, now) { return computeShopStats((s, ...a) => this.q(s, ...a), { shop, days, now }); }
+  failedSearches(days, now) { return computeFailedSearches((s, ...a) => this.q(s, ...a), { days, now }); }
   topIids(days, now, town, limit) { return topIidsByTown((s, ...a) => this.q(s, ...a), days, now, { town, limit }); }
   async fetch(req) {
     const u = new URL(req.url), now = Date.now();
@@ -55,6 +58,10 @@ export class Events extends DurableObject {
     const days = Math.min(400, Math.max(1, +u.searchParams.get('days') || 30));
     if (u.pathname === '/top-iids') {
       try { return J(this.topIids(days, now, u.searchParams.get('town') || '', +(u.searchParams.get('limit') || 5))); }
+      catch (e) { return J({ error: String(e && e.message || e) }, 400); }
+    }
+    if (u.pathname === '/failed-searches') {
+      try { return J(this.failedSearches(days, now)); }
       catch (e) { return J({ error: String(e && e.message || e) }, 400); }
     }
     if (u.pathname === '/shop-stats') {
@@ -84,7 +91,7 @@ export default {
       }
       return NC();
     }
-    if (u.pathname === '/stats' || u.pathname === '/daily.csv' || u.pathname === '/top-iids' || u.pathname === '/shop-stats') {
+    if (u.pathname === '/stats' || u.pathname === '/daily.csv' || u.pathname === '/top-iids' || u.pathname === '/shop-stats' || u.pathname === '/failed-searches') {
       const k = req.headers.get('x-stats-key') || u.searchParams.get('k') || '';
       if (!env.STATS_KEY || !eq(k, env.STATS_KEY)) return J({ error: 'unauthorized' }, 401);
       if (u.pathname === '/top-iids') {
@@ -94,6 +101,10 @@ export default {
         const r = await stub.fetch('https://do/top-iids?' + qs);
         const body = await r.json();
         return J(body, r.status === 400 || body.error ? 400 : 200);
+      }
+      if (u.pathname === '/failed-searches') {
+        const r = await stub.fetch('https://do/failed-searches?' + new URLSearchParams({ days: u.searchParams.get('days') || '30' }));
+        return J(await r.json(), r.status === 400 ? 400 : 200);
       }
       if (u.pathname === '/shop-stats') {
         const qs = new URLSearchParams({ days: u.searchParams.get('days') || '30', shop: u.searchParams.get('shop') || '' });
