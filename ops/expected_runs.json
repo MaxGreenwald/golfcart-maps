@@ -4,7 +4,7 @@
     "artifact": "cf-headroom/YYYY-MM-DD*.txt",
     "max_age_hours": 24,
     "owner": "Engineer",
-    "unblock": "PR #137"
+    "unblock": "DQ-PR-137"
   },
   {
     "job": "analytics_limit_trip_log",
@@ -12,6 +12,6 @@
     "line_pattern": "analytics limit-trip log",
     "max_age_hours": 24,
     "owner": "Engineer",
-    "unblock": "PR #137"
+    "unblock": "DQ-PR-137"
   }
 ]

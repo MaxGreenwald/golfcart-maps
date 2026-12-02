@@ -72,11 +72,11 @@ class FreshnessFixtures(unittest.TestCase):
             "must-fail fixture must exit 1\n" + proc.stdout + "\n" + proc.stderr,
         )
         self.assertIn(
-            "STALE cf_headroom last=2026-11-20 age=2d unblock=PR #137",
+            "STALE cf_headroom last=2026-11-20 age=2d unblock=DQ-PR-137",
             proc.stdout,
         )
         self.assertIn(
-            "STALE analytics_limit_trip_log last=2026-11-20 age=1d unblock=PR #137",
+            "STALE analytics_limit_trip_log last=2026-11-20 age=1d unblock=DQ-PR-137",
             proc.stdout,
         )
         self.assertNotIn("NO_UNBLOCKER", proc.stdout)
@@ -110,11 +110,11 @@ class FreshnessFixtures(unittest.TestCase):
             )
         self.assertEqual(proc.returncode, 1, proc.stdout + "\n" + proc.stderr)
         self.assertIn(
-            "STALE cf_headroom last=none age=none unblock=PR #137",
+            "STALE cf_headroom last=none age=none unblock=DQ-PR-137",
             proc.stdout,
         )
         self.assertIn(
-            "STALE analytics_limit_trip_log last=none age=none unblock=PR #137",
+            "STALE analytics_limit_trip_log last=none age=none unblock=DQ-PR-137",
             proc.stdout,
         )
 
@@ -128,7 +128,7 @@ class FreshnessFixtures(unittest.TestCase):
         )
         self.assertEqual(proc.returncode, 1, proc.stdout + "\n" + proc.stderr)
         self.assertIn(
-            "STALE cf_headroom last=2026-11-20 age=2d unblock=PR #137",
+            "STALE cf_headroom last=2026-11-20 age=2d unblock=DQ-PR-137",
             proc.stdout,
         )
 
