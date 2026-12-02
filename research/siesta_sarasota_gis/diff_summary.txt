@@ -1,20 +1,20 @@
 # siesta vs origin/master (LSV cap 35 mph). Miles closed = legal before, not legal now.
 segments: before 26123, after 26123, added 0, removed 0
-TOTAL miles opened 0.25 closed 3.15 speed-or-source-only 43.55 (src-only 27.97)
+TOTAL miles opened 0.25 closed 3.15 speed-or-source-only 44.88 (src-only 29.30)
 assumed (inferred 'i') share of miles: before 72.8%, after 71.3%
 road                                     closed   opened chg-only  mph before     mph after     
 University Parkway                         0.00     0.00     5.22  40,45,50,99    40,45,50       src imot->v
 Swift Road                                 0.00     0.00     4.07  99             40             src i->v
 Midnight Pass Road                         1.75     0.00     2.11  25,40          35,40,99       src im->v
+Fruitville Road                            0.00     0.00     3.86  40,45          40,45          src mot->v
 South Tuttle Avenue                        0.00     0.00     3.84  40,99          40             src im->v
 Washington Boulevard                       0.62     0.00     3.01  30,35,45,50    35,45,50       src mot->ov
 Gulf Gate Drive                            0.00     0.00     2.70  25             25,30          src i->v
 North Tuttle Avenue                        0.00     0.00     2.70  25,35,40,99    35,40          src im->v
 Webber Street                              0.00     0.00     2.52  25,35          35             src imo->v
-Fruitville Road                            0.00     0.00     2.52  40,45          40,45          src mot->v
 17th Street                                0.24     0.01     1.76  25,35,99       35,45          src im->nv
 North Lockwood Ridge Road                  0.00     0.00     1.94  25,45,99       35,45          src im->v
-Bahia Vista Street                         0.05     0.00     1.85  25,30,35,40    30,35,40       src imot->ov
+Bahia Vista Street                         0.05     0.00     1.85  25,30,35,40    30,35,40       src imot->v
 South Lockwood Ridge Road                  0.00     0.00     1.63  25             25,30          src it->v
 Dr Martin Luther King Way                  0.00     0.00     1.53  25             25,35          src i->v
 Bee Ridge Road                             0.00     0.00     1.01  45             45             src m->v

@@ -6,19 +6,19 @@
 |---|---|---|
 | Res. 2014-150, "prohibition of low-speed vehicles on Midnight Pass Road from Vista Hermosa Circle to Sanderling Road" (adopted 4-1) | Sarasota County BCC minutes, https://sarasotacounty.granicus.com/MinutesViewer.php?clip_id=2789&view_id=37 . Verbatim excerpt and page sha256 in `bcc_minutes_2014-08-27_excerpt.txt` | `bans` entry in `research/regions/siesta.json` |
 | Res. 2014-149, same stretch lowered 40 to 35 mph | same minutes | confirms the 35 mph layer value starts at the Sanderling Rd end |
-| Street centerlines, field `speedlimit` | https://ags3.scgov.net/server/rest/services/Hosted/Street/FeatureServer/0 (queried 2026-12-01) | `gis_lines` in `research/regions/siesta.json`; extract in `street_speed_extract.json` (every non-local feature plus any feature over 35, with OBJECTID) |
+| Street centerlines, field `speedlimit` | https://ags3.scgov.net/server/rest/services/Hosted/Street/FeatureServer/0 (queried 2026-12-01) | `gis_lines` in `research/regions/siesta.json`; extract in `street_speed_extract.json` (every non-local feature within about 0.03 degrees of the bbox plus any feature over 35, with OBJECTID) |
 
 Only the minutes were found online; the resolution text itself was not. The ends of the ban are therefore the two junctions named in the title, read from the county's own Street layer: Sanderling Rd meets Midnight Pass Rd at (27.24286, -82.52843) and the Vista Hermosa Cir stem meets it at (27.24804, -82.53216). That is 13 segments, 0.43 mi.
 
 ## What changed (`diff_summary.txt` has every road)
 
-Built with `scripts/rebuild_delta.py`, not a plain rebuild. The Siesta OSM cache was re-extracted on Nov 22 and the committed tiles date from Oct 25, so a plain rebuild moves about 4.5 mi open and 4.3 mi closed for reasons unrelated to this change. The tool builds the region twice from the same cache (before and after the config edit) and patches only the segments that differ into the committed tiles. 966 segments differ between the two builds; 963 patched, 0 unmatched, 3 left alone (Stickney Point Rd, West University Pkwy, Washington Blvd: the committed speed or code is not what the cache gives, so the tool does not touch them). All other segments are byte-for-byte as committed.
+Built with `scripts/rebuild_delta.py`, not a plain rebuild. The Siesta OSM cache was re-extracted on Nov 22 and the committed tiles date from Oct 25, so a plain rebuild moves about 4.5 mi open and 4.3 mi closed for reasons unrelated to this change. The tool builds the region twice from the same cache (before and after the config edit) and patches only the segments that differ into the committed tiles. 967 segments differ between the two builds; 964 patched, 0 unmatched, 3 left alone (Stickney Point Rd, West University Pkwy, Washington Blvd: the committed speed or code is not what the cache gives, so the tool does not touch them). All other segments are byte-for-byte as committed.
 
 | | miles |
 |---|---|
 | Closed to LSVs | 3.15 |
 | Opened | 0.25 |
-| Source or speed only (no legal change) | 43.6 |
+| Source or speed only (no legal change) | 44.9 |
 | Assumed (`i`) share of miles | 72.8% to 71.3% |
 
 Closed:
