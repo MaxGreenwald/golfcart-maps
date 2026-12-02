@@ -13,7 +13,8 @@ Usage:
   python3 scripts/check_freshness.py --base-dir /workspace/gcm
   python3 scripts/check_freshness.py --config ops/expected_runs.json --base-dir DIR --now 2026-11-22T12:00:00Z
 Exit 0 and print FRESHNESS PASS when every job is fresh.
-Exit 1 and print 'STALE <job> last=<date or none>' for each stale job.
+Exit 1 and print 'STALE <job> last=<date> age=<N>d unblock=<id>' for each stale job. last=none and age=none when no artifact exists.
+If a stale job has no unblock, exit 1 and print 'NO_UNBLOCKER <job>'.
 Exit 2 on usage errors.
 """
 from __future__ import annotations
@@ -91,6 +92,7 @@ def load_jobs(path):
                 "max_age_hours": float(max_age),
                 "owner": item.get("owner") or "",
                 "line_pattern": item.get("line_pattern") or "",
+                "unblock": str(item.get("unblock") or "").strip(),
             }
         )
     return jobs
@@ -212,13 +214,38 @@ def is_stale(when, now, max_age_hours):
     return age > timedelta(hours=max_age_hours)
 
 
+def age_label(when, now):
+    """Whole days between last and now, or 'none' when last is missing."""
+    if when is None:
+        return "none"
+    days = int((now - when).total_seconds() // 86400)
+    if days < 0:
+        days = 0
+    return "%dd" % days
+
+
+def stale_line(job, last_label, when, now):
+    return "STALE %s last=%s age=%s unblock=%s" % (
+        job["job"],
+        last_label,
+        age_label(when, now),
+        job["unblock"],
+    )
+
+
 def check(jobs, base_dir, now):
+    """Return (stale_lines, no_unblock_lines) for jobs that failed freshness."""
     stale = []
+    no_unblock = []
     for job in jobs:
         when, label = last_seen(base_dir, job)
-        if is_stale(when, now, job["max_age_hours"]):
-            stale.append("STALE %s last=%s" % (job["job"], label))
-    return stale
+        if not is_stale(when, now, job["max_age_hours"]):
+            continue
+        if not job["unblock"]:
+            no_unblock.append("NO_UNBLOCKER %s" % job["job"])
+        else:
+            stale.append(stale_line(job, label, when, now))
+    return stale, no_unblock
 
 
 def main(argv=None):
@@ -251,7 +278,10 @@ def main(argv=None):
         print("check_freshness: %s" % exc, file=sys.stderr)
         return 2
 
-    stale = check(jobs, base_dir, now)
+    stale, no_unblock = check(jobs, base_dir, now)
+    if no_unblock:
+        print("\n".join(no_unblock + stale))
+        return 1
     if stale:
         print("\n".join(stale))
         return 1

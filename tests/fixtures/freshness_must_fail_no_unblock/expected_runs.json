@@ -1,0 +1,8 @@
+[
+  {
+    "job": "cf_headroom",
+    "artifact": "cf-headroom/YYYY-MM-DD*.txt",
+    "max_age_hours": 24,
+    "owner": "Engineer"
+  }
+]
