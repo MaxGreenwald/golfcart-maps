@@ -1,0 +1,775 @@
+{
+ "_note": "Per-region ratchet for scripts/guessed_roads.py rules (a) and (d). Fail = more than this; a drop prints NOTE to lower it. Regenerate with: python scripts/validate_data.py --update-guess-baseline (review the diff: a rise needs a reason in the PR). tertiary_unclassified_*: tertiary/unclassified roads legal only on the assumed 25 mph. assumed_pct: share of road length with no real speed source (code 'i', cart paths excluded).",
+ "regions": {
+  "30a": {
+   "tertiary_unclassified_roads": 26,
+   "tertiary_unclassified_miles": 19.6,
+   "assumed_pct": 77.4,
+   "assumed_miles": 607.9,
+   "road_miles": 785.5
+  },
+  "amelia": {
+   "tertiary_unclassified_roads": 7,
+   "tertiary_unclassified_miles": 3.96,
+   "assumed_pct": 70.78,
+   "assumed_miles": 185.6,
+   "road_miles": 262.2
+  },
+  "annamaria": {
+   "tertiary_unclassified_roads": 2,
+   "tertiary_unclassified_miles": 0.37,
+   "assumed_pct": 62.71,
+   "assumed_miles": 60.8,
+   "road_miles": 97.0
+  },
+  "apalachicola": {
+   "tertiary_unclassified_roads": 2,
+   "tertiary_unclassified_miles": 4.85,
+   "assumed_pct": 81.12,
+   "assumed_miles": 55.5,
+   "road_miles": 68.4
+  },
+  "atlanticcity": {
+   "tertiary_unclassified_roads": 52,
+   "tertiary_unclassified_miles": 18.27,
+   "assumed_pct": 62.81,
+   "assumed_miles": 107.3,
+   "road_miles": 170.9
+  },
+  "augusta": {
+   "tertiary_unclassified_roads": 87,
+   "tertiary_unclassified_miles": 61.27,
+   "assumed_pct": 89.24,
+   "assumed_miles": 769.5,
+   "road_miles": 862.3
+  },
+  "avalon": {
+   "tertiary_unclassified_roads": 4,
+   "tertiary_unclassified_miles": 3.32,
+   "assumed_pct": 22.05,
+   "assumed_miles": 4.9,
+   "road_miles": 22.1
+  },
+  "beaufort": {
+   "tertiary_unclassified_roads": 25,
+   "tertiary_unclassified_miles": 11.14,
+   "assumed_pct": 96.58,
+   "assumed_miles": 168.6,
+   "road_miles": 174.6
+  },
+  "bhi": {
+   "tertiary_unclassified_roads": 7,
+   "tertiary_unclassified_miles": 12.48,
+   "assumed_pct": 61.07,
+   "assumed_miles": 212.5,
+   "road_miles": 347.9
+  },
+  "bocagrande": {
+   "tertiary_unclassified_roads": 0,
+   "tertiary_unclassified_miles": 0.0,
+   "assumed_pct": 70.71,
+   "assumed_miles": 25.6,
+   "road_miles": 36.2
+  },
+  "boothbay": {
+   "tertiary_unclassified_roads": 5,
+   "tertiary_unclassified_miles": 9.79,
+   "assumed_pct": 76.24,
+   "assumed_miles": 40.9,
+   "road_miles": 53.6
+  },
+  "brunswick": {
+   "tertiary_unclassified_roads": 4,
+   "tertiary_unclassified_miles": 6.53,
+   "assumed_pct": 78.24,
+   "assumed_miles": 52.7,
+   "road_miles": 67.4
+  },
+  "capecharles": {
+   "tertiary_unclassified_roads": 8,
+   "tertiary_unclassified_miles": 7.25,
+   "assumed_pct": 94.17,
+   "assumed_miles": 42.3,
+   "road_miles": 44.9
+  },
+  "capemay": {
+   "tertiary_unclassified_roads": 109,
+   "tertiary_unclassified_miles": 88.93,
+   "assumed_pct": 85.7,
+   "assumed_miles": 693.0,
+   "road_miles": 808.6
+  },
+  "capesanblas": {
+   "tertiary_unclassified_roads": 7,
+   "tertiary_unclassified_miles": 5.09,
+   "assumed_pct": 73.18,
+   "assumed_miles": 146.4,
+   "road_miles": 200.0
+  },
+  "carolinabeach": {
+   "tertiary_unclassified_roads": 3,
+   "tertiary_unclassified_miles": 0.32,
+   "assumed_pct": 20.87,
+   "assumed_miles": 19.7,
+   "road_miles": 94.5
+  },
+  "cedarkey": {
+   "tertiary_unclassified_roads": 3,
+   "tertiary_unclassified_miles": 0.48,
+   "assumed_pct": 61.01,
+   "assumed_miles": 8.4,
+   "road_miles": 13.8
+  },
+  "celina": {
+   "tertiary_unclassified_roads": 25,
+   "tertiary_unclassified_miles": 9.0,
+   "assumed_pct": 91.51,
+   "assumed_miles": 97.6,
+   "road_miles": 106.7
+  },
+  "chincoteague": {
+   "tertiary_unclassified_roads": 10,
+   "tertiary_unclassified_miles": 5.54,
+   "assumed_pct": 74.76,
+   "assumed_miles": 50.7,
+   "road_miles": 67.8
+  },
+  "chs": {
+   "tertiary_unclassified_roads": 27,
+   "tertiary_unclassified_miles": 15.03,
+   "assumed_pct": 81.5,
+   "assumed_miles": 281.8,
+   "road_miles": 345.8
+  },
+  "clearwater": {
+   "tertiary_unclassified_roads": 24,
+   "tertiary_unclassified_miles": 11.06,
+   "assumed_pct": 74.57,
+   "assumed_miles": 356.8,
+   "road_miles": 478.5
+  },
+  "coachella": {
+   "tertiary_unclassified_roads": 150,
+   "tertiary_unclassified_miles": 143.47,
+   "assumed_pct": 77.72,
+   "assumed_miles": 1432.4,
+   "road_miles": 1843.1
+  },
+  "cocoabeach": {
+   "tertiary_unclassified_roads": 15,
+   "tertiary_unclassified_miles": 7.62,
+   "assumed_pct": 76.31,
+   "assumed_miles": 56.5,
+   "road_miles": 74.1
+  },
+  "colonialbeach": {
+   "tertiary_unclassified_roads": 5,
+   "tertiary_unclassified_miles": 4.56,
+   "assumed_pct": 83.75,
+   "assumed_miles": 35.3,
+   "road_miles": 42.1
+  },
+  "conyers": {
+   "tertiary_unclassified_roads": 53,
+   "tertiary_unclassified_miles": 61.46,
+   "assumed_pct": 88.06,
+   "assumed_miles": 423.0,
+   "road_miles": 480.3
+  },
+  "crystalbeach": {
+   "tertiary_unclassified_roads": 10,
+   "tertiary_unclassified_miles": 22.24,
+   "assumed_pct": 66.86,
+   "assumed_miles": 192.0,
+   "road_miles": 287.2
+  },
+  "crystalriver": {
+   "tertiary_unclassified_roads": 17,
+   "tertiary_unclassified_miles": 15.47,
+   "assumed_pct": 87.06,
+   "assumed_miles": 191.1,
+   "road_miles": 219.5
+  },
+  "dadecity": {
+   "tertiary_unclassified_roads": 9,
+   "tertiary_unclassified_miles": 7.66,
+   "assumed_pct": 79.1,
+   "assumed_miles": 115.9,
+   "road_miles": 146.5
+  },
+  "dauphin": {
+   "tertiary_unclassified_roads": 5,
+   "tertiary_unclassified_miles": 1.19,
+   "assumed_pct": 71.27,
+   "assumed_miles": 35.9,
+   "road_miles": 50.3
+  },
+  "delbeaches": {
+   "tertiary_unclassified_roads": 50,
+   "tertiary_unclassified_miles": 15.74,
+   "assumed_pct": 70.02,
+   "assumed_miles": 381.6,
+   "road_miles": 544.9
+  },
+  "destin": {
+   "tertiary_unclassified_roads": 37,
+   "tertiary_unclassified_miles": 22.64,
+   "assumed_pct": 75.49,
+   "assumed_miles": 298.4,
+   "road_miles": 395.3
+  },
+  "edisto": {
+   "tertiary_unclassified_roads": 6,
+   "tertiary_unclassified_miles": 5.53,
+   "assumed_pct": 79.77,
+   "assumed_miles": 55.5,
+   "road_miles": 69.5
+  },
+  "emeraldisle": {
+   "tertiary_unclassified_roads": 5,
+   "tertiary_unclassified_miles": 0.77,
+   "assumed_pct": 31.78,
+   "assumed_miles": 50.0,
+   "road_miles": 157.3
+  },
+  "euharlee": {
+   "tertiary_unclassified_roads": 4,
+   "tertiary_unclassified_miles": 11.14,
+   "assumed_pct": 79.18,
+   "assumed_miles": 84.4,
+   "road_miles": 106.5
+  },
+  "fairhope": {
+   "tertiary_unclassified_roads": 22,
+   "tertiary_unclassified_miles": 17.98,
+   "assumed_pct": 87.2,
+   "assumed_miles": 190.9,
+   "road_miles": 218.9
+  },
+  "fayetteville": {
+   "tertiary_unclassified_roads": 50,
+   "tertiary_unclassified_miles": 33.31,
+   "assumed_pct": 65.38,
+   "assumed_miles": 313.8,
+   "road_miles": 479.9
+  },
+  "flaglerbeach": {
+   "tertiary_unclassified_roads": 0,
+   "tertiary_unclassified_miles": 0.0,
+   "assumed_pct": 64.48,
+   "assumed_miles": 22.3,
+   "road_miles": 34.6
+  },
+  "fmb": {
+   "tertiary_unclassified_roads": 20,
+   "tertiary_unclassified_miles": 1.89,
+   "assumed_pct": 77.16,
+   "assumed_miles": 41.8,
+   "road_miles": 54.2
+  },
+  "fortmyers": {
+   "tertiary_unclassified_roads": 156,
+   "tertiary_unclassified_miles": 109.34,
+   "assumed_pct": 81.95,
+   "assumed_miles": 1635.4,
+   "road_miles": 1995.5
+  },
+  "galveston": {
+   "tertiary_unclassified_roads": 85,
+   "tertiary_unclassified_miles": 46.38,
+   "assumed_pct": 68.26,
+   "assumed_miles": 567.7,
+   "road_miles": 831.6
+  },
+  "georgetown": {
+   "tertiary_unclassified_roads": 12,
+   "tertiary_unclassified_miles": 13.33,
+   "assumed_pct": 87.69,
+   "assumed_miles": 81.2,
+   "road_miles": 92.7
+  },
+  "goldenisles": {
+   "tertiary_unclassified_roads": 22,
+   "tertiary_unclassified_miles": 21.7,
+   "assumed_pct": 80.66,
+   "assumed_miles": 244.9,
+   "road_miles": 303.6
+  },
+  "greenwich": {
+   "tertiary_unclassified_roads": 28,
+   "tertiary_unclassified_miles": 16.08,
+   "assumed_pct": 83.99,
+   "assumed_miles": 365.7,
+   "road_miles": 435.3
+  },
+  "gulfshores": {
+   "tertiary_unclassified_roads": 17,
+   "tertiary_unclassified_miles": 17.44,
+   "assumed_pct": 40.28,
+   "assumed_miles": 163.7,
+   "road_miles": 406.5
+  },
+  "healdsburg": {
+   "tertiary_unclassified_roads": 4,
+   "tertiary_unclassified_miles": 1.41,
+   "assumed_pct": 65.91,
+   "assumed_miles": 64.6,
+   "road_miles": 98.0
+  },
+  "hhi": {
+   "tertiary_unclassified_roads": 93,
+   "tertiary_unclassified_miles": 52.96,
+   "assumed_pct": 82.46,
+   "assumed_miles": 874.7,
+   "road_miles": 1060.7
+  },
+  "holland": {
+   "tertiary_unclassified_roads": 20,
+   "tertiary_unclassified_miles": 3.13,
+   "assumed_pct": 49.2,
+   "assumed_miles": 159.9,
+   "road_miles": 325.0
+  },
+  "horseshoebay": {
+   "tertiary_unclassified_roads": 4,
+   "tertiary_unclassified_miles": 4.11,
+   "assumed_pct": 84.3,
+   "assumed_miles": 139.1,
+   "road_miles": 165.0
+  },
+  "howey": {
+   "tertiary_unclassified_roads": 2,
+   "tertiary_unclassified_miles": 5.94,
+   "assumed_pct": 65.9,
+   "assumed_miles": 49.9,
+   "road_miles": 75.8
+  },
+  "islamorada": {
+   "tertiary_unclassified_roads": 3,
+   "tertiary_unclassified_miles": 5.26,
+   "assumed_pct": 78.11,
+   "assumed_miles": 25.5,
+   "road_miles": 32.7
+  },
+  "jaxbeaches": {
+   "tertiary_unclassified_roads": 33,
+   "tertiary_unclassified_miles": 19.29,
+   "assumed_pct": 80.85,
+   "assumed_miles": 319.4,
+   "road_miles": 395.1
+  },
+  "kaanapali": {
+   "tertiary_unclassified_roads": 16,
+   "tertiary_unclassified_miles": 6.89,
+   "assumed_pct": 61.41,
+   "assumed_miles": 48.3,
+   "road_miles": 78.6
+  },
+  "kailua": {
+   "tertiary_unclassified_roads": 15,
+   "tertiary_unclassified_miles": 6.52,
+   "assumed_pct": 49.55,
+   "assumed_miles": 75.7,
+   "road_miles": 152.7
+  },
+  "kelleys": {
+   "tertiary_unclassified_roads": 1,
+   "tertiary_unclassified_miles": 1.33,
+   "assumed_pct": 66.51,
+   "assumed_miles": 69.2,
+   "road_miles": 104.0
+  },
+  "keylargo": {
+   "tertiary_unclassified_roads": 1,
+   "tertiary_unclassified_miles": 0.74,
+   "assumed_pct": 81.87,
+   "assumed_miles": 68.4,
+   "road_miles": 83.5
+  },
+  "keywest": {
+   "tertiary_unclassified_roads": 16,
+   "tertiary_unclassified_miles": 4.13,
+   "assumed_pct": 46.96,
+   "assumed_miles": 73.8,
+   "road_miles": 157.2
+  },
+  "lbi": {
+   "tertiary_unclassified_roads": 24,
+   "tertiary_unclassified_miles": 8.45,
+   "assumed_pct": 76.71,
+   "assumed_miles": 124.0,
+   "road_miles": 161.7
+  },
+  "lowerkeys": {
+   "tertiary_unclassified_roads": 15,
+   "tertiary_unclassified_miles": 7.73,
+   "assumed_pct": 75.74,
+   "assumed_miles": 252.4,
+   "road_miles": 333.2
+  },
+  "lwr": {
+   "tertiary_unclassified_roads": 35,
+   "tertiary_unclassified_miles": 38.25,
+   "assumed_pct": 61.07,
+   "assumed_miles": 425.4,
+   "road_miles": 696.6
+  },
+  "madison": {
+   "tertiary_unclassified_roads": 69,
+   "tertiary_unclassified_miles": 19.03,
+   "assumed_pct": 65.06,
+   "assumed_miles": 312.0,
+   "road_miles": 479.6
+  },
+  "morrobay": {
+   "tertiary_unclassified_roads": 4,
+   "tertiary_unclassified_miles": 2.61,
+   "assumed_pct": 86.32,
+   "assumed_miles": 56.6,
+   "road_miles": 65.5
+  },
+  "mountdora": {
+   "tertiary_unclassified_roads": 23,
+   "tertiary_unclassified_miles": 16.19,
+   "assumed_pct": 78.02,
+   "assumed_miles": 164.7,
+   "road_miles": 211.1
+  },
+  "myrtle": {
+   "tertiary_unclassified_roads": 193,
+   "tertiary_unclassified_miles": 195.58,
+   "assumed_pct": 82.09,
+   "assumed_miles": 3061.6,
+   "road_miles": 3729.4
+  },
+  "mystic": {
+   "tertiary_unclassified_roads": 4,
+   "tertiary_unclassified_miles": 4.99,
+   "assumed_pct": 81.71,
+   "assumed_miles": 64.2,
+   "road_miles": 78.6
+  },
+  "naples": {
+   "tertiary_unclassified_roads": 180,
+   "tertiary_unclassified_miles": 136.3,
+   "assumed_pct": 75.47,
+   "assumed_miles": 1522.7,
+   "road_miles": 2017.7
+  },
+  "newport": {
+   "tertiary_unclassified_roads": 80,
+   "tertiary_unclassified_miles": 30.61,
+   "assumed_pct": 80.62,
+   "assumed_miles": 239.0,
+   "road_miles": 296.4
+  },
+  "newportri": {
+   "tertiary_unclassified_roads": 68,
+   "tertiary_unclassified_miles": 22.89,
+   "assumed_pct": 80.6,
+   "assumed_miles": 128.7,
+   "road_miles": 159.7
+  },
+  "nocatee": {
+   "tertiary_unclassified_roads": 14,
+   "tertiary_unclassified_miles": 13.96,
+   "assumed_pct": 68.17,
+   "assumed_miles": 180.4,
+   "road_miles": 264.6
+  },
+  "nsb": {
+   "tertiary_unclassified_roads": 27,
+   "tertiary_unclassified_miles": 20.05,
+   "assumed_pct": 83.47,
+   "assumed_miles": 343.8,
+   "road_miles": 411.9
+  },
+  "obx": {
+   "tertiary_unclassified_roads": 44,
+   "tertiary_unclassified_miles": 24.06,
+   "assumed_pct": 66.2,
+   "assumed_miles": 289.5,
+   "road_miles": 437.3
+  },
+  "ocnj": {
+   "tertiary_unclassified_roads": 11,
+   "tertiary_unclassified_miles": 13.89,
+   "assumed_pct": 80.19,
+   "assumed_miles": 110.4,
+   "road_miles": 137.6
+  },
+  "ocoast": {
+   "tertiary_unclassified_roads": 494,
+   "tertiary_unclassified_miles": 149.36,
+   "assumed_pct": 63.15,
+   "assumed_miles": 1426.0,
+   "road_miles": 2258.2
+  },
+  "ocracoke": {
+   "tertiary_unclassified_roads": 1,
+   "tertiary_unclassified_miles": 0.11,
+   "assumed_pct": 77.14,
+   "assumed_miles": 9.5,
+   "road_miles": 12.3
+  },
+  "oob": {
+   "tertiary_unclassified_roads": 6,
+   "tertiary_unclassified_miles": 2.47,
+   "assumed_pct": 75.11,
+   "assumed_miles": 137.7,
+   "road_miles": 183.3
+  },
+  "oriental": {
+   "tertiary_unclassified_roads": 0,
+   "tertiary_unclassified_miles": 0.0,
+   "assumed_pct": 83.71,
+   "assumed_miles": 15.6,
+   "road_miles": 18.7
+  },
+  "padre": {
+   "tertiary_unclassified_roads": 8,
+   "tertiary_unclassified_miles": 5.99,
+   "assumed_pct": 42.89,
+   "assumed_miles": 42.5,
+   "road_miles": 99.0
+  },
+  "pawleys": {
+   "tertiary_unclassified_roads": 14,
+   "tertiary_unclassified_miles": 10.57,
+   "assumed_pct": 80.03,
+   "assumed_miles": 277.1,
+   "road_miles": 346.2
+  },
+  "pcb": {
+   "tertiary_unclassified_roads": 24,
+   "tertiary_unclassified_miles": 10.83,
+   "assumed_pct": 67.99,
+   "assumed_miles": 378.9,
+   "road_miles": 557.3
+  },
+  "pensacola": {
+   "tertiary_unclassified_roads": 0,
+   "tertiary_unclassified_miles": 0.01,
+   "assumed_pct": 10.09,
+   "assumed_miles": 5.6,
+   "road_miles": 56.0
+  },
+  "pinehurst": {
+   "tertiary_unclassified_roads": 21,
+   "tertiary_unclassified_miles": 17.31,
+   "assumed_pct": 74.86,
+   "assumed_miles": 142.6,
+   "road_miles": 190.4
+  },
+  "pismo": {
+   "tertiary_unclassified_roads": 4,
+   "tertiary_unclassified_miles": 1.18,
+   "assumed_pct": 62.54,
+   "assumed_miles": 30.7,
+   "road_miles": 49.0
+  },
+  "poipu": {
+   "tertiary_unclassified_roads": 9,
+   "tertiary_unclassified_miles": 10.25,
+   "assumed_pct": 52.64,
+   "assumed_miles": 45.7,
+   "road_miles": 86.8
+  },
+  "portaransas": {
+   "tertiary_unclassified_roads": 26,
+   "tertiary_unclassified_miles": 14.99,
+   "assumed_pct": 73.56,
+   "assumed_miles": 170.7,
+   "road_miles": 232.1
+  },
+  "portroyal": {
+   "tertiary_unclassified_roads": 18,
+   "tertiary_unclassified_miles": 11.96,
+   "assumed_pct": 97.11,
+   "assumed_miles": 68.8,
+   "road_miles": 70.8
+  },
+  "ptc": {
+   "tertiary_unclassified_roads": 56,
+   "tertiary_unclassified_miles": 37.09,
+   "assumed_pct": 43.54,
+   "assumed_miles": 268.3,
+   "road_miles": 616.1
+  },
+  "putinbay": {
+   "tertiary_unclassified_roads": 6,
+   "tertiary_unclassified_miles": 3.57,
+   "assumed_pct": 86.08,
+   "assumed_miles": 20.2,
+   "road_miles": 23.5
+  },
+  "rockport": {
+   "tertiary_unclassified_roads": 19,
+   "tertiary_unclassified_miles": 17.8,
+   "assumed_pct": 77.53,
+   "assumed_miles": 250.4,
+   "road_miles": 322.9
+  },
+  "sanibel": {
+   "tertiary_unclassified_roads": 5,
+   "tertiary_unclassified_miles": 4.23,
+   "assumed_pct": 66.53,
+   "assumed_miles": 90.3,
+   "road_miles": 135.8
+  },
+  "scottsdale": {
+   "tertiary_unclassified_roads": 129,
+   "tertiary_unclassified_miles": 112.7,
+   "assumed_pct": 32.73,
+   "assumed_miles": 358.2,
+   "road_miles": 1094.5
+  },
+  "sd": {
+   "tertiary_unclassified_roads": 1141,
+   "tertiary_unclassified_miles": 362.96,
+   "assumed_pct": 69.02,
+   "assumed_miles": 3425.8,
+   "road_miles": 4963.7
+  },
+  "senoia": {
+   "tertiary_unclassified_roads": 12,
+   "tertiary_unclassified_miles": 17.02,
+   "assumed_pct": 47.0,
+   "assumed_miles": 71.6,
+   "road_miles": 152.4
+  },
+  "siesta": {
+   "tertiary_unclassified_roads": 138,
+   "tertiary_unclassified_miles": 70.26,
+   "assumed_pct": 73.11,
+   "assumed_miles": 984.3,
+   "road_miles": 1346.3
+  },
+  "southbay": {
+   "tertiary_unclassified_roads": 185,
+   "tertiary_unclassified_miles": 55.41,
+   "assumed_pct": 58.66,
+   "assumed_miles": 837.7,
+   "road_miles": 1428.2
+  },
+  "southpadre": {
+   "tertiary_unclassified_roads": 6,
+   "tertiary_unclassified_miles": 1.61,
+   "assumed_pct": 33.62,
+   "assumed_miles": 35.1,
+   "road_miles": 104.5
+  },
+  "staug": {
+   "tertiary_unclassified_roads": 27,
+   "tertiary_unclassified_miles": 17.54,
+   "assumed_pct": 73.99,
+   "assumed_miles": 508.9,
+   "road_miles": 687.8
+  },
+  "stgeorge": {
+   "tertiary_unclassified_roads": 1,
+   "tertiary_unclassified_miles": 2.15,
+   "assumed_pct": 59.41,
+   "assumed_miles": 24.2,
+   "road_miles": 40.7
+  },
+  "stmarys": {
+   "tertiary_unclassified_roads": 20,
+   "tertiary_unclassified_miles": 22.16,
+   "assumed_pct": 79.64,
+   "assumed_miles": 224.5,
+   "road_miles": 281.9
+  },
+  "stpete": {
+   "tertiary_unclassified_roads": 3,
+   "tertiary_unclassified_miles": 1.8,
+   "assumed_pct": 74.77,
+   "assumed_miles": 106.6,
+   "road_miles": 142.6
+  },
+  "suncity": {
+   "tertiary_unclassified_roads": 129,
+   "tertiary_unclassified_miles": 94.41,
+   "assumed_pct": 18.59,
+   "assumed_miles": 352.7,
+   "road_miles": 1897.1
+  },
+  "suncitycenter": {
+   "tertiary_unclassified_roads": 24,
+   "tertiary_unclassified_miles": 24.67,
+   "assumed_pct": 79.28,
+   "assumed_miles": 225.2,
+   "road_miles": 284.1
+  },
+  "sunlakes": {
+   "tertiary_unclassified_roads": 13,
+   "tertiary_unclassified_miles": 10.52,
+   "assumed_pct": 30.52,
+   "assumed_miles": 42.4,
+   "road_miles": 138.9
+  },
+  "surfside": {
+   "tertiary_unclassified_roads": 8,
+   "tertiary_unclassified_miles": 12.06,
+   "assumed_pct": 89.91,
+   "assumed_miles": 82.1,
+   "road_miles": 91.4
+  },
+  "topsail": {
+   "tertiary_unclassified_roads": 3,
+   "tertiary_unclassified_miles": 0.88,
+   "assumed_pct": 41.57,
+   "assumed_miles": 27.2,
+   "road_miles": 65.5
+  },
+  "traversecity": {
+   "tertiary_unclassified_roads": 70,
+   "tertiary_unclassified_miles": 39.32,
+   "assumed_pct": 81.64,
+   "assumed_miles": 173.5,
+   "road_miles": 212.5
+  },
+  "tybee": {
+   "tertiary_unclassified_roads": 4,
+   "tertiary_unclassified_miles": 0.48,
+   "assumed_pct": 60.24,
+   "assumed_miles": 27.8,
+   "road_miles": 46.1
+  },
+  "tyrone": {
+   "tertiary_unclassified_roads": 11,
+   "tertiary_unclassified_miles": 7.76,
+   "assumed_pct": 40.35,
+   "assumed_miles": 44.9,
+   "road_miles": 111.3
+  },
+  "venice": {
+   "tertiary_unclassified_roads": 51,
+   "tertiary_unclassified_miles": 50.23,
+   "assumed_pct": 87.94,
+   "assumed_miles": 502.3,
+   "road_miles": 571.2
+  },
+  "villages": {
+   "tertiary_unclassified_roads": 135,
+   "tertiary_unclassified_miles": 99.3,
+   "assumed_pct": 70.63,
+   "assumed_miles": 1546.8,
+   "road_miles": 2189.9
+  },
+  "waikoloa": {
+   "tertiary_unclassified_roads": 11,
+   "tertiary_unclassified_miles": 13.6,
+   "assumed_pct": 51.76,
+   "assumed_miles": 65.9,
+   "road_miles": 127.3
+  },
+  "wailea": {
+   "tertiary_unclassified_roads": 22,
+   "tertiary_unclassified_miles": 5.64,
+   "assumed_pct": 53.05,
+   "assumed_miles": 83.9,
+   "road_miles": 158.2
+  }
+ }
+}

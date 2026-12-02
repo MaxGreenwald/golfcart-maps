@@ -18,11 +18,19 @@ Exit 1 if any region has more red islands or ring-code errors than research/vali
 (i.e. a new regression), or any same-road island that is not in the allowlist. Known, reviewed cases live in the baseline; lower it when data gets fixed. `--update-baseline` rewrites the baseline with today's counts (review the diff!).
 Also runs scripts/check_enforcement.py (every live region needs a local enforcement record) on full runs.
 
+Guessed-roads rules (scripts/guessed_roads.py, Dec 1 2026): roads that look legal on weak evidence. (a) tertiary/unclassified roads legal only
+on the assumed 25 mph, (d) the assumed share of road length: both ratchet per region vs research/guessed_roads_baseline.json. (b) a named road
+with a known 35+ mph stretch and an assumed-25 stretch, and (c) a banned or enforcement-record "missing" road that still renders legal: each
+must be listed with a reason in research/guessed_roads_allowlist.json. A drop prints NOTE (lower the baseline); a rise fails.
+Flags: --update-guess-baseline, --allowlist-guessed (list today's unlisted (b)/(c) hits as "unreviewed"), --guessed-report
+(writes research/guessed_roads_report.md), --strict-ratchet (a drop fails too).
+
 Unknown region keys (including a misspelled rule key such as "rules") fail the run.
 The app reads region.rule; a typo falls back to the state default and can hide a town's own cap."""
 import json, os, sys, glob, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import islands as ISL
 import check_enforcement as CE
+import guessed_roads as GR
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 BASE = os.path.join(ROOT, "research", "validation_baseline.json")
 ALLOW = os.path.join(ROOT, "research", "red_island_allowlist.json")
@@ -81,6 +89,8 @@ def load_index(region):
     p = os.path.join(ROOT, "public", "data", region, "index.json")
     return json.load(open(p)) if os.path.exists(p) else {"names": [""], "sources": []}
 
+def ix_names(region): return load_index(region)["names"]
+
 def allowed(region, isl, allow, R=150):
     for a in allow:
         if a["region"] == region and a["road"] == isl["name"] and math.hypot((a["at"][0] - isl["at"][0]) * 110540, (a["at"][1] - isl["at"][1]) * 111320 * math.cos(math.radians(a["at"][0]))) <= R: return a
@@ -108,6 +118,8 @@ def main(argv):
     bi, br = base.get("red_islands", {}), base.get("ring_code_errors", {})
     allow = json.load(open(ALLOW))["islands"] if os.path.exists(ALLOW) else []
     sr_all = {}
+    gbase = GR.load_json(GR.BASE, {}).get("regions", {}); gallow = GR.load_json(GR.ALLOW, {}); gdata = {}; gnotes = []
+    updating_g = "--update-guess-baseline" in argv
     counts, rcounts, bad = {}, {}, []
     for r in regions:
         segs = load(r)
@@ -124,6 +136,19 @@ def main(argv):
         print(f"     {'FAIL' if new else 'ok':4} same-road islands={len(sr)} (allowlisted {len(sr) - len(new)}, source-confirmed {sum(1 for x in sr if x['allow'] and x['allow'].get('status') in ('real', 'source-confirmed'))}, new {len(new)})")
         for x in new[:10]: print("      NEW same-road island:", {k: x[k] for k in ("name", "m", "hw", "codes", "mph_in", "mph_out", "kind", "at", "src")})
         if new: bad.append(r)
+        gdata[r] = GR.compute(r, segs, ix_names(r), CE.record(r), gallow)
+        if not updating_g and "--allowlist-guessed" not in argv:
+            gf, gn = GR.check(r, gdata[r], gbase.get(r), gallow, "--strict-ratchet" in argv)
+            if only and r not in gbase: gf, gn = [], gn + [f"{r}: no guessed-roads baseline yet (CI will fail until: python scripts/validate_data.py --update-guess-baseline)"]
+            for x in gf: print("FAIL guessed", x)
+            gnotes += gn
+            if gf: bad.append("guessed_roads")
+    if gdata and not updating_g and "--allowlist-guessed" not in argv:
+        for x in gnotes: print("NOTE guessed", x)
+        print(GR.summary_line(gdata))
+    if "--allowlist-guessed" in argv: GR.seed_allowlist(gdata, gallow); print("allowlist written", GR.ALLOW)
+    if updating_g: GR.write_baseline(gdata, GR.load_json(GR.BASE, {})); print("baseline written", GR.BASE)
+    if "--guessed-report" in argv: GR.write_report(gdata, gallow, lambda r: (load(r), ix_names(r))); print("report written", GR.REPORT)
     if "--allowlist-unreviewed" in argv:   # list today's unlisted islands ("source-confirmed" keeps its data cite; review the diff!)
         for r, sr in sr_all.items():
             for x in sr:
