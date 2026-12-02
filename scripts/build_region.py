@@ -167,6 +167,41 @@ if os.path.exists(dotp) and not CFG.get("no_dot"):
             mph_, vs = max(votes.items(), key=lambda x: (len(x[1]), x[0]))
             if len(vs) >= 0.6 * len(smp): DOT[wi] = vs[0]
     print("dot matched ways", len(DOT))
+# ---- Official posted-speed sign points (research/regions/<id>.json "gis_signs") -> per-way speed ----
+# Each entry: {"file": extract json {"signs": [{"id","mph","lon","lat"}...]}, "url": layer URL, "name": label prefix, "radius_m": 15}.
+# A sign belongs to the ONE nearest way within radius_m. A way takes a speed only when its signs do not straddle 35 mph:
+# all equal -> that speed; all <=35 -> the highest; all >35 -> the lowest. Mixed either side of 35 stays untouched (printed).
+GP = {}; GP_SKIP = []; GP_ST = {}   # GP_ST: ways whose signs straddle 35 mph, decided per segment below
+for gs in CFG.get("gis_signs", []):
+    pts = json.load(open(os.path.join(ROOT, gs["file"])))["signs"]; R_ = gs.get("radius_m", 15)
+    kxg, kyg = 111320 * math.cos(math.radians((S + N) / 2)), 110540; gg = {}
+    for wi, w in enumerate(wl):
+        if w["tags"]["highway"] not in ROADS: continue
+        g = w["geometry"]
+        for k in range(len(g) - 1):
+            for cx in range(int(min(g[k]["lon"], g[k+1]["lon"]) * 1000) - 1, int(max(g[k]["lon"], g[k+1]["lon"]) * 1000) + 2):
+                for cy in range(int(min(g[k]["lat"], g[k+1]["lat"]) * 1000) - 1, int(max(g[k]["lat"], g[k+1]["lat"]) * 1000) + 2): gg.setdefault((cx, cy), []).append((wi, k))
+    def _dg(p, a, b):
+        ax, ay, bx, by, px, py = a["lon"]*kxg, a["lat"]*kyg, b["lon"]*kxg, b["lat"]*kyg, p[0]*kxg, p[1]*kyg
+        vx, vy = bx-ax, by-ay; L = vx*vx + vy*vy; u = max(0, min(1, ((px-ax)*vx + (py-ay)*vy) / L)) if L else 0
+        return math.hypot(px-ax-u*vx, py-ay-u*vy)
+    per = {}
+    for pt in pts:
+        best = (R_ + 1e-9, None)
+        for wi, k in gg.get((int(pt["lon"] * 1000), int(pt["lat"] * 1000)), ()):
+            dd = _dg((pt["lon"], pt["lat"]), wl[wi]["geometry"][k], wl[wi]["geometry"][k+1])
+            if dd < best[0]: best = (dd, wi)
+        if best[1] is not None: per.setdefault(best[1], []).append(pt)
+    for wi, ps in per.items():
+        ms = sorted({q["mph"] for q in ps})
+        if len(ms) == 1: m_ = ms[0]
+        elif ms[-1] <= 35: m_ = ms[-1]
+        elif ms[0] > 35: m_ = ms[0]
+        else: GP_ST[wi] = (ps, gs); GP_SKIP.append((wl[wi]["tags"].get("name"), ms, [q["id"] for q in ps])); continue
+        ids = ", ".join(q["id"] for q in ps[:6]) + (" and %d more" % (len(ps) - 6) if len(ps) > 6 else "")
+        rng = "" if len(ms) == 1 else " (signs read %s mph; shown at the %s)" % ("/".join(map(str, ms)), "highest" if m_ == ms[-1] else "lowest")
+        GP.setdefault(wi, (m_, gs["url"], f'{gs["name"]}: {len(ps)} sign(s) within {R_} m read {m_} mph{rng}. Sign ids: {ids}. Extract: {gs["file"]}.', len(ps)))
+print("official sign points: ways with a speed", len(GP), "skipped (signs straddle 35)", len(GP_SKIP), GP_SKIP[:12])
 DES = {}   # wi -> (url,label): ordinance-designated cart streets
 def _norm(x): return re.sub(r"[^a-z0-9 ]", "", x.lower().replace("avenue", "ave").replace("street", "st").replace("drive", "dr").replace("boulevard", "blvd").replace("road", "rd").replace("lane", "ln").replace("court", "ct").replace("circle", "cir").replace("west ", "w ").replace("east ", "e ").replace("saint ", "st "))
 import difflib
@@ -259,6 +294,8 @@ for wi, w in enumerate(wl):
         s, src = spn["mph"], "verified"; si = src_i(spn["url"], spn["label"]); CHG["speed_names"] = CHG.get("speed_names", 0) + 1
     elif wi in DOT and src == "tagged" and DOT[wi]["src"] == "FHWA" and (s > 35) != (DOT[wi]["mph"] > 35):
         g_ = w["geometry"][len(w["geometry"])//2]; CONF.append({"name": t.get("name") or t.get("ref"), "osm_mph": s, "fhwa_mph": DOT[wi]["mph"], "lat": round(g_["lat"], 5), "lon": round(g_["lon"], 5), "way": w["id"]})
+    elif wi in GP and not (wi in DOT and not (wi in mly and mly[wi][2] >= 2)) and (GP[wi][0] > 35 or GP[wi][3] >= 2 or (s or 99) <= 35):   # opening a closed way needs 2+ agreeing signs   # county sign inventory; an FDOT/FHWA line on the same way still wins
+        s, src = GP[wi][0], "verified"; si = src_i(GP[wi][1], GP[wi][2]); CHG["gis_signs"] = CHG.get("gis_signs", 0) + 1
     elif wi in DOT and not (wi in mly and mly[wi][2] >= 2):
         o = DOT[wi]; s0 = s; s, src = o["mph"], "verified"; si = src_i(o["url"], o["label"]); CHG["dot"] += 1
         if s0 <= 35 < s: CHG["dot_block"] += 1
@@ -299,7 +336,25 @@ for wi, w in enumerate(wl):
         if lban: cflag = 1
     code = {"cartpath": "c", "designated": "d"}.get(src, src[0])
     WS[wi] = (s, src); WOUT[wi] = []
-    for sg in segs:
+    GSEG = {}   # segment index -> (mph, url, label) from the official signs nearest that segment (ways whose signs straddle 35 mph)
+    if wi in GP_ST and hw in ROADS and not lban and w["id"] not in OV and w["id"] not in SVS and not spn and not (wi in DOT and not (wi in mly and mly[wi][2] >= 2)):
+        ps_, gs_ = GP_ST[wi]; kxs, kys = 111320 * math.cos(math.radians(g[0]["lat"])), 110540; byseg = {}
+        def _ds(p, a, b):
+            ax, ay, bx, by, px, py = a["lon"]*kxs, a["lat"]*kys, b["lon"]*kxs, b["lat"]*kys, p["lon"]*kxs, p["lat"]*kys
+            vx, vy = bx-ax, by-ay; L = vx*vx + vy*vy; u = max(0, min(1, ((px-ax)*vx + (py-ay)*vy) / L)) if L else 0
+            return math.hypot(px-ax-u*vx, py-ay-u*vy)
+        for q in ps_:
+            bi = min(range(len(segs)), key=lambda si_: min(_ds(q, g[segs[si_][k]], g[segs[si_][k+1]]) for k in range(len(segs[si_]) - 1)) if len(segs[si_]) > 1 else 1e9)
+            byseg.setdefault(bi, []).append(q)
+        for bi, qs in byseg.items():
+            ms = sorted({q["mph"] for q in qs})
+            if len(ms) > 1 and ms[0] <= 35 < ms[-1]: continue
+            m_ = ms[0] if ms[0] > 35 else ms[-1]
+            ids = ", ".join(q["id"] for q in qs[:6]) + (" and %d more" % (len(qs) - 6) if len(qs) > 6 else "")
+            rng = "" if len(ms) == 1 else " (signs read %s mph)" % "/".join(map(str, ms))
+            if m_ <= 35 and len(qs) < 2 and (s or 99) > 35: continue   # opening a closed stretch needs 2+ agreeing signs
+            GSEG[bi] = (m_, gs_["url"], f'{gs_["name"]}: {len(qs)} sign(s) on this segment read {m_} mph{rng}. Sign ids: {ids}. Extract: {gs_["file"]}.')
+    for sgi, sg in enumerate(segs):
         sflag = cflag
         if XING and src != "cartpath" and any(near(g[k]["lat"], g[k]["lon"]) for k in sg) and (cflag == 1 or (s or 99) > 35 or classify(t)[1] == "inferred_high"):
             sflag = 3; stats["crossing_segs"] = stats.get("crossing_segs", 0) + 1
@@ -331,6 +386,7 @@ for wi, w in enumerate(wl):
         if spn and src == "verified" and w["id"] not in OV and not lban:   # a long way can span two posted zones: decide per segment
             o2 = speed_name(t, g[sg[len(sg)//2]])
             if o2: ss, ssi = o2["mph"], src_i(o2["url"], o2["label"])
+        if sgi in GSEG: ss, ssi, scode = GSEG[sgi][0], src_i(GSEG[sgi][1], GSEG[sgi][2]), "v"; CHG["gis_signs_seg"] = CHG.get("gis_signs_seg", 0) + 1
         WOUT[wi].append(len(out))
         if scode == "t" and _TO.explicit(t): EXPL.append(len(out))
         out.append([nidx[nm], hw, ss, scode, ow, nids.setdefault(nodes[sg[0]], len(nids)), nids.setdefault(nodes[sg[-1]], len(nids)), pts] + ([ssi, 4, cbi] if sflag == 4 else [ssi, sflag] if sflag else [ssi] if ssi >= 0 else []))
