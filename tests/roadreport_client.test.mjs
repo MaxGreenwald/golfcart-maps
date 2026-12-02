@@ -29,7 +29,7 @@ test('send posts text/plain JSON (no preflight), waits for the minimum fill time
   const calls = [];
   const mk = status => async (u, o) => { calls.push({ u, o }); return { status } };
   const p = R.payload({ seg, issue: 'other', region: 'sd', openedAt: Date.now(), now: Date.now() + 1400 });
-  const t0 = Date.now(); const ok = await R.send(p, { fetch: mk(202), url: '/api/report' });
+  const t0 = Date.now(); const ok = await R.send(p, { fetch: mk(202), url: '/api/road-report' });
   assert.deepEqual(ok, { ok: true }); assert.ok(Date.now() - t0 >= 80, 'waited out the rest of the minimum');
   assert.equal(calls[0].o.headers['content-type'], 'text/plain'); assert.equal(JSON.parse(calls[0].o.body).ft, R.MIN_FILL_MS);
   assert.deepEqual(await R.send({ ...p, ft: 5000 }, { fetch: mk(429) }), { ok: false, limited: true });

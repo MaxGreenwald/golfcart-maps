@@ -1,10 +1,10 @@
-// "Report this road": builds the report and posts it to /api/report (the gcm-reports review queue).
+// "Report this road": builds the report and posts it to /api/road-report (the gcm-reports review queue).
 // Shared by the phone map, the iOS app (it bundles this file) and the dead-end prompt. Nothing here decides legality:
 // a report is a note for a person to review (lib/reports.js). Failures never lose the report: the caller falls back to an email draft.
 (function (root) {
   const W = typeof window !== 'undefined' ? window : {};
   const native = () => { try { return !!(W.Capacitor && W.Capacitor.isNativePlatform && W.Capacitor.isNativePlatform()) } catch (_) { return false } };
-  const ENDPOINT = () => W.GCM_REPORT_URL || (native() || (W.location && W.location.protocol === 'file:') ? 'https://golfcartmap.com/api/report' : '/api/report');
+  const ENDPOINT = () => W.GCM_REPORT_URL || (native() || (W.location && W.location.protocol === 'file:') ? 'https://golfcartmap.com/api/road-report' : '/api/road-report');
   const MIN_FILL_MS = 1500;     // same floor as lib/reports.js: the server drops forms filled faster than a person can
   // The four things a person can say about a road. Values are the stored issue types (lib/reports.js).
   const ISSUES = [['block', 'Should be closed to carts'], ['allow', 'Should be open to carts'], ['wrong_speed', 'Wrong speed limit'], ['other', 'Something else']];

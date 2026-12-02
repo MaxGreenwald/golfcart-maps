@@ -1,6 +1,6 @@
 """Road reports in the browser (the "Report this road" form, the dead-end prompt, and the failed-search event).
-Nothing leaves the machine: /api/report is answered by a Playwright route and analytics goes to a local sink.
-Checks: the road popup opens a form with four issue choices; Send posts to /api/report with segment id, region, lat/lng,
+Nothing leaves the machine: /api/road-report is answered by a Playwright route and analytics goes to a local sink.
+Checks: the road popup opens a form with four issue choices; Send posts to /api/road-report with segment id, region, lat/lng,
 issue, note and contact (and no email draft); success, rate-limit and failure messages; the email draft only on failure and only
 to max@golfcartmap.com; the honeypot is empty and hidden; a search with no legal route shows "Is there a road we have wrong?",
 which opens the same form prefilled with start, end and region; the checkbox can leave the exact points out; the
@@ -25,7 +25,7 @@ with sync_playwright() as p:
         if req.method == "POST":
             posts.append(json.loads(req.post_data)); route.fulfill(status=mode["status"], content_type="application/json", body=json.dumps({"ok": mode["status"] == 202}))
         else: route.fulfill(status=405, body="POST only")
-    c.route("**/api/report", handler)
+    c.route("**/api/road-report", handler)
     pg = c.new_page(); pg.add_init_script(SINK); pg.on("pageerror", lambda e: fail("js " + str(e)))
     pg.goto(URL); pg.wait_for_function("window.ready===true", timeout=120000); pg.wait_for_timeout(500)
     # ---- 1. report a road from a road popup
@@ -38,7 +38,7 @@ with sync_playwright() as p:
     shot(pg, "form")
     pg.select_option("#rpIssue", "allow"); pg.fill("#rpNotes", "Signed 25 mph, golf carts allowed by the city"); pg.fill("#rpContact", "driver@example.com")
     pg.click("#rpSend"); pg.wait_for_function("document.getElementById('rpMsg').textContent.includes('Thanks')", timeout=15000)
-    ck("one post to /api/report", len(posts) == 1, posts)
+    ck("one post to /api/road-report", len(posts) == 1, posts)
     r = posts[0] if posts else {}
     ck("post has issue, region, lat/lng, segment id and the road", r.get("issue") == "allow" and r.get("region") == "sd" and r.get("seg") == "sd:41-97" and r.get("lat") == 32.97 and r.get("lon") == -117.27 and r.get("road") == "Camino del Mar" and r.get("kind") == "road", r)
     ck("post has note and contact", r.get("notes", "").startswith("Signed 25 mph") and r.get("contact") == "driver@example.com", r)
@@ -79,7 +79,7 @@ with sync_playwright() as p:
     ck("unchecked: no exact start/end, position coarse (2 decimals)", d2.get("kind") == "dead_end" and "from" not in d2 and "to" not in d2 and d2["lat"] == round(d2["lat"], 2) and d2["lon"] == round(d2["lon"], 2), d2)
     pg.click("#rpCancel")
     # ---- 4. opted-out visitors send no analytics event, but can still report
-    c2 = b.new_context(viewport={"width": 390, "height": 844}, service_workers="block"); c2.route("**/api/report", handler)
+    c2 = b.new_context(viewport={"width": 390, "height": 844}, service_workers="block"); c2.route("**/api/road-report", handler)
     pg2 = c2.new_page(); pg2.add_init_script(SINK + "Object.defineProperty(navigator,'globalPrivacyControl',{get:()=>true});")
     pg2.goto(URL); pg2.wait_for_function("window.ready===true", timeout=120000)
     pg2.evaluate(f"testRoute([{A[0]},{A[1]}],[{B[0]},{B[1]}]).then(r=>r&&r.mi)"); pg2.wait_for_timeout(800)

@@ -25,7 +25,7 @@ jobs:
         run: python scripts/check_no_agent_chatter.py
       - name: Analytics schema / PII guard (node --test)
         run: node --test tests/analytics.test.mjs
-      - name: Road reports (schema, /api/report, the reports Worker's limits and spam guards, export) and failed-search stats
+      - name: Road reports (schema, /api/road-report, the reports Worker's limits and spam guards, export) and failed-search stats
         run: node --test tests/reports.test.mjs tests/roadreport_client.test.mjs tests/failed_searches.test.mjs
       - name: HubSpot tracking loader once on public pages (node --test)
         run: node --test tests/hubspot.test.mjs
@@ -179,7 +179,7 @@ jobs:
         run: python scripts/test_verified.py
       - name: test_analytics (events, attribution, arrival, CarPlay hooks, GPC/DNT opt-out; local sink, nothing sent)
         run: python scripts/test_analytics.py
-      - name: "test_road_report (Report this road posts to /api/report, dead-end prompt prefilled, route_failed event; mocked, nothing sent)"
+      - name: "test_road_report (Report this road posts to /api/road-report, dead-end prompt prefilled, route_failed event; mocked, nothing sent)"
         run: python scripts/test_road_report.py
       - name: test_delmar_warning (Del Mar posted-limit warning shows until Nov 19 2026, then hides)
         run: python scripts/test_delmar_warning.py

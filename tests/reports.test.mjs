@@ -1,5 +1,5 @@
 // node --test tests/reports.test.mjs
-// Road reports: the schema (lib/reports.js), the /api/report Pages Function, the real gcm-reports Worker on node:sqlite
+// Road reports: the schema (lib/reports.js), the /api/road-report Pages Function, the real gcm-reports Worker on node:sqlite
 // (rate limits, spam guards, dedupe, email to max@golfcartmap.com only), and the export into research/road_reports.json.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -8,7 +8,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { readFileSync, readdirSync } from 'node:fs';
 import { sanitizeReport, spamVerdict, rateVerdict, queued, review, activeAvoids, toResearchEntry, cleanContact, LIMITS, MIN_FILL_MS } from '../lib/reports.js';
 import { NOTIFY_TO, buildEmail, isTest } from '../lib/report_notify.js';
-import { onRequestPost, onRequestGet, onRequestOptions, queueFor, requesterKey } from '../functions/api/report.js';
+import { onRequestPost, onRequestGet, onRequestOptions, queueFor, requesterKey } from '../functions/api/road-report.js';
 import { merge } from '../scripts/export_reports.mjs';
 
 const good = { issue: 'allow', lat: 32.97, lon: -117.27, region: 'sd', road: 'Camino del Mar', seg: 'sd:41-97', notes: 'Signed 25' };
@@ -110,11 +110,11 @@ test('the email goes to max@golfcartmap.com and shows the segment, search points
   assert.equal([...src.matchAll(/to:\s*([A-Za-z_.']+)/g)].map(x => x[1]).join(), 'NOTIFY_TO', 'the Worker only ever emails NOTIFY_TO');
 });
 
-// ---------- /api/report Pages Function
-const reqOf = (b, o = {}) => new Request(o.url || 'https://golfcartmap.com/api/report', { method: 'POST', body: typeof b === 'string' ? b : JSON.stringify(b), headers: { 'cf-connecting-ip': '203.0.113.9', 'user-agent': 'UA-secret', cookie: 'a=b', ...(o.headers || {}) } });
+// ---------- /api/road-report Pages Function
+const reqOf = (b, o = {}) => new Request(o.url || 'https://golfcartmap.com/api/road-report', { method: 'POST', body: typeof b === 'string' ? b : JSON.stringify(b), headers: { 'cf-connecting-ip': '203.0.113.9', 'user-agent': 'UA-secret', cookie: 'a=b', ...(o.headers || {}) } });
 async function withFetch(fn, impl) { const of = globalThis.fetch; const sent = []; globalThis.fetch = async (u, o) => { sent.push({ u, o, b: JSON.parse(o.body) }); return impl(u, o) }; try { return await fn(sent) } finally { globalThis.fetch = of } }
 
-test('/api/report: host routing, cleaning, nothing identifying is forwarded', async () => {
+test('/api/road-report: host routing, cleaning, nothing identifying is forwarded', async () => {
   assert.match(queueFor('golfcartmap.com', {}), /\/\/gcm-reports\./); assert.match(queueFor('www.golfcartmap.com', {}), /\/\/gcm-reports\./);
   assert.match(queueFor('branch.golfcart-maps.pages.dev', {}), /\/\/gcm-reports-preview\./);
   await withFetch(async sent => {
@@ -128,7 +128,7 @@ test('/api/report: host routing, cleaning, nothing identifying is forwarded', as
   }, async () => new Response(JSON.stringify({ id: 'z1', status: 'pending' }), { status: 202 }));
 });
 
-test('/api/report: bad input, bots, rate limits, outages, CORS', async () => {
+test('/api/road-report: bad input, bots, rate limits, outages, CORS', async () => {
   await withFetch(async sent => {
     assert.equal((await onRequestPost({ request: reqOf({ issue: 'nope' }), env: {} })).status, 400);
     assert.equal((await onRequestPost({ request: reqOf('{not json'), env: {} })).status, 400);
@@ -145,7 +145,7 @@ test('/api/report: bad input, bots, rate limits, outages, CORS', async () => {
   await withFetch(async () => { assert.equal((await onRequestPost({ request: reqOf(good), env: {} })).status, 502) }, async () => new Response('x', { status: 500 }));
 });
 
-test('/api/report: ingest key is sent when configured; the requester hash is salted and dated', async () => {
+test('/api/road-report: ingest key is sent when configured; the requester hash is salted and dated', async () => {
   await withFetch(async sent => { await onRequestPost({ request: reqOf(good), env: { REPORTS_INGEST_KEY: 'k-test' } }); assert.equal(sent[0].o.headers['x-ingest-key'], 'k-test') },
     async () => new Response(JSON.stringify({ id: 'q' }), { status: 202 }));
   const a = await requesterKey('1.1.1.1', {}, '2026-12-01'), b = await requesterKey('1.1.1.1', {}, '2026-12-02'), c = await requesterKey('1.1.1.1', { REPORT_RL_SALT: 's' }, '2026-12-01');

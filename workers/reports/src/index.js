@@ -1,5 +1,5 @@
 // gcm-reports Worker: review queue for in-app road reports (lib/reports.js), on a SQLite-backed Durable Object.
-//   POST /r                 one report from /api/report (cleaned again here). 202. Spam guards: honeypot and too-fast forms are
+//   POST /r                 one report from /api/road-report (cleaned again here). 202. Spam guards: honeypot and too-fast forms are
 //                           dropped quietly (202, nothing stored); per-requester and global rate limits (429); duplicates collapse.
 //                           Header x-rl = hashed requester made by the Pages Function (the Worker never sees an IP).
 //                           If the INGEST_KEY secret is set, header x-ingest-key must match it (so only the site can post).
