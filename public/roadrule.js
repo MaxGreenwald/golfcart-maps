@@ -53,6 +53,10 @@ function modeSub(R,cartLaw){if(!R)return '';
 function why(s,R,Rother,src){if(cls(s,R)!==3)return '';if(R.not_street_legal)return `Avoid: plain golf carts aren't street-legal here${R.unconfirmed?' (no rule on file)':''}${Rother&&cls(s,Rother)!==3?` (OK for ${vname(Rother)})`:''}`;
   if(s[9]===1&&/^(motorway|trunk|primary)/.test(s[1]))return 'Avoid: carts not allowed (posted)';
   if(s[9]===4&&R.veh==='golf_cart')return `Avoid: golf carts not allowed on this road (local ordinance)${Rother&&cls(s,Rother)!==3?` (OK for ${vname(Rother)})`:''}`;
+  // Community ban from the HOA's or association's own published rule (label starts 'Community rule'), and the unconfirmed shop-map tier.
+  if(s[2]===99&&s[3]==='v'&&src&&/^Community rule, rentals only/.test(src[1]||''))return 'Avoid: outside rental LSVs not allowed here (community rule)';
+  if(s[2]===99&&s[3]==='v'&&src&&/^Community rule/.test(src[1]||''))return 'Avoid: LSVs not allowed here (community rule)';
+  if(s[2]===99&&s[3]==='v'&&src&&/^Shop map only/.test(src[1]||''))return "Avoid: a rental shop's map says LSVs aren't allowed here (shop map only, not confirmed)";
   if(s[2]===99&&s[3]==='v'&&src&&/Sheriff LSV map/.test(src[1]||''))return `Avoid: LSVs not allowed here (${(src[1].match(/^[^:(]*Sheriff LSV map/)||['Sheriff LSV map'])[0].trim()})`;
   if(s[2]!=null&&s[2]<=R.max_posted&&R.designated_only)return `Avoid: ${vname(R)} only on cart paths and designated roads`;
   return `Avoid: ${nextBand(R.max_posted)}+ mph or major road${Rother&&cls(s,Rother)!==3?` (OK for ${vname(Rother)})`:''}`}

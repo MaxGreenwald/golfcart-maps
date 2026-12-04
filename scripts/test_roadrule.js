@@ -20,6 +20,12 @@ t('HI/ME: plain golf carts not street-legal, LSVs <=35',()=>{for(const id of ['w
 t('Sheriff-map bans name the map, not the speed',()=>{const l=R.ruleFor(rules,reg('30a'),'lsv');const s=[0,'secondary',99,'v',0,0,1,[],0];
   a.equal(R.why(s,l,null,['https://waltonso.org/lsv/','Walton County Sheriff LSV map (red = prohibited): CR 283 (US 98 to the bay and south to 30A)']),'Avoid: LSVs not allowed here (Walton County Sheriff LSV map)');
   a.equal(R.why(s,l,null,['https://waltonso.org/lsv/','Walton County Sheriff: LSVs may not drive on US 98']),'Avoid: 40+ mph or major road');a.equal(R.why(s,l),'Avoid: 40+ mph or major road')});
+t('30A community and shop-map bans say who made the rule, not the speed',()=>{const l=R.ruleFor(rules,reg('30a'),'lsv');const s=[0,'residential',99,'v',0,0,1,[],0];
+  a.equal(R.why(s,l,null,['https://rosemarybeach.com/faq/','Community rule: Rosemary Beach POA bans golf carts and LSVs (rosemarybeach.com FAQ)']),'Avoid: LSVs not allowed here (community rule)');
+  a.equal(R.why(s,l,null,['https://example.org/','Community rule, rentals only: Sandestin Owners Association bans rental carts (SOA golf cart policy rev 22)']),'Avoid: outside rental LSVs not allowed here (community rule)');
+  a.equal(R.why(s,l,null,['https://example.org/','Shop map only (South Walton Golf Cart Rentals, Dec 4 2026): Gulf Trace, not confirmed']),"Avoid: a rental shop's map says LSVs aren't allowed here (shop map only, not confirmed)");
+  a.equal(R.why([0,'residential',25,'i',0,0,1,[],0],l,null,['https://example.org/','Shop map only (x)']),'');
+  a.equal(R.cls(s,l),3)});
 t('FL golf carts: designated roads only (state default, St. Augustine has no local override)',()=>{const g=R.ruleFor(rules,reg('staug'),'golf_cart');a.ok(g.designated_only);a.equal(g.max_posted,35);a.equal(R.cls(seg(25,'t'),g),3);a.equal(R.cls(seg(25,'d'),g),0);a.equal(R.cls(seg(35,'d'),g),0);a.equal(R.cls(seg(40,'d'),g),3);a.match(R.why(seg(25,'t'),g),/designated/);
   a.equal(R.cls(seg(35,'t'),R.ruleFor(rules,reg('staug'),'lsv')),0)});
 t('The Villages golf carts: local streets <=30, not the Florida designated-only default',()=>{const g=R.ruleFor(rules,reg('villages'),'golf_cart'),l=R.ruleFor(rules,reg('villages'),'lsv');

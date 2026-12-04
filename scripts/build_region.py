@@ -230,6 +230,8 @@ def _inr(x, y, ring):
     return c
 for o in CFG.get("speed_names", []):
     if "poly" in o: o["_ring"] = _ring_of(o["poly"])
+for o in CFG.get("bans", []):   # per-segment bans may also carry "poly" (research/city_limits/<file>.json, segment midpoint inside) and "not_names" (regex: public roads that stay open)
+    if "poly" in o: o["_ring"] = _ring_of(o["poly"])
 def speed_name(t, mid):
     for o in CFG.get("speed_names", []):
         if not any(re.search(o["names"], t.get(k, "")) for k in ("name", "ref")): continue
@@ -399,6 +401,8 @@ for wi, w in enumerate(wl):
                 if not b.get("per_segment") or not any(re.search(b["names"], t.get(k, "")) for k in ("name", "ref")): continue
                 if ("south_of" in b and q_["lat"] >= b["south_of"]) or ("north_of" in b and q_["lat"] <= b["north_of"]): continue
                 if "bbox" in b and not (b["bbox"][0] <= q_["lat"] <= b["bbox"][2] and b["bbox"][1] <= q_["lon"] <= b["bbox"][3]): continue
+                if "poly" in b and not _inr(q_["lon"], q_["lat"], b["_ring"]): continue
+                if "not_names" in b and any(re.search(b["not_names"], t.get(k, "")) for k in ("name", "ref")): continue
                 if "only_codes" in b and scode not in b["only_codes"]: continue   # e.g. ["i"]: only stretches with no posted limit of their own
                 if "max_mph" in b and ss > b["max_mph"]: continue   # e.g. 25: only the pieces that would otherwise read as cart-legal
                 ss, ssi, sflag, scode = 99, src_i(b["url"], b["label"]), 1, "v"; stats["seg_banned"] = stats.get("seg_banned", 0) + 1; break

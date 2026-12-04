@@ -1,0 +1,51 @@
+{
+ "name": "WaterColor (east) (South Walton Golf Cart Rentals shop map, Dec 4 2026, shop note: Can only rent on weeks not sold out. Drop at WC Publix)",
+ "source": "Google My Map mid=1MhmjGNBHnBapMGvZk_m8kWItwvVQySs, KML placemark \"Watercolor\"; untrusted shop data",
+ "geojson": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -86.125232,
+     30.327235
+    ],
+    [
+     -86.125855,
+     30.326086
+    ],
+    [
+     -86.125468,
+     30.324475
+    ],
+    [
+     -86.125565,
+     30.323595
+    ],
+    [
+     -86.125662,
+     30.322715
+    ],
+    [
+     -86.121853,
+     30.322516
+    ],
+    [
+     -86.12034,
+     30.324438
+    ],
+    [
+     -86.119804,
+     30.32842
+    ],
+    [
+     -86.120962,
+     30.32855
+    ],
+    [
+     -86.125232,
+     30.327235
+    ]
+   ]
+  ]
+ }
+}
