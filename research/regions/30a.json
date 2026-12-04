@@ -62,6 +62,42 @@
    ],
    "url": "https://waltonso.org/lsv/",
    "label": "Walton County Sheriff LSV map (red = prohibited): Seaside town-center streets"
+  },
+  {
+   "names": "",
+   "poly": "sw_rosemary_beach.json",
+   "not_names": "County H(igh)?wa?y|\\bCR ?\\d|^US ?\\d|Scenic|^SR ?\\d|Emerald Coast",
+   "url": "https://rosemarybeach.com/faq/",
+   "label": "Community rule: Rosemary Beach POA bans golf carts and LSVs (rosemarybeach.com FAQ)",
+   "per_segment": true,
+   "tier": "official_ban"
+  },
+  {
+   "names": "",
+   "poly": "sw_seacrest_beach.json",
+   "not_names": "County H(igh)?wa?y|\\bCR ?\\d|^US ?\\d|Scenic|^SR ?\\d|Emerald Coast",
+   "url": "https://seacrestbeachcommunity.com/association/community-rules-abridged/",
+   "label": "Community rule: Seacrest Beach HOA bans golf carts and LSVs except owners (HOA rules)",
+   "per_segment": true,
+   "tier": "official_ban"
+  },
+  {
+   "names": "",
+   "poly": "sw_alys_beach.json",
+   "not_names": "County H(igh)?wa?y|\\bCR ?\\d|^US ?\\d|Scenic|^SR ?\\d|Emerald Coast",
+   "url": "https://www.readkong.com/page/new-owner-information-alys-beach-4426398",
+   "label": "Community rule: Alys Beach Neighborhood Association bans golf carts and LSVs (ABNA new owner information)",
+   "per_segment": true,
+   "tier": "official_ban"
+  },
+  {
+   "names": "",
+   "poly": "sw_adagio.json",
+   "not_names": "County H(igh)?wa?y|\\bCR ?\\d|^US ?\\d|Scenic|^SR ?\\d|Emerald Coast",
+   "url": "https://adagioassociation.communitysite.com/p/Complete-Rules",
+   "label": "Community rule: Adagio Community Association bans golf carts including street-legal ones (HOA rules)",
+   "per_segment": true,
+   "tier": "official_ban"
   }
  ],
  "sources": [
