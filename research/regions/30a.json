@@ -161,6 +161,123 @@
    "label": "Community rule, rentals only: Carillon Beach Association allows only its approved rental companies (golf cart policy)",
    "per_segment": true,
    "tier": "official_rental"
+  },
+  {
+   "names": "",
+   "poly": "sw_gulf_trace.json",
+   "not_names": "County H(igh)?wa?y|\\bCR ?\\d|^US ?\\d|Scenic|^SR ?\\d|Emerald Coast",
+   "url": "https://www.google.com/maps/d/viewer?mid=1MhmjGNBHnBapMGvZk_m8kWItwvVQySs",
+   "label": "Shop map only (South Walton Golf Cart Rentals, Dec 4 2026): Gulf Trace, not confirmed",
+   "per_segment": true,
+   "tier": "shop_only"
+  },
+  {
+   "names": "",
+   "poly": "sw_north_and_south_ryan.json",
+   "not_names": "County H(igh)?wa?y|\\bCR ?\\d|^US ?\\d|Scenic|^SR ?\\d|Emerald Coast",
+   "url": "https://www.google.com/maps/d/viewer?mid=1MhmjGNBHnBapMGvZk_m8kWItwvVQySs",
+   "label": "Shop map only (South Walton Golf Cart Rentals, Dec 4 2026): North and South Ryan, not confirmed",
+   "per_segment": true,
+   "tier": "shop_only"
+  },
+  {
+   "names": "",
+   "poly": "sw_watersound_beach.json",
+   "not_names": "County H(igh)?wa?y|\\bCR ?\\d|^US ?\\d|Scenic|^SR ?\\d|Emerald Coast",
+   "url": "https://www.google.com/maps/d/viewer?mid=1MhmjGNBHnBapMGvZk_m8kWItwvVQySs",
+   "label": "Shop map only (South Walton Golf Cart Rentals, Dec 4 2026): Watersound Beach, not confirmed",
+   "per_segment": true,
+   "tier": "shop_only"
+  },
+  {
+   "names": "",
+   "poly": "sw_the_view_30a.json",
+   "not_names": "County H(igh)?wa?y|\\bCR ?\\d|^US ?\\d|Scenic|^SR ?\\d|Emerald Coast",
+   "url": "https://www.google.com/maps/d/viewer?mid=1MhmjGNBHnBapMGvZk_m8kWItwvVQySs",
+   "label": "Shop map only (South Walton Golf Cart Rentals, Dec 4 2026): The View 30a, not confirmed",
+   "per_segment": true,
+   "tier": "shop_only"
+  },
+  {
+   "names": "",
+   "poly": "sw_amalfi.json",
+   "not_names": "County H(igh)?wa?y|\\bCR ?\\d|^US ?\\d|Scenic|^SR ?\\d|Emerald Coast",
+   "url": "https://www.google.com/maps/d/viewer?mid=1MhmjGNBHnBapMGvZk_m8kWItwvVQySs",
+   "label": "Shop map only (South Walton Golf Cart Rentals, Dec 4 2026): Amalfi, not confirmed",
+   "per_segment": true,
+   "tier": "shop_only"
+  },
+  {
+   "names": "",
+   "poly": "sw_destiny_by_the_sea.json",
+   "not_names": "County H(igh)?wa?y|\\bCR ?\\d|^US ?\\d|Scenic|^SR ?\\d|Emerald Coast",
+   "url": "https://www.google.com/maps/d/viewer?mid=1MhmjGNBHnBapMGvZk_m8kWItwvVQySs",
+   "label": "Shop map only (South Walton Golf Cart Rentals, Dec 4 2026): Destiny by the Sea, not confirmed",
+   "per_segment": true,
+   "tier": "shop_only"
+  },
+  {
+   "names": "",
+   "poly": "sw_no_access_to_scenic_98_west.json",
+   "not_names": "County H(igh)?wa?y|\\bCR ?\\d|^US ?\\d|Scenic|^SR ?\\d|Emerald Coast",
+   "url": "https://www.google.com/maps/d/viewer?mid=1MhmjGNBHnBapMGvZk_m8kWItwvVQySs",
+   "label": "Shop map only (South Walton Golf Cart Rentals, Dec 4 2026): No Access to Scenic 98 (west), not confirmed",
+   "per_segment": true,
+   "tier": "shop_only"
+  },
+  {
+   "names": "",
+   "poly": "sw_maravilla.json",
+   "not_names": "County H(igh)?wa?y|\\bCR ?\\d|^US ?\\d|Scenic|^SR ?\\d|Emerald Coast",
+   "url": "https://www.google.com/maps/d/viewer?mid=1MhmjGNBHnBapMGvZk_m8kWItwvVQySs",
+   "label": "Shop map only (South Walton Golf Cart Rentals, Dec 4 2026): Maravilla, not confirmed",
+   "per_segment": true,
+   "tier": "shop_only"
+  },
+  {
+   "names": "",
+   "poly": "sw_crystal_villas.json",
+   "not_names": "County H(igh)?wa?y|\\bCR ?\\d|^US ?\\d|Scenic|^SR ?\\d|Emerald Coast",
+   "url": "https://www.google.com/maps/d/viewer?mid=1MhmjGNBHnBapMGvZk_m8kWItwvVQySs",
+   "label": "Shop map only (South Walton Golf Cart Rentals, Dec 4 2026): Crystal Villas, not confirmed",
+   "per_segment": true,
+   "tier": "shop_only"
+  },
+  {
+   "names": "",
+   "poly": "sw_grand_caribbean.json",
+   "not_names": "County H(igh)?wa?y|\\bCR ?\\d|^US ?\\d|Scenic|^SR ?\\d|Emerald Coast",
+   "url": "https://www.google.com/maps/d/viewer?mid=1MhmjGNBHnBapMGvZk_m8kWItwvVQySs",
+   "label": "Shop map only (South Walton Golf Cart Rentals, Dec 4 2026): Grand Caribbean, not confirmed",
+   "per_segment": true,
+   "tier": "shop_only"
+  },
+  {
+   "names": "",
+   "poly": "sw_the_preserve_at_grayton.json",
+   "not_names": "County H(igh)?wa?y|\\bCR ?\\d|^US ?\\d|Scenic|^SR ?\\d|Emerald Coast",
+   "url": "https://www.google.com/maps/d/viewer?mid=1MhmjGNBHnBapMGvZk_m8kWItwvVQySs",
+   "label": "Shop map only (South Walton Golf Cart Rentals, Dec 4 2026): The Preserve at Grayton, not confirmed",
+   "per_segment": true,
+   "tier": "shop_only"
+  },
+  {
+   "names": "",
+   "poly": "sw_no_access_to_scenic_98_east.json",
+   "not_names": "County H(igh)?wa?y|\\bCR ?\\d|^US ?\\d|Scenic|^SR ?\\d|Emerald Coast",
+   "url": "https://www.google.com/maps/d/viewer?mid=1MhmjGNBHnBapMGvZk_m8kWItwvVQySs",
+   "label": "Shop map only (South Walton Golf Cart Rentals, Dec 4 2026): No Access to Scenic 98 (east), not confirmed",
+   "per_segment": true,
+   "tier": "shop_only"
+  },
+  {
+   "names": "",
+   "poly": "sw_mediterranea.json",
+   "not_names": "County H(igh)?wa?y|\\bCR ?\\d|^US ?\\d|Scenic|^SR ?\\d|Emerald Coast",
+   "url": "https://www.google.com/maps/d/viewer?mid=1MhmjGNBHnBapMGvZk_m8kWItwvVQySs",
+   "label": "Shop map only (South Walton Golf Cart Rentals, Dec 4 2026): Mediterranea, not confirmed",
+   "per_segment": true,
+   "tier": "shop_only"
   }
  ],
  "sources": [
