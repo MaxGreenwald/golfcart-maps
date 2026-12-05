@@ -1,0 +1,39 @@
+{
+ "name": "Destiny by the Sea (South Walton Golf Cart Rentals shop map, Dec 4 2026, shop note: Cannot Rent)",
+ "source": "Google My Map mid=1MhmjGNBHnBapMGvZk_m8kWItwvVQySs, KML placemark \"Destiny by the Sea\"; untrusted shop data",
+ "geojson": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -86.406193,
+     30.380572
+    ],
+    [
+     -86.406273,
+     30.38016
+    ],
+    [
+     -86.401161,
+     30.379559
+    ],
+    [
+     -86.40115,
+     30.380114
+    ],
+    [
+     -86.401961,
+     30.381211
+    ],
+    [
+     -86.404267,
+     30.381512
+    ],
+    [
+     -86.406193,
+     30.380572
+    ]
+   ]
+  ]
+ }
+}

@@ -4,7 +4,7 @@
  "name": "WaterColor",
  "state": "FL",
  "question_title": "Can I drive a golf cart in WaterColor?",
- "answer_short": "In WaterColor, street-legal LSVs yes; regular golf carts no. The Walton County Sheriff says golf carts are not permitted on any public road. Registered LSVs may use roads posted 35 mph or less, but not US 98 or the roads marked red on the sheriff's LSV map.",
+ "answer_short": "In WaterColor, outside rental carts and LSVs are not allowed; The Electric Cart Company is the community's exclusive cart operator, and owners' carts must follow the community's registration rules. Registered LSVs may use 30A and other public roads posted 35 mph or less, except US 98 and red roads on the sheriff's map.",
  "golf_cart": {
   "allowed": "no",
   "roads": "Not on any public road",
@@ -12,10 +12,10 @@
   "notes": "Walton County Sheriff"
  },
  "lsv": {
-  "allowed": "yes",
+  "allowed": "limited",
   "roads": "Roads posted 35 mph or less, except red roads on the sheriff's map",
   "speed_line": "35 mph",
-  "notes": "Cross US 98 only at a four-way intersection"
+  "notes": "WaterColor private roads: registered owner LSVs or The Electric Cart Company rentals only"
  },
  "rules": [
   {
@@ -47,6 +47,12 @@
    "rule": "LSVs on county-jurisdiction roads must display the county LSV safety sticker",
    "citation": "Walton County Sheriff LSV laws",
    "source_url": "https://waltonso.org/lsv/"
+  },
+  {
+   "topic": "Community rule",
+   "rule": "LSVs and golf carts may not use WaterColor's private roads unless registered and operated under the community's rules; The Electric Cart Company is the exclusive cart operator",
+   "citation": "WaterColor LSV policy and HOA LSV page",
+   "source_url": "https://www.mywatercolorcommunity.com/DocumentCenter/View/209/Low-Speed-Vehicles--Electric-Bicycles-Policy-PDF"
   }
  ],
  "banned_roads": [
@@ -97,6 +103,10 @@
   {
    "q": "Where do I get the LSV safety sticker?",
    "a": "The Walton County Sheriff's Office hands it out at its Santa Rosa Beach administration office, 133 Sheriff Drive, weekdays 8 am to 5 pm."
+  },
+  {
+   "q": "Can I bring a rental LSV into WaterColor?",
+   "a": "No. Outside rental carts and LSVs are not allowed on WaterColor's private roads. The Electric Cart Company is the exclusive cart operator, and owners' carts must be registered with the HOA and follow its rules."
   }
  ],
  "rental_shops": [],
@@ -118,10 +128,12 @@
  ],
  "zoom": 15,
  "published": "2026-10-21",
- "last_checked": "2026-10-21",
+ "last_checked": "2026-12-04",
  "checked_by": "Golf Cart Maps",
  "sources": [
   "https://waltonso.org/lsv/",
-  "https://waltonso.org/wp-content/uploads/2022/10/lsv_map_102022.png"
+  "https://waltonso.org/wp-content/uploads/2022/10/lsv_map_102022.png",
+  "https://www.mywatercolorcommunity.com/DocumentCenter/View/209/Low-Speed-Vehicles--Electric-Bicycles-Policy-PDF",
+  "https://fl-wcca.civicplus.com/320"
  ]
 }

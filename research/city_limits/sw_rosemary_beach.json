@@ -1,0 +1,39 @@
+{
+ "name": "Rosemary Beach (South Walton Golf Cart Rentals shop map, Dec 4 2026, shop note: Cannot rent here unless customer has handicap approval from Rosemary)",
+ "source": "Google My Map mid=1MhmjGNBHnBapMGvZk_m8kWItwvVQySs, KML placemark \"Rosemary Beach\"; untrusted shop data",
+ "geojson": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -86.012249,
+     30.281518
+    ],
+    [
+     -86.015006,
+     30.284538
+    ],
+    [
+     -86.016015,
+     30.284742
+    ],
+    [
+     -86.019856,
+     30.278785
+    ],
+    [
+     -86.012268,
+     30.275901
+    ],
+    [
+     -86.012276,
+     30.278701
+    ],
+    [
+     -86.012249,
+     30.281518
+    ]
+   ]
+  ]
+ }
+}
