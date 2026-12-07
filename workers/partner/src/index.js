@@ -1,5 +1,5 @@
 // gcm-partner Worker: rental-shop partner portal (super admin, shop admin, renter unlock).
-// Storage: SQLite Durable Object. Auth: Google OAuth when secrets set, else DEV_AUTH_EMAIL mock.
+// Storage: SQLite Durable Object. Auth: Google OAuth when secrets set. /auth/dev only when ALLOW_DEV_AUTH is 1 or true.
 import { DurableObject } from 'cloudflare:workers';
 import season from '../../../public/season.js';
 import offlimits from '../../../public/offlimits.js';
@@ -28,6 +28,14 @@ function supers(env) {
     .split(',').map(s => s.trim().toLowerCase()).filter(Boolean));
 }
 function googleReady(env) { return !!(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET); }
+// Mock login is opt-in only. Missing Google secrets must never turn it on (Max t652s3713).
+function devAuthAllowed(env) {
+  const v = String(env.ALLOW_DEV_AUTH || '').trim().toLowerCase();
+  return v === '1' || v === 'true';
+}
+function devAuthOn(env) {
+  return devAuthAllowed(env) && !googleReady(env) && !!env.DEV_AUTH_EMAIL;
+}
 function originOf(req, env) {
   if (env.PUBLIC_ORIGIN) return env.PUBLIC_ORIGIN.replace(/\/$/, '');
   const u = new URL(req.url);
@@ -1074,7 +1082,7 @@ export default {
 
     // Health
     if (u.pathname === '/' || u.pathname === '/health') {
-      return J({ ok: true, service: 'gcm-partner', google: googleReady(env), dev_auth: !googleReady(env) && !!env.DEV_AUTH_EMAIL });
+      return J({ ok: true, service: 'gcm-partner', google: googleReady(env), dev_auth: devAuthOn(env) });
     }
 
     const store = await stub(env);
@@ -1083,14 +1091,14 @@ export default {
     // ---- Auth ----
     if (u.pathname === '/auth/me' && req.method === 'GET') {
       const sess = await requireUser(req, env);
-      if (!sess) return J({ user: null, google: googleReady(env), dev_auth: !googleReady(env) && !!env.DEV_AUTH_EMAIL });
+      if (!sess) return J({ user: null, google: googleReady(env), dev_auth: devAuthOn(env) });
       const isSuper = supers(env).has(sess.email);
       let shop = null;
       if (!isSuper) {
         const r = await (await doFetch('/shop-by-owner?email=' + encodeURIComponent(sess.email))).json();
         shop = r.shop;
       }
-      return J({ user: { email: sess.email, name: sess.name || '', super: isSuper }, shop, google: googleReady(env), dev_auth: !googleReady(env) && !!env.DEV_AUTH_EMAIL });
+      return J({ user: { email: sess.email, name: sess.name || '', super: isSuper }, shop, google: googleReady(env), dev_auth: devAuthOn(env) });
     }
 
     if (u.pathname === '/auth/logout' && req.method === 'POST') {
@@ -1098,6 +1106,7 @@ export default {
     }
 
     if (u.pathname === '/auth/dev' && req.method === 'POST') {
+      if (!devAuthAllowed(env)) return J({ error: 'Dev auth is off' }, 403);
       if (googleReady(env)) return J({ error: 'Dev auth disabled when Google OAuth is configured' }, 400);
       if (!env.DEV_AUTH_EMAIL) return J({ error: 'DEV_AUTH_EMAIL not set' }, 400);
       let body = {};
@@ -1120,7 +1129,7 @@ export default {
     }
 
     if ((u.pathname === '/auth/start' || u.pathname === '/auth/google') && req.method === 'GET') {
-      if (!googleReady(env)) return J({ error: 'Google OAuth not configured', use: '/auth/dev' }, 501);
+      if (!googleReady(env)) return J({ error: 'Google OAuth not configured' }, 501);
       const o = originOf(req, env);
       const redirect = o + '/api/partner/auth/callback';
       // The nonce goes in an HttpOnly cookie; the signed state also carries ?invite= so a claim
