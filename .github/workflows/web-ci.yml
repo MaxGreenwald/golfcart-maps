@@ -3,15 +3,18 @@ name: web-ci
 on:
   push:
   pull_request:
+# Least privilege: no job writes to the repo, so the GITHUB_TOKEN only reads contents.
+permissions:
+  contents: read
 jobs:
   data:
     name: unit tests + data validation
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with: {fetch-depth: 0}   # all branch tips: test_web_build.py replays history; check_agents_md.py tells merged branches from open ones
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with: {node-version: "22"}   # node:sqlite for the in-process partner Worker harness
       - name: public/ is the only copy of the web app (no committed ios/android/dist bundles)
         run: python scripts/check_single_source.py
@@ -123,7 +126,7 @@ jobs:
         run: node --test tests/places.test.mjs
       - name: Offline city download (node --test)
         run: node --test tests/offline.test.mjs
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with: {python-version: "3.12"}
       - name: Unit tests (roundabout rule, validators, SW cache name, single source)
         run: python -m unittest discover -s tests -v
@@ -145,10 +148,10 @@ jobs:
       # a hung fonts.googleapis.com stylesheet cannot stall Page.goto(load).
       PYTHONPATH: ${{ github.workspace }}/scripts/ci_harness
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with: {node-version: "22"}   # scripts/partner_dev.mjs (partner Worker on node:sqlite) for partner browser tests
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with: {python-version: "3.12"}
       - name: Playwright
         run: pip install playwright && python -m playwright install --with-deps chromium webkit
@@ -279,7 +282,7 @@ jobs:
         run: python -m unittest tests.test_foldable -v
       - name: "test_partner_latest_map (renter/partner pages skip cached map data; offline shows 'map may be outdated')"
         run: python -m unittest tests.test_partner_latest_map -v
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: failure()
         with: {name: ci-shots, path: ci-shots, if-no-files-found: ignore}
   # Push events have no pull request body. pull_request payloads do.
@@ -290,7 +293,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Check PR body for Summary, Evidence, and Merge danger
         env:
           PR_BODY: ${{ github.event.pull_request.body }}
