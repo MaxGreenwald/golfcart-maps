@@ -13,6 +13,8 @@
 #   wrangler r2 bucket create gcm-partner-media
 #   wrangler r2 bucket create gcm-partner-media-preview
 # Binding name is MEDIA. Without the binding, logo and stop uploads return 503.
+# Preview has no MEDIA binding until gcm-partner-media-preview exists (R2 is not
+# enabled for a preview deploy on this account; same pattern as 458903e).
 # Bot admin token (t701s3633): wrangler secret put BOT_ADMIN_TOKEN. Bearer token for /bot/* only
 # (read one shop, claim link make/revoke, set owner_email). Local copy for scripts/partner_admin.py
 # lives outside the repo, chmod 600. Never put it in [vars].
@@ -58,6 +60,3 @@ ANALYTICS_STATS_URL = "https://gcm-analytics-preview.maxgreenwald-assistant.work
 [[env.preview.durable_objects.bindings]]
 name = "STORE"
 class_name = "PartnerStore"
-[[env.preview.r2_buckets]]
-binding = "MEDIA"
-bucket_name = "gcm-partner-media-preview"
