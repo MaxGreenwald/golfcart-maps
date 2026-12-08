@@ -126,3 +126,16 @@ test('run: needs ?shop and ?qr, shows once per session, marks the shopcard key, 
   assert.equal(await QP.run({ ...o, ss: memStore(), fetchJSON: async () => ({ ...CFG, shop: { ...CFG.shop, slug: 'other' } }), params: new URLSearchParams('shop=beach-golf-cart-rentals&qr=abcd2345') }), null);
   for (const bad of ['<x>', '../a', '']) assert.equal(QP.cleanSlug(bad), '');
 });
+
+// After #155 (public/shopcard.js) lands next to this, a QR scan must show one card, not two:
+// qrpopup.js marks the slug in the shop card's own session key before app.js runs the shop card.
+test('one card per scan: qrpopup loads before shopcard and app, and shares its session key', async () => {
+  const fs = await import('node:fs');
+  const html = fs.readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
+  const at = name => html.indexOf('<script src="' + name + '"></script>');
+  assert.ok(at('qrpopup.js') >= 0 && at('qrpopup.js') < at('app.js'), 'qrpopup.js loads before app.js');
+  const cardPath = new URL('../public/shopcard.js', import.meta.url);
+  if (!fs.existsSync(cardPath)) return;
+  assert.ok(at('shopcard.js') < 0 || at('qrpopup.js') < at('shopcard.js'), 'qrpopup.js loads before shopcard.js');
+  assert.equal(require('../public/shopcard.js').KEY, QP.SHOPCARD_KEY);
+});
