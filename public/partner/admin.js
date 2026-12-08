@@ -691,7 +691,8 @@ function shopView() {
     <td><code>${esc(c.code)}</code>${c.cart_label ? `<div class="muted code-cart">Cart ${esc(c.cart_label)}</div>` : ''}</td>
     <td class="muted">uses ${c.uses}${c.max_uses ? '/' + c.max_uses : ''} · ${c.multi_use ? 'multi' : 'single'}
       <div class="code-exp">${c.expires_at ? (c.expires_at * 1000 < Date.now() ? 'Expired ' : 'Expires ') + esc(new Date(c.expires_at * 1000).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })) : 'Never expires'}</div></td>
-    <td><a href="/p/${esc(s.slug)}/go?code=${esc(c.code)}" target="_blank" rel="noopener">Open renter link</a></td>
+    <td>${c.revoked_at ? '<span class="pill off">Turned off</span>' : `<a href="/p/${esc(s.slug)}/go?code=${esc(c.code)}" target="_blank" rel="noopener">Open renter link</a>
+      ${c.expires_at && c.expires_at * 1000 < Date.now() ? '' : `<button class="btn warn" data-code-off="${esc(c.code)}" type="button">Turn off</button>`}`}</td>
   </tr>`).join('') || '<tr><td colspan="3" class="muted">No codes yet.</td></tr>';
   return `${actingBanner}
   <div class="card"><h2>${esc(s.name)}</h2>
@@ -806,6 +807,7 @@ function shopView() {
     <table><thead><tr><th>Affiliate</th><th></th></tr></thead><tbody>${afRows}</tbody></table>
   </div>
   ${window.GCMQuizAdmin ? GCMQuizAdmin.card(s) : ''}
+  ${shopCodeCard(s, b.codes)}
   <div class="card"><h2>Renter access codes</h2>
     <p class="muted">Give this link after they pay the extra $5–10 in your own checkout. Multi-use.</p>
     <label for="codeDays">Code lasts</label>
@@ -819,6 +821,26 @@ function shopView() {
     <table><thead><tr><th>Code</th><th>Usage</th><th>Link</th></tr></thead><tbody>${codeRows}</tbody></table>
     ${qrKitBlock(s, b.codes)}
     ${fleetBlock(b.codes)}
+  </div>`;
+}
+
+/** The shop code: one private code the QR stickers carry. Owners change it here. */
+function shopCodeCard(s, codes) {
+  const main = s.main_code || '';
+  const link = main ? location.origin + '/p/' + s.slug + '/go?code=' + main : '';
+  return `<div class="card" id="shopCodeCard"><h2>Your shop code</h2>
+    <p class="muted">Your QR stickers and link carry this code, so renters get in with one scan and never type it. Anyone without the code or link only sees a preview.</p>
+    ${main ? `<p>Code: <code id="mainCode">${esc(main)}</code></p>
+      <p>Link: <a id="mainCodeLink" href="${esc(link)}" target="_blank" rel="noopener">${esc(link)}</a>
+      <button class="btn alt" id="copyMainLink" type="button">Copy link</button></p>` : '<p class="muted">No shop code yet. Make one below.</p>'}
+    <label for="mainCodeNew">${main ? 'New code' : 'Code'} (optional, 4 to 12 letters or numbers)</label>
+    <input id="mainCodeNew" maxlength="12" placeholder="Leave empty for a random code">
+    ${main ? `<fieldset class="code-retire"><legend>What happens to the old code ${esc(main)}?</legend>
+      <label><input type="radio" name="mainRetire" value="keep" checked> Keep it working. Printed stickers keep working. Anyone who already has the old link can still get in.</label>
+      <label><input type="radio" name="mainRetire" value="week"> Stop it in 7 days. Time to put up new stickers first.</label>
+      <label><input type="radio" name="mainRetire" value="now"> Stop it now. Old stickers and shared links stop working right away, so reprint stickers first.</label>
+    </fieldset>` : ''}
+    <p><button class="btn" id="mainCodeMake" type="button">${main ? 'Change shop code' : 'Make shop code'}</button></p>
   </div>`;
 }
 
@@ -1683,7 +1705,7 @@ function bindApp() {
       const img = $('#logoPreview');
       if (img) { img.hidden = false; img.src = url; }
       if (note) note.textContent = 'Logo ready. Click Save brand to keep it.';
-    } catch (e) { if (note) note.textContent = e.message; }
+    } catch (e) { if (note) note.textContent = (e.body && e.body.code === 'media_off') ? e.message : 'Logo upload failed: ' + e.message + ' You can also paste a link to your logo in the Logo URL box.'; }
   };
 
   const saveBrand = $('#saveBrand');
@@ -1919,6 +1941,26 @@ function bindApp() {
       flash(true, 'Page copied (' + (n.experiences || 0) + ' rides).' + extra);
     } catch (e) { flash(false, e.message); }
   };
+  const mainMake = $('#mainCodeMake');
+  if (mainMake) mainMake.onclick = async () => {
+    try {
+      const pick = document.querySelector('input[name=mainRetire]:checked');
+      const j = await api('/shop/main-code', { method: 'POST', body: JSON.stringify({ code: $('#mainCodeNew').value.trim(), retire: pick ? pick.value : 'keep' }) });
+      const oldNote = j.old_code ? (j.retire === 'now' ? ' The old code is off.' : j.retire === 'week' ? ' The old code stops in 7 days.' : ' The old code still works.') : '';
+      state.msg = 'Shop code is now ' + j.code + '. Print new stickers from the QR kit below.' + oldNote;
+      state.err = '';
+      await refreshShop();
+    } catch (e) { flash(false, e.message); }
+  };
+  const copyMain = $('#copyMainLink');
+  if (copyMain) copyMain.onclick = async () => {
+    try { await navigator.clipboard.writeText($('#mainCodeLink').href); copyMain.textContent = 'Copied'; } catch (_) { flash(false, 'Copy did not work. Select the link and copy it.'); }
+  };
+  document.querySelectorAll('[data-code-off]').forEach(b => b.onclick = async () => {
+    if (!confirm('Turn off code ' + b.dataset.codeOff + '? Anyone using it, including printed stickers with it, loses access.')) return;
+    try { await api('/shop/codes/' + encodeURIComponent(b.dataset.codeOff) + '/off', { method: 'POST', body: '{}' }); await refreshShop(); }
+    catch (e) { flash(false, e.message); }
+  });
   if (genCode) genCode.onclick = async () => {
     try {
       const never = !!$('#codeChips [data-days=never].on');

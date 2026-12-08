@@ -237,6 +237,10 @@ export class PartnerStore extends DurableObject {
     `);
     const cols = this.sql.exec('PRAGMA table_info(shops)').toArray().map(r => r.name);
     if (!cols.includes('live')) this.sql.exec('ALTER TABLE shops ADD COLUMN live INTEGER NOT NULL DEFAULT 1');
+    // The shop code: one private, no-expiry code the QR link carries. Owners rotate it.
+    if (!cols.includes('main_code')) this.sql.exec("ALTER TABLE shops ADD COLUMN main_code TEXT DEFAULT ''");
+    const codeCols = this.sql.exec('PRAGMA table_info(codes)').toArray().map(r => r.name);
+    if (!codeCols.includes('revoked_at')) this.sql.exec('ALTER TABLE codes ADD COLUMN revoked_at INTEGER');
   }
   /** Shops this email may manage: the ones it owns, then the ones it is staff on. */
   shopsFor(email) {
@@ -380,7 +384,7 @@ export class PartnerStore extends DurableObject {
     };
     // Public / renter / brand-page answers omit owner_email (Max t630u). Owner, admin, and
     // bot routes keep it, as do internal DO helpers that send mail to the owner.
-    if (!(opts && opts.public)) row.owner_email = r.owner_email || '';
+    if (!(opts && opts.public)) { row.owner_email = r.owner_email || ''; row.main_code = r.main_code || ''; }
     if (opts && opts.rental) row.rental = rentalFromRow(r.rental_json);
     row.quiz_on = !!r.quiz_on;
     if (opts && opts.rental) row.sales = sales.fromRow(r.sales_json);
@@ -626,7 +630,7 @@ export class PartnerStore extends DurableObject {
         const t = now();
         const open = this.q('SELECT created_at, expires_at FROM invites WHERE shop_id=? AND used_at IS NULL AND revoked_at IS NULL ORDER BY created_at DESC', sid)
           .filter(r => (Number(r.expires_at) || Number(r.created_at) + CLAIM_TTL_S) > t);
-        return J({ shop: { id: sh.id, slug: sh.slug, name: sh.name, region_id: sh.region_id, logo_url: sh.logo_url, owner_email: sh.owner_email, disabled: sh.disabled, live: sh.live }, open_claim_links: open.length });
+        return J({ shop: { id: sh.id, slug: sh.slug, name: sh.name, region_id: sh.region_id, logo_url: sh.logo_url, owner_email: sh.owner_email, disabled: sh.disabled, live: sh.live, main_code: sh.main_code }, open_claim_links: open.length });
       }
       if (path.match(/^\/shops\/[^/]+\/owner$/) && method === 'POST') {
         const sid = path.split('/')[2];
@@ -682,7 +686,7 @@ export class PartnerStore extends DurableObject {
           affiliates: this.q('SELECT * FROM affiliates WHERE shop_id=? ORDER BY created_at DESC', sid).map(r => this.affRow(r)),
           places: this.places(sid),
           offlimits: this.offlimits(sid),
-          codes: this.q('SELECT code,shop_id,experience_id,multi_use,max_uses,uses,expires_at,created_at,cart_label FROM codes WHERE shop_id=? ORDER BY created_at DESC', sid),
+          codes: this.q('SELECT code,shop_id,experience_id,multi_use,max_uses,uses,expires_at,created_at,cart_label,revoked_at FROM codes WHERE shop_id=? ORDER BY created_at DESC', sid),
         });
       }
       // Experiences
@@ -927,9 +931,10 @@ export class PartnerStore extends DurableObject {
         if (!this.one('SELECT id FROM shops WHERE id=?', sid)) return J({ error: 'not found' }, 404);
         const n = this.one('SELECT COUNT(*) n FROM media WHERE shop_id=?', sid);
         if ((n ? n.n : 0) >= MEDIA_MAX_COUNT) return J({ error: 'This shop has ' + MEDIA_MAX_COUNT + ' photos. Remove one before adding another.' }, 400);
+        const key = String(body.r2_key || '');
         this.sql.exec(
           'INSERT INTO media(id,shop_id,kind,r2_key,content_type,bytes,created_at) VALUES(?,?,?,?,?,?,?)',
-          String(body.id || ''), sid, String(body.kind || ''), String(body.r2_key || ''), String(body.content_type || ''), +body.bytes || 0, now(),
+          String(body.id || ''), sid, String(body.kind || ''), key, String(body.content_type || ''), +body.bytes || 0, now(),
         );
         return J({ ok: true }, 201);
       }
@@ -941,6 +946,44 @@ export class PartnerStore extends DurableObject {
         );
         if (!row) return J({ error: 'not found' }, 404);
         return J({ r2_key: row.r2_key, content_type: row.content_type });
+      }
+      // Shop code (rotate). Old code: 'keep' working (default), 'week' (stops in 7 days) or 'now'.
+      if (path.match(/^\/shops\/[^/]+\/main-code$/) && method === 'POST') {
+        const sid = path.split('/')[2];
+        const sh = this.one('SELECT * FROM shops WHERE id=?', sid);
+        if (!sh) return J({ error: 'not found' }, 404);
+        const retire = ['keep', 'week', 'now'].includes(body.retire) ? body.retire : 'keep';
+        let code = String(body.code || '').replace(/\s+/g, '').toUpperCase();
+        if (code) {
+          if (!/^[A-Z0-9]{4,12}$/.test(code)) return J({ error: 'Use 4 to 12 letters or numbers for the code' }, 400);
+          if (this.one('SELECT code FROM codes WHERE code=?', code)) return J({ error: 'That code is taken. Pick another.' }, 409);
+        } else {
+          do { code = randomCode(5); } while (this.one('SELECT code FROM codes WHERE code=?', code));
+        }
+        const t = now();
+        const old = sh.main_code && this.one('SELECT * FROM codes WHERE code=? AND shop_id=?', sh.main_code, sid);
+        this.sql.exec(
+          "INSERT INTO codes(code,shop_id,experience_id,multi_use,max_uses,uses,expires_at,created_at,cart_label) VALUES(?,?,NULL,1,0,0,NULL,?,'')",
+          code, sid, t,
+        );
+        this.sql.exec('UPDATE shops SET main_code=? WHERE id=?', code, sid);
+        let old_code = null;
+        if (old) {
+          if (retire === 'now') this.sql.exec('UPDATE codes SET expires_at=?, revoked_at=? WHERE code=?', t - 1, t, old.code);
+          if (retire === 'week') this.sql.exec('UPDATE codes SET expires_at=? WHERE code=? AND (expires_at IS NULL OR expires_at>?)', t + 7 * 86400, old.code, t + 7 * 86400);
+          const o = this.one('SELECT code, expires_at, revoked_at FROM codes WHERE code=?', old.code);
+          old_code = { code: o.code, expires_at: o.expires_at, off: !!o.revoked_at };
+        }
+        return J({ code, path: '/p/' + sh.slug + '/go?code=' + code, retire, old_code }, 201);
+      }
+      // Turn a code off now. Expired codes already fail every unlock path, so off = expired now.
+      const off = path.match(/^\/shops\/([^/]+)\/codes\/([A-Za-z0-9-]+)\/off$/);
+      if (off && method === 'POST') {
+        const t = now();
+        const done = this.q('UPDATE codes SET expires_at=?, revoked_at=? WHERE shop_id=? AND code=? RETURNING code', t - 1, t, off[1], off[2].toUpperCase()).length;
+        if (!done) return J({ error: 'not found' }, 404);
+        this.sql.exec("UPDATE shops SET main_code='' WHERE id=? AND main_code=?", off[1], off[2].toUpperCase());
+        return J({ ok: true, code: off[2].toUpperCase() });
       }
       // Codes
       if (path.match(/^\/shops\/[^/]+\/codes$/) && method === 'POST') {
@@ -1226,6 +1269,9 @@ function redirect(location, cookies = [], status = 302) {
   for (const c of cookies) headers.append('set-cookie', c);
   return new Response(null, { status, headers });
 }
+
+// Shown when a logo or photo upload reaches a Worker with no R2 MEDIA binding.
+const MEDIA_OFF = 'Photo storage is not configured yet, so uploads are off for now. Paste a link to your logo in the Logo URL box instead, or try again later.';
 
 const HTML = (t, s = 200) => new Response(t, {
   status: s,
@@ -1604,7 +1650,8 @@ export default {
     }
 
     if (u.pathname === '/shop/media' && req.method === 'POST') {
-      if (!env.MEDIA) return J({ error: 'Photo storage is not configured' }, 503);
+      // Photos live in R2 (MEDIA binding, bucket gcm-partner-media). Until R2 is on, say so plainly.
+      if (!env.MEDIA) return J({ error: MEDIA_OFF, code: 'media_off' }, 503);
       const body = await readBody();
       const a = await access(body);
       if (!a.shopId) return deny(a);
@@ -1808,6 +1855,19 @@ export default {
       const j = await (await doFetch('/bookings/' + bk[1])).json();
       if (!j.booking) return J({ error: 'not found' }, 404);
       return J(await deliver(j.shop, j.booking));
+    }
+    if (u.pathname === '/shop/main-code' && req.method === 'POST') {
+      const body = await readBody();
+      const a = await access(body);
+      if (!a.shopId) return deny(a);
+      return send('/shops/' + a.shopId + '/main-code', 'POST', { code: body.code, retire: body.retire });
+    }
+    const codeOff = u.pathname.match(/^\/shop\/codes\/([A-Za-z0-9-]{3,16})\/off$/);
+    if (codeOff && req.method === 'POST') {
+      const body = await readBody();
+      const a = await access(body);
+      if (!a.shopId) return deny(a);
+      return send('/shops/' + a.shopId + '/codes/' + codeOff[1] + '/off', 'POST', {});
     }
     if (u.pathname === '/shop/fleet' && req.method === 'POST') {
       const body = await readBody();

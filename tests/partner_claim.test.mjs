@@ -57,7 +57,7 @@ test('bot token is required and only reaches the bot routes', async () => {
   assert.equal((await bot(p, '/bot/shops/' + sid, 'DELETE')).status, 405);
   const show = await bot(p, '/bot/shops/' + sid);
   assert.equal(show.status, 200);
-  assert.deepEqual(Object.keys(show.body.shop).sort(), ['disabled', 'id', 'live', 'logo_url', 'name', 'owner_email', 'region_id', 'slug']);
+  assert.deepEqual(Object.keys(show.body.shop).sort(), ['disabled', 'id', 'live', 'logo_url', 'main_code', 'name', 'owner_email', 'region_id', 'slug']);
   assert.equal(show.body.shop.owner_email, '');
   assert.equal(await safeEqual('abc', 'abc'), true);
   assert.equal(await safeEqual('abc', 'abd'), false);
