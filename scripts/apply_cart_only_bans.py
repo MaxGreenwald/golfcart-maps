@@ -57,7 +57,11 @@ def apply(rid, data_dir=None, dry=False):
     for f in sorted(glob.glob(os.path.join(d, "tiles", "*.json"))):
         tile = json.load(open(f)); changed = False
         for s in tile:
-            if s[3] == "c" or (len(s) > 9 and s[9] in (1, 2, 3, 4)): continue
+            fl = s[9] if len(s) > 9 else None
+            # skip: cart paths, marked crossings (3), already golf-cart-only (4), and flag 1 on primary-class roads
+            # (banned for everyone already). Flag 1 on a secondary or smaller road does not ban anyone in
+            # roadrule.cls, and 2 is a cart-allowed badge, so a golf cart ordinance overrides both with 4.
+            if s[3] == "c" or fl in (3, 4) or (fl == 1 and s[1].startswith(("motorway", "trunk", "primary"))): continue
             name = ix["names"][s[0]] or ""
             for i, b in enumerate(bans):
                 if not matches(b, name, s): continue

@@ -14,6 +14,8 @@ def load(rid):
 
 def mid(s): return s[7][len(s[7]) // 2]
 def flag(s): return s[9] if len(s) > 9 else None
+# roadrule.cls: flag 1 bans everyone only on primary-class roads; on smaller roads it bans nobody
+def blocked_all(s): return flag(s) == 1 and s[1].startswith(("motorway", "trunk", "primary"))
 
 
 class CartOnlyBans(unittest.TestCase):
@@ -30,7 +32,7 @@ class CartOnlyBans(unittest.TestCase):
         self.assertTrue(ss, f"{rid}: no {name} in {box}")
         ix = self.R[rid][0]
         for s in ss:
-            if s[3] == "c" or flag(s) in (1, 3): continue
+            if s[3] == "c" or flag(s) == 3 or blocked_all(s): continue
             self.assertEqual(flag(s), 4, f"{rid}: {name} at {mid(s)} not golf-cart banned")
             self.assertTrue(ix["sources"][s[10]][0].startswith("https://"))
         if open_for_lsv:   # flag 4 leaves LSVs on roads posted 35 or less
