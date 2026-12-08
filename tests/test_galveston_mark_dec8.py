@@ -80,8 +80,8 @@ const g=regs.find(r=>r.id==='galveston');
 const cart=R.modeRule(rules,g,'golf_cart'),lsv=R.modeRule(rules,g,'lsv');
 const bad=[];let red=0;
 segs.forEach((s,i)=>{const a=R.cls(s,cart),b=R.cls(s,lsv);if(a!==b)bad.push(i);if(a===3)red++});
-// the other Texas town keeps the 25 mph golf cart cap, so the switch still matters there
-const sp=regs.find(r=>r.id==='southpadre'),spCart=R.modeRule(rules,sp,'golf_cart').max_posted;
+// a town outside Texas keeps the 25 mph golf cart cap, so the switch still matters there (all of Texas is same-rule since carts_same_as_lsv on TX)
+const sp=regs.find(r=>r.id==='myrtle'),spCart=R.modeRule(rules,sp,'golf_cart').max_posted;
 console.log(JSON.stringify({bad:bad.length,red,total:segs.length,cart:cart.max_posted,lsv:lsv.max_posted,veh:[cart.veh,lsv.veh],spCart}));
 """
         r = subprocess.run([self.NODE, "-e", js, os.path.join(ROOT, "public/roadrule.js"), os.path.join(ROOT, "public/data/rules.json"),
