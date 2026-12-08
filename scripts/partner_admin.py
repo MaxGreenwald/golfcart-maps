@@ -21,7 +21,7 @@ QR short links (golfcartmap.com/q/<code>, Max t668u). The code never changes; th
   scripts/partner_admin.py qr-set <code> [--label LABEL] [--url https://... | --default]
       [--enable | --disable] [--lock | --unlock]
   scripts/partner_admin.py qr-popup <shop_id> [--headline TEXT] [--message TEXT]
-      [--logo | --no-logo] [--code off|ask|auto]
+      [--logo | --no-logo] [--code off|ask|auto]   # off: card renters can close; ask: code required, locks the map; auto: code in the QR link
 
 Env: GCM_PARTNER_BOT_TOKEN_FILE (default /workspace/gcm/secrets/partner_bot_admin_token),
 GCM_PARTNER_URL (default the production Worker; the Pages proxy does not forward Authorization),
