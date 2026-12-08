@@ -54,3 +54,22 @@ north of Stewart Rd; Apffel Park Rd from Lake Side Dr to the park (40 mph, 34-59
   Mapillary show 35 / 30. Kept the posted-sign value; needs a check.
 - Every other unknown-speed (99i) city street: the same 30 mph default would apply region-wide. Not done (region
   default needs Max's OK).
+
+## Dec 8 2026 changes from Mark Searcy (Mark's Karts, call with Max Dec 8 2026)
+
+Source for all four: "Mark Searcy, Mark's Karts, call with Max Dec 8 2026" (shop feedback), cross-checked here against
+Chapter 34 (extracts in this folder).
+
+1. Golf cart and LSV give the same answer in Galveston. Region rule `carts_same_as_lsv` in public/data/regions.json
+   (roadrule.js `sameRule`). Agrees with Sec. 34-202 (NEVs count as golf carts) and 34-203(b) (one ban list for both).
+2. 45th Street: a 30 mph speed_names entry, so it draws solid green. Agrees with 34-56 (unlisted streets are 30).
+3. Mile Roads: 7 Mile, 7 1/2 Mile south, 8 Mile south set to 30 and green. DISAGREES with the code for the north
+   stretches: 34-59(b) lists 45 mph for 7 1/2, 8, 9 and 10 Mile, so 7 1/2 and 8 Mile north (Stewart to FM 3005) stay
+   red at 45, and 9 Mile and 10 Mile north stay red (already closed above). One-line flip each if Max wants Mark's
+   word to win, or once a Street View sign check shows 35 or less.
+4. Stewart Rd: new `segment_speeds` mechanism (build_region.py) marks Stewart Rd 45 mph inside a bbox, from the
+   first junction about 0.58 mi east of 99th St to 85th St (34-59(b)(5), Mapillary 45 sign, Mark). Green east and west
+   per Mark and the Street View signs. The code says 45 mph for Stewart west of 85th too, so west of the stretch
+   DISAGREES with the code; kept as is (same note as above). The red run has an entry in red_island_allowlist.json.
+
+Left alone: 13 Mile, FM 3005 / San Luis Pass Rd (state highway, 34-203(b)), Park Road 66, Avenue O/P and Broadway bans.

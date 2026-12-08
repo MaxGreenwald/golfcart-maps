@@ -156,6 +156,12 @@
    "mph": 30,
    "url": "https://galvestontx.gov/DocumentCenter/View/11414/Chapter_34___TRAFFIC",
    "label": "Galveston Code Sec. 34-59(g)(1): Apffel Park Road from Seawall Boulevard to Lakeside Drive 30 mph"
+  },
+  {
+   "names": "^45th Street$",
+   "mph": 30,
+   "url": "https://galvestontx.gov/DocumentCenter/View/11414/Chapter_34___TRAFFIC",
+   "label": "Galveston Code Sec. 34-56: 45th Street is not on any Sec. 34-58 or 34-59 speed zone over 35 mph and not on the Sec. 34-203(b)(4) state-highway list, so the Tex. Transp. Code 545.352(b)(1) urban default of 30 mph applies (city engineering memo Jan 23 2025). Agrees with Mark Searcy, Mark's Karts, call with Max Dec 8 2026: legal for carts"
   }
  ],
  "overrides": [
@@ -722,6 +728,68 @@
    "mph": 30,
    "url": "https://galvestontx.gov/DocumentCenter/View/11414/Chapter_34___TRAFFIC",
    "label": "Galveston Code Sec. 34-56: state speed law applies; 39th Street (Mike Gaido Blvd) is not on any Sec. 34-58 or 34-59 speed zone over 35 mph, so its limit is the Tex. Transp. Code 545.352(b)(1) urban default of 30 mph (city engineering memo Jan 23 2025 applies the same 30 mph default). Not on the Sec. 34-203(b) prohibited list"
+  },
+  {
+   "way": 420584832,
+   "mph": 30,
+   "url": "https://galvestontx.gov/DocumentCenter/View/11414/Chapter_34___TRAFFIC",
+   "label": "Galveston Code Sec. 34-56: 7 Mile Road is not on any Sec. 34-58 or 34-59 speed zone over 35 mph and not on the Sec. 34-203(b)(4) state-highway list, so the Tex. Transp. Code 545.352(b)(1) urban default of 30 mph applies (city engineering memo Jan 23 2025). Agrees with Mark Searcy, Mark's Karts, call with Max Dec 8 2026: legal for carts"
+  },
+  {
+   "way": 561130180,
+   "mph": 30,
+   "url": "https://galvestontx.gov/DocumentCenter/View/11414/Chapter_34___TRAFFIC",
+   "label": "Galveston Code Sec. 34-56: 7 Mile Road is not on any Sec. 34-58 or 34-59 speed zone over 35 mph and not on the Sec. 34-203(b)(4) state-highway list, so the Tex. Transp. Code 545.352(b)(1) urban default of 30 mph applies (city engineering memo Jan 23 2025). Agrees with Mark Searcy, Mark's Karts, call with Max Dec 8 2026: legal for carts"
+  },
+  {
+   "way": 849519521,
+   "mph": 30,
+   "url": "https://galvestontx.gov/DocumentCenter/View/11414/Chapter_34___TRAFFIC",
+   "label": "Galveston Code Sec. 34-56: 7 Mile Road is not on any Sec. 34-58 or 34-59 speed zone over 35 mph and not on the Sec. 34-203(b)(4) state-highway list, so the Tex. Transp. Code 545.352(b)(1) urban default of 30 mph applies (city engineering memo Jan 23 2025). Agrees with Mark Searcy, Mark's Karts, call with Max Dec 8 2026: legal for carts"
+  },
+  {
+   "way": 849519522,
+   "mph": 30,
+   "url": "https://galvestontx.gov/DocumentCenter/View/11414/Chapter_34___TRAFFIC",
+   "label": "Galveston Code Sec. 34-56: 7 Mile Road is not on any Sec. 34-58 or 34-59 speed zone over 35 mph and not on the Sec. 34-203(b)(4) state-highway list, so the Tex. Transp. Code 545.352(b)(1) urban default of 30 mph applies (city engineering memo Jan 23 2025). Agrees with Mark Searcy, Mark's Karts, call with Max Dec 8 2026: legal for carts"
+  },
+  {
+   "way": 561130181,
+   "mph": 30,
+   "url": "https://galvestontx.gov/DocumentCenter/View/11414/Chapter_34___TRAFFIC",
+   "label": "Galveston Code Sec. 34-56: 7 1/2 Mile Road south of FM 3005 is not on any Sec. 34-58 or 34-59 speed zone over 35 mph and not on the Sec. 34-203(b)(4) state-highway list, so the Tex. Transp. Code 545.352(b)(1) urban default of 30 mph applies (city engineering memo Jan 23 2025) (Sec. 34-59(b)(7) lists only Stewart Road to Termini Road). Agrees with Mark Searcy, Mark's Karts, call with Max Dec 8 2026: legal for carts"
+  },
+  {
+   "way": 20893279,
+   "mph": 30,
+   "url": "https://galvestontx.gov/DocumentCenter/View/11414/Chapter_34___TRAFFIC",
+   "label": "Galveston Code Sec. 34-56: 8 Mile Road south of FM 3005 is not on any Sec. 34-58 or 34-59 speed zone over 35 mph and not on the Sec. 34-203(b)(4) state-highway list, so the Tex. Transp. Code 545.352(b)(1) urban default of 30 mph applies (city engineering memo Jan 23 2025) (Sec. 34-59(b)(8) lists only the stretch to Termini Road). Agrees with Mark Searcy, Mark's Karts, call with Max Dec 8 2026: legal for carts"
+  },
+  {
+   "way": 20902668,
+   "mph": 45,
+   "url": "https://galvestontx.gov/DocumentCenter/View/11414/Chapter_34___TRAFFIC",
+   "label": "Galveston Code Sec. 34-59(b)(7): 7 1/2 Mile Road from Stewart Road to Termini Road (FM 3005) 45 mph, over the Sec. 34-203(b)(1) limit of 35. Disagrees with Mark Searcy, Mark's Karts, call with Max Dec 8 2026 (legal), kept red until a posted sign says otherwise"
+  },
+  {
+   "way": 561130182,
+   "mph": 45,
+   "url": "https://galvestontx.gov/DocumentCenter/View/11414/Chapter_34___TRAFFIC",
+   "label": "Galveston Code Sec. 34-59(b)(8): 8 Mile Road (Anderson Ways) to Termini Road (FM 3005) 45 mph, over the Sec. 34-203(b)(1) limit of 35. Disagrees with Mark Searcy, Mark's Karts, call with Max Dec 8 2026 (legal), kept red until a posted sign says otherwise"
+  }
+ ],
+ "segment_speeds": [
+  {
+   "names": "^Stewart Road$",
+   "bbox": [
+    29.253,
+    -94.8559,
+    29.2565,
+    -94.85
+   ],
+   "mph": 45,
+   "url": "https://galvestontx.gov/DocumentCenter/View/11414/Chapter_34___TRAFFIC",
+   "label": "Galveston Code Sec. 34-59(b)(5): Stewart Road from 85th Street to the westerly city limits 45 mph, over the Sec. 34-203(b)(1) limit of 35. Mapillary also has a 45 mph sign at 29.25437,-94.85402. Mark Searcy, Mark's Karts, call with Max Dec 8 2026: this stretch (85th St west to the cross street 0.58 mi east of 99th St) is not legal for carts; the code disagrees about the road west of it (Street View signs there read 35)"
   }
  ]
 }

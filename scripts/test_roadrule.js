@@ -80,14 +80,18 @@ t('settings switch is Golf cart mode (25 mph roads only), off by default; stored
 });
 // Main-map switch: Off = street-legal LSV (35 mph roads), On = golf cart mode capped at 25 mph in every region.
 t('modeRule: Off is the LSV rule (35); On caps golf carts at 25 even where state law allows 35 (TX, SC, AZ, OH)',()=>{
-  for(const id of ['sd','galveston','myrtle','southpadre','scottsdale','carolinabeach']){const r=reg(id);if(!r)continue;
+  for(const id of ['sd','myrtle','southpadre','scottsdale','carolinabeach']){const r=reg(id);if(!r)continue;
     const off=R.modeRule(rules,r,'lsv'),on=R.modeRule(rules,r,'golf_cart');
     a.equal(off.max_posted,R.ruleFor(rules,r,'lsv').max_posted,id+' off keeps the LSV rule');
     a.ok(on.not_street_legal||on.max_posted<=25,id+' on is capped at 25');
     if(!on.not_street_legal&&!on.designated_only){a.equal(R.cls(seg(30,'v'),on),3,id+' on: verified 30 closed');a.equal(R.cls(seg(35,'v'),on),3,id+' on: verified 35 closed');a.notEqual(R.cls(seg(25,'v'),on),3,id+' on: 25 open');a.notEqual(R.cls(seg(25,'i'),on),3,id+' on: assumed 25 open')}
     if(off.max_posted>=35){a.notEqual(R.cls(seg(30,'v'),off),3,id+' off: 30 open');a.notEqual(R.cls(seg(35,'v'),off),3,id+' off: 35 open')}
   }
-  const gal=reg('galveston');a.equal(R.ruleFor(rules,gal,'golf_cart').max_posted,35);a.equal(R.modeRule(rules,gal,'golf_cart').max_posted,25);
+  const gal=reg('galveston');a.equal(R.ruleFor(rules,gal,'golf_cart').max_posted,35);
+  // Galveston has no separate LSV rule (Sec. 34-202 counts NEVs as golf carts): On is the same rule as Off, no 25 mph cap (Mark Searcy via Max, Dec 8 2026).
+  a.ok(R.sameRule(gal));a.equal(R.modeRule(rules,gal,'golf_cart').max_posted,35);a.equal(R.modeRule(rules,gal,'lsv').max_posted,35);
+  for(const r of regs)if(r.id!=='galveston')a.ok(!R.sameRule(r),r.id+' keeps the separate cart rule');
+  for(const sp of [20,25,30,35,40,45,99,null])for(const c of ['v','m','i','t','s','n']){const s=seg(sp,c);a.equal(R.cls(s,R.modeRule(rules,gal,'golf_cart')),R.cls(s,R.modeRule(rules,gal,'lsv')),'galveston '+sp+c)}
 });
 t('modeRule keeps stricter legal limits: cart paths only, designated roads, local bans, lower caps',()=>{
   a.ok(R.modeRule(rules,reg('oob'),'golf_cart').not_street_legal);
@@ -103,10 +107,12 @@ t('stored switch value: only an explicit golf_cart stays on; missing, lsv or jun
 t('switch sublabels name the active side without em dashes',()=>{
   a.equal(R.modeSub(R.modeRule(rules,CA,'lsv')),'Street-legal LSV: roads posted 35 mph or less');
   a.equal(R.modeSub(R.modeRule(rules,CA,'golf_cart')),'Golf cart: roads posted 25 mph or less');
-  a.equal(R.modeSub(R.modeRule(rules,reg('galveston'),'golf_cart')),'Golf cart: roads posted 25 mph or less');
+  a.equal(R.modeSub(R.modeRule(rules,reg('galveston'),'golf_cart')),'Golf cart: roads posted 35 mph or less');
   const g=reg('galveston'),gl=R.ruleFor(rules,g,'golf_cart');
+  a.equal(R.modeTitle(g),'Golf cart mode (same roads as LSVs here)');a.equal(R.modeTitle(CA),R.MODE_TITLE);
   a.equal(R.modeSub(R.modeRule(rules,g,'lsv'),gl),'Golf carts and LSVs: roads posted 35 mph or less');
-  a.match(R.lsvHint(R.modeRule(rules,g,'lsv'),gl),/golf carts and LSVs may both use roads posted 35 mph or less\. Leave this off/);
+  a.match(R.lsvHint(R.modeRule(rules,g,'lsv'),gl,g),/golf carts and LSVs follow the same rule: roads posted 35 mph or less\. This switch changes nothing here/);
+  a.match(R.lsvHint(R.modeRule(rules,reg('southpadre'),'lsv'),R.ruleFor(rules,reg('southpadre'),'golf_cart'),reg('southpadre')),/golf carts and LSVs may both use roads posted 35 mph or less\. Leave this off/);
   a.equal(R.modeSub(R.modeRule(rules,CA,'lsv'),R.ruleFor(rules,CA,'golf_cart')),'Street-legal LSV: roads posted 35 mph or less');
   a.equal(R.lsvHint(R.modeRule(rules,CA,'lsv'),R.ruleFor(rules,CA,'golf_cart')),'Most street-legal LSVs can use 35 mph roads');
   for(const r of regs)for(const v of R.VEHICLES){const law=R.ruleFor(rules,r,'golf_cart'),m=R.modeRule(rules,r,v);a.equal((R.modeSub(m,law)+R.lsvHint(m,law)).includes('—'),false,r.id+' '+v)}

@@ -420,6 +420,12 @@ for wi, w in enumerate(wl):
         if spn and src == "verified" and w["id"] not in OV and not lban:   # a long way can span two posted zones: decide per segment
             o2 = speed_name(t, g[sg[len(sg)//2]])
             if o2: ss, ssi = o2["mph"], src_i(o2["url"], o2["label"])
+        if hw in ROADS and src != "cartpath" and sflag != 1 and w["id"] not in OV:   # segment_speeds: a hand-entered limit for just the stretch inside bbox (a way can span two limits); never overrides a ban
+            q_ = g[sg[len(sg)//2]]
+            for b in CFG.get("segment_speeds", []):
+                if not any(re.search(b["names"], t.get(k, "")) for k in ("name", "ref")): continue
+                if not (b["bbox"][0] <= q_["lat"] <= b["bbox"][2] and b["bbox"][1] <= q_["lon"] <= b["bbox"][3]): continue
+                ss, ssi, scode = b["mph"], src_i(b["url"], b["label"]), "v"; stats["segment_speeds"] = stats.get("segment_speeds", 0) + 1; break
         if sgi in GSEG: ss, ssi, scode = GSEG[sgi][0], src_i(GSEG[sgi][1], GSEG[sgi][2]), "v"; CHG["gis_signs_seg"] = CHG.get("gis_signs_seg", 0) + 1
         WOUT[wi].append(len(out))
         if scode == "t" and _TO.explicit(t): EXPL.append(len(out))
