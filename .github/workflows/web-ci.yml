@@ -60,6 +60,10 @@ jobs:
         run: node --test tests/partner_access.test.mjs
       - name: Partner Worker harness (real Worker code on node:sqlite)
         run: node --test tests/partner_worker_harness.test.mjs
+      - name: Partner email sign-in, self-serve shops, staff, bot create-shop (node --test)
+        run: node --test tests/partner_magic_link.test.mjs
+      - name: Partner shop code (rotate, keep or stop the old code, turn codes off)
+        run: node --test tests/partner_shop_code.test.mjs
       - name: Partner self-serve claim links + bot admin token (node --test)
         run: node --test tests/partner_claim.test.mjs
       - name: Mark's Karts owner_email backfill (empty field only)

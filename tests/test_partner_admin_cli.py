@@ -74,6 +74,34 @@ class PartnerAdminCli(unittest.TestCase):
         r = self.cli("clear-owner", sid)
         self.assertIn("owner_email=(none)", r.stdout)
 
+    def test_create_find_update_shop(self):
+        r = self.cli("create-shop", "--name", "Beach Golf Cart Rentals & Sales", "--slug", "beach-golf-cart-rentals",
+                     "--region", "sd", "--logo-url", "https://img.example.com/logo.png", "--owner", "NMB@Example.com")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("slug=beach-golf-cart-rentals", r.stdout)
+        self.assertIn("owner_email=nmb@example.com live=yes", r.stdout)
+        self.assertIn("logo_url=https://img.example.com/logo.png", r.stdout)
+        sid = r.stdout.split("id=")[1].split()[0]
+        r = self.cli("find", "beach-golf-cart-rentals")
+        self.assertIn("id=%s " % sid, r.stdout)
+        r = self.cli("create-shop", "--name", "Again", "--slug", "beach-golf-cart-rentals", "--region", "sd")
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("HTTP 409", r.stdout)
+        self.assertIn("--slug beach-golf-cart-rentals-2", r.stdout)
+        r = self.cli("create-shop", "--name", "Nowhere", "--region", "atlantis")
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("HTTP 400", r.stdout)
+        r = self.cli("update-shop", sid, "--pending", "--disable", "--name", "BGCR", "--logo-url", "https://img.example.com/2.png")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn('name="BGCR"', r.stdout)
+        self.assertIn("live=no disabled=yes", r.stdout)
+        self.assertIn("logo_url=https://img.example.com/2.png", r.stdout)
+        r = self.cli("update-shop", sid, "--live", "--enable")
+        self.assertIn("live=yes disabled=no", r.stdout)
+        self.assertIn("live=yes", self.cli("show", sid).stdout)
+        self.assertEqual(self.cli("update-shop", sid).returncode, 2)
+        self.assertEqual(self.cli("update-shop", "beach-golf-cart-rentals", "--live").returncode, 2)
+
     def test_wrong_token_is_401(self):
         bad = os.path.join(self.tmp, "bad")
         with open(bad, "w") as f:

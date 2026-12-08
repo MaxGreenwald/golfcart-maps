@@ -18,6 +18,11 @@
 # Bot admin token (t701s3633): wrangler secret put BOT_ADMIN_TOKEN. Bearer token for /bot/* only
 # (read one shop, claim link make/revoke, set owner_email). Local copy for scripts/partner_admin.py
 # lives outside the repo, chmod 600. Never put it in [vars].
+# Email sign-in (magic links) and staff invites go through the gcm-mailer Worker (Zoho SMTP as
+# max@golfcartmap.com, no new spend). On when MAILER_URL (var below) and this secret are set:
+#   wrangler secret put MAILER_KEY [--env preview]   (same value as gcm-mailer's MAILER_KEY)
+# Calls go over the MAILER service binding (free; workers.dev to workers.dev fetch fails with 1042).
+# AUTH_EMAIL = "off" turns email sign-in off. Renter email still also needs RENTER_EMAIL = "on".
 # Vars:
 #   ALLOW_DEV_AUTH           set to 1 or true to allow /auth/dev (local tests only; never set on preview or production)
 #   DEV_AUTH_EMAIL           allowlisted mock-login email, used only when ALLOW_DEV_AUTH is on
@@ -39,10 +44,15 @@ workers_dev = true
 [vars]
 SUPER_ADMINS = "max@golfcartmap.com,maxgreenwald.assistant@gmail.com"
 ANALYTICS_STATS_URL = "https://gcm-analytics.maxgreenwald-assistant.workers.dev"
+MAILER_URL = "https://gcm-mailer.maxgreenwald-assistant.workers.dev"
 
 [[durable_objects.bindings]]
 name = "STORE"
 class_name = "PartnerStore"
+
+[[services]]
+binding = "MAILER"
+service = "gcm-mailer"
 
 [[r2_buckets]]
 binding = "MEDIA"
@@ -57,6 +67,10 @@ name = "gcm-partner-preview"
 [env.preview.vars]
 SUPER_ADMINS = "max@golfcartmap.com,maxgreenwald.assistant@gmail.com"
 ANALYTICS_STATS_URL = "https://gcm-analytics-preview.maxgreenwald-assistant.workers.dev"
+MAILER_URL = "https://gcm-mailer.maxgreenwald-assistant.workers.dev"
 [[env.preview.durable_objects.bindings]]
 name = "STORE"
 class_name = "PartnerStore"
+[[env.preview.services]]
+binding = "MAILER"
+service = "gcm-mailer"
