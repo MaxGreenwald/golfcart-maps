@@ -2481,10 +2481,10 @@
   "short": "Grand Strand",
   "state": "SC",
   "center": [
-   33.7,
+   33.62,
    -78.87
   ],
-  "zoom": 11,
+  "zoom": 10,
   "bbox": [
    33.4,
    -79.18,
@@ -2493,6 +2493,7 @@
   ],
   "cover": "the Grand Strand from Little River and North Myrtle Beach through Myrtle Beach, Surfside Beach (SC), Garden City and Murrells Inlet to Litchfield and Pawleys Island, plus Conway. Pick another city in the menu above.",
   "slug": "grandstrand",
-  "beta": true
+  "beta": true,
+  "load_zoom": 10
  }
 ]
