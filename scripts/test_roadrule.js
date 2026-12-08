@@ -80,7 +80,7 @@ t('settings switch is Golf cart mode (25 mph roads only), off by default; stored
 });
 // Main-map switch: Off = street-legal LSV (35 mph roads), On = golf cart mode capped at 25 mph in every region.
 t('modeRule: Off is the LSV rule (35); On caps golf carts at 25 even where state law allows 35 (TX, SC, AZ, OH)',()=>{
-  for(const id of ['sd','myrtle','southpadre','scottsdale','carolinabeach']){const r=reg(id);if(!r)continue;
+  for(const id of ['sd','myrtle','scottsdale','carolinabeach']){const r=reg(id);if(!r)continue;
     const off=R.modeRule(rules,r,'lsv'),on=R.modeRule(rules,r,'golf_cart');
     a.equal(off.max_posted,R.ruleFor(rules,r,'lsv').max_posted,id+' off keeps the LSV rule');
     a.ok(on.not_street_legal||on.max_posted<=25,id+' on is capped at 25');
@@ -89,8 +89,8 @@ t('modeRule: Off is the LSV rule (35); On caps golf carts at 25 even where state
   }
   const gal=reg('galveston');a.equal(R.ruleFor(rules,gal,'golf_cart').max_posted,35);
   // Galveston has no separate LSV rule (Sec. 34-202 counts NEVs as golf carts): On is the same rule as Off, no 25 mph cap (Mark Searcy via Max, Dec 8 2026).
-  a.ok(R.sameRule(gal));a.equal(R.modeRule(rules,gal,'golf_cart').max_posted,35);a.equal(R.modeRule(rules,gal,'lsv').max_posted,35);
-  for(const r of regs)if(r.id!=='galveston')a.ok(!R.sameRule(r),r.id+' keeps the separate cart rule');
+  a.ok(R.sameRule(gal,rules));a.equal(R.modeRule(rules,gal,'golf_cart').max_posted,35);a.equal(R.modeRule(rules,gal,'lsv').max_posted,35);
+  for(const r of regs)if(r.state!=='TX'&&r.id!=='galveston')a.ok(!R.sameRule(r,rules),r.id+' keeps the separate cart rule');
   for(const sp of [20,25,30,35,40,45,99,null])for(const c of ['v','m','i','t','s','n']){const s=seg(sp,c);a.equal(R.cls(s,R.modeRule(rules,gal,'golf_cart')),R.cls(s,R.modeRule(rules,gal,'lsv')),'galveston '+sp+c)}
 });
 t('modeRule keeps stricter legal limits: cart paths only, designated roads, local bans, lower caps',()=>{
@@ -109,12 +109,41 @@ t('switch sublabels name the active side without em dashes',()=>{
   a.equal(R.modeSub(R.modeRule(rules,CA,'golf_cart')),'Golf cart: roads posted 25 mph or less');
   a.equal(R.modeSub(R.modeRule(rules,reg('galveston'),'golf_cart')),'Golf cart: roads posted 35 mph or less');
   const g=reg('galveston'),gl=R.ruleFor(rules,g,'golf_cart');
-  a.equal(R.modeTitle(g),'Golf cart mode (same roads as LSVs here)');a.equal(R.modeTitle(CA),R.MODE_TITLE);
+  a.equal(R.modeTitle(g,rules),'Golf cart mode (same roads as LSVs here)');a.equal(R.modeTitle(CA,rules),R.MODE_TITLE);
   a.equal(R.modeSub(R.modeRule(rules,g,'lsv'),gl),'Golf carts and LSVs: roads posted 35 mph or less');
-  a.match(R.lsvHint(R.modeRule(rules,g,'lsv'),gl,g),/golf carts and LSVs follow the same rule: roads posted 35 mph or less\. This switch changes nothing here/);
-  a.match(R.lsvHint(R.modeRule(rules,reg('southpadre'),'lsv'),R.ruleFor(rules,reg('southpadre'),'golf_cart'),reg('southpadre')),/golf carts and LSVs may both use roads posted 35 mph or less\. Leave this off/);
+  a.match(R.lsvHint(R.modeRule(rules,g,'lsv'),gl,g,rules),/golf carts and LSVs follow the same rule: roads posted 35 mph or less\. This switch changes nothing here/);
+  a.match(R.lsvHint(R.modeRule(rules,reg('myrtle'),'lsv'),R.ruleFor(rules,reg('myrtle'),'golf_cart'),reg('myrtle'),rules),/golf carts and LSVs may both use roads posted 35 mph or less\. Leave this off/);
   a.equal(R.modeSub(R.modeRule(rules,CA,'lsv'),R.ruleFor(rules,CA,'golf_cart')),'Street-legal LSV: roads posted 35 mph or less');
   a.equal(R.lsvHint(R.modeRule(rules,CA,'lsv'),R.ruleFor(rules,CA,'golf_cart')),'Most street-legal LSVs can use 35 mph roads');
   for(const r of regs)for(const v of R.VEHICLES){const law=R.ruleFor(rules,r,'golf_cart'),m=R.modeRule(rules,r,v);a.equal((R.modeSub(m,law)+R.lsvHint(m,law)).includes('—'),false,r.id+' '+v)}
 });
+// Texas, every region (Max t674u and t675u, "golf carts and lsvs are all allowed"; source Mark Searcy, Mark's Karts: "Galveston doesn't have an LSV law.
+// It's the same as golf carts."). Tex. Transp. Code 551.303 (NEV, posted 45 mph or less, never faster than 35) and 551.403/551.404 (golf carts, posted 35 or less):
+// both fit the map's 35 mph cap, so Texas golf cart mode is the LSV rule, not the 25 mph cap.
+const TX=regs.filter(r=>r.state==='TX'),nonTX=regs.filter(r=>r.state!=='TX');
+t('Texas: the state flag makes every Texas region same-rule, including ones added later',()=>{
+  a.equal(rules.TX.carts_same_as_lsv,true);a.ok(TX.length>=8);for(const id of ['galveston','portaransas','southpadre','rockport','crystalbeach','padre','horseshoebay','surfside'])a.ok(reg(id),id);
+  for(const r of TX)a.ok(R.sameRule(r,rules),r.id);
+  a.ok(R.sameRule({id:'newtown',state:'TX'},rules));a.ok(!R.sameRule({id:'newtown',state:'FL'},rules))});
+t('Texas golf cart: a road posted 35 is legal, 40, 45 and 50 are not (35 mph cap, same as LSVs); no 25 mph cap',()=>{
+  for(const r of TX)for(const mode of R.VEHICLES){const m=R.modeRule(rules,r,mode);
+    a.equal(m.max_posted,35,r.id+' '+mode);a.equal(m.max_posted,R.ruleFor(rules,r,'lsv').max_posted,r.id);a.notEqual(m.max_posted,R.GOLF_CART_MODE_MAX);
+    for(const mph of [20,25,30,35])a.notEqual(R.cls(seg(mph,'v'),m),3,r.id+' '+mode+' '+mph);
+    for(const mph of [36,40,45,50,55])a.equal(R.cls(seg(mph,'v'),m),3,r.id+' '+mode+' '+mph+' stays red')}});
+t('Texas: golf cart mode and LSV mode colour every road the same, except a town ban on golf carts only (flag 4)',()=>{
+  for(const r of TX){const L=R.modeRule(rules,r,'lsv'),G=R.modeRule(rules,r,'golf_cart');
+    for(const mph of [null,20,25,30,35,40,45,99])for(const src of ['t','v','i','c','m','s','n'])for(const hw of ['residential','secondary','primary'])for(const flag of [undefined,1,2,3])
+      a.equal(R.cls(seg(mph,src,hw,flag),G),R.cls(seg(mph,src,hw,flag),L),[r.id,mph,src,hw,flag].join());
+    const ban=seg(25,'v','tertiary',4);a.equal(R.cls(ban,G),3,r.id+' golf cart ban stays');a.notEqual(R.cls(ban,L),3,r.id+' LSV unaffected')}});
+t('Texas labels: golf cart mode says the roads are the same, no 25 mph wording, no em dash',()=>{
+  for(const r of TX){const L=R.modeRule(rules,r,'lsv'),G=R.modeRule(rules,r,'golf_cart'),gl=R.ruleFor(rules,r,'golf_cart');
+    a.equal(R.modeTitle(r,rules),'Golf cart mode (same roads as LSVs here)');a.equal(R.modeSub(G,gl),'Golf cart: roads posted 35 mph or less');a.equal(R.modeSub(L,gl),'Golf carts and LSVs: roads posted 35 mph or less');
+    a.match(R.lsvHint(L,gl,r,rules),/golf carts and LSVs follow the same rule: roads posted 35 mph or less/);
+    for(const x of [R.modeTitle(r,rules),R.modeSub(G,gl),R.modeSub(L,gl),R.lsvHint(L,gl,r,rules)])a.equal(x.includes('\u2014')||/25 mph/.test(x),false,r.id+' '+x)}});
+t('non-Texas states are unchanged: no same-rule flag, golf cart mode still capped at 25, LSV mode is the LSV rule',()=>{
+  for(const st of Object.keys(rules).filter(k=>k!=='_note'&&k!=='TX'))a.ok(!rules[st].carts_same_as_lsv,st);
+  for(const r of nonTX){a.ok(!R.sameRule(r,rules),r.id);const on=R.modeRule(rules,r,'golf_cart'),off=R.modeRule(rules,r,'lsv'),base=R.ruleFor(rules,r,'golf_cart');
+    a.deepEqual(off,R.ruleFor(rules,r,'lsv'),r.id+' off');
+    if(!base.not_street_legal&&base.max_posted>25)a.equal(on.max_posted,25,r.id+' on capped at 25');else a.equal(on.max_posted,base.max_posted,r.id+' on keeps its lower cap');
+    a.equal(R.modeTitle(r,rules),R.MODE_TITLE,r.id)}});
 console.log(`RESULT ALL PASS (${n})`);

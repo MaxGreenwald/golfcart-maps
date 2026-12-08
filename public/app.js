@@ -353,9 +353,9 @@ function setRule(){if(REG&&REG.general)RULES[REG.state]=GCMAnywhere.RULES;const 
  $('rnote').textContent=`${st.name}, ${modeName()}: `+(RULE.not_street_legal?'cart paths only':RULE.designated_only?`cart paths + designated roads${RULE.assume?' (local streets, not yet confirmed)':''}`:`roads posted ≤${RULE.max_posted} mph`)+ruleNotes()+(REG&&REG.beta?' · Local road rules are still being checked':'');if(REG&&REG.general)$('rnote').textContent=GCMAnywhere.BANNER;$('rnote').title=RULE.cite||'';const lg=$('lgOk');if(lg)lg.textContent=RULE.not_street_legal?'No roads (carts not street-legal)':RULE.designated_only?'Designated ≤'+RULE.max_posted:'Posted ≤'+RULE.max_posted;const ln=$('lgNo');if(ln)ln.textContent=RULE.not_street_legal?'Roads: avoid':GCMRule.nextBand(RULE.max_posted)+'+ mph / major: avoid'}
 function vehUI(){const b=$('vehCart');if(!b)return;b.checked=MODE==='golf_cart';
  const lsv=MODE==='lsv'?RULE:OTHER;
- const title=$('vehTitle');if(title)title.textContent=GCMRule.modeTitle(REG);
+ const title=$('vehTitle');if(title)title.textContent=GCMRule.modeTitle(REG,RULES);
  const law=GCMRule.ruleFor(RULES,REG,'golf_cart');const t=$('vehSub');if(t)t.textContent=GCMRule.modeSub(RULE,law);
- const h=$('vehHint');if(h&&lsv&&lsv.veh==='lsv')h.textContent=GCMRule.lsvHint(lsv,law,REG)}
+ const h=$('vehHint');if(h&&lsv&&lsv.veh==='lsv')h.textContent=GCMRule.lsvHint(lsv,law,REG,RULES)}
 function setVeh(v){if(!GCMRule.VEHICLES.includes(v)||v===MODE)return;MODE=v;try{localStorage.setItem('gcm-veh',v)}catch(_){}if(REG&&REG.general){setRule();if(start&&end)route();return}if(REG){const id=REG.id;REG=null;loadRegion(id,true).then(()=>{if(start&&end)route()}).catch(()=>{})}else vehUI()}
 window.setVeh=setVeh;
 // re-read the saved vehicle (CarPlay's web view and the phone share localStorage); resolves true if it changed and data reloaded
