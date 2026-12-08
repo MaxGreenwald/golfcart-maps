@@ -21,6 +21,7 @@
 # Email sign-in (magic links) and staff invites go through the gcm-mailer Worker (Zoho SMTP as
 # max@golfcartmap.com, no new spend). On when MAILER_URL (var below) and this secret are set:
 #   wrangler secret put MAILER_KEY [--env preview]   (same value as gcm-mailer's MAILER_KEY)
+# Calls go over the MAILER service binding (free; workers.dev to workers.dev fetch fails with 1042).
 # AUTH_EMAIL = "off" turns email sign-in off. Renter email still also needs RENTER_EMAIL = "on".
 # Vars:
 #   ALLOW_DEV_AUTH           set to 1 or true to allow /auth/dev (local tests only; never set on preview or production)
@@ -49,6 +50,10 @@ MAILER_URL = "https://gcm-mailer.maxgreenwald-assistant.workers.dev"
 name = "STORE"
 class_name = "PartnerStore"
 
+[[services]]
+binding = "MAILER"
+service = "gcm-mailer"
+
 [[r2_buckets]]
 binding = "MEDIA"
 bucket_name = "gcm-partner-media"
@@ -66,3 +71,6 @@ MAILER_URL = "https://gcm-mailer.maxgreenwald-assistant.workers.dev"
 [[env.preview.durable_objects.bindings]]
 name = "STORE"
 class_name = "PartnerStore"
+[[env.preview.services]]
+binding = "MAILER"
+service = "gcm-mailer"
