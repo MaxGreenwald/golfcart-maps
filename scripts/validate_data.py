@@ -33,7 +33,7 @@ MAJOR_OK = ("motorway", "trunk")   # untagged freeways are legitimately red; ign
 # (optional per-town override). "rules" is a typo and is not read.
 REGION_KEYS = {
     "id", "name", "short", "state", "center", "zoom", "bbox",
-    "cover", "slug", "beta", "rule", "hidden",
+    "cover", "slug", "beta", "rule", "hidden", "load_zoom",
 }
 
 def unknown_region_keys(regions):

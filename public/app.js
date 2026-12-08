@@ -46,7 +46,7 @@ function tilesIn(s,w,n,e){const T=D.meta.tileSize,out=[];for(let x=Math.floor(w/
 let tileFailed=false;
 function showTileError(){tileFailed=true;$('title').innerHTML='⚠️ Roads didn’t load';$('sub').innerHTML='Couldn’t load road data for this area. Check your connection. <button type="button" class="chip" id="tileRetry">Retry</button>';const b=$('tileRetry');if(b)b.onclick=()=>{tileFailed=false;if(start&&end)route();else onMove()}}
 async function ensure(s,w,n,e){await READY;const ks=tilesIn(s,w,n,e).filter(k=>!loaded.has(k));if(!ks.length)return true;let done=0;const prev=$('sub').innerHTML;const paint=()=>{if(!tileFailed)$('sub').textContent=`Loading roads… ${done}/${ks.length} areas`};paint();await Promise.allSettled(ks.map(k=>loadTile(k).then(()=>{done++;paint()})));const failed=ks.filter(k=>!loaded.has(k));if(failed.length){showTileError();return false}tileFailed=false;const idle=window.ready?'See where you can legally drive. Tap the map to set a start, or hit 📍.':'See where you can legally drive. Tap the map to set a start, or hit 📍.';$('sub').innerHTML=window.ready?(prev&&prev.indexOf('tileRetry')<0?prev:idle):idle;return true}
-async function onMove(){if(!D)return;if(REG&&!REG.general&&!(from||to)&&map.getZoom()>=12){const c=map.getCenter();if(!inBoxR(REG,c)&&!townFor([c])&&GCMAnywhere.inUS(c.lat,c.lng))$('sub').textContent=GCMAnywhere.BANNER}const b=map.getBounds().pad(0.1);const n0=loaded.size;if(map.getZoom()>=11)await ensure(b.getSouth(),b.getWest(),b.getNorth(),b.getEast());if(loaded.size!==n0){shown={};layer.clearLayers()}refresh()}
+async function onMove(){if(!D)return;if(REG&&!REG.general&&!(from||to)&&map.getZoom()>=12){const c=map.getCenter();if(!inBoxR(REG,c)&&!townFor([c])&&GCMAnywhere.inUS(c.lat,c.lng))$('sub').textContent=GCMAnywhere.BANNER}const b=map.getBounds().pad(0.1);const n0=loaded.size;if(map.getZoom()>=(REG&&REG.load_zoom||11))await ensure(b.getSouth(),b.getWest(),b.getNorth(),b.getEast());if(loaded.size!==n0){shown={};layer.clearLayers()}refresh()}
 map.on('moveend',onMove);
 // ---- Del Mar speed ordinance advisory (Clerk's File 904-4; https://www.delmar.ca.us/AgendaCenter/ViewFile/Agenda/_10202026-3943).
 // The map already uses the new ordinance limits, but until Nov 19 2026 these 3 stretches are still POSTED 40-45 mph, so we warn
@@ -259,7 +259,7 @@ $('vehCart').onchange=e=>setVeh(e.target.checked?'golf_cart':'lsv');
 $('cRisk').onclick=()=>{let ack=null;try{ack=localStorage.getItem('gcm-risky-ack')}catch(_){}if(ack||risky)setRisky(true);else riskyWarn()};
 
 let me,meAcc,myLL=null,watching=false;
-function locate(){if(!navigator.geolocation){$('sub').textContent='Location not supported on this device.';return}
+function locate(p0){p0=p0&&p0.coords?p0:null;if(!navigator.geolocation){$('sub').textContent='Location not supported on this device.';return}
  $('showloc').textContent='📍 Finding you…';let first=true;
  const ok=p=>{myLL=L.latLng(p.coords.latitude,p.coords.longitude);const acc=p.coords.accuracy;
   if(!meAcc)meAcc=L.circle(myLL,{radius:acc,color:'#1d6fe0',weight:1,fillColor:'#1d6fe0',fillOpacity:.12,interactive:false,renderer}).addTo(map);else meAcc.setLatLng(myLL).setRadius(acc);
@@ -268,8 +268,8 @@ function locate(){if(!navigator.geolocation){$('sub').textContent='Location not 
   try{if(routeG&&end&&_rtKey&&myLL.distanceTo(end)>150)_wasFar=_rtKey;if(routeG&&end&&_rtKey&&_wasFar===_rtKey&&_doneKey!==_rtKey&&myLL.distanceTo(end)<40){_doneKey=_rtKey;track('route_completed',window.lastRoute&&window.lastRoute.mi!=null?{mi:Math.round(window.lastRoute.mi*2)/2}:{})}}catch(_){}
   if(first){first=false;const here=myLL;fitArea([here,to&&!to.me?P(to):null]).then(a=>{if(a==='out')$('help').textContent='⚠️ '+outMsg(here)});map.setView(myLL,16);$('showloc').style.display='none';if(to&&to.me){sync();if(start&&end)route()}else setField('from',{me:true})}else if((from&&from.me)||(to&&to.me)){sync()}};
  const err=e=>{$('showloc').textContent='📍 Show my location';$('sub').textContent=e.code===1?'Location is blocked. Turn it on in Settings › Safari › Location.':'Couldn’t find you: '+e.message};
- if(watching){navigator.geolocation.getCurrentPosition(p=>{first=true;ok(p)},err,{enableHighAccuracy:true});return}
- watching=true;navigator.geolocation.watchPosition(ok,err,{enableHighAccuracy:true,maximumAge:0})}  // maximumAge 0: never a cached fix, so turns are judged on where you are now (t451u)
+ if(watching){if(p0){first=true;ok(p0);return}navigator.geolocation.getCurrentPosition(p=>{first=true;ok(p)},err,{enableHighAccuracy:true});return}
+ watching=true;navigator.geolocation.watchPosition(ok,err,{enableHighAccuracy:true,maximumAge:0});if(p0)ok(p0)}  // maximumAge 0: never a cached fix, so turns are judged on where you are now (t451u)
 $('loc').onclick=locate;$('showloc').onclick=locate;$('useme').onmousedown=e=>e.preventDefault();$('useme').onclick=()=>{$('sugg').style.display='none';if(myLL)setField(active||'from',{me:true});else{active=null;locate()}};window.fakeLocate=(lat,lng)=>{myLL=L.latLng(lat,lng);if(!me){me=meMarker(myLL)}setField('from',{me:true})};
 // ---- fast search: local index (instant) + Photon autocomplete + Nominatim fallback ----
 const qcache=new Map();let POIS=[],nameAt=null,qseq=0,tmr;
@@ -444,7 +444,8 @@ $('city').onchange=e=>{setURL(e.target.value,true);window._regHow='picker';loadR
  const how0=(pid&&id===pid)||(q&&id===q)?'link':(saved&&id===saved)?'restore':id?'auto':'default';
  if(!window._regHow)window._regHow=how0;const P=new URLSearchParams(location.search),la=+P.get('lat'),lo=+P.get('lon');
  if(anyAt&&!(la&&lo))await loadGeneral(anyAt);else{await loadRegion(id||'sd');if(!REG.hidden)setURL(REG.id,false)}
- if(la&&lo){const ll=L.latLng(la,lo);if(!covers(ll))await fitArea([ll]);map.setView(ll,+P.get('z')||17)}try{await window.gcmPartnerOverlay?.(P)}catch(_){}})();
+ if(la&&lo){const ll=L.latLng(la,lo);if(!covers(ll))await fitArea([ll]);map.setView(ll,+P.get('z')||17)}try{await window.gcmPartnerOverlay?.(P)}catch(_){}
+ try{if(window.GCMShopCard&&!P.get('partner'))GCMShopCard.run({params:P,fetchJSON:u=>fetch(u).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}),region:()=>REG,inRegion:(la,lo)=>covers(L.latLng(la,lo)),locate:pos=>locate(pos),note:t=>{$('sub').textContent=t},doc:document,ss:(()=>{try{return sessionStorage}catch(_){return null}})(),geo:navigator.geolocation})}catch(_){}})();  // shop QR card (shopcard.js)
 // Partner overlay: when /map?partner=<slug>&code=… unlocks, lock the city chip and draw larger affiliate pins + experience stops.
 window.gcmPartnerOverlay=async function(P){
   const slug=P.get('partner'),code=(P.get('code')||'').trim(); if(!slug||!code)return;

@@ -126,6 +126,8 @@ jobs:
         run: node --test tests/places.test.mjs
       - name: Offline city download (node --test)
         run: node --test tests/offline.test.mjs
+      - name: Shop QR card helpers (node --test)
+        run: node --test tests/shopcard.test.mjs
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with: {python-version: "3.12"}
       - name: Unit tests (roundabout rule, validators, SW cache name, single source)
@@ -190,6 +192,8 @@ jobs:
         run: python scripts/test_safety_caution.py
       - name: "test_islands_ui (same-road islands: Soledad Mtn Rd carriageway green; 'sources disagree' caution)"
         run: python scripts/test_islands_ui.py
+      - name: "test_shop_card (shop QR card on /map/grandstrand: Yes zooms in, outside keeps the area, Not now remembered; Grand Strand view; NMB Ocean Blvd red in golf cart mode)"
+        run: python scripts/test_shop_card.py
       - name: "test_city_chip (city chip in the top row, A-Z, San Diego default, switching re-centers, back/forward)"
         run: python scripts/test_city_chip.py
       - name: "test_regions (saved choice, Villages routes, Greenwich within 50 mi, far-away defaults to San Diego)"
