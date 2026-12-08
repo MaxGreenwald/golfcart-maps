@@ -6,7 +6,8 @@ City of Galveston Code (research/galveston_ordinance/) and the label says where 
 1. Galveston has no separate LSV rule: golf carts and LSVs use the same roads (region.rule.carts_same_as_lsv, roadrule.js modeRule).
 2. 45th Street is legal (30 mph city default, Sec. 34-56).
 3. West end: 7 Mile, and 7 1/2 and 8 Mile south of FM 3005, are legal. The stretches the city code lists at 45 mph
-   (7 1/2 Mile and 8 Mile to Termini Road, 9 and 10 Mile north of Stewart Road, Sec. 34-59(b)) stay red and say so.
+   (7 1/2 Mile and 8 Mile to Termini Road, 9 and 10 Mile north of Stewart Road, Sec. 34-59(b)) are green too, per Max t672u
+   ("trust mark, whatever he says update").
 4. Stewart Road is red from 85th St west to the cross street 0.58 mi east of 99th St and green on both sides of that stretch.
 """
 import glob, json, math, os, re, shutil, subprocess, unittest
@@ -122,19 +123,22 @@ class WestEnd(unittest.TestCase):
             self.assertEqual([x for x in s if not legal(x)], [], rx)
             self.assertTrue(all((x[2], x[3]) == (30, "v") and MARK in label(x) for x in s), rx)
 
-    def test_stretches_the_city_code_lists_at_45_stay_red_and_say_why(self):
-        for rx, lat_min, lat_max, sec in ((r"^7 \u00bd Mile Road$", 29.2399, 90, "34-59(b)(7)"), (r"^8 Mile Road$", 29.2376, 29.2412, "34-59(b)(8)")):
+    def test_stretches_the_city_code_lists_at_45_are_green_per_mark(self):
+        """Max t672u (Dec 8 2026): "trust mark, whatever he says update". 7 1/2, 8, 9 and 10 Mile Rd north stretches are green."""
+        cases = ((r"^7 \u00bd Mile Road$", 29.2399, 90, "34-59(b)(7)"), (r"^8 Mile Road$", 29.2376, 29.2412, "34-59(b)(8)"))
+        for rx, lat_min, lat_max, sec in cases:
             s = [x for x in pick(rx, lat_min=lat_min, lat_max=lat_max) if x[1] == "tertiary" and mid_lon(x) > -94.8885 and (x[7][0][1] + x[7][-1][1]) / 2 < 29.2412]
-            red = [x for x in s if not legal(x) and x[2] == 45]
-            self.assertTrue(red, rx)
-            for x in red:
+            self.assertTrue(s, rx)
+            self.assertEqual([x for x in s if not legal(x)], [], rx)
+            for x in s:
                 self.assertIn(sec, label(x))
-                self.assertNotIn("TxDOT", label(x))
-                self.assertIn("Disagrees with " + MARK, label(x))
-        for rx, lat_min in ((r"^9 Mile Road$", 29.2332), (r"^10 Mile Road$", 29.2277)):
+                self.assertIn("Source: " + MARK, label(x))
+                self.assertIn("Max t672u", label(x))
+        for rx, lat_min, sec in ((r"^9 Mile Road$", 29.2332, "34-59(b)(9)"), (r"^10 Mile Road$", 29.2277, "34-59(b)(10)")):
             s = pick(rx, lat_min=lat_min)
-            self.assertEqual([x for x in s if legal(x)], [], rx)
-            self.assertTrue(all(x[2] == 45 and "34-59(b)" in label(x) for x in s), rx)
+            self.assertTrue(s, rx)
+            self.assertEqual([x for x in s if not legal(x)], [], rx)
+            self.assertTrue(all(x[2] == 30 and sec in label(x) and "Source: " + MARK in label(x) and "Max t672u" in label(x) for x in s), rx)
 
     def test_no_red_side_street_on_the_west_end_beyond_the_listed_roads(self):
         """Every red road west of 99th St is FM 3005, Park Road 66, the toll bridge, a link ramp, or one of the 45 mph Mile Road stretches above."""
@@ -181,13 +185,13 @@ class StewartRoad(unittest.TestCase):
 class ConfigLabels(unittest.TestCase):
     def test_every_mark_label_cites_a_section_and_has_no_em_dash(self):
         mark = [o for k in ("speed_names", "overrides", "segment_speeds") for o in CFG[k] if "Mark Searcy" in o["label"]]
-        self.assertEqual(len(mark), 1 + 4 + 2 + 2 + 1)
+        self.assertEqual(len(mark), 1 + 4 + 2 + 2 + 1 + 2)   # + 9 and 10 Mile north stretches (Max t672u)
         for o in mark:
             self.assertRegex(o["label"], r"Sec\. 34-\d+")
             self.assertIn(MARK, o["label"])
             self.assertIn("galvestontx.gov", o["url"])
             self.assertNotIn("\u2014", o["label"])
-            self.assertRegex(o["label"], r"Agrees with|Disagrees with|disagrees about")
+            self.assertRegex(o["label"], r"Agrees with|Disagrees with|disagrees about|Source: Mark Searcy")
 
 
 if __name__ == "__main__":

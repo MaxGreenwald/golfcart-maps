@@ -103,8 +103,8 @@ class GalvestonOrdinance(unittest.TestCase):
 
     def test_speed_schedule_over_35_closed(self):
         self.assertAll(pick(r"^Seawolf Parkway$", lon_min=-94.8078), False, "Seawolf Pkwy from Bradner")
-        self.assertAll(pick(r"^9 Mile Road$", lat_min=29.2332), False, "9 Mile Rd north of Stewart")
-        self.assertAll(pick(r"^10 Mile Road$", lat_min=29.2277), False, "10 Mile Rd north of Stewart")
+        # 9 and 10 Mile Rd north of Stewart: the city speed schedule lists 45 mph, but the shop owner Mark Searcy says they are
+        # legal and Max said to trust Mark (t672u, Dec 8 2026). Covered by tests/test_galveston_mark_dec8.py.
         self.assertAll(pick(r"^Apffel Park Road$", lon_min=-94.7586), False, "Apffel Park Rd past Lakeside Dr")
         self.assertAll(pick(r"^Apffel Park Road$", lon_max=-94.7586), True, "Apffel Park Rd Seawall to Lakeside Dr")
 

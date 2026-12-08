@@ -73,3 +73,17 @@ Chapter 34 (extracts in this folder).
    DISAGREES with the code; kept as is (same note as above). The red run has an entry in red_island_allowlist.json.
 
 Left alone: 13 Mile, FM 3005 / San Luis Pass Rd (state highway, 34-203(b)), Park Road 66, Avenue O/P and Broadway bans.
+
+## Max t672u (Dec 8 2026, 1:50 PM PT): "trust mark, whatever he says update"
+
+The north stretches of 7 1/2, 8, 9 and 10 Mile Rds (city code Sec. 34-59(b)(7) to (10) lists 45 mph) are now green at 30 mph.
+The data labels name the source: Mark Searcy, Mark's Karts, call with Max Dec 8 2026 (shop owner), per Max t672u, and keep
+the city code citation so the disagreement stays visible. Basis: Max's own call to follow the shop owner.
+
+Threshold check: public/roadrule.js cls() forbids a road when `s[2] > R.max_posted`, so a road posted exactly at the cap is
+allowed. Galveston (region rule) and Texas (rules.json) both set max_posted 35. The north Mile Rds are red in the old data
+because they are stored at 45 mph, not because of an off-by-one at 35 or 45. No threshold was changed.
+
+State law: Tex. Transp. Code 551.303(a) lets a neighborhood electric vehicle use a street posted 45 mph or less (it may not
+drive faster than 35). 551.304 is the separate limited-operation section (35 mph, daytime, within 2 miles, golf course trips).
+Galveston Code Sec. 34-203(b) is stricter: no carts on streets posted over 35 mph.

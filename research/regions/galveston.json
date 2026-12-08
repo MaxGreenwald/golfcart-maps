@@ -133,16 +133,16 @@
   {
    "names": "^9 Mile Road$",
    "north_of": 29.2332,
-   "mph": 45,
+   "mph": 30,
    "url": "https://galvestontx.gov/DocumentCenter/View/11414/Chapter_34___TRAFFIC",
-   "label": "Galveston Code Sec. 34-59(b)(9): 9 Mile Road from Homrighaus Road to Stewart Road 45 mph"
+   "label": "Source: Mark Searcy, Mark's Karts, call with Max Dec 8 2026 (shop owner), per Max t672u (\"trust mark, whatever he says update\"): legal for carts. Galveston Code Sec. 34-59(b)(9) lists 9 Mile Road from Homrighaus Road to Stewart Road at 45 mph; the shop owner says it is legal and Max said to trust Mark, so it is shown green at 30 mph"
   },
   {
    "names": "^10 Mile Road$",
    "north_of": 29.2277,
-   "mph": 45,
+   "mph": 30,
    "url": "https://galvestontx.gov/DocumentCenter/View/11414/Chapter_34___TRAFFIC",
-   "label": "Galveston Code Sec. 34-59(b)(10): 10 Mile Road (Auzston Road) from Homrighaus Road to Stewart Road 45 mph"
+   "label": "Source: Mark Searcy, Mark's Karts, call with Max Dec 8 2026 (shop owner), per Max t672u (\"trust mark, whatever he says update\"): legal for carts. Galveston Code Sec. 34-59(b)(10) lists 10 Mile Road from Homrighaus Road to Stewart Road at 45 mph; the shop owner says it is legal and Max said to trust Mark, so it is shown green at 30 mph"
   },
   {
    "names": "^Apffel Park Road$",
@@ -767,15 +767,15 @@
   },
   {
    "way": 20902668,
-   "mph": 45,
+   "mph": 30,
    "url": "https://galvestontx.gov/DocumentCenter/View/11414/Chapter_34___TRAFFIC",
-   "label": "Galveston Code Sec. 34-59(b)(7): 7 1/2 Mile Road from Stewart Road to Termini Road (FM 3005) 45 mph, over the Sec. 34-203(b)(1) limit of 35. Disagrees with Mark Searcy, Mark's Karts, call with Max Dec 8 2026 (legal), kept red until a posted sign says otherwise"
+   "label": "Source: Mark Searcy, Mark's Karts, call with Max Dec 8 2026 (shop owner), per Max t672u (\"trust mark, whatever he says update\"): legal for carts. Galveston Code Sec. 34-59(b)(7) lists 7 1/2 Mile Road to Termini Road (FM 3005) at 45 mph; the shop owner says it is legal and Max said to trust Mark, so it is shown green at 30 mph"
   },
   {
    "way": 561130182,
-   "mph": 45,
+   "mph": 30,
    "url": "https://galvestontx.gov/DocumentCenter/View/11414/Chapter_34___TRAFFIC",
-   "label": "Galveston Code Sec. 34-59(b)(8): 8 Mile Road (Anderson Ways) to Termini Road (FM 3005) 45 mph, over the Sec. 34-203(b)(1) limit of 35. Disagrees with Mark Searcy, Mark's Karts, call with Max Dec 8 2026 (legal), kept red until a posted sign says otherwise"
+   "label": "Source: Mark Searcy, Mark's Karts, call with Max Dec 8 2026 (shop owner), per Max t672u (\"trust mark, whatever he says update\"): legal for carts. Galveston Code Sec. 34-59(b)(8) lists 8 Mile Road to Termini Road (FM 3005) at 45 mph; the shop owner says it is legal and Max said to trust Mark, so it is shown green at 30 mph"
   }
  ],
  "segment_speeds": [
