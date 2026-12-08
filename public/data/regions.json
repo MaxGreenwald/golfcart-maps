@@ -109,7 +109,7 @@
    -78.65
   ],
   "beta": true,
-  "cover": "Myrtle Beach, North Myrtle Beach and Surfside only. Pick another city in the menu above.",
+  "cover": "Little River, North Myrtle Beach, Atlantic Beach, Briarcliffe Acres, Myrtle Beach, Surfside Beach (SC), Garden City, the north end of Murrells Inlet and Conway only. Pick another city in the menu above.",
   "slug": "myrtlebeach"
  },
  {
@@ -1207,7 +1207,7 @@
    33.549,
    -79.0
   ],
-  "cover": "Pawleys Island, Litchfield Beach and Murrells Inlet only. Pick another city in the menu above.",
+  "cover": "Murrells Inlet (south of Wachesaw Rd), Litchfield Beach and Pawleys Island only. Pick another city in the menu above.",
   "slug": "pawleysisland",
   "beta": true
  },
@@ -2474,5 +2474,25 @@
   ],
   "cover": "Healdsburg, California (Sonoma County), inside the city limits. The county wine roads outside town are not on this map. Pick another city in the menu above.",
   "slug": "healdsburg"
+ },
+ {
+  "id": "grandstrand",
+  "name": "Grand Strand, SC",
+  "short": "Grand Strand",
+  "state": "SC",
+  "center": [
+   33.7,
+   -78.87
+  ],
+  "zoom": 11,
+  "bbox": [
+   33.4,
+   -79.18,
+   33.93,
+   -78.55
+  ],
+  "cover": "the Grand Strand from Little River and North Myrtle Beach through Myrtle Beach, Surfside Beach (SC), Garden City and Murrells Inlet to Litchfield and Pawleys Island, plus Conway. Pick another city in the menu above.",
+  "slug": "grandstrand",
+  "beta": true
  }
 ]
