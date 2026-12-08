@@ -290,3 +290,37 @@ test('a shop can hold up to 25 links; codes never change on edit', async () => {
   assert.equal(list[0].label, 'Renamed');
   assert.equal(new Set(list.map(l => l.code)).size, 25);
 });
+
+test('saved unlock check: ok while the code works, not ok once it is turned off, never returns the code', async () => {
+  const { p, owner, shop } = await setup();
+  await p.call('/shop/main-code', { as: owner, json: { code: 'SUN2026' } });
+  const un = await p.call('/public/' + shop.slug + '/unlock?code=SUN2026');
+  assert.equal(un.status, 200);
+  const grant = un.body.grant;
+  assert.match(grant, /^[a-f0-9]{16,}$/);
+  const uses = () => p.db.prepare('SELECT uses FROM codes WHERE code=?').get('SUN2026').uses;
+  const before = uses();
+  const chk = (slug, g) => p.call('/public/' + slug + '/qr-grant-ok', { method: 'POST', json: { grant: g } });
+  const ok = await chk(shop.slug, grant);
+  assert.equal(ok.status, 200);
+  assert.deepEqual(ok.body, { ok: true });
+  assert.equal(ok.headers.get('cache-control'), 'no-store');
+  assert.equal(uses(), before, 'checking a saved unlock counts no code use');
+  assert.equal(JSON.stringify(ok.body).includes('SUN2026'), false);
+  assert.deepEqual((await chk(shop.slug, 'f'.repeat(48))).body, { ok: false }, 'made-up grant');
+  assert.deepEqual((await chk(shop.slug, 'nope')).body, { ok: false }, 'bad format');
+  assert.deepEqual((await chk('other-shop', grant)).body, { ok: false }, 'another shop');
+  // Rotate the shop code and stop the old one now: the saved unlock stops working.
+  await p.call('/shop/main-code', { as: owner, json: { code: 'FALL2026', retire: 'now' } });
+  assert.deepEqual((await chk(shop.slug, grant)).body, { ok: false });
+  const un2 = await p.call('/public/' + shop.slug + '/unlock?code=FALL2026');
+  assert.deepEqual((await chk(shop.slug, un2.body.grant)).body, { ok: true });
+});
+
+test('rotating and keeping the old code keeps saved unlocks for the old code', async () => {
+  const { p, owner, shop } = await setup();
+  await p.call('/shop/main-code', { as: owner, json: { code: 'KEEPME1' } });
+  const grant = (await p.call('/public/' + shop.slug + '/unlock?code=KEEPME1')).body.grant;
+  await p.call('/shop/main-code', { as: owner, json: { code: 'KEEPME2', retire: 'keep' } });
+  assert.deepEqual((await p.call('/public/' + shop.slug + '/qr-grant-ok', { method: 'POST', json: { grant } })).body, { ok: true });
+});

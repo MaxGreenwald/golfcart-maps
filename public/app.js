@@ -444,7 +444,7 @@ $('city').onchange=e=>{setURL(e.target.value,true);window._regHow='picker';loadR
  const how0=(pid&&id===pid)||(q&&id===q)?'link':(saved&&id===saved)?'restore':id?'auto':'default';
  if(!window._regHow)window._regHow=how0;const P=new URLSearchParams(location.search),la=+P.get('lat'),lo=+P.get('lon');
  if(anyAt&&!(la&&lo))await loadGeneral(anyAt);else{await loadRegion(id||'sd');if(!REG.hidden)setURL(REG.id,false)}
- if(la&&lo){const ll=L.latLng(la,lo);if(!covers(ll))await fitArea([ll]);map.setView(ll,+P.get('z')||17)}try{await window.gcmPartnerOverlay?.(P)}catch(_){}})();
+ if(la&&lo){const ll=L.latLng(la,lo);if(!covers(ll))await fitArea([ll]);map.setView(ll,+P.get('z')||17)}try{window.gcmPartnerOverlayDone=Promise.resolve(window.gcmPartnerOverlay?.(P)).catch(()=>false)}catch(_){}})();  // qrpopup.js waits for this before deciding the QR map lock
 // Partner overlay: when /map?partner=<slug>&code=… unlocks, lock the city chip and draw larger affiliate pins + experience stops.
 window.gcmPartnerOverlay=async function(P){
   const slug=P.get('partner'),code=(P.get('code')||'').trim(); if(!slug||!code)return;

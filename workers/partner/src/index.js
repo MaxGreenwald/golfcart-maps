@@ -2082,6 +2082,13 @@ export default {
         headers: { 'content-type': 'application/json', 'cache-control': r.ok ? 'public, max-age=300' : 'public, max-age=60', 'access-control-allow-origin': '*' },
       });
     }
+    // Saved-unlock check for the QR map lock (Max t671u). POST so the grant is not in a URL or log line.
+    const gk = /^\/public\/([a-z0-9-]{1,64})\/qr-grant-ok$/.exec(u.pathname);
+    if (gk && req.method === 'POST') {
+      let b = {}; try { b = await req.json(); } catch { b = {}; }
+      const r = await doFetch('/qr/grant-ok/' + gk[1], { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ grant: String((b && b.grant) || '') }) });
+      return new Response(r.body, { status: r.status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store', 'access-control-allow-origin': '*' } });
+    }
     if (u.pathname.startsWith('/public/')) {
       if (req.method === 'POST' && /^\/public\/[^/]+\/handoff$/.test(u.pathname)) {
         return doFetch(u.pathname, { method: 'POST', headers: { 'content-type': 'application/json' }, body: await req.text() });

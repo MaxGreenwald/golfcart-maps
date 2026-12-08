@@ -80,11 +80,11 @@
       <label><input type="checkbox" id="qrPopLogo"${p.show_logo ? ' checked' : ''}> Show my logo</label>
       <label for="qrPopCode">Rental code box</label>
       <select id="qrPopCode">
-        <option value="off"${p.code_mode === 'off' ? ' selected' : ''}>No code box</option>
-        <option value="ask"${p.code_mode === 'ask' ? ' selected' : ''}>Ask renters to type a code</option>
-        <option value="auto"${p.code_mode === 'auto' ? ' selected' : ''}>Fill in my shop code automatically</option>
+        <option value="off"${p.code_mode === 'off' ? ' selected' : ''}>No code: renters see a card they can close</option>
+        <option value="ask"${p.code_mode === 'ask' ? ' selected' : ''}>Code required: the map stays locked until they enter a code</option>
+        <option value="auto"${p.code_mode === 'auto' ? ' selected' : ''}>Code in the QR link: unlocks automatically, no typing</option>
       </select>
-      <p class="muted" id="qrPopCodeHint">${hasCode ? 'Automatic uses your shop code from the "Your shop code" card. If you change that code, every sticker follows it.' : 'Automatic needs a shop code first (see "Your shop code"). Until then renters are asked to type one.'}</p>
+      <p class="muted" id="qrPopCodeHint">${hasCode ? '"Code in the QR link" uses your shop code from the "Your shop code" card. If you change that code, every sticker follows it.' : '"Code in the QR link" needs a shop code first (see "Your shop code"). Until then the map is locked and renters are asked to type one.'} If you turn an old code off, renters who unlocked with it have to enter a code again.</p>
       <p class="ex-actions"><button class="btn" type="button" id="qrPopSave">Save popup</button></p>
       <div class="qr-preview-wrap"><div class="muted">Preview</div><div id="qrPopPreview"></div></div>
     </div>`;
@@ -138,7 +138,8 @@
     const d = popupDraft();
     const shop = { ...info.shop, logo_url: d.show_logo ? info.shop.logo_url : '' };
     host.innerHTML = '';
-    host.appendChild(GCMQrPopup.build(document, { shop, popup: { ...d, code_mode: d.code_mode === 'auto' ? 'off' : d.code_mode } }, null, true));
+    // Preview what a renter first sees: "Code required" shows the locked popup (code box, no close buttons).
+    host.appendChild(GCMQrPopup.build(document, { shop, popup: { ...d, code_mode: d.code_mode === 'auto' ? 'off' : d.code_mode } }, null, true, d.code_mode === 'ask'));
   }
 
   async function logoDataUrl() {

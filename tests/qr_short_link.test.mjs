@@ -78,20 +78,27 @@ function fakeDoc() {
       tagName: tag.toUpperCase(), children: [], style: { setProperty(k, v) { this[k] = v; } }, attrs: {}, listeners: {},
       textContent: '', hidden: false, className: '', id: '',
       setAttribute(k, v) { this.attrs[k] = v; }, appendChild(c) { this.children.push(c); c.parent = this; return c; },
-      append(...cs) { cs.forEach(c => this.appendChild(c)); }, addEventListener(k, f) { this.listeners[k] = f; },
-      remove() { if (this.parent) this.parent.children = this.parent.children.filter(x => x !== this); },
+      append(...cs) { cs.forEach(c => this.appendChild(c)); }, addEventListener(k, f) { (this.listeners[k] ||= []).push(f); },
+      removeEventListener(k, f) { this.listeners[k] = (this.listeners[k] || []).filter(x => x !== f); },
+      async fire(k, ev) { for (const f of this.listeners[k] || []) await f(ev); },
+      remove() { if (this.parent) this.parent.children = this.parent.children.filter(x => x !== this); this.parent = null; },
+      get parentNode() { return this.parent || null; },
       querySelector(sel) { return all(this).find(e => (sel === 'input' && e.tagName === 'INPUT') || (sel.startsWith('.') && e.className.split(' ').includes(sel.slice(1)))) || null; },
       focus() {},
     };
     return el;
   };
   const all = el => el.children.flatMap(c => [c, ...all(c)]);
-  const doc = { body: mk('body'), head: mk('head'), createElement: mk, getElementById: id => all(doc.head).concat(all(doc.body)).find(e => e.id === id) || null, addEventListener() {}, removeEventListener() {} };
+  const classes = new Set();
+  const dl = {};
+  const doc = { addEventListener(k, f) { (dl[k] ||= []).push(f); }, removeEventListener(k, f) { dl[k] = (dl[k] || []).filter(x => x !== f); },
+    key(k, extra = {}) { const ev = { key: k, prevented: false, stopped: false, preventDefault() { this.prevented = true; }, stopPropagation() { this.stopped = true; }, ...extra }; for (const f of dl[k === 'Escape' || k === 'Tab' ? 'keydown' : 'keydown'] || []) f(ev); return ev; },
+    documentElement: { classList: { add: c => classes.add(c), remove: c => classes.delete(c), contains: c => classes.has(c) } }, classes, body: mk('body'), head: mk('head'), createElement: mk, getElementById: id => all(doc.head).concat(all(doc.body)).find(e => e.id === id) || null };
   doc.text = el => [el.textContent, ...el.children.map(c => doc.text(c))].join(' ');
   doc.all = all;
   return doc;
 }
-const memStore = () => { const m = new Map(); return { getItem: k => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), m }; };
+const memStore = () => { const m = new Map(); return { getItem: k => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: k => m.delete(k), m }; };
 const CFG = { shop: { slug: 'beach-golf-cart-rentals', name: 'Beach Golf Cart Rentals & Sales', logo_url: 'https://img.example.com/logo.png', color: '#0b6e86' }, popup: { headline: 'Hi <b>there</b>', message: 'Stay safe', code_mode: 'ask' } };
 
 test('popup builds with text only, an https logo, and a code box when asked', () => {
@@ -109,22 +116,99 @@ test('popup builds with text only, an https logo, and a code box when asked', ()
   assert.ok(!fakeDoc().all(off).some(e => e.tagName === 'INPUT'));
 });
 
-test('run: needs ?shop and ?qr, shows once per session, marks the shopcard key, auto hides the box', async () => {
+const P = q => new URLSearchParams(q);
+const SCAN = 'shop=beach-golf-cart-rentals&qr=abcd2345';
+const isLocked = d => d.classes.has(QP.LOCK_CLASS) && !!d.getElementById('qrLockBack');
+const popup = d => d.getElementById('qrPopup');
+
+test('run: needs ?shop and ?qr; off mode is a dismissible card once per session; marks the shopcard key', async () => {
   const d = fakeDoc(), ss = memStore();
   const fetched = [];
-  const o = { doc: d, ss, fetchJSON: async u => { fetched.push(u); return CFG; }, onCode: async () => true, onLocate() {} };
-  assert.equal(await QP.run({ ...o, params: new URLSearchParams('shop=beach-golf-cart-rentals') }), null);
+  const off = { ...CFG, popup: { ...CFG.popup, code_mode: 'off' } };
+  const o = { doc: d, ss, fetchJSON: async u => { fetched.push(u); return off; }, onCode: async () => true, onLocate() {} };
+  assert.equal(await QP.run({ ...o, params: P('shop=beach-golf-cart-rentals') }), null);
   assert.equal(fetched.length, 0);
-  assert.equal(await QP.run({ ...o, params: new URLSearchParams('shop=beach-golf-cart-rentals&qr=abcd2345') }), 'shown');
+  assert.equal(await QP.run({ ...o, params: P(SCAN) }), 'shown');
   assert.equal(fetched[0], '/api/partner/public/beach-golf-cart-rentals/popup');
   assert.equal(ss.getItem('gcm-shopcard:beach-golf-cart-rentals'), '1');
-  assert.equal(await QP.run({ ...o, params: new URLSearchParams('shop=beach-golf-cart-rentals&qr=abcd2345') }), null, 'once per session');
-  const d2 = fakeDoc();
-  await QP.run({ ...o, doc: d2, ss: memStore(), fetchJSON: async () => ({ ...CFG, popup: { code_mode: 'auto' } }), params: new URLSearchParams('shop=beach-golf-cart-rentals&qr=abcd2345') });
-  assert.ok(!d2.all(d2.body).some(e => e.tagName === 'INPUT'), 'auto entry already unlocked, no box');
+  assert.ok(!isLocked(d), 'off mode never locks the map');
+  const el = popup(d);
+  assert.ok(d.all(el).some(e => e.className.includes('qrClose')), 'off mode has Start exploring');
+  d.key('Escape');
+  assert.equal(popup(d), null, 'Escape closes the off-mode card');
+  assert.equal(await QP.run({ ...o, params: P(SCAN) }), null, 'once per session');
   // a config for another shop is ignored
-  assert.equal(await QP.run({ ...o, ss: memStore(), fetchJSON: async () => ({ ...CFG, shop: { ...CFG.shop, slug: 'other' } }), params: new URLSearchParams('shop=beach-golf-cart-rentals&qr=abcd2345') }), null);
+  assert.equal(await QP.run({ ...o, ss: memStore(), fetchJSON: async () => ({ ...off, shop: { ...CFG.shop, slug: 'other' } }), params: P(SCAN) }), null);
   for (const bad of ['<x>', '../a', '']) assert.equal(QP.cleanSlug(bad), '');
+});
+
+test('code required: the map locks, the popup has no way out, a wrong code keeps it locked, the right code unlocks', async () => {
+  const d = fakeDoc(), ss = memStore(), ls = memStore();
+  const codes = [];
+  const o = {
+    doc: d, ss, ls, params: P(SCAN), fetchJSON: async () => CFG,
+    postJSON: async () => ({ ok: false }),
+    onCode: async (slug, code) => { codes.push(code); if (code !== 'DESKCODE') return false; ls.setItem('gcm_partner_grant:' + slug, 'a'.repeat(48)); return true; },
+    onLocate() {},
+  };
+  assert.equal(await QP.run(o), 'locked');
+  assert.ok(d.classes.has(QP.LOCK_CLASS), 'blur class');
+  assert.ok(d.getElementById('qrLockBack'), 'shield: ' + d.body.children.map(c => c.id).join(','));
+  const el = popup(d);
+  assert.ok(d.all(el).some(e => e.tagName === 'INPUT'));
+  assert.ok(!d.all(el).some(e => e.className.includes('qrClose') || e.className.includes('qrLocate')), 'no close or locate while locked');
+  assert.match(d.text(el), /Enter your rental code to unlock the map/);
+  const esc = d.key('Escape');
+  assert.ok(esc.prevented && esc.stopped);
+  assert.ok(popup(d) && isLocked(d), 'Escape does not close a locked popup');
+  // wrong code
+  const form = d.all(el).find(e => e.tagName === 'FORM');
+  el._input.value = 'wrong1';
+  await form.fire('submit', { preventDefault() {} });
+  assert.deepEqual(codes, ['WRONG1']);
+  assert.ok(isLocked(d) && popup(d), 'wrong code keeps it locked');
+  const note = d.all(el).find(e => e.className.startsWith('qrNote'));
+  assert.equal(note.textContent, 'That code did not work. Check it with the shop.');
+  // right code
+  el._input.value = 'desk-code';
+  await form.fire('submit', { preventDefault() {} });
+  assert.ok(!isLocked(d), 'right code unlocks the map');
+  assert.ok(d.all(el).some(e => e.className.includes('qrClose')), 'after unlock, Start exploring appears');
+  assert.equal(ls.getItem('gcm_partner_grant:beach-golf-cart-rentals'), 'a'.repeat(48));
+});
+
+test('code required: a saved unlock on this device skips the lock while its code still works, and locks again once it does not', async () => {
+  const ls = memStore();
+  ls.setItem('gcm_partner_grant:beach-golf-cart-rentals', 'b'.repeat(48));
+  const sent = [];
+  const base = { ss: memStore(), ls, params: P(SCAN), fetchJSON: async () => CFG, onCode: async () => true, onLocate() {} };
+  const d1 = fakeDoc();
+  assert.equal(await QP.run({ ...base, doc: d1, postJSON: async (u, b) => { sent.push([u, b]); return { ok: true }; } }), 'unlocked');
+  assert.deepEqual(sent, [['/api/partner/public/beach-golf-cart-rentals/qr-grant-ok', { grant: 'b'.repeat(48) }]]);
+  assert.ok(!isLocked(d1) && !popup(d1));
+  // new browser session, same device: still unlocked
+  const d2 = fakeDoc();
+  assert.equal(await QP.run({ ...base, doc: d2, ss: memStore(), postJSON: async () => ({ ok: true }) }), 'unlocked');
+  // the shop turned the code off: locked again, and the dead grant is dropped
+  const d3 = fakeDoc();
+  assert.equal(await QP.run({ ...base, doc: d3, ss: memStore(), postJSON: async () => ({ ok: false }) }), 'locked');
+  assert.ok(isLocked(d3));
+  assert.equal(ls.getItem('gcm_partner_grant:beach-golf-cart-rentals'), null);
+});
+
+test('auto mode: waits for the map overlay, unlocks when the link code worked, locks when it did not', async () => {
+  const auto = { ...CFG, popup: { code_mode: 'auto' } };
+  const ls = memStore();
+  const d = fakeDoc();
+  let checked = 0;
+  const overlayDone = Promise.resolve().then(() => ls.setItem('gcm_partner_grant:beach-golf-cart-rentals', 'c'.repeat(48)));
+  const r = await QP.run({ doc: d, ss: memStore(), ls, params: P(SCAN), overlayDone, fetchJSON: async () => auto, postJSON: async () => { checked++; return { ok: true }; }, onCode: async () => true });
+  assert.equal(r, 'unlocked');
+  assert.equal(checked, 1);
+  assert.ok(!isLocked(d) && !popup(d));
+  const d2 = fakeDoc();
+  const r2 = await QP.run({ doc: d2, ss: memStore(), ls: memStore(), params: P(SCAN), overlayDone: Promise.resolve(false), fetchJSON: async () => auto, postJSON: async () => ({ ok: false }), onCode: async () => true });
+  assert.equal(r2, 'locked', 'auto without a working code falls back to the locked code box');
 });
 
 // After #155 (public/shopcard.js) lands next to this, a QR scan must show one card, not two:
