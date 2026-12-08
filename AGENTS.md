@@ -67,6 +67,6 @@ Where a check lives only on an unmerged branch, the branch is named; it becomes 
 | 46 | Analytics Worker reads stay inside the requested day window: the internal/test check is stored at ingest, never re-run over all events (free plan: 5M rows read/day) | Nov 19 2026 | `tests/analytics_rows.test.mjs`, `scripts/analytics_rows_read.mjs --check` | web-ci |
 | 47 | Map switch: off (default) is LSV, posted ≤35; on is golf cart, ≤25 in every town. Low-confidence roads are dotted green, never yellow | Max t602u-t604u | `scripts/test_golfcart_mode.py`, `scripts/test_roadrule.js` | web-ci |
 | 48 | Road reports (Report this road, dead-end prompt) go to the gcm-reports review queue, never change legality data, email only max@golfcartmap.com, store no IP | Max t633s3535 | `tests/reports.test.mjs`, `tests/failed_searches.test.mjs`, `scripts/test_road_report.py` | web-ci |
+| 49 | Partner magic links: single use, 15 min, hashed, rate limited; self-serve shops start private | Max t660u-t662u | `tests/partner_magic_link.test.mjs` | web-ci |
 
-When you add a check, add a row. When a rule has no check, say so here rather than leaving it implied.
-
+When you add a check, add a row.

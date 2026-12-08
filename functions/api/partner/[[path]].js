@@ -32,6 +32,9 @@ export async function onRequest(context) {
   const cookie = request.headers.get('cookie');
   if (cookie) headers.set('cookie', cookie);
   headers.set('x-partner-origin', url.origin);
+  // The Worker rate-limits sign-in emails per client IP; behind this proxy it would see ours.
+  const ip = request.headers.get('cf-connecting-ip');
+  if (ip) headers.set('x-partner-client-ip', ip);
   let body = undefined;
   if (request.method !== 'GET' && request.method !== 'HEAD') body = await request.arrayBuffer();
   let res;
