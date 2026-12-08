@@ -1705,7 +1705,7 @@ function bindApp() {
       const img = $('#logoPreview');
       if (img) { img.hidden = false; img.src = url; }
       if (note) note.textContent = 'Logo ready. Click Save brand to keep it.';
-    } catch (e) { if (note) note.textContent = (e.body && e.body.code === 'media_off') ? e.message : 'Logo upload failed: ' + e.message + ' You can also paste a link to your logo in the Logo URL box.'; }
+    } catch (e) { if (note) note.textContent = (e.body && e.body.code === 'media_off') ? e.message : e.message + ' You can also paste a link to your logo in the Logo URL box.'; }
   };
 
   const saveBrand = $('#saveBrand');
