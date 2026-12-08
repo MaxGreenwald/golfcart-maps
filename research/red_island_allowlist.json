@@ -4665,6 +4665,82 @@
    "cite": [
     "St. Johns County Public Works sign inventory (R2-1): Lewis Speedway sign reads 45 mph on this stretch, 35 mph on both sides"
    ]
+  },
+  {
+   "region": "grandstrand",
+   "road": "8th Avenue North",
+   "at": [
+    33.69292,
+    -78.88385
+   ],
+   "m": 100,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "grandstrand",
+   "road": "3rd Avenue",
+   "at": [
+    33.82938,
+    -79.0566
+   ],
+   "m": 413,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25,
+    30
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "grandstrand",
+   "road": "3rd Avenue",
+   "at": [
+    33.83132,
+    -79.05443
+   ],
+   "m": 7,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25,
+    30
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "grandstrand",
+   "road": "South Causeway Road",
+   "at": [
+    33.42982,
+    -79.14556
+   ],
+   "m": 121,
+   "mph": [
+    45
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "SCDOT Speed Limits: 22070026600E posted 45 mph"
+   ]
   }
  ]
 }
