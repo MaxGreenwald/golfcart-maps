@@ -275,7 +275,8 @@ names, out, sources, sidx, nidx, nids = [], [], [], {}, {}, {}
 stats = {"tagged": 0, "inferred": 0, "inferred_high": 0, "verified": 0, "mapillary": 0, "cartpath": 0, "designated": 0}
 # Golf-cart-only bans (research/regions/<id>.json "cart_only_bans"): flag s[9] = 4, s[10] = source index of the ordinance.
 # Each entry: url, label, and any of names (regex on name/ref), bbox [S, W, N, E], poly (research/city_limits/<file>.json),
-# not_poly (list of city_limits files whose insides are excluded).
+# not_poly (list of city_limits files whose insides are excluded), min_mph (only pieces posted at or above it).
+# scripts/apply_cart_only_bans.py applies the same entries to committed tiles when a rebuild would drift.
 CBAN = CFG.get("cart_only_bans", [])
 for b in CBAN:
     if "poly" in b:
@@ -414,6 +415,7 @@ for wi, w in enumerate(wl):
                 if "bbox" in b and not (b["bbox"][0] <= q_["lat"] <= b["bbox"][2] and b["bbox"][1] <= q_["lon"] <= b["bbox"][3]): continue
                 if "poly" in b and not _in_poly(q_["lon"], q_["lat"], b["_ring"]): continue
                 if any(_in_poly(q_["lon"], q_["lat"], r_) for r_ in b["_not"]): continue
+                if "min_mph" in b and not (ss is not None and ss != 99 and ss >= b["min_mph"]): continue   # town caps carts lower than the state (e.g. 26: only roads posted over 25)
                 sflag, cbi = 4, src_i(b["url"], b["label"]); stats["cart_only_banned"] = stats.get("cart_only_banned", 0) + 1; break
         if spn and src == "verified" and w["id"] not in OV and not lban:   # a long way can span two posted zones: decide per segment
             o2 = speed_name(t, g[sg[len(sg)//2]])
