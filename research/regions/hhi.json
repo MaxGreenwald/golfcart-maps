@@ -2,7 +2,9 @@
  "unverified": [
   "US-278 / Cross Island Pkwy assumed forbidden via OSM maxspeed (45+) or untagged-major rule; not checked against Town of Hilton Head ordinance.",
   "SC 4-mile radius and daylight rules shown as notes only; not enforced on the route geometry.",
-  "Gated plantations (Sea Pines, Palmetto Dunes, etc.) private roads excluded when OSM access=private."
+  "Gated plantations (Sea Pines, Palmetto Dunes, etc.) private roads excluded when OSM access=private.",
+  "School Road on Daufuskie Island: 25 mph on our map, not confirmed by Beaufort County (Beaufort County Engineering (Kevin Sullivan), email Dec 8 2026: no information, outside his area). Left unchanged.",
+  "Bluffton Parkway: Beaufort County Engineering (Kevin Sullivan), email Dec 8 2026, says it \"toggles back and forth between 45 mph and 35 mph mostly\". No per-segment change: the pieces our map shows as open are tagged 35 mph, and the 45 mph and unknown-speed pieces are already closed. The Beaufort County GIS Roads layer also lists the open stretch between Buckwalter Parkway and Pinecrest as 35 mph. The county sign inventory (2012) disagrees with itself in places, and no official source shows a 45 mph sign on one of the open 35 mph pieces."
  ],
  "overrides": [],
  "status": "HIDDEN beta on expansion-15 test branch (2026-10-14); ?r=hhi loads it",
@@ -24,7 +26,8 @@
  "sources": [
   "https://www.scdps.sc.gov/golf-cart",
   "https://www.islandpacket.com/news/local/article301916509.html",
-  "https://hiltonheadislandsc.gov/news/news.cfm?NewsID=3193 (US 278 40 mph zone)"
+  "https://hiltonheadislandsc.gov/news/news.cfm?NewsID=3193 (US 278 40 mph zone)",
+  "Beaufort County Engineering (Kevin Sullivan), email Dec 8 2026: Foreman Hill Road 25 mph and Buckingham Plantation Drive 25 mph confirmed; Bluffton Parkway toggles 45/35 mph; no information on School Road (Daufuskie Island)."
  ],
  "enforcement": {
   "checked": "2026-10-21",
@@ -40,5 +43,19 @@
    }
   ],
   "note": "No separate sheriff/town golf cart road list found; US 278 / Cross Island / Fording Island / SC 46 bans applied."
- }
+ },
+ "speed_names": [
+  {
+   "names": "^Foreman Hill Road$",
+   "mph": 25,
+   "url": "https://gis.beaufortcountysc.gov/server/rest/services/EnerGov/MapServer/3",
+   "label": "Beaufort County Engineering (Kevin Sullivan), email Dec 8 2026: Foreman Hill Road posted 25 mph, confirmed. Beaufort County GIS Roads layer (SPEEDLIMIT) also lists Foreman Hill Rd at 25 mph."
+  },
+  {
+   "names": "^Buckingham Plantation Drive$",
+   "mph": 25,
+   "url": "https://gis.beaufortcountysc.gov/server/rest/services/EnerGov/MapServer/3",
+   "label": "Beaufort County Engineering (Kevin Sullivan), email Dec 8 2026: Buckingham Plantation Drive posted 25 mph, confirmed. Beaufort County GIS Roads layer (SPEEDLIMIT) also lists Buckingham Plantation Dr at 25 mph."
+  }
+ ]
 }
