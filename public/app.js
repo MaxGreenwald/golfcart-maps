@@ -449,7 +449,7 @@ $('city').onchange=e=>{setURL(e.target.value,true);window._regHow='picker';loadR
 window.gcmPartnerOverlay=async function(P){
   const slug=P.get('partner'),code=(P.get('code')||'').trim(); if(!slug||!code)return;
   const r=await fetch((window.GCM_NATIVE?'https://golfcartmap.com':'')+'/api/partner/public/'+encodeURIComponent(slug)+'/unlock?code='+encodeURIComponent(code));
-  if(!r.ok)return; const j=await r.json(); if(!j.unlocked||!j.shop)return;
+  if(!r.ok)return false; const j=await r.json(); if(!j.unlocked||!j.shop)return false;  // false/true: qrpopup.js shows whether a typed code worked
   try{localStorage.setItem('gcm_partner_access',JSON.stringify({slug,code:j.code||code,at:Date.now(),shop:j.shop,experiences:j.experiences,affiliates:j.affiliates,booking:j.booking||null}))}catch(_){}  // CarPlay Experiences
   try{if(j.grant)localStorage.setItem('gcm_partner_grant:'+slug,j.grant)}catch(_){}
 
@@ -463,6 +463,7 @@ window.gcmPartnerOverlay=async function(P){
   if(bounds.length)try{map.fitBounds(bounds,{padding:[40,40],maxZoom:15})}catch(_){}
   const tip=document.createElement('div'); tip.id='partnerTip'; tip.style.cssText='position:absolute;left:50%;transform:translateX(-50%);top:10px;z-index:500;background:#0b3c50;color:#fff;padding:8px 12px;border-radius:12px;font:700 13px Nunito;box-shadow:0 4px 14px #0005';
   tip.textContent=(j.shop.name||'Partner')+' · partner offers (★) and experience stops'; document.body.appendChild(tip);
+  return true;
 };
 
 
