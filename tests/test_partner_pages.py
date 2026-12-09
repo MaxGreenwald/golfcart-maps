@@ -89,6 +89,48 @@ class PartnerPages(unittest.TestCase):
         self.assertIn("video[data-ev]", h)
         self.assertIn("{once:true}", h)
 
+    def test_video_objects(self):
+        """Both self-hosted videos carry a VideoObject whose uploadDate has a timezone (Max t831u)."""
+        import json as J
+        def vids(h):
+            out = []
+            for blk in re.findall(r'<script type="application/ld\+json">(.*?)</script>', h, re.S):
+                d = J.loads(blk)
+                out += [x for x in (d if isinstance(d, list) else [d]) if x.get("@type") == "VideoObject"]
+            return out
+        for h, src, poster in ((self.home, "/video/home-prospect.mp4", "/video/home-prospect-poster.jpg"),
+                               (self.shops, "/video/shops-qr-walkthrough.mp4", "/video/shops-qr-walkthrough-poster.jpg")):
+            v = vids(h)
+            self.assertEqual(len(v), 1, src)
+            v = v[0]
+            self.assertEqual(v["contentUrl"], "https://golfcartmap.com" + src)
+            self.assertEqual(v["thumbnailUrl"], "https://golfcartmap.com" + poster)
+            self.assertRegex(v["uploadDate"], r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}([+-]\d{2}:\d{2}|Z)$")
+            self.assertRegex(v["duration"], r"^PT(\d+M)?\d+S$")
+            for k in ("name", "description"):
+                self.assertTrue(v[k])
+                self.assertNotRegex(v[k], r"(?i)\bfree\b|\blsv\b")
+            self.assertIn(f'src="{src}"', h)
+            self.assertIn(f'poster="{poster}"', h)
+            self.assertNotIn(EM, h)
+        self.assertEqual(vids(self.mfg), [])
+
+    def test_shops_qr_video(self):
+        h = self.shops
+        self.assertIn('id="qr-video"', h)
+        self.assertIn('src="/video/shops-qr-walkthrough.mp4"', h)
+        self.assertIn('preload="none"', h)
+        self.assertIn("playsinline", h)
+        for f in ("shops-qr-walkthrough.mp4", "shops-qr-walkthrough-poster.jpg"):
+            self.assertTrue(os.path.exists(os.path.join(C.PUB, "video", f)), f)
+            self.assertTrue(os.path.exists(os.path.join(self.out, "video", f)), f)
+        built = open(os.path.join(self.out, "for-rental-shops.html")).read()
+        self.assertIn('src="/video/shops-qr-walkthrough.mp4"', built)
+
+    def test_videos_stay_web_sized(self):
+        for f, cap in (("home-prospect.mp4", 12_000_000), ("shops-qr-walkthrough.mp4", 8_000_000)):
+            self.assertLessEqual(os.path.getsize(os.path.join(C.PUB, "video", f)), cap, f)
+
     def test_sitemap_and_llms(self):
         sm = open(os.path.join(C.PUB, "sitemap.xml")).read()
         self.assertIn("https://golfcartmap.com/for-rental-shops", sm)
