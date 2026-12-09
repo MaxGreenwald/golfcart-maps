@@ -7,13 +7,14 @@ INTEL = json.load(open(os.path.join(HERE, "..", "research", "road_intel.json")))
 DM_SRC = "https://thecoastnews.com/del-mar-moves-to-lower-speed-limits-explore-additional-parking/"
 DM_NOTE = "adopted Oct 2026, signs may still show old limit"
 DM_ORD = "https://www.delmar.ca.us/AgendaCenter/ViewFile/Agenda/_10202026-3943"   # Oct 20 2026 agenda, Item 6 (Clerk's File 904-4)
-# Sign-posted limits that differ from the ordinance (research/posted_limits.json). Conservative rule: a lower local limit only
-# counts once its signs are up (CVC 22357), so a stretch with map_uses_posted is built at posted_mph until new_signs_confirmed.
+# Sign-posted limits that differ from the ordinance (research/posted_limits.json). Default conservative rule: a lower local
+# limit only counts once its signs are up (CVC 22357). EXCEPTION (Max t687u, Dec 9 2026, "switch it back"): the 3 Del Mar
+# ordinance stretches carry permissive_decision in research/posted_limits.json, so they are built at the ordinance limit
+# (LSV-legal) with the pre-#123 label and source, plus a caution note in public/app.js (CAU) that new signs are pending.
 # Enforced by scripts/check_posted_limits.py (tests/test_posted_limits.py), not just this comment.
 POSTED = {e["id"]: e for e in json.load(open(os.path.join(HERE, "..", "research", "posted_limits.json")))["stretches"]}
 # Del Mar council speed ordinance (adopted Oct 20 2026, in force Nov 19 2026). Appended as extra intel entries.
-# (road, segment, ordinance mph, posted_limits id or None). The 3 linked stretches are posted 40/45/40 today: blocked for LSVs
-# until the new signs are confirmed. The other 3 are not LSV-legal (40/45) or LSV-legal (30/35) at either limit.
+# (road, segment, ordinance mph, posted_limits id or None).
 _DM = [("Camino del Mar", "Via de la Valle - San Dieguito Bridge", 30, "delmar-cdm-vdlv-bridge"),
        ("Camino del Mar", "Coast Blvd - Del Mar Plaza", 30, None),
        ("Jimmy Durante Blvd", "Via de la Valle - Fairgrounds Gate 2", 40, None),
@@ -23,16 +24,20 @@ _DM = [("Camino del Mar", "Via de la Valle - San Dieguito Bridge", 30, "delmar-c
 SURVEY = "https://www.delmar.ca.us/AgendaCenter/ViewFile/Agenda/_09142026-3926"
 DM_BASE = len(INTEL)
 def dm_entry(road, seg, mph_, p):
-    """One Del Mar intel entry. p: the posted_limits.json entry or None. Lifting a block = new_signs_confirmed true in that file."""
-    if p and p["map_uses_posted"] and not p["new_signs_confirmed"]:
+    """One Del Mar intel entry. p: the posted_limits.json entry or None."""
+    if p and p.get("permissive_decision") and not p["new_signs_confirmed"]:
+        # Max t687u (Dec 9 2026): permissive until the new signs are up. Same label and source as before #123.
+        use, lab = mph_, seg + " \u2014 " + DM_NOTE
+    elif p and p["map_uses_posted"] and not p["new_signs_confirmed"]:
         use = p["posted_mph"]
         lab = f"{seg}: posted {use} until new signs are confirmed; Del Mar ordinance {mph_} mph since Nov 19 2026"
     elif p:
         use, lab = mph_, f"{seg}: Del Mar ordinance {mph_} mph since Nov 19 2026, new signs confirmed"
     else:
         use, lab = mph_, seg + " \u2014 " + DM_NOTE
+    permissive = bool(p and p.get("permissive_decision"))
     return {"road": road, "city": "Del Mar", "from_to_segment_if_known": lab, "speed_mph": use, "lsv_ok": use <= 35,
-            "source_url": DM_ORD if p else DM_SRC, "confidence": "high"}
+            "source_url": DM_SRC if permissive or not p else DM_ORD, "confidence": "high"}
 for road, seg, mph_, pid in _DM:
     INTEL.append(dm_entry(road, seg, mph_, POSTED.get(pid)))
 PB = (32.755, -117.262, 32.815, -117.235); LJ = (32.795, -117.29, 32.885, -117.22)

@@ -4,8 +4,9 @@
   "posted_mph: the limit on the signs as last evidenced (null = no sign evidence, see posted_evidence). bbox [S,W,N,E] + osm_name pick the stretch's segments by geometry (segment midpoint), independent of labels.",
   "label: the source-label fragment the map data and the app's CAU list use for this stretch.",
   "map_uses_posted: scripts/overrides.py builds this stretch at posted_mph until new_signs_confirmed is true, then at lowered_to_mph.",
-  "Guard (scripts/check_posted_limits.py, tests/test_posted_limits.py): while new_signs_confirmed is false and posted_mph is above the region's LSV cap, every segment of the stretch must be shown not LSV-legal, whatever any caution, note or override says. Every CAU caution in public/app.js must map to an entry here.",
-  "To lift a block: set new_signs_confirmed true and signs_evidence to a dated photo or notice of the new signs, run python3 scripts/build_data.py, delete the stretch's BLK line in public/app.js (tests/test_posted_limits.py names any stale one)."
+  "permissive_decision: a Max call (t687u, Dec 9 2026) to show the stretch at the lowered limit, LSV-legal, ahead of the new signs, with a visible caution note. scripts/overrides.py then builds it at lowered_to_mph with the pre-#123 label. A permissive entry must be shown LSV-legal at lowered_to_mph on every segment and carry a CAU caution note in public/app.js.",
+  "Guard (scripts/check_posted_limits.py, tests/test_posted_limits.py): while new_signs_confirmed is false and posted_mph is above the region's LSV cap, every segment of the stretch must be shown not LSV-legal, whatever any caution, note or override says, UNLESS the entry has permissive_decision. Every CAU caution in public/app.js must map to an entry here.",
+  "When the new signs are confirmed: set new_signs_confirmed true with signs_evidence (a dated photo or city notice), remove permissive_decision, and the caution note can come off."
  ],
  "stretches": [
   {
@@ -27,9 +28,15 @@
    "lowered_to_mph": 30,
    "lowered_on": "2026-11-19",
    "lowered_source": "https://www.delmar.ca.us/AgendaCenter/ViewFile/Agenda/_10202026-3943",
-   "map_uses_posted": true,
+   "map_uses_posted": false,
    "new_signs_confirmed": false,
-   "signs_evidence": null
+   "signs_evidence": null,
+   "permissive_decision": {
+    "ref": "t687u",
+    "date": "2026-12-09",
+    "by": "Max: \"oh no i dont live that for del mar, i'd rather be more permissive than less given the impending sign updates\" / \"switch it back\"",
+    "effect": "Built at lowered_to_mph (LSV-legal), exactly as before #123, with a caution note (CAU in public/app.js) that Del Mar lowered the limit Nov 19 and new signs are pending."
+   }
   },
   {
    "id": "delmar-jd-gate2-sdd",
@@ -50,9 +57,15 @@
    "lowered_to_mph": 30,
    "lowered_on": "2026-11-19",
    "lowered_source": "https://www.delmar.ca.us/AgendaCenter/ViewFile/Agenda/_10202026-3943",
-   "map_uses_posted": true,
+   "map_uses_posted": false,
    "new_signs_confirmed": false,
-   "signs_evidence": null
+   "signs_evidence": null,
+   "permissive_decision": {
+    "ref": "t687u",
+    "date": "2026-12-09",
+    "by": "Max: \"oh no i dont live that for del mar, i'd rather be more permissive than less given the impending sign updates\" / \"switch it back\"",
+    "effect": "Built at lowered_to_mph (LSV-legal), exactly as before #123, with a caution note (CAU in public/app.js) that Del Mar lowered the limit Nov 19 and new signs are pending."
+   }
   },
   {
    "id": "delmar-vdlv-cdm-jd",
@@ -73,9 +86,15 @@
    "lowered_to_mph": 35,
    "lowered_on": "2026-11-19",
    "lowered_source": "https://www.delmar.ca.us/AgendaCenter/ViewFile/Agenda/_10202026-3943",
-   "map_uses_posted": true,
+   "map_uses_posted": false,
    "new_signs_confirmed": false,
-   "signs_evidence": null
+   "signs_evidence": null,
+   "permissive_decision": {
+    "ref": "t687u",
+    "date": "2026-12-09",
+    "by": "Max: \"oh no i dont live that for del mar, i'd rather be more permissive than less given the impending sign updates\" / \"switch it back\"",
+    "effect": "Built at lowered_to_mph (LSV-legal), exactly as before #123, with a caution note (CAU in public/app.js) that Del Mar lowered the limit Nov 19 and new signs are pending."
+   }
   },
   {
    "id": "delmar-jd-vdlv-gate2",

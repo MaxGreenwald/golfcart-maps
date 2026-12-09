@@ -146,7 +146,7 @@ jobs:
         run: python scripts/check_enforcement.py
       - name: "Validate built region data (red islands / ring codes vs baseline; same-road islands vs research/red_island_allowlist.json)"
         run: python scripts/validate_data.py
-      - name: "Posted-limit guard (a stretch signed over the LSV cap stays not LSV-legal until new signs are confirmed; research/posted_limits.json)"
+      - name: "Posted-limit guard (a stretch signed over the LSV cap stays not LSV-legal until new signs are confirmed, unless Max chose permissive, t687u; research/posted_limits.json)"
         run: python scripts/check_posted_limits.py
   browser:
     name: browser tests (Chromium + WebKit)
@@ -196,7 +196,7 @@ jobs:
         run: python scripts/test_analytics.py
       - name: "test_road_report (Report this road posts to /api/road-report, dead-end prompt prefilled, route_failed event; mocked, nothing sent)"
         run: python scripts/test_road_report.py
-      - name: "test_delmar_warning (Del Mar stretches still signed 40-45 stay not LSV-legal with a note; expired Nov 19 warning never returns)"
+      - name: "test_delmar_warning (Del Mar ordinance stretches LSV-legal at 30/30/35 with a caution note, Max t687u; expired Nov 19 warning never returns)"
         run: python scripts/test_delmar_warning.py
       - name: "test_safety_caution (SD stretches where signs or OSM show a higher limit; dashed orange, popup, route steps)"
         run: python scripts/test_safety_caution.py
