@@ -1,6 +1,6 @@
 """Settings > Golf cart mode (25 mph roads only). Off (default): street-legal LSV, roads posted 35 mph or less.
-On: golf carts, roads posted 25 mph or less in every state, including Texas where state law alone would allow 35.
-Checks the default, the stored-value migration, rendering and routing at 35 in Galveston (TX; no separate LSV rule, so On is the same as Off) and the 25 cap in South Padre (TX), low-confidence
+On: golf carts, roads posted 25 mph or less in every state except Texas, where golf carts and LSVs follow one 35 mph rule.
+Checks the default, the stored-value migration, rendering and routing at 35 in Galveston (TX; no separate LSV rule, so On is the same as Off) the Texas-wide same rule in South Padre, and the 25 cap in Myrtle Beach (SC), low-confidence
 roads drawn dotted green (never yellow) with a Confidence: Low popup, and the legend labels.
 Screenshots go to $SHOTS (default /tmp/)."""
 from playwright.sync_api import sync_playwright
@@ -54,9 +54,12 @@ with sync_playwright() as p:
     pg.screenshot(path=OUT+"galveston-on-route.png");pg.evaluate("$('reset').click(),0");pg.wait_for_timeout(500)
     ck("Off route uses a 30/35 road, and so does On in Galveston",r_off["max"] is not None and r_off["max"]>25 and r_off["max"]<=35 and r_on["max"]>25,[r_off,r_on])
     pg.goto(URL+GAL);ready(pg);ck("On persists after reload",pg.evaluate("MODE")=="golf_cart")
-    # South Padre (TX, separate golf cart rule): golf cart mode is still capped at 25 where state law allows 35
+    # South Padre (TX): Texas-wide same rule, so golf cart mode has no 25 cap there either
     pg.goto(URL+"?r=southpadre");ready(pg);toggle(pg,True)
-    ck("On: golf cart mode capped at 25 in Texas (South Padre)",pg.evaluate("RULE.max_posted")==25 and pg.evaluate("RULE.veh")=="golf_cart" and pg.inner_text("#vehSub")=="Golf cart: roads posted 25 mph or less" and pg.inner_text("#vehTitle")=="Golf cart mode (25 mph roads only)",pg.evaluate("[RULE.max_posted,RULE.veh]"))
+    ck("On: golf cart mode is the 35 mph LSV rule in South Padre (Texas has no 25 cap)",pg.evaluate("RULE.max_posted")==35 and pg.evaluate("RULE.veh")=="golf_cart" and pg.inner_text("#vehSub")=="Golf cart: roads posted 35 mph or less" and pg.inner_text("#vehTitle")=="Golf cart mode (same roads as LSVs here)",pg.evaluate("[RULE.max_posted,RULE.veh]"))
+    # Myrtle Beach (SC, separate golf cart rule): golf cart mode is still capped at 25 where state law allows 35
+    pg.goto(URL+"?r=myrtle");ready(pg);toggle(pg,True)
+    ck("On: golf cart mode capped at 25 outside Texas (Myrtle Beach)",pg.evaluate("RULE.max_posted")==25 and pg.evaluate("RULE.veh")=="golf_cart" and pg.inner_text("#vehSub")=="Golf cart: roads posted 25 mph or less" and pg.inner_text("#vehTitle")=="Golf cart mode (25 mph roads only)",pg.evaluate("[RULE.max_posted,RULE.veh]"))
     # Coronado (CA): screenshots in both states
     pg.goto(URL+COR);ready(pg);pg.wait_for_timeout(2000);pg.screenshot(path=OUT+"coronado-on.png")
     ck("Coronado On: 30/35 posted roads closed",pg.evaluate("D.segs.filter(s=>(s[2]===30||s[2]===35)&&s[3]==='v').every(s=>cls(s)===3)"))
