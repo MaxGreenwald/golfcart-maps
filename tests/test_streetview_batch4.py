@@ -48,6 +48,11 @@ def corridor_segs(cid):
         assert hit, (cid, a, b)
         out.append(hit[0])
     return idx, out
+# Corridors where a newer official statement replaced the Street View sign on part of the checked corridor.
+# HHI-B4-046 (Bluffton Parkway, 45 mph sign): Beaufort County Engineering (Kevin Sullivan, AICP, Transportation Planner),
+# email Dec 9 2026, places the parkway at 35 mph from Buckwalter Parkway east to about 2 miles from US 278. The part of this
+# corridor west of the nodes about 2.02 mi from US 278 is now 35/'v' with his citation; the part nearer US 278 keeps the sign.
+LATER_OFFICIAL = {"HHI-B4-046": {"prefix": "Beaufort County Engineering (Kevin Sullivan, AICP, Transportation Planner), email Dec 9 2026", "mph": 35}}
 APPLIED = sorted({e["check_id"] for v in SIGNS.values() for e in v})
 
 class Batch4(unittest.TestCase):
@@ -74,6 +79,11 @@ class Batch4(unittest.TestCase):
             r = BY[cid]; mph = int(float(r["posted_speed_seen_mph"]))
             idx, segs = corridor_segs(cid) if "-B4-" in cid else (lambda i_s: (i_s[0], [i_s[1]]))(at_point(r))
             for s in segs:
+                if cid in LATER_OFFICIAL and idx["sources"][s[8]][1].startswith(LATER_OFFICIAL[cid]["prefix"]):
+                    # A newer official statement replaced the Street View sign on this part of the corridor (see LATER_OFFICIAL).
+                    self.assertEqual(s[2], LATER_OFFICIAL[cid]["mph"], cid)
+                    self.assertEqual(s[3], "v", cid)
+                    continue
                 self.assertEqual(s[2], mph, cid)
                 self.assertEqual(s[3], "v", cid)
                 self.assertEqual(idx["sources"][s[8]][1], f"posted sign, Street View check (RG), photo {cid}.jpg", cid)
