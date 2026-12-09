@@ -2,6 +2,27 @@
  "_note": "Same-road red islands (scripts/islands.py) that CI accepts, matched by region + road + within 150 m. status: 'real' = checked by a person (cite = the evidence), 'source-confirmed' = red because an official/DOT list, two agreeing sources or 2+ Mapillary signs say 40+ (cite = that source; still worth a look), 'unreviewed' = no limit of its own or one source, but a side of the road is only ASSUMED <=35, so the builder won't heal it automatically. To clear one: fix the data (override/speed_names) or check it and set status 'real' with a cite. Never add an island here just to make CI pass without looking at it.",
  "islands": [
   {
+   "region": "venice",
+   "road": "Shamrock Drive",
+   "at": [
+    27.05188,
+    -82.43346
+   ],
+   "m": 210,
+   "mph": [
+    45
+   ],
+   "sides": [
+    25,
+    30
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "Sarasota County GIS Street layer, field speedlimit: SHAMROCK DR OBJECTID 7477 and 32282 post 45 mph from 27.05283 to 27.05128; OBJECTIDs 12, 167, 232, 410, 486, 7273 post 30 mph north of it (research/venice_sarasota_gis/street_speed_extract.json)"
+   ]
+  },
+  {
    "region": "sd",
    "road": "7th Street",
    "at": [
@@ -3643,23 +3664,23 @@
   },
   {
    "region": "siesta",
-   "road": "17th Street",
+   "road": "Higel Avenue",
    "at": [
-    27.35223,
-    -82.5303
+    27.28827,
+    -82.55899
    ],
-   "m": 22,
+   "m": 192,
    "mph": [
-    99
+    40
    ],
    "sides": [
     25,
-    35
+    30
    ],
-   "kind": "gap",
-   "status": "unreviewed",
+   "kind": "confirmed",
+   "status": "source-confirmed",
    "cite": [
-    "no posted limit; short gap; review before prod"
+    "Sarasota County GIS Street layer, field speedlimit: HIGEL AVE/SIESTA DR posted 40 mph on this stretch (OBJECTIDs in research/siesta_sarasota_gis/street_speed_extract.json); the 25 and 30 mph sides are assumed or Mapillary, so the 40 stretch near Siesta Drive is the county's own value"
    ]
   },
   {
@@ -4077,6 +4098,26 @@
    "kind": "gap",
    "status": "unreviewed",
    "cite": []
+  },
+  {
+   "region": "galveston",
+   "road": "Stewart Road",
+   "at": [
+    29.25571,
+    -94.85062
+   ],
+   "m": 653,
+   "mph": [
+    45
+   ],
+   "sides": [
+    35
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "Galveston Code Sec. 34-59(b)(5): Stewart Road from 85th Street to the westerly city limits 45 mph (research/galveston_ordinance/ch34_speed_sections.txt); Mapillary 45 mph sign at 29.25437,-94.85402; Mark Searcy, Mark's Karts, call with Max Dec 8 2026 (red from 85th St west to the cross street 0.58 mi east of 99th St, green on both sides)"
+   ]
   },
   {
    "region": "madison",
@@ -4604,6 +4645,122 @@
    "kind": "gap",
    "status": "unreviewed",
    "cite": []
+  },
+  {
+   "region": "staug",
+   "road": "Rolling Hills Drive",
+   "at": [
+    29.85262,
+    -81.33734
+   ],
+   "m": 764,
+   "mph": [
+    40
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "St. Johns County Public Works sign inventory (R2-1): Rolling Hills Drive signs read 40 mph (SN0114434 and neighbors); the 25 mph sides are assumed, no sign inside 15 m"
+   ]
+  },
+  {
+   "region": "staug",
+   "road": "Lewis Speedway",
+   "at": [
+    29.93963,
+    -81.3396
+   ],
+   "m": 83,
+   "mph": [
+    45
+   ],
+   "sides": [
+    35
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "St. Johns County Public Works sign inventory (R2-1): Lewis Speedway sign reads 45 mph on this stretch, 35 mph on both sides"
+   ]
+  },
+  {
+   "region": "grandstrand",
+   "road": "8th Avenue North",
+   "at": [
+    33.69292,
+    -78.88385
+   ],
+   "m": 100,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "grandstrand",
+   "road": "3rd Avenue",
+   "at": [
+    33.82938,
+    -79.0566
+   ],
+   "m": 413,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25,
+    30
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "grandstrand",
+   "road": "3rd Avenue",
+   "at": [
+    33.83132,
+    -79.05443
+   ],
+   "m": 7,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25,
+    30
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "grandstrand",
+   "road": "South Causeway Road",
+   "at": [
+    33.42982,
+    -79.14556
+   ],
+   "m": 121,
+   "mph": [
+    45
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "SCDOT Speed Limits: 22070026600E posted 45 mph"
+   ]
   }
  ]
 }

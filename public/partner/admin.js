@@ -326,16 +326,25 @@ function loginView() {
   const dev = me && me.dev_auth;
   return `<div id="login" class="card">
     <h2>Sign in</h2>
-    <p class="muted">Shop owners use Google (Gmail). Super admin: Max’s allowlisted emails.</p>
-    ${me && me.google ? `<p><a class="btn" href="/api/partner/auth/google">Continue with Google</a></p>` : ''}
+    <p class="muted">Sign in or create your shop account with your email${me && me.google ? ' or Google' : ''}.</p>
+    ${state.err ? `<div class="msg err">${esc(state.err)}</div>` : ''}
+    ${invite ? `<p class="msg">You opened a shop claim link. Sign in with the email or Google account you want to manage this shop with.</p>` : ''}
+    ${me && me.email_login ? `<form id="emailLoginForm" class="email-login">
+      <label for="loginEmail">Email</label>
+      <input id="loginEmail" type="email" autocomplete="email" required placeholder="you@yourshop.com">
+      <p style="margin-top:12px"><button class="btn" id="emailLogin" type="submit">Email me a sign-in link</button></p>
+      <p class="muted">New here? Same button. We email you a link that works once for 15 minutes. No password.</p>
+      <p class="msg ok hidden" id="emailSent" role="status"></p>
+    </form>` : ''}
+    ${me && me.google ? `<p><a class="btn${me && me.email_login ? ' alt' : ''}" id="googleStart" href="/api/partner/auth/start">Continue with Google</a></p>` : ''}
     ${dev ? `<div>
       <p class="msg">Mock login is on (DEV_AUTH_EMAIL). Google OAuth secrets are not set on this preview.</p>
       <label>Email</label>
       <input id="devEmail" value="${esc(me.dev_auth && !invite ? 'maxgreenwald.assistant@gmail.com' : '')}" placeholder="you@gmail.com">
-      ${invite ? `<input type="hidden" id="inviteTok" value="${esc(invite)}"><p class="muted">Invite token present — use the invited email.</p>` : ''}
+      ${invite ? `<input type="hidden" id="inviteTok" value="${esc(invite)}"><p class="muted">Claim link present. Any email can claim this shop.</p>` : ''}
       <p style="margin-top:12px"><button class="btn" id="devLogin" type="button">Sign in (mock)</button></p>
-    </div>` : (!me || !me.google) ? `<p class="msg err">Neither Google OAuth nor DEV_AUTH_EMAIL is available. Set worker secrets — see research/partner_portal_mvp.md.</p>` : ''}
-    ${invite ? `<p class="muted">After sign-in you’ll accept invite <code>${esc(invite.slice(0, 8))}…</code></p>` : ''}
+    </div>` : (!me || (!me.google && !me.email_login)) ? `<p class="msg err">Neither Google OAuth nor DEV_AUTH_EMAIL is available. Set worker secrets: see research/partner_portal_mvp.md.</p>` : ''}
+    ${invite ? `<p class="muted">After sign-in this shop is linked to your account.</p>` : ''}
   </div>`;
 }
 
@@ -343,11 +352,13 @@ function superView() {
   const rows = (state.shops || []).map(s => `<tr>
     <td><b>${esc(s.name)}</b><div class="muted">/${esc(s.slug)} · ${esc(s.region_id)}</div></td>
     <td>${esc(s.owner_email || '—')}</td>
-    <td><span class="pill ${s.disabled ? 'off' : ''}">${s.disabled ? 'disabled' : 'active'}</span></td>
+    <td><span class="pill ${s.disabled ? 'off' : ''}">${s.disabled ? 'disabled' : 'active'}</span>${s.live === false ? ' <span class="pill off">private</span>' : ''}</td>
     <td>
       <button class="btn" data-open-shop="${esc(s.id)}" data-shop-name="${esc(s.name)}" type="button">Edit shop</button>
-      <button class="btn alt" data-invite="${esc(s.id)}" type="button">Invite</button>
+      ${s.owner_email ? '' : `<button class="btn alt" data-invite="${esc(s.id)}" type="button">Copy claim link</button>
+      <button class="btn alt" data-revoke-invite="${esc(s.id)}" type="button">Revoke link</button>`}
       <button class="btn warn" data-toggle="${esc(s.id)}" data-off="${s.disabled ? 0 : 1}" type="button">${s.disabled ? 'Enable' : 'Disable'}</button>
+      <button class="btn alt" data-live="${esc(s.id)}" data-on="${s.live === false ? 1 : 0}" type="button">${s.live === false ? 'Make public' : 'Make private'}</button>
       <a class="btn alt" href="/p/${esc(s.slug)}" target="_blank" rel="noopener">Brand page</a>
     </td>
   </tr>`).join('') || '<tr><td colspan="4" class="muted">No shops yet.</td></tr>';
@@ -374,10 +385,11 @@ function superView() {
 function dashCard() {
   return `<div class="card" id="shopDash">
     <h2>Shop activity</h2>
-    <p class="muted" id="dashHint">Unlocks, rides started and finished, and offer taps. Test installs are left out.</p>
+    <p class="muted" id="dashHint">How renters use your map, week by week: opens, routes started, and which rides and stops they look at. Golf Cart Maps' own phones do not count. Test installs are left out.</p>
     <div class="mode-row" id="dashRange">
       <button type="button" class="btn alt" data-dash-days="7">7 days</button>
       <button type="button" class="btn alt on" data-dash-days="30">30 days</button>
+      <button type="button" class="btn alt" data-dash-days="84">12 weeks</button>
     </div>
     <div id="dashBody"><p class="muted">Loading activity…</p></div>
   </div>`;
@@ -404,33 +416,68 @@ function dashHtml(j, bundle) {
     const hit = ex.find(x => String(x.id).toLowerCase() === String(id || '').toLowerCase());
     return hit ? hit.title : (id || 'Unknown ride');
   };
-  const pinName = id => {
-    const hit = af.find(x => String(x.id).toLowerCase() === String(id || '').toLowerCase());
-    return hit ? hit.name : (id || 'Unknown offer');
-  };
   const t = j.totals || {};
   const codeRows = (j.codes || []).map(c => `<tr><td><code>${esc(codeName(c.code))}</code></td><td>${dashNum(c.unlocks)}</td></tr>`).join('')
     || '<tr><td colspan="2" class="muted">No unlocks in this window.</td></tr>';
   const dayRows = (j.daily || []).map(d => `<tr><td>${esc(d.day)}</td><td>${dashNum(d.unlocks)}</td><td>${dashNum(d.started)}</td><td>${dashNum(d.finished)}</td><td>${dashNum(d.affiliate_taps)}</td></tr>`).join('')
     || '<tr><td colspan="5" class="muted">No activity in this window.</td></tr>';
-  const rideRows = (j.rides || []).map(r => `<tr><td>${esc(rideName(r.ride))}</td><td>${dashNum(r.started)}</td><td>${dashNum(r.finished)}</td></tr>`).join('')
-    || '<tr><td colspan="3" class="muted">No rides in this window.</td></tr>';
-  const pinRows = (j.pins || []).map(p => `<tr><td>${esc(pinName(p.pin))}</td><td>${dashNum(p.taps)}</td></tr>`).join('')
-    || '<tr><td colspan="2" class="muted">No offer taps in this window.</td></tr>';
+  const rideRows = (j.rides || []).map(r => `<tr><td>${esc(rideName(r.ride))}</td><td>${dashNum(r.opened)}</td><td>${dashNum(r.started)}</td><td>${dashNum(r.finished)}</td></tr>`).join('')
+    || '<tr><td colspan="4" class="muted">No rides in this window.</td></tr>';
+  const pl = (bundle && bundle.places) || [];
+  const partnerName = id => {
+    const k = String(id || '').toLowerCase();
+    const a = af.find(x => String(x.id).toLowerCase() === k);
+    if (a) return { name: a.name, kind: 'Offer' + (a.coupon ? ' (coupon ' + a.coupon + ')' : '') };
+    const p = pl.find(x => String(x.id).toLowerCase() === k);
+    if (p) return { name: p.name, kind: 'Place to see' };
+    return { name: id || 'Removed stop', kind: '' };
+  };
+  // Older stats Workers only send pins (offer taps); show those with no navigation count.
+  const partnerList = j.partner_stops || (j.pins || []).map(p => ({ pin: p.pin, opens: p.taps, navs: null }));
+  const pinRows = partnerList.map(p => {
+    const n = partnerName(p.pin);
+    return `<tr><td>${esc(n.name)}${n.kind ? `<div class="muted">${esc(n.kind)}</div>` : ''}</td><td>${dashNum(p.opens)}</td><td>${p.navs == null ? '' : dashNum(p.navs)}</td></tr>`;
+  }).join('') || '<tr><td colspan="3" class="muted">No partner stop opens in this window.</td></tr>';
+  const weekLabel = w => {
+    const d = new Date(String(w) + 'T12:00:00Z');
+    return Number.isNaN(d.getTime()) ? String(w || '') : 'Week of ' + d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+  };
+  const weekRows = (j.weekly || []).map(w => `<tr><td>${esc(weekLabel(w.week))}</td><td>${dashNum(w.opens)}</td><td>${dashNum(w.routes)}</td><td>${dashNum(w.experience_opens)}</td><td>${dashNum(w.stop_opens)}</td></tr>`).join('')
+    || '<tr><td colspan="5" class="muted">No renter activity in this window.</td></tr>';
+  const stopName = (ride, pin) => {
+    const hit = ex.find(x => String(x.id).toLowerCase() === String(ride || '').toLowerCase());
+    const n = Number(pin);
+    const st = hit && Number.isInteger(n) && hit.stops && hit.stops[n - 1];
+    return (hit ? hit.title : 'Ride') + ': stop ' + (Number.isInteger(n) ? n : '?') + (st && st.label ? ' (' + st.label + ')' : '');
+  };
+  const stopRows = (j.stops || []).map(x => `<tr><td>${esc(stopName(x.ride, x.pin))}</td><td>${dashNum(x.opens)}</td></tr>`).join('')
+    || '<tr><td colspan="2" class="muted">No stop opens in this window.</td></tr>';
   return `<div class="stats" id="dashTotals">
+      <div class="stat"><b>${dashNum(t.opens)}</b><span>Renter opens</span></div>
+      <div class="stat"><b>${dashNum(t.routes)}</b><span>Routes started</span></div>
+      <div class="stat"><b>${dashNum(t.experience_opens)}</b><span>Ride opens</span></div>
+      <div class="stat"><b>${dashNum(t.stop_opens)}</b><span>Stop opens</span></div>
+    </div>
+    <div class="stats" id="dashTotals2">
       <div class="stat"><b>${dashNum(t.unlocks)}</b><span>Unlocks</span></div>
       <div class="stat"><b>${dashNum(t.started)}</b><span>Rides started</span></div>
       <div class="stat"><b>${dashNum(t.finished)}</b><span>Rides finished</span></div>
       <div class="stat"><b>${dashNum(t.affiliate_taps)}</b><span>Offer taps</span></div>
+      <div class="stat"><b>${dashNum(t.partner_navs)}</b><span>Partner navigations</span></div>
     </div>
+    <h3 class="dash-h">By week</h3>
+    <table id="dashWeeks"><thead><tr><th>Week</th><th>Renter opens</th><th>Routes started</th><th>Ride opens</th><th>Stop opens</th></tr></thead><tbody>${weekRows}</tbody></table>
     <h3 class="dash-h">Unlocks by code</h3>
     <table id="dashCodes"><thead><tr><th>Code</th><th>Unlocks</th></tr></thead><tbody>${codeRows}</tbody></table>
     <h3 class="dash-h">By day</h3>
     <table id="dashDays"><thead><tr><th>Day</th><th>Unlocks</th><th>Started</th><th>Finished</th><th>Offer taps</th></tr></thead><tbody>${dayRows}</tbody></table>
     <h3 class="dash-h">Rides</h3>
-    <table id="dashRides"><thead><tr><th>Ride</th><th>Started</th><th>Finished</th></tr></thead><tbody>${rideRows}</tbody></table>
-    <h3 class="dash-h">Offers</h3>
-    <table id="dashPins"><thead><tr><th>Offer</th><th>Taps</th></tr></thead><tbody>${pinRows}</tbody></table>`;
+    <table id="dashRides"><thead><tr><th>Ride</th><th>Opened</th><th>Started</th><th>Finished</th></tr></thead><tbody>${rideRows}</tbody></table>
+    <h3 class="dash-h">Stops</h3>
+    <table id="dashStops"><thead><tr><th>Stop</th><th>Opens</th></tr></thead><tbody>${stopRows}</tbody></table>
+    <h3 class="dash-h">Partner stops</h3>
+    <p class="muted">Opens: a renter tapped the offer or place. Take me there: a renter asked for a route to it. Share these with your partners.</p>
+    <table id="dashPins"><thead><tr><th>Partner stop</th><th>Opens</th><th>Take me there</th></tr></thead><tbody>${pinRows}</tbody></table>`;
 }
 
 let dashDays = 30, dashToken = 0;
@@ -555,9 +602,68 @@ async function addStarter(ride, btn) {
   }
 }
 
+/** A signed-in account with no shop sets one up here. It stays private until Golf Cart Maps turns it on. */
+function createShopView() {
+  return `<div class="card" id="createShopCard"><h2>Set up your shop</h2>
+    <p class="muted">Add your rental shop. You can brand it, add rides and make renter codes right away. Your public page turns on after a quick check by Golf Cart Maps.</p>
+    ${state.msg ? `<div class="msg ok">${esc(state.msg)}</div>` : ''}
+    ${state.err ? `<div class="msg err">${esc(state.err)}</div>` : ''}
+    <label for="newShopName">Shop name</label><input id="newShopName" maxlength="80" placeholder="Sunny Cart Rentals">
+    <label for="newShopSlug">Page link</label><input id="newShopSlug" maxlength="48" placeholder="sunny-cart-rentals">
+    <div class="muted">Your page: golfcartmap.com/p/<span id="newShopSlugShow">your-shop</span></div>
+    <label for="newShopRegion">City / region</label><select id="newShopRegion">${regionOptions('')}</select>
+    <label for="newShopLogo">Logo link (optional)</label><input id="newShopLogo" type="url" placeholder="https://...">
+    <p style="margin-top:12px"><button class="btn" id="newShopCreate" type="button">Create my shop</button></p>
+    <p class="muted">Joining someone else's shop? Ask the owner to add your email as staff.</p>
+  </div>`;
+}
+
+function slugify(name) {
+  let s = String(name || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '');
+  s = s.replace(/&/g, ' and ').replace(/['\u2019]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  if (s && !/^[a-z]/.test(s)) s = 'shop-' + s;
+  return s.slice(0, 48).replace(/-+$/g, '');
+}
+
+function shopRole(shopId) {
+  if (me && me.user && me.user.super) return 'super';
+  return me && me.shop && me.shop.id === shopId ? (me.shop.role || 'owner') : 'owner';
+}
+
+function staffCard(s) {
+  const owner = shopRole(s.id) !== 'staff';
+  return `<div class="card" id="staffCard"><h2>Staff</h2>
+    <p class="muted">${owner ? 'Add people who help run this shop. They get an email link to sign in, and can edit rides, places and codes. Only you can add or remove staff.' : 'People who help run this shop.'}</p>
+    <div id="staffList" class="muted">Loading...</div>
+    ${owner ? `<label for="staffEmail">Add staff by email</label>
+    <input id="staffEmail" type="email" placeholder="helper@example.com">
+    <p style="margin-top:12px"><button class="btn" id="staffAdd" type="button">Send invite</button></p>
+    <p class="msg hidden" id="staffMsg" role="status"></p>` : ''}
+  </div>`;
+}
+
+async function loadStaff() {
+  const box = $('#staffList');
+  if (!box) return;
+  try {
+    const j = await api('/shop/staff');
+    const owner = shopRole(state.shopBundle && state.shopBundle.shop && state.shopBundle.shop.id) !== 'staff';
+    const rows = [`<tr><td>${esc(j.owner_email || '(no owner yet)')}</td><td><span class="pill">owner</span></td><td></td></tr>`]
+      .concat((j.members || []).map(m => `<tr><td>${esc(m.email)}</td><td><span class="pill ${m.accepted ? '' : 'off'}">${m.accepted ? 'staff' : 'invited'}</span></td>
+        <td>${owner ? `<button class="btn warn" data-staff-remove="${esc(m.email)}" type="button">Remove</button>` : ''}</td></tr>`));
+    box.innerHTML = `<table><tbody>${rows.join('')}</tbody></table>`;
+    box.classList.remove('muted');
+    document.querySelectorAll('[data-staff-remove]').forEach(b => b.onclick = async () => {
+      if (!confirm('Remove ' + b.dataset.staffRemove + ' from this shop?')) return;
+      try { await api('/shop/staff/remove', { method: 'POST', body: JSON.stringify({ email: b.dataset.staffRemove }) }); loadStaff(); }
+      catch (e) { flash(false, e.message); }
+    });
+  } catch (e) { box.textContent = e.message; }
+}
+
 function shopView() {
   const b = state.shopBundle;
-  if (!b || !b.shop) return `<div class="card"><p class="msg err">No shop linked to this account yet. Accept an invite from Max.</p></div>`;
+  if (!b || !b.shop) return createShopView();
   const s = b.shop;
   const actingBanner = state.actingShop ? `<div class="card super-banner" id="superBanner" role="status"><b>Editing ${esc(s.name)} as super-admin.</b>
     Changes go live on the shop's page. <button class="btn alt" id="backToShops" type="button">Back to all shops</button></div>` : '';
@@ -565,6 +671,7 @@ function shopView() {
     <td><b>${esc(e.title)}</b><div class="muted">${esc(e.description || '')}</div>
       <div class="muted ex-stops">${stopsLine(e.stops)}</div>
       <div class="muted ex-order">${e.nearest_start === false ? 'Riders follow your exact order' : 'Riders start at their nearest stop'}</div>
+      ${window.GCMSeason && GCMSeason.label(e) ? `<div class="muted ex-season">Seasonal: ${esc(GCMSeason.label(e))}${GCMSeason.inSeason(e) ? '' : ' <span class="pill off">Hidden from renters today</span>'}</div>` : ''}
       ${e.template_id ? '<div class="muted">Linked to your other locations</div>' : ''}</td>
     <td><div class="ex-actions">
       <button class="btn alt" data-edit-ex="${esc(e.id)}" type="button">Edit</button>
@@ -581,18 +688,21 @@ function shopView() {
     </div></td>
   </tr>`).join('') || '<tr><td colspan="2" class="muted">No affiliate offers yet.</td></tr>';
   const codeRows = (b.codes || []).map(c => `<tr>
-    <td><code>${esc(c.code)}</code></td>
+    <td><code>${esc(c.code)}</code>${c.cart_label ? `<div class="muted code-cart">Cart ${esc(c.cart_label)}</div>` : ''}</td>
     <td class="muted">uses ${c.uses}${c.max_uses ? '/' + c.max_uses : ''} · ${c.multi_use ? 'multi' : 'single'}
       <div class="code-exp">${c.expires_at ? (c.expires_at * 1000 < Date.now() ? 'Expired ' : 'Expires ') + esc(new Date(c.expires_at * 1000).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })) : 'Never expires'}</div></td>
-    <td><a href="/p/${esc(s.slug)}/go?code=${esc(c.code)}" target="_blank" rel="noopener">Open renter link</a></td>
+    <td>${c.revoked_at ? '<span class="pill off">Turned off</span>' : `<a href="/p/${esc(s.slug)}/go?code=${esc(c.code)}" target="_blank" rel="noopener">Open renter link</a>
+      ${c.expires_at && c.expires_at * 1000 < Date.now() ? '' : `<button class="btn warn" data-code-off="${esc(c.code)}" type="button">Turn off</button>`}`}</td>
   </tr>`).join('') || '<tr><td colspan="3" class="muted">No codes yet.</td></tr>';
   return `${actingBanner}
   <div class="card"><h2>${esc(s.name)}</h2>
     <p>Brand page: <a href="/p/${esc(s.slug)}" target="_blank">/p/${esc(s.slug)}</a>
       · City: <span class="pill">${esc(s.region_id)}</span></p>
+    ${s.live === false ? `<div class="msg" id="pendingNote">Your public page is private for now. Golf Cart Maps turns it on after a quick check. You can set everything up in the meantime.</div>` : ''}
     ${state.msg ? `<div class="msg ok">${esc(state.msg)}</div>` : ''}
     ${state.err ? `<div class="msg err">${esc(state.err)}</div>` : ''}
   </div>
+  ${staffCard(s)}
   ${dashCard()}
   <div class="card"><h2>Brand</h2>
     <label>Display name</label><input id="brandName" value="${esc(s.name)}">
@@ -628,10 +738,14 @@ function shopView() {
       <div><label for="rentalPhone">Shop phone</label><input id="rentalPhone" maxlength="40" inputmode="tel" value="${esc((s.rental && s.rental.phone) || '')}" placeholder="Shop number renters can call"></div>
     </div>
     <label for="rentalRules">Cart rules</label><textarea id="rentalRules" maxlength="800" placeholder="Age to drive, seat belts, kids, where to charge">${esc((s.rental && s.rental.rules) || '')}</textarea>
+    <label for="rentalRulesEs">Cart rules in Spanish (optional)</label><textarea id="rentalRulesEs" maxlength="800" lang="es" placeholder="Reglas del carrito para quienes leen en español">${esc((s.rental && s.rental.rules_es) || '')}</textarea>
+    <div class="muted">Renters who switch the page to Español see this instead of your cart rules.</div>
     <label for="rentalDies">If the cart dies</label><textarea id="rentalDies" maxlength="800" placeholder="Call the shop. Stay with the cart.">${esc((s.rental && s.rental.if_cart_dies) || '')}</textarea>
     <p style="margin-top:12px"><button class="btn" id="saveRental" type="button">Save rental info</button></p>
   </div>
+  ${window.GCMBookings ? GCMBookings.card() : ''}
   ${rentalCard(s)}
+  ${window.GCMReports ? GCMReports.card() : ''}
   <div class="card"><h2>Experiences</h2>
     <p class="muted">Ordered joyride stops. Search a place or drop a pin and name it yourself. Edit an experience to change a stop or its order.</p>
     ${starterBlock()}
@@ -643,6 +757,9 @@ function shopView() {
     <div id="routeCheck" class="route-check" aria-live="polite"></div>
     <label class="ns-row" style="margin-top:10px"><input type="checkbox" id="exNearest" checked> Start riders at their nearest stop</label>
     <div class="muted" id="exNearestHelp">Off: riders follow your exact order</div>
+    <div class="row2 ex-season-row"><div><label for="exFrom">Show from (optional)</label><input id="exFrom" type="date"></div>
+      <div><label for="exUntil">Show until (optional)</label><input id="exUntil" type="date"></div></div>
+    <div class="muted">For seasonal rides like a holiday lights tour. Renters see it only between these dates. Leave both empty to always show it.</div>
     <label class="ns-row hidden" id="exPushRow"><input type="checkbox" id="exPush" checked> Update copies at your other locations</label>
     <p>
       <button class="btn" id="addEx" type="button">Add experience</button>
@@ -651,7 +768,9 @@ function shopView() {
     <table><thead><tr><th>Experience</th><th></th></tr></thead><tbody>${exRows}</tbody></table>
   </div>
   ${copyCard()}
+  ${window.GCMSalesAdmin ? GCMSalesAdmin.card() : ''}
   ${placesCard()}
+  ${window.GCMOffAdmin ? GCMOffAdmin.card() : ''}
   <div class="card af-place"><h2>Affiliate offers</h2>
     <p class="muted">Restaurants and deals for your renters. Larger ★ pins on the map.</p>
     <p class="muted hidden" id="afEditing">Editing this offer. Search or drop a pin to move it.</p>
@@ -687,6 +806,9 @@ function shopView() {
       <button class="btn alt hidden" id="cancelAf" type="button">Cancel</button></p>
     <table><thead><tr><th>Affiliate</th><th></th></tr></thead><tbody>${afRows}</tbody></table>
   </div>
+  ${window.GCMQuizAdmin ? GCMQuizAdmin.card(s) : ''}
+  ${shopCodeCard(s, b.codes)}
+  ${window.GCMQrLinks ? GCMQrLinks.card() : ''}
   <div class="card"><h2>Renter access codes</h2>
     <p class="muted">Give this link after they pay the extra $5–10 in your own checkout. Multi-use.</p>
     <label for="codeDays">Code lasts</label>
@@ -699,6 +821,27 @@ function shopView() {
     <p><button class="btn" id="genCode" type="button">Generate access code</button></p>
     <table><thead><tr><th>Code</th><th>Usage</th><th>Link</th></tr></thead><tbody>${codeRows}</tbody></table>
     ${qrKitBlock(s, b.codes)}
+    ${fleetBlock(b.codes)}
+  </div>`;
+}
+
+/** The shop code: one private code the QR stickers carry. Owners change it here. */
+function shopCodeCard(s, codes) {
+  const main = s.main_code || '';
+  const link = main ? location.origin + '/p/' + s.slug + '/go?code=' + main : '';
+  return `<div class="card" id="shopCodeCard"><h2>Your shop code</h2>
+    <p class="muted">Your QR stickers and link carry this code, so renters get in with one scan and never type it. Anyone without the code or link only sees a preview.</p>
+    ${main ? `<p>Code: <code id="mainCode">${esc(main)}</code></p>
+      <p>Link: <a id="mainCodeLink" href="${esc(link)}" target="_blank" rel="noopener">${esc(link)}</a>
+      <button class="btn alt" id="copyMainLink" type="button">Copy link</button></p>` : '<p class="muted">No shop code yet. Make one below.</p>'}
+    <label for="mainCodeNew">${main ? 'New code' : 'Code'} (optional, 4 to 12 letters or numbers)</label>
+    <input id="mainCodeNew" maxlength="12" placeholder="Leave empty for a random code">
+    ${main ? `<fieldset class="code-retire"><legend>What happens to the old code ${esc(main)}?</legend>
+      <label><input type="radio" name="mainRetire" value="keep" checked> Keep it working. Printed stickers keep working. Anyone who already has the old link can still get in.</label>
+      <label><input type="radio" name="mainRetire" value="week"> Stop it in 7 days. Time to put up new stickers first.</label>
+      <label><input type="radio" name="mainRetire" value="now"> Stop it now. Old stickers and shared links stop working right away, so reprint stickers first.</label>
+    </fieldset>` : ''}
+    <p><button class="btn" id="mainCodeMake" type="button">${main ? 'Change shop code' : 'Make shop code'}</button></p>
   </div>`;
 }
 
@@ -719,8 +862,9 @@ function loadQrKit() {
 }
 
 function qrKitBlock(shop, codes) {
-  const list = codes || [];
-  const opts = list.map(c => `<option value="${esc(c.code)}">${esc(c.code)}</option>`).join('');
+  // Desk codes first; cart codes (fleet stickers) after, labeled with the cart.
+  const list = [...(codes || [])].sort((a, b) => (a.cart_label ? 1 : 0) - (b.cart_label ? 1 : 0));
+  const opts = list.map(c => `<option value="${esc(c.code)}">${esc(c.code)}${c.cart_label ? ' (cart ' + esc(c.cart_label) + ')' : ''}</option>`).join('');
   const disabled = list.length ? '' : ' disabled';
   return `<div id="qrKit">
     <h3>QR sticker and counter card</h3>
@@ -729,6 +873,47 @@ function qrKitBlock(shop, codes) {
     <select id="qrCode"${disabled}>${opts || '<option value="">Generate an access code first</option>'}</select>
     <p><button class="btn" id="printQr" type="button"${disabled}>Print QR kit</button></p>
   </div>`;
+}
+
+// Fleet stickers: the newest live code for each cart number, in cart order.
+function fleetCodes(codes) {
+  const nowSec = Date.now() / 1000;
+  const seen = new Set();
+  const out = [];
+  for (const c of codes || []) {
+    const cart = String(c.cart_label || '').trim();
+    if (!cart || seen.has(cart.toLowerCase())) continue;
+    if (c.expires_at && c.expires_at < nowSec) continue;
+    seen.add(cart.toLowerCase());
+    out.push({ cart, code: c.code });
+  }
+  return out.sort((a, b) => a.cart.localeCompare(b.cart, 'en', { numeric: true, sensitivity: 'base' }));
+}
+
+function fleetBlock(codes) {
+  const fleet = fleetCodes(codes);
+  const n = fleet.length;
+  return `<div id="fleetKit">
+    <h3>Fleet stickers</h3>
+    <p class="muted">One code per cart, printed on a sticker for that cart. Scanning it opens your page with the code filled in, so renters skip typing. Six stickers per letter page. Save as PDF, or save each page as a PNG.</p>
+    <label for="fleetCarts">Cart numbers</label>
+    <input id="fleetCarts" placeholder="1-12, or A1, A2, B7" autocomplete="off" aria-describedby="fleetHint">
+    <div class="muted" id="fleetHint">Ranges and lists both work. A cart that already has a code keeps it.</div>
+    <label class="ns-row"><input type="checkbox" id="fleetExpire"> Cart codes stop working after 30 days</label>
+    <p><button class="btn" id="makeFleet" type="button">Make cart codes and print</button>
+      <button class="btn alt" id="printFleet" type="button"${n ? '' : ' disabled'}>Print all cart stickers</button></p>
+    <p class="muted" id="fleetNote" aria-live="polite">${n ? `${n} cart${n === 1 ? ' has a code' : 's have codes'}: ${esc(fleet.slice(0, 12).map(f => f.cart).join(', '))}${n > 12 ? ', and more' : ''}.` : 'No cart codes yet.'}</p>
+  </div>`;
+}
+
+async function openFleetSheet(w, fleet) {
+  await loadQrKit();
+  if (!window.GCMQrKit) throw new Error('QR kit did not load');
+  const s = state.shopBundle.shop;
+  const html = GCMQrKit.fleetHtml({ name: s.name, slug: s.slug, color: s.color, logoUrl: s.logo_url, origin: location.origin, fleet });
+  w.document.open();
+  w.document.write(html);
+  w.document.close();
 }
 
 function setPicked(root, lat, lon, label) {
@@ -1188,6 +1373,9 @@ function rentalCard(s) {
     <p class="muted">Renters get a nudge before this time, and a warning when the legal ride back is close to the cart range.</p>
     <label for="rentReturnBy">Return by</label>
     <input id="rentReturnBy" type="time" value="${esc(s.return_by || '')}">
+    <label for="rentRemindMin">Nudge renters this long before return</label>
+    <select id="rentRemindMin">${[10, 15, 20, 30, 45, 60].map(n => `<option value="${n}"${(+s.remind_min || 15) === n ? ' selected' : ''}>${n} minutes</option>`).join('')}</select>
+    <p class="muted">Booked renters (Renters today) are nudged before their own return time, in the map and by email. Everyone else uses Return by.</p>
     <label for="rentRange">Cart range when full (miles)</label>
     <input id="rentRange" inputmode="decimal" placeholder="25" value="${s.range_mi ? esc(String(s.range_mi)) : ''}">
     <label>Where the cart goes back</label>
@@ -1255,6 +1443,8 @@ function loadExperience(ex) {
   $('#exDesc').value = ex.description || '';
   fillStopList(ex.stops || []);
   if ($('#exNearest')) $('#exNearest').checked = ex.nearest_start !== false;
+  if ($('#exFrom')) $('#exFrom').value = ex.starts_on || '';
+  if ($('#exUntil')) $('#exUntil').value = ex.ends_on || '';
   const pushRow = $('#exPushRow');
   if (pushRow) pushRow.classList.toggle('hidden', !ex.template_id);
   if ($('#exPush')) $('#exPush').checked = !!ex.template_id;
@@ -1270,6 +1460,8 @@ function resetExperienceForm() {
   if ($('#exDesc')) $('#exDesc').value = '';
   fillStopList([{}]);
   if ($('#exNearest')) $('#exNearest').checked = true;
+  if ($('#exFrom')) $('#exFrom').value = '';
+  if ($('#exUntil')) $('#exUntil').value = '';
   setExperienceMode(false);
 }
 
@@ -1372,6 +1564,27 @@ async function runRouteCheck() {
 }
 
 function bindLogin() {
+  // A claim link (?invite=) rides through Google sign-in in the signed OAuth state (t701s3633).
+  const gs = $('#googleStart');
+  const inviteQ = new URLSearchParams(location.search).get('invite');
+  if (gs && inviteQ) gs.href = '/api/partner/auth/start?invite=' + encodeURIComponent(inviteQ);
+  const form = $('#emailLoginForm');
+  if (form) form.onsubmit = async (ev) => {
+    ev.preventDefault();
+    const out = $('#emailSent');
+    const btn = $('#emailLogin');
+    btn.disabled = true;
+    try {
+      const j = await api('/auth/email/start', { method: 'POST', body: JSON.stringify({ email: $('#loginEmail').value.trim(), invite: inviteQ || '' }) });
+      out.textContent = j.message || 'Check your inbox for a sign-in link.';
+      out.classList.remove('hidden', 'err');
+      out.classList.add('ok');
+    } catch (e) {
+      out.textContent = e.message;
+      out.classList.remove('hidden', 'ok');
+      out.classList.add('err');
+    } finally { btn.disabled = false; }
+  };
   const btn = $('#devLogin');
   if (!btn) return;
   btn.onclick = async () => {
@@ -1385,6 +1598,49 @@ function bindLogin() {
 }
 
 function bindApp() {
+  const nsName = $('#newShopName');
+  if (nsName) {
+    const slugIn = $('#newShopSlug');
+    const show = () => { $('#newShopSlugShow').textContent = slugIn.value || 'your-shop'; };
+    nsName.oninput = () => { if (!slugIn.dataset.edited) slugIn.value = slugify(nsName.value); show(); };
+    slugIn.oninput = () => { slugIn.dataset.edited = slugIn.value ? '1' : ''; show(); };
+    $('#newShopCreate').onclick = async () => {
+      try {
+        const made = await api('/shop/create', { method: 'POST', body: JSON.stringify({
+          name: nsName.value.trim(), slug: slugIn.value.trim(), region_id: $('#newShopRegion').value, logo_url: $('#newShopLogo').value.trim(),
+        }) });
+        if (made && made.shop) {
+          me = await api('/auth/me');
+          state.msg = 'Shop created. Set up your brand, rides and codes below.';
+          state.err = '';
+          await refreshShop();
+        }
+      } catch (e) {
+        if (e.body && e.body.suggestion) { slugIn.value = e.body.suggestion; slugIn.dataset.edited = '1'; show(); }
+        state.err = e.message;
+        const card = $('#createShopCard .msg.err');
+        if (card) card.textContent = e.message; else render();
+      }
+    };
+  }
+  if ($('#staffCard')) loadStaff();
+  const staffAdd = $('#staffAdd');
+  if (staffAdd) staffAdd.onclick = async () => {
+    const out = $('#staffMsg');
+    try {
+      const j = await api('/shop/staff', { method: 'POST', body: JSON.stringify({ email: $('#staffEmail').value.trim() }) });
+      out.textContent = j.mail === 'sent' ? 'Invite sent.' : 'Added. They can sign in with that email address.';
+      out.className = 'msg ok';
+      $('#staffEmail').value = '';
+      loadStaff();
+    } catch (e) { out.textContent = e.message; out.className = 'msg err'; }
+  };
+  document.querySelectorAll('[data-live]').forEach(b => b.onclick = async () => {
+    try {
+      await api('/admin/shops/' + b.dataset.live, { method: 'PATCH', body: JSON.stringify({ live: b.dataset.on === '1' }) });
+      await refreshSuper();
+    } catch (e) { flash(false, e.message); }
+  });
   const create = $('#createShop');
   if (create) create.onclick = async () => {
     try {
@@ -1413,14 +1669,20 @@ function bindApp() {
     state.actingShop = null; state.msg = ''; state.err = '';
     await refreshSuper();
   };
+  // Claim links (t701s3633): a new link turns off the shop's old one. Single use, 14 days,
+  // the first Google account to sign in through it becomes the owner.
   document.querySelectorAll('[data-invite]').forEach(b => b.onclick = async () => {
-    const email = prompt('Owner email (Gmail)');
-    if (!email) return;
     try {
-      const j = await api('/admin/shops/' + b.dataset.invite + '/invite', { method: 'POST', body: JSON.stringify({ email }) });
+      const j = await api('/admin/shops/' + b.dataset.invite + '/invite', { method: 'POST', body: JSON.stringify({}) });
       const link = location.origin + j.path;
-      flash(true, 'Invite link (copy to owner — email send not wired): ' + link);
+      flash(true, 'Claim link (single use, expires in 14 days; any older link is now off): ' + link);
       try { await navigator.clipboard.writeText(link); } catch (_) {}
+    } catch (e) { flash(false, e.message); }
+  });
+  document.querySelectorAll('[data-revoke-invite]').forEach(b => b.onclick = async () => {
+    try {
+      const j = await api('/admin/shops/' + b.dataset.revokeInvite + '/invite/revoke', { method: 'POST', body: '{}' });
+      flash(true, j.revoked ? 'Claim link turned off.' : 'No open claim link to turn off.');
     } catch (e) { flash(false, e.message); }
   });
   document.querySelectorAll('[data-toggle]').forEach(b => b.onclick = async () => {
@@ -1444,7 +1706,7 @@ function bindApp() {
       const img = $('#logoPreview');
       if (img) { img.hidden = false; img.src = url; }
       if (note) note.textContent = 'Logo ready. Click Save brand to keep it.';
-    } catch (e) { if (note) note.textContent = e.message; }
+    } catch (e) { if (note) note.textContent = (e.body && e.body.code === 'media_off') ? e.message : e.message + ' You can also paste a link to your logo in the Logo URL box.'; }
   };
 
   const saveBrand = $('#saveBrand');
@@ -1474,6 +1736,7 @@ function bindApp() {
         phone: $('#rentalPhone').value,
         rules: $('#rentalRules').value,
         if_cart_dies: $('#rentalDies').value,
+        rules_es: $('#rentalRulesEs') ? $('#rentalRulesEs').value : '',
       } }) });
       await refreshShop();
       flash(true, 'Rental info saved');
@@ -1503,6 +1766,7 @@ function bindApp() {
     try {
       await api('/shop', { method: 'PATCH', body: JSON.stringify({
         return_by: $('#rentReturnBy').value,
+        remind_min: $('#rentRemindMin') ? $('#rentRemindMin').value : undefined,
         range_mi: $('#rentRange').value,
         return_lat: $('#rentReturnLat').value,
         return_lon: $('#rentReturnLon').value,
@@ -1526,6 +1790,8 @@ function bindApp() {
 
   wireAffiliatePicker();
   wirePlaces();
+  if (window.GCMOffAdmin) GCMOffAdmin.bind();
+  if (window.GCMSalesAdmin) GCMSalesAdmin.bind();
 
   const addEx = $('#addEx');
   if (addEx) addEx.onclick = async () => {
@@ -1537,6 +1803,8 @@ function bindApp() {
         description: $('#exDesc').value,
         stops,
         nearest_start: !$('#exNearest') || $('#exNearest').checked,
+        starts_on: $('#exFrom') ? $('#exFrom').value : undefined,
+        ends_on: $('#exUntil') ? $('#exUntil').value : undefined,
         push: !!($('#exPushRow') && !$('#exPushRow').classList.contains('hidden') && $('#exPush') && $('#exPush').checked),
       };
       const eid = ($('#exId') && $('#exId').value) || '';
@@ -1622,10 +1890,14 @@ function bindApp() {
   });
   if (daysIn) daysIn.oninput = () => chips.forEach(x => x.classList.toggle('on', x.dataset.days === daysIn.value));
   wireDash();
+  if (window.GCMBookings) GCMBookings.bind();
+  if (window.GCMReports) GCMReports.bind();
+  if (window.GCMQrLinks) GCMQrLinks.bind();
   const regionSel = $('#brandRegion');
   if (regionSel) regionSel.addEventListener('change', () => loadStarters());
   const vehSel = $('#brandVehicle');
   if (vehSel) vehSel.addEventListener('change', () => loadStarters());
+  if (window.GCMQuizAdmin) GCMQuizAdmin.bind();
   loadStarters();
   const genCode = $('#genCode');
   const locPick = $('#locPick');
@@ -1671,6 +1943,26 @@ function bindApp() {
       flash(true, 'Page copied (' + (n.experiences || 0) + ' rides).' + extra);
     } catch (e) { flash(false, e.message); }
   };
+  const mainMake = $('#mainCodeMake');
+  if (mainMake) mainMake.onclick = async () => {
+    try {
+      const pick = document.querySelector('input[name=mainRetire]:checked');
+      const j = await api('/shop/main-code', { method: 'POST', body: JSON.stringify({ code: $('#mainCodeNew').value.trim(), retire: pick ? pick.value : 'keep' }) });
+      const oldNote = j.old_code ? (j.retire === 'now' ? ' The old code is off.' : j.retire === 'week' ? ' The old code stops in 7 days.' : ' The old code still works.') : '';
+      state.msg = 'Shop code is now ' + j.code + '. Print new stickers from the QR kit below.' + oldNote;
+      state.err = '';
+      await refreshShop();
+    } catch (e) { flash(false, e.message); }
+  };
+  const copyMain = $('#copyMainLink');
+  if (copyMain) copyMain.onclick = async () => {
+    try { await navigator.clipboard.writeText($('#mainCodeLink').href); copyMain.textContent = 'Copied'; } catch (_) { flash(false, 'Copy did not work. Select the link and copy it.'); }
+  };
+  document.querySelectorAll('[data-code-off]').forEach(b => b.onclick = async () => {
+    if (!confirm('Turn off code ' + b.dataset.codeOff + '? Anyone using it, including printed stickers with it, loses access.')) return;
+    try { await api('/shop/codes/' + encodeURIComponent(b.dataset.codeOff) + '/off', { method: 'POST', body: '{}' }); await refreshShop(); }
+    catch (e) { flash(false, e.message); }
+  });
   if (genCode) genCode.onclick = async () => {
     try {
       const never = !!$('#codeChips [data-days=never].on');
@@ -1682,6 +1974,27 @@ function bindApp() {
       try { await navigator.clipboard.writeText(link); } catch (_) {}
       await refreshShop();
     } catch (e) { flash(false, e.message); }
+  };
+  const makeFleet = $('#makeFleet');
+  if (makeFleet) makeFleet.onclick = async () => {
+    const carts = ($('#fleetCarts') && $('#fleetCarts').value || '').trim();
+    if (!carts) { flash(false, 'Type your cart numbers, like 1-12'); return; }
+    const w = window.open('', 'gcm-fleet');
+    if (!w) { flash(false, 'Allow pop-ups to print the fleet stickers.'); return; }
+    try {
+      const j = await api('/shop/fleet', { method: 'POST', body: JSON.stringify({ carts, expires_days: $('#fleetExpire').checked ? 30 : null }) });
+      await openFleetSheet(w, j.fleet || []);
+      await refreshShop();
+      flash(true, `Cart codes ready: ${j.created} new, ${j.reused} kept.`);
+    } catch (e) { w.close(); flash(false, e.message); }
+  };
+  const printFleet = $('#printFleet');
+  if (printFleet) printFleet.onclick = async () => {
+    const fleet = fleetCodes(state.shopBundle && state.shopBundle.codes);
+    if (!fleet.length) { flash(false, 'Make cart codes first'); return; }
+    const w = window.open('', 'gcm-fleet');
+    if (!w) { flash(false, 'Allow pop-ups to print the fleet stickers.'); return; }
+    try { await openFleetSheet(w, fleet); } catch (e) { w.close(); flash(false, e.message); }
   };
   const printQr = $('#printQr');
   if (printQr) printQr.onclick = async () => {
@@ -1725,15 +2038,44 @@ $('#logoutBtn').onclick = async () => {
   render();
 };
 
+const CLAIM_ERRORS = {
+  invalid: 'This claim link is not valid. Ask Golf Cart Maps for a new one.',
+  revoked: 'This claim link was replaced or turned off. Ask Golf Cart Maps for a new one.',
+  used: 'This claim link was already used.',
+  expired: 'This claim link expired. Ask Golf Cart Maps for a new one.',
+  owned: 'This shop already has an owner. Ask Golf Cart Maps if you need access.',
+  super: "Admins cannot claim a shop. Sign in with the shop owner's Google account.",
+};
+
+const LOGIN_ERRORS = {
+  invalid: 'That sign-in link is not valid. Ask for a new one.',
+  used: 'That sign-in link was already used. Ask for a new one.',
+  expired: 'That sign-in link expired. Ask for a new one.',
+};
+
 async function boot() {
   await loadMe();
-  const invite = new URLSearchParams(location.search).get('invite');
+  const qs = new URLSearchParams(location.search);
+  const invite = qs.get('invite');
+  if (qs.get('claimed') === '1') {
+    history.replaceState({}, '', '/partner');
+    state.msg = 'Shop claimed. Welcome to your portal.';
+  } else if (qs.get('joined') === '1') {
+    history.replaceState({}, '', '/partner');
+    state.msg = 'You joined the shop as staff. Welcome.';
+  } else if (qs.get('login_error')) {
+    history.replaceState({}, '', '/partner');
+    state.err = LOGIN_ERRORS[qs.get('login_error')] || LOGIN_ERRORS.invalid;
+  } else if (qs.get('claim_error')) {
+    history.replaceState({}, '', '/partner');
+    state.err = CLAIM_ERRORS[qs.get('claim_error')] || CLAIM_ERRORS.invalid;
+  }
   if (me.user && invite) {
     try {
       await api('/invite/accept', { method: 'POST', body: JSON.stringify({ token: invite }) });
       history.replaceState({}, '', '/partner');
-      flash(true, 'Invite accepted');
-    } catch (e) { state.err = e.message; }
+      state.msg = 'Shop claimed. Welcome to your portal.';
+    } catch (e) { history.replaceState({}, '', '/partner'); state.err = e.message; }
   }
   if (!me.user) { render(); return; }
   if (me.user.super) {
@@ -1742,7 +2084,7 @@ async function boot() {
     await refreshSuper();
   } else {
     try { await refreshShop(); }
-    catch (e) { state.err = e.message; state.shopBundle = null; state.view = 'shop'; render(); }
+    catch (e) { if (e.status !== 404) state.err = e.message; state.shopBundle = null; state.view = 'shop'; render(); }
   }
 }
 

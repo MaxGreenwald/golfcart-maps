@@ -50,6 +50,34 @@
     [[3, 58, 36], [2, 59, 37]],
     [[4, 69, 43], [1, 70, 44]],
   ];
+  // Q and H (ISO/IEC 18004 table 9, versions 1 to 10). H survives about 30% damage, so a
+  // permanent sticker can carry a small logo in the middle and still scan when scuffed.
+  const RS_Q = [
+    [[1, 26, 13]],
+    [[1, 44, 22]],
+    [[2, 35, 17]],
+    [[2, 50, 24]],
+    [[2, 33, 15], [2, 34, 16]],
+    [[4, 43, 19]],
+    [[2, 32, 14], [4, 33, 15]],
+    [[4, 40, 18], [2, 41, 19]],
+    [[4, 36, 16], [4, 37, 17]],
+    [[6, 43, 19], [2, 44, 20]],
+  ];
+  const RS_H = [
+    [[1, 26, 9]],
+    [[1, 44, 16]],
+    [[2, 35, 13]],
+    [[4, 25, 9]],
+    [[2, 33, 11], [2, 34, 12]],
+    [[4, 43, 15]],
+    [[4, 39, 13], [1, 40, 14]],
+    [[4, 40, 14], [2, 41, 15]],
+    [[4, 36, 12], [4, 37, 13]],
+    [[6, 43, 15], [2, 44, 16]],
+  ];
+  // Format-information bits for each level (L=01, M=00, Q=11, H=10).
+  const LEVELS = { M: { rs: RS_M, bits: 0 }, Q: { rs: RS_Q, bits: 3 }, H: { rs: RS_H, bits: 2 } };
   const ALIGN = [
     [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34],
     [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50],
@@ -92,9 +120,9 @@
     return p;
   }
   const ECC_POLY = {};
-  function blocksFor(version) {
+  function blocksFor(version, level) {
     const out = [];
-    for (const [count, total, data] of RS_M[version - 1]) {
+    for (const [count, total, data] of (LEVELS[level] || LEVELS.M).rs[version - 1]) {
       for (let i = 0; i < count; i++) out.push({ total, data, ecc: total - data });
     }
     return out;
@@ -109,8 +137,8 @@
     }
     return out;
   }
-  function dataBytes(raw, version) {
-    const blocks = blocksFor(version);
+  function dataBytes(raw, version, level) {
+    const blocks = blocksFor(version, level);
     let dataCW = 0;
     for (const b of blocks) dataCW += b.data;
     const lenBits = version < 10 ? 8 : 16;
@@ -176,7 +204,7 @@
     (i, j) => (((i * j) % 2 + (i * j) % 3) % 2) === 0,
     (i, j) => (((i * j) % 3 + (i + j) % 2) % 2) === 0,
   ];
-  function paint(version, codewords, mask, test) {
+  function paint(version, codewords, mask, test, level) {
     const n = version * 4 + 17;
     const m = Array.from({ length: n }, () => Array(n).fill(null));
     const setFinder = (row, col) => {
@@ -204,7 +232,7 @@
       if (m[i][6] == null) m[i][6] = i % 2 === 0;
       if (m[6][i] == null) m[6][i] = i % 2 === 0;
     }
-    const info = bch((0 << 3) | mask, G15, 10) ^ G15_MASK;
+    const info = bch(((LEVELS[level] || LEVELS.M).bits << 3) | mask, G15, 10) ^ G15_MASK;
     for (let i = 0; i < 15; i++) {
       const bit = !test && ((info >> i) & 1) === 1;
       if (i < 6) m[i][8] = bit;
@@ -284,27 +312,31 @@
     lost += (Math.abs(100 * darkCount / n / n - 50) / 5) * 10;
     return lost;
   }
-  function gridFor(text) {
+  function gridFor(text, level) {
+    const lv = LEVELS[level] ? level : 'M';
     const raw = bytesOf(text);
     let version = 0;
     let codewords = null;
     for (let v = 1; v <= RS_M.length; v++) {
-      const data = dataBytes(raw, v);
+      const data = dataBytes(raw, v, lv);
       if (data) { version = v; codewords = data; break; }
     }
     if (!codewords) throw new Error('That link is too long for a QR code');
     let best = 0;
     let bestLost = 0;
     for (let mask = 0; mask < 8; mask++) {
-      const lost = penalty(paint(version, codewords, mask, true));
+      const lost = penalty(paint(version, codewords, mask, true, lv));
       if (mask === 0 || lost < bestLost) { bestLost = lost; best = mask; }
     }
-    return paint(version, codewords, best, false);
+    return paint(version, codewords, best, false, lv);
   }
 
-  /** Module rows as '0'/'1' strings. Finder patterns sit in the corners (no quiet zone). */
-  function modules(text) {
-    return gridFor(text).map(row => row.map(cell => (cell ? '1' : '0')).join(''));
+  /**
+   * Module rows as '0'/'1' strings. Finder patterns sit in the corners (no quiet zone).
+   * level: 'M' (default, the access-code kit), 'Q', or 'H' (permanent stickers, room for a logo).
+   */
+  function modules(text, level) {
+    return gridFor(text, level).map(row => row.map(cell => (cell ? '1' : '0')).join(''));
   }
 
   function softUrl(url) {
@@ -378,5 +410,220 @@
       '</div><script>document.getElementById("doPrint").onclick=function(){window.print();};<\/script></body></html>';
   }
 
-  return { DEFAULT_COLOR, esc, hexColor, safeLogo, renterUrl, modules, svg, printHtml };
+  // Fleet sheet: one sticker per cart, six to a letter page. Each page also saves as a PNG.
+  const PER_PAGE = 6;
+  const PNG_PAGE = { w: 1275, h: 1650, cols: 2, rows: 3, margin: 60, gap: 36 };
+
+  /** Readable text color on a band color (dark text on light colors). */
+  function bandInk(color) {
+    const h = hexColor(color) || DEFAULT_COLOR;
+    const n = parseInt(h.slice(1), 16);
+    const lum = 0.2126 * ((n >> 16) & 255) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255);
+    return lum > 140 ? '#073044' : '#ffffff';
+  }
+
+  /** Split cart stickers into printed pages of PER_PAGE. */
+  function fleetPages(items) {
+    const pages = [];
+    for (let i = 0; i < (items || []).length; i += PER_PAGE) pages.push(items.slice(i, i + PER_PAGE));
+    return pages;
+  }
+
+  /**
+   * Draw one cart sticker on a 2D canvas context. Self-contained (no outer names) so the
+   * print page can carry it as source. item: { cart, code, url, rows }. look: { name, color, ink }.
+   */
+  function drawSticker(ctx, x, y, w, h, item, look) {
+    const r = Math.round(w * 0.05);
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+    ctx.fillStyle = '#ffffff'; ctx.fill();
+    ctx.lineWidth = 2; ctx.strokeStyle = '#cfe7ea'; ctx.stroke();
+    ctx.clip();
+    const band = Math.round(h * 0.17);
+    ctx.fillStyle = look.color; ctx.fillRect(x, y, w, band);
+    ctx.fillStyle = look.ink;
+    ctx.textBaseline = 'middle';
+    const pad = Math.round(w * 0.05);
+    const cartText = 'Cart ' + item.cart;
+    ctx.font = '800 ' + Math.round(band * 0.42) + 'px system-ui, sans-serif';
+    const cartW = ctx.measureText(cartText).width;
+    ctx.textAlign = 'right';
+    ctx.fillText(cartText, x + w - pad, y + band / 2);
+    let size = Math.round(band * 0.36);
+    let name = String(look.name || '');
+    ctx.textAlign = 'left';
+    ctx.font = '800 ' + size + 'px system-ui, sans-serif';
+    const room = w - pad * 3 - cartW;
+    while (name.length > 1 && ctx.measureText(name).width > room) name = name.slice(0, -2) + '\u2026';
+    ctx.fillText(name, x + pad, y + band / 2);
+    ctx.fillStyle = '#0b6e86';
+    ctx.textAlign = 'center';
+    ctx.font = '800 ' + Math.round(h * 0.045) + 'px system-ui, sans-serif';
+    ctx.fillText('SCAN FOR YOUR RIDES', x + w / 2, y + band + h * 0.06);
+    const rows = item.rows || [];
+    const n = rows.length;
+    const qr = Math.round(Math.min(w * 0.56, h * 0.5));
+    const quiet = 2;
+    const cell = qr / (n + quiet * 2);
+    const qx = x + (w - qr) / 2, qy = y + band + h * 0.1;
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(qx, qy, qr, qr);
+    ctx.fillStyle = '#000000';
+    for (let rr = 0; rr < n; rr++) {
+      for (let cc = 0; cc < n; cc++) {
+        if (rows[rr][cc] === '1') ctx.fillRect(qx + (cc + quiet) * cell, qy + (rr + quiet) * cell, Math.ceil(cell), Math.ceil(cell));
+      }
+    }
+    ctx.fillStyle = '#0b3c50';
+    ctx.font = '800 ' + Math.round(h * 0.07) + 'px ui-monospace, Menlo, monospace';
+    ctx.fillText(item.code, x + w / 2, qy + qr + h * 0.065);
+    ctx.fillStyle = '#3e6270';
+    ctx.font = '600 ' + Math.round(h * 0.03) + 'px system-ui, sans-serif';
+    let url = String(item.url || '');
+    while (url.length > 8 && ctx.measureText(url).width > w - pad * 2) url = url.slice(0, -2) + '\u2026';
+    ctx.fillText(url, x + w / 2, qy + qr + h * 0.13);
+    ctx.restore();
+  }
+
+  /** Draw one printed page (up to six stickers) at 150 dpi. Self-contained like drawSticker. */
+  function drawPage(ctx, items, look, P, draw) {
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, P.w, P.h);
+    const cw = (P.w - P.margin * 2 - P.gap * (P.cols - 1)) / P.cols;
+    const ch = (P.h - P.margin * 2 - P.gap * (P.rows - 1)) / P.rows;
+    items.forEach((item, i) => {
+      const col = i % P.cols, row = Math.floor(i / P.cols);
+      draw(ctx, P.margin + col * (cw + P.gap), P.margin + row * (ch + P.gap), cw, ch, item, look);
+    });
+  }
+
+  /**
+   * Print page for a whole fleet: opts { name, slug, color, logoUrl, origin, fleet: [{ cart, code }] }.
+   * Print or save as PDF from the dialog; "Save page N as PNG" draws the same page on a canvas.
+   */
+  function fleetHtml(opts) {
+    const o = opts || {};
+    const name = String(o.name || 'Golf cart rentals').trim() || 'Golf cart rentals';
+    const slug = String(o.slug || '').trim();
+    const list = (o.fleet || []).filter(f => f && f.code && f.cart);
+    if (!list.length) throw new Error('Make cart codes first');
+    const color = hexColor(o.color) || DEFAULT_COLOR;
+    const ink = bandInk(color);
+    const logo = safeLogo(o.logoUrl);
+    const items = list.map(f => {
+      const code = String(f.code).trim().toUpperCase();
+      const url = renterUrl(o.origin || '', slug, code);
+      return { cart: String(f.cart), code, url, rows: modules(url) };
+    });
+    const pages = fleetPages(items);
+    const logoImg = logo ? '<img class="logo" alt="" src="' + esc(logo) + '">' : '';
+    const sheet = pages.map((pg, pi) => '<div class="page" data-page="' + (pi + 1) + '">' + pg.map(it =>
+      '<section class="piece sticker" data-cart="' + esc(it.cart) + '"><div class="band">' + logoImg +
+      '<h1>' + esc(name) + '</h1><span class="cart">Cart ' + esc(it.cart) + '</span></div>' +
+      '<div class="body"><p class="kicker">Scan for your rides</p>' + svg(it.rows) +
+      '<p class="code">' + esc(it.code) + '</p><p class="url">' + softUrl(it.url) + '</p></div></section>').join('') + '</div>').join('');
+    const pngButtons = pages.map((_, pi) => '<button type="button" class="png" data-png="' + (pi + 1) + '">Save page ' + (pi + 1) + ' as PNG</button>').join('');
+    const data = JSON.stringify({ pages, look: { name, color, ink }, P: PNG_PAGE, slug }).replace(/</g, '\\u003c');
+    return '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Fleet stickers · ' + esc(name) + '</title>' +
+      '<style>' +
+      'body{margin:0;font:700 16px/1.35 Nunito,system-ui,sans-serif;color:#0b3c50;background:#eef6f7}' +
+      '.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:14px 18px;background:#fff;border-bottom:1px solid #cfe7ea}' +
+      '.bar .btns{display:flex;flex-wrap:wrap;gap:8px}' +
+      '.bar button{border:0;border-radius:12px;padding:10px 14px;font:800 14px system-ui;background:#14b8c4;color:#fff;cursor:pointer}' +
+      '.bar button.png{background:#0b6e86}' +
+      '.hint{margin:0;font-size:13px;font-weight:600;max-width:46ch}' +
+      '.page{display:grid;grid-template-columns:repeat(2,3.6in);gap:0.25in;justify-content:center;padding:18px}' +
+      '.piece{background:#fff;border:1px solid #cfe7ea;border-radius:16px;overflow:hidden;height:3.15in;break-inside:avoid}' +
+      '.band{background:' + color + ';color:' + ink + ';padding:8px 12px;display:flex;gap:8px;align-items:center}' +
+      '.logo{width:30px;height:30px;object-fit:cover;border-radius:8px;background:#fff}' +
+      'h1{margin:0;font-size:15px;line-height:1.2;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
+      '.cart{font:900 18px system-ui;white-space:nowrap}' +
+      '.body{padding:6px 12px 8px;text-align:center}' +
+      '.body svg{width:1.7in;height:1.7in;display:block;margin:0 auto}' +
+      '.kicker{margin:0 0 4px;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#0b6e86}' +
+      '.code{margin:4px 0 0;font:800 18px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em}' +
+      '.url{margin:2px 0 0;font-size:9px;font-weight:600;overflow-wrap:anywhere;color:#3e6270}' +
+      '@media print{.bar{display:none}body{background:#fff}.page{padding:0;break-after:page}.page:last-child{break-after:auto}}' +
+      '@page{size:letter;margin:0.4in}' +
+      '</style></head><body>' +
+      '<div class="bar"><p class="hint">' + items.length + ' cart sticker' + (items.length === 1 ? '' : 's') + ', six per page. Each QR opens your page with that cart\'s code filled in. Print, or save as PDF from the print dialog.</p>' +
+      '<div class="btns"><button type="button" id="doPrint">Print or save as PDF</button>' + pngButtons + '</div></div>' +
+      sheet +
+      '<script>(function(){var D=' + data + ';var drawSticker=' + drawSticker.toString() + ';var drawPage=' + drawPage.toString() + ';' +
+      'document.getElementById("doPrint").onclick=function(){window.print();};' +
+      'document.querySelectorAll("[data-png]").forEach(function(b){b.onclick=function(){var i=+b.getAttribute("data-png")-1;' +
+      'var c=document.createElement("canvas");c.width=D.P.w;c.height=D.P.h;drawPage(c.getContext("2d"),D.pages[i],D.look,D.P,drawSticker);' +
+      'var a=document.createElement("a");a.download=(D.slug||"fleet")+"-stickers-page-"+(i+1)+".png";a.href=c.toDataURL("image/png");document.body.appendChild(a);a.click();a.remove();};});' +
+      '})();<\/script></body></html>';
+  }
+
+  // ---- Permanent short-link stickers (QR codes tab): print-quality SVG and PNG, level H ----
+  // A logo in the middle covers at most LOGO_FRAC of the width (about 5% of the area); level H
+  // repairs up to about 30%, so the code still scans with room to spare for scuffs.
+  const LOGO_FRAC = 0.22;
+  /** The centered logo square in module units: { at, size }, same parity as n so it sits dead center. */
+  function logoBox(n, frac) {
+    let size = Math.floor(n * (frac || LOGO_FRAC));
+    if ((n - size) % 2) size -= 1;
+    return { at: (n - size) / 2, size: Math.max(0, size) };
+  }
+  /**
+   * A standalone print SVG for a short link. opts: { quiet (modules, default 4), cell (px, default 20),
+   * logo (a data: image URL; anything else is dropped so the file never fetches from the web) }.
+   */
+  function stickerSvg(rows, opts) {
+    const o = opts || {};
+    const n = rows.length;
+    const quiet = Number.isFinite(o.quiet) ? o.quiet : 4;
+    const cell = o.cell || 20;
+    const size = (n + quiet * 2) * cell;
+    const logo = /^data:image\/(png|jpeg|webp|gif);base64,[a-z0-9+/=]+$/i.test(String(o.logo || '')) ? o.logo : '';
+    const box = logo ? logoBox(n) : null;
+    let d = '';
+    for (let r = 0; r < n; r++) {
+      for (let c = 0; c < n; c++) {
+        if (rows[r][c] !== '1') continue;
+        if (box && r >= box.at && r < box.at + box.size && c >= box.at && c < box.at + box.size) continue;
+        d += 'M' + (c + quiet) * cell + ' ' + (r + quiet) * cell + 'h' + cell + 'v' + cell + 'h-' + cell + 'z';
+      }
+    }
+    let img = '';
+    if (box) {
+      const x = (box.at + quiet) * cell, w = box.size * cell, pad = Math.round(cell * 0.4);
+      img = '<rect x="' + x + '" y="' + x + '" width="' + w + '" height="' + w + '" rx="' + cell + '" fill="#ffffff"/>' +
+        '<image x="' + (x + pad) + '" y="' + (x + pad) + '" width="' + (w - pad * 2) + '" height="' + (w - pad * 2) + '" preserveAspectRatio="xMidYMid meet" href="' + logo + '"/>';
+    }
+    return '<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="' + size + '" height="' + size + '" viewBox="0 0 ' + size + ' ' + size + '" shape-rendering="crispEdges" role="img" aria-label="QR code">' +
+      '<rect width="100%" height="100%" fill="#ffffff"/><path fill="#000000" d="' + d + '"/>' + img + '</svg>';
+  }
+  /** Draw the same sticker on a canvas (PNG download). logoImg: a loaded, same-origin image or null. */
+  function drawQr(ctx, rows, px, logoImg, quiet) {
+    const n = rows.length;
+    const q = Number.isFinite(quiet) ? quiet : 4;
+    const cell = Math.floor(px / (n + q * 2));
+    const off = Math.floor((px - cell * n) / 2);
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, px, px);
+    const box = logoImg ? logoBox(n) : null;
+    ctx.fillStyle = '#000000';
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+      if (rows[r][c] !== '1') continue;
+      if (box && r >= box.at && r < box.at + box.size && c >= box.at && c < box.at + box.size) continue;
+      ctx.fillRect(off + c * cell, off + r * cell, cell, cell);
+    }
+    if (box) {
+      const x = off + box.at * cell, w = box.size * cell, pad = Math.round(cell * 0.4);
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(x, x, w, w);
+      const iw = logoImg.naturalWidth || logoImg.width || 1, ih = logoImg.naturalHeight || logoImg.height || 1;
+      const k = Math.min((w - pad * 2) / iw, (w - pad * 2) / ih);
+      ctx.drawImage(logoImg, x + (w - iw * k) / 2, x + (w - ih * k) / 2, iw * k, ih * k);
+    }
+    return { cell, off };
+  }
+
+  return { DEFAULT_COLOR, PER_PAGE, PNG_PAGE, LOGO_FRAC, esc, hexColor, safeLogo, renterUrl, modules, svg, printHtml, bandInk, fleetPages, drawSticker, drawPage, fleetHtml, logoBox, stickerSvg, drawQr };
 });

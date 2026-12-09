@@ -63,9 +63,31 @@ class PartnerPages(unittest.TestCase):
         self.assertIn('href="/for-manufacturers"', h)
         self.assertIn("/hero-map.jpg", h)
         self.assertNotIn("For manufacturers and OEMs", h)  # buried bands gone
-        self.assertNotIn("For shops and dealers", h)
+        # Exact old markup, not the substring, so the new video heading
+        # "For rental shops and dealers" is allowed.
+        self.assertNotIn('<section class="band shops"><h2>For shops and dealers</h2>', h)
         self.assertNotIn(EM, h)
         self.assertNotIn(CAL, h)
+
+    def test_home_promo_video(self):
+        h = self.home
+        self.assertIn('id="shops-video"', h)
+        self.assertIn("For rental shops and dealers", h)
+        self.assertIn('poster="/video/home-prospect-poster.jpg"', h)
+        self.assertIn('src="/video/home-prospect.mp4"', h)
+        self.assertIn("playsinline", h)
+        self.assertIn('preload="none"', h)
+        self.assertIn("controls", h)
+        pub = os.path.join(C.PUB, "video")
+        self.assertTrue(os.path.exists(os.path.join(pub, "home-prospect.mp4")))
+        self.assertTrue(os.path.exists(os.path.join(pub, "home-prospect-poster.jpg")))
+        self.assertTrue(os.path.exists(os.path.join(self.out, "video", "home-prospect.mp4")))
+        self.assertTrue(os.path.exists(os.path.join(self.out, "video", "home-prospect-poster.jpg")))
+        built = open(os.path.join(self.out, "index.html")).read()
+        self.assertIn('src="/video/home-prospect.mp4"', built)
+        self.assertIn('poster="/video/home-prospect-poster.jpg"', built)
+        self.assertIn("video[data-ev]", h)
+        self.assertIn("{once:true}", h)
 
     def test_sitemap_and_llms(self):
         sm = open(os.path.join(C.PUB, "sitemap.xml")).read()

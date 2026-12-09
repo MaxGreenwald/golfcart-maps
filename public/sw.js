@@ -1,13 +1,13 @@
 const C='gcm-__CONTENT_HASH__'; // stamped at build time by scripts/build_web.py (never edit by hand)
 const LIVE=!C.includes('__'); // unstamped (public/ served raw): pass straight to the network, cache nothing, so it can never go stale
-const PRE=['map','track.js','app.js','roadrule.js','router.js','route-worker.js','nav.js','navfollow.js','navfx.js','range.js','regions.js','pay.js','carplay.js','native.js','livedata.js','offline.js','geosearch.js','places.js','reminders.js','stories.js','help.js','parking.js','rental.js','vendor/leaflet/leaflet.js','vendor/leaflet/leaflet.css','data/regions.json','data/rules.json','data/sd/chargers.json','data/villages/chargers.json'];
+const PRE=['map','track.js','roadreport.js','app.js','roadrule.js','router.js','anywhere.js','route-worker.js','nav.js','navfollow.js','navfx.js','range.js','regions.js','pay.js','carplay.js','native.js','livedata.js','offline.js','geosearch.js','places.js','reminders.js','offlimits.js','season.js','i18n.js','stories.js','help.js','parking.js','qrpopup.js','shopcard.js','rental.js','vendor/leaflet/leaflet.js','vendor/leaflet/leaflet.css','data/regions.json','data/rules.json','data/sd/chargers.json','data/villages/chargers.json'];
 
 // The app shell is cached under 'map' only (/ is the landing page and is never cached as the app). Was './' before the landing page.
 //: Cloudflare 308-redirects /index.html to /, and a redirected response can't answer a navigation (offline open failed with ERR_FAILED).
 const clean=r=>r.redirected?r.blob().then(b=>new Response(b,{status:r.status,statusText:r.statusText,headers:r.headers})):r;
 self.addEventListener('install',e=>{self.skipWaiting();if(LIVE)e.waitUntil(caches.open(C).then(c=>Promise.all(PRE.map(u=>fetch(new Request(u,{cache:'reload'})).then(r=>r.ok?Promise.resolve(clean(r)).then(x=>c.put(u,x)):0).catch(()=>{})))))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C&&!k.startsWith('gcm-offline-')).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',e=>{if(!LIVE||e.request.method!=='GET')return;const u=new URL(e.request.url);if(u.origin===location.origin&&u.pathname.startsWith('/api/'))return;
+self.addEventListener('fetch',e=>{if(!LIVE||e.request.method!=='GET')return;const u=new URL(e.request.url);if(u.origin===location.origin&&(u.pathname.startsWith('/api/')||u.pathname.startsWith('/q/')))return;  // /q/<code>: QR short links always ask the network (a 302 that may change)
 // Partner portal (/partner) and renter pages (/p/<slug>) must always show the latest map (Max, Oct 29 2026).
 // Their requests skip the HTTP cache (no-store). Offline, a cached copy is served only with X-GCM-Offline: 1 so the page shows an
 // "offline, map may be outdated" notice; a partner navigation offline gets a plain offline page, never the /map shell.

@@ -47,6 +47,12 @@
    "rule": "LSVs on county-jurisdiction roads must display the county LSV safety sticker",
    "citation": "Walton County Sheriff LSV laws",
    "source_url": "https://waltonso.org/lsv/"
+  },
+  {
+   "topic": "Adagio",
+   "rule": "Adagio's condo rules do not allow golf carts or ATVs, even if street legal with license plates",
+   "citation": "Adagio association complete rules",
+   "source_url": "https://adagioassociation.communitysite.com/p/Complete-Rules"
   }
  ],
  "banned_roads": [
@@ -97,6 +103,10 @@
   {
    "q": "Where do I get the LSV safety sticker?",
    "a": "The Walton County Sheriff's Office hands it out at its Santa Rosa Beach administration office, 133 Sheriff Drive, weekdays 8 am to 5 pm."
+  },
+  {
+   "q": "Can I drive an LSV into Adagio?",
+   "a": "No. Adagio's own condo rules do not allow golf carts or LSVs on the property, even street-legal ones with plates. 30A stays open."
   }
  ],
  "rental_shops": [],
@@ -111,10 +121,11 @@
  ],
  "zoom": 15,
  "published": "2026-10-21",
- "last_checked": "2026-10-21",
+ "last_checked": "2026-12-04",
  "checked_by": "Golf Cart Maps",
  "sources": [
   "https://waltonso.org/lsv/",
-  "https://waltonso.org/wp-content/uploads/2022/10/lsv_map_102022.png"
+  "https://waltonso.org/wp-content/uploads/2022/10/lsv_map_102022.png",
+  "https://adagioassociation.communitysite.com/p/Complete-Rules"
  ]
 }

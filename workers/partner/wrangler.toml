@@ -6,15 +6,26 @@
 #
 # Secrets (wrangler secret put NAME [--env preview]):
 #   PARTNER_SESSION_SECRET   HMAC for session cookies
-# Optional for real Google OAuth (omit to use DEV_AUTH_EMAIL mock login):
+# Optional for real Google OAuth (required on preview and production; do not rely on mock login):
 #   GOOGLE_CLIENT_ID
 #   GOOGLE_CLIENT_SECRET
 # R2 (no secret; the bucket must exist before a worker deploy):
 #   wrangler r2 bucket create gcm-partner-media
 #   wrangler r2 bucket create gcm-partner-media-preview
 # Binding name is MEDIA. Without the binding, logo and stop uploads return 503.
+# Preview has no MEDIA binding until gcm-partner-media-preview exists (R2 is not
+# enabled for a preview deploy on this account; same pattern as 458903e).
+# Bot admin token (t701s3633): wrangler secret put BOT_ADMIN_TOKEN. Bearer token for /bot/* only
+# (read one shop, claim link make/revoke, set owner_email). Local copy for scripts/partner_admin.py
+# lives outside the repo, chmod 600. Never put it in [vars].
+# Email sign-in (magic links) and staff invites go through the gcm-mailer Worker (Zoho SMTP as
+# max@golfcartmap.com, no new spend). On when MAILER_URL (var below) and this secret are set:
+#   wrangler secret put MAILER_KEY [--env preview]   (same value as gcm-mailer's MAILER_KEY)
+# Calls go over the MAILER service binding (free; workers.dev to workers.dev fetch fails with 1042).
+# AUTH_EMAIL = "off" turns email sign-in off. Renter email still also needs RENTER_EMAIL = "on".
 # Vars:
-#   DEV_AUTH_EMAIL           if set and Google secrets missing, /auth/dev accepts this email
+#   ALLOW_DEV_AUTH           set to 1 or true to allow /auth/dev (local tests only; never set on preview or production)
+#   DEV_AUTH_EMAIL           allowlisted mock-login email, used only when ALLOW_DEV_AUTH is on
 #   SUPER_ADMINS             comma emails (default max@golfcartmap.com,maxgreenwald.assistant@gmail.com)
 #   PUBLIC_ORIGIN            e.g. https://partner-portal-mvp.golfcart-maps.pages.dev (OAuth redirect)
 # Shop activity card (GET /shop/stats). The URL is a var; the key is a secret
@@ -32,12 +43,16 @@ workers_dev = true
 
 [vars]
 SUPER_ADMINS = "max@golfcartmap.com,maxgreenwald.assistant@gmail.com"
-DEV_AUTH_EMAIL = "maxgreenwald.assistant@gmail.com"
 ANALYTICS_STATS_URL = "https://gcm-analytics.maxgreenwald-assistant.workers.dev"
+MAILER_URL = "https://gcm-mailer.maxgreenwald-assistant.workers.dev"
 
 [[durable_objects.bindings]]
 name = "STORE"
 class_name = "PartnerStore"
+
+[[services]]
+binding = "MAILER"
+service = "gcm-mailer"
 
 [[r2_buckets]]
 binding = "MEDIA"
@@ -51,11 +66,11 @@ new_sqlite_classes = ["PartnerStore"]
 name = "gcm-partner-preview"
 [env.preview.vars]
 SUPER_ADMINS = "max@golfcartmap.com,maxgreenwald.assistant@gmail.com"
-DEV_AUTH_EMAIL = "maxgreenwald.assistant@gmail.com"
 ANALYTICS_STATS_URL = "https://gcm-analytics-preview.maxgreenwald-assistant.workers.dev"
+MAILER_URL = "https://gcm-mailer.maxgreenwald-assistant.workers.dev"
 [[env.preview.durable_objects.bindings]]
 name = "STORE"
 class_name = "PartnerStore"
-[[env.preview.r2_buckets]]
-binding = "MEDIA"
-bucket_name = "gcm-partner-media-preview"
+[[env.preview.services]]
+binding = "MAILER"
+service = "gcm-mailer"

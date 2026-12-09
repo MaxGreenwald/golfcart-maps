@@ -12,7 +12,7 @@ async function ready(){await READY;for(let i=0;i<200&&!window.ready;i++)await ne
 // Analytics: everything CarPlay triggers is tagged platform 'carplay' (public/track.js; town level only).
 const CP={platform:'carplay'};
 async function asCarPlay(f){const prev=window._trackOpts;window._trackOpts=CP;try{return await f()}finally{window._trackOpts=prev}}
-async function regionFor(lat,lon){if(REG&&inBox(REG,lat,lon))return;const r=REGIONS.find(x=>inBox(x,lat,lon));if(r){window._regHow='carplay';await asCarPlay(async()=>{await loadRegion(r.id,true);await ready()})}}
+async function regionFor(lat,lon){if(REG&&REG.bbox&&inBox(REG,lat,lon))return;const r=REGIONS.find(x=>inBox(x,lat,lon));if(r){window._regHow='carplay';await asCarPlay(async()=>{await loadRegion(r.id,true);await ready()})}}
 // Native hooks call these (CarPlaySceneDelegate.swift via GCMBridge): connect -> session, Go -> route_started, arrival -> route_completed.
 const CP_EVENTS={session:1,route_started:1,route_completed:1};
 function cpTrack(name,props){if(!CP_EVENTS[name])return {ok:false,reason:'not allowed'};const p={};if(props&&props.mi!=null&&isFinite(+props.mi))p.mi=Math.round(+props.mi*2)/2;
@@ -47,15 +47,16 @@ async function refreshCpNudge(lat,lon){
  const sh=a.shop,veh=sh.vehicle==='lsv'?'lsv':'golf_cart';
  let homeMi=null,travelMin=null;
  const pinned=Number.isFinite(+sh.return_lat)&&Number.isFinite(+sh.return_lon);
- if(pinned&&window.GCMRouter&&typeof REG!=='undefined'&&REG&&typeof RULES!=='undefined'){
+ if(pinned&&window.GCMRouter&&typeof REG!=='undefined'&&REG&&!REG.general&&typeof RULES!=='undefined'){
   const key=REG.id+':'+veh;
   if(!cpHomeApi||cpHomeKey!==key){cpHomeApi=await window.GCMRouter.openRegion(REG,RULES,veh,u=>fetch(u));cpHomeKey=key}
   const leg=await cpHomeApi.trip({lat:+lat,lon:+lon},{lat:+sh.return_lat,lon:+sh.return_lon},{risky:false});
   if(leg&&leg.points&&leg.points.length>1){homeMi=window.GCMRemind.pathMiles(leg.points,window.GCMRouter.hav);travelMin=window.GCMRemind.travelMinutes(homeMi,veh)}
- }else if(sh.return_by)travelMin=0;
- const GS=window.GCMRemind;
+ }
+ const GS=window.GCMRemind,plan=GS.returnPlan?GS.returnPlan(sh,a.booking):{returnBy:sh.return_by||''};
+ if(travelMin==null&&(plan.returnAt||plan.returnBy))travelMin=0;
  const battery=window.GCMRange?(GCMRange.load().battery??100):100;
- cpNudge=GS.nudges({now:new Date(),returnBy:sh.return_by||'',travelMin,homeMi,rangeMi:sh.range_mi,batteryPct:battery})}
+ cpNudge=GS.nudges({now:new Date(),returnBy:plan.returnBy,returnAt:plan.returnAt,leadMin:plan.leadMin,travelMin,homeMi,rangeMi:sh.range_mi,batteryPct:battery})}
 function voiceOff(){
  try{if(window.GCMFollow&&GCMFollow.isMuted())return true}catch(_){}
  try{if(localStorage.getItem('gcm_voice_muted')==='1'||localStorage.getItem('gcm_nav_mute')==='1')return true}catch(_){}
@@ -93,7 +94,7 @@ window.GCMCarPlay={
  // Experiences for the renter access on this phone, or {ok:false,reason}. vehicle: the shop's rules (golf_cart unless 'lsv').
  async experiences(){const x=await xpLoad();if(!x.ok)return x;const j=x.j,sh=j.shop||{};
   return {ok:true,shop:{slug:x.slug,name:sh.name||'',vehicle:sh.vehicle==='lsv'?'lsv':'golf_cart'},
-   experiences:(j.experiences||[]).map(e=>({id:String(e.id),title:e.title||'Experience',stops:(e.stops||[]).filter(s=>isFinite(+s.lat)&&isFinite(+s.lon)&&s.lat!==null&&s.lon!==null).length})).filter(e=>e.stops>0),
+   experiences:(j.experiences||[]).filter(e=>!window.GCMSeason||GCMSeason.inSeason(e)).map(e=>({id:String(e.id),title:e.title||'Experience',stops:(e.stops||[]).filter(s=>isFinite(+s.lat)&&isFinite(+s.lon)&&s.lat!==null&&s.lon!==null).length})).filter(e=>e.stops>0),
    offers:(j.affiliates||[]).map(a=>({name:a.name||'',offer:a.offer||'',coupon:a.coupon||''}))}},
  // Ordered stops of one experience with distance from lat/lon (meters, null without a fix). coupon: the matching partner offer's code, if any.
  async stops(id,lat,lon){const x=await xpLoad();if(!x.ok)return x;const e=(x.j.experiences||[]).find(e=>String(e.id)===String(id));if(!e)return {ok:false,reason:'Experience not found'};
@@ -125,7 +126,7 @@ window.GCMCarPlay={
   const route=window.navStepsFor(r,dest||'');cpLast=route;
   cpStory=window.GCMStories?window.GCMStories.matchNote(cpNotes,to,dest||''):'';
   const line=route.pts.map(p=>[+p[0].toFixed(6),+p[1].toFixed(6)]);
-  return {ok:true,mode:MODE,region:REG.id,meters:Math.round(r.dist),miles:lr.mi,roundTripMiles:lr.rt,minutes:lr.min,range:lr.range,
+  return {ok:true,mode:MODE,region:REG.id,general:!!REG.general,note:REG.general&&window.GCMAnywhere?GCMAnywhere.WARNING:undefined,meters:Math.round(r.dist),miles:lr.mi,roundTripMiles:lr.rt,minutes:lr.min,range:lr.range,
    risky:lr.risky,line,maneuvers:maneuvers(r,route)}},
  // Start live guidance on the last plan() (Go, or after a reroute plan). Same engine as the phone.
  // Speech comes from the phone's promptPlan too (t459u): native only speaks `say` through GCMVoice, never its own timing.
