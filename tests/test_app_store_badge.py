@@ -45,9 +45,9 @@ class AppStoreBadge(unittest.TestCase):
         self.assertIn(banner, self.map)
         self.assertEqual(C.APP_ID, "6823958385")
     def test_og_free_text_unchanged(self):
-        # Map page (public/index.html) keeps the standing og line. Landing keeps " Free to use."
+        # Map page (public/index.html) keeps the standing og line. Landing dropped " Free to use." (Max t826u).
         for frozen in re.findall(r'<meta (?:property="og:description"|name="twitter:description")[^>]*>', open(os.path.join(C.PUB, "index.html")).read()):
             self.assertIn(frozen, self.map)
             self.assertTrue(frozen.endswith('Free to use.">'))
-        self.assertRegex(self.home, r'<meta property="og:description" content="[^"]* Free to use\."')
+        self.assertNotRegex(re.search(r'<meta property="og:description" content="([^"]*)"', self.home).group(1), r"(?i)free")
 if __name__ == "__main__": unittest.main()

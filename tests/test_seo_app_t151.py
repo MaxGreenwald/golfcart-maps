@@ -46,8 +46,8 @@ class App(unittest.TestCase):
         sub = re.search(r'<p class="sub">(.*?)</p>', h).group(1)
         self.assertTrue(sub.startswith("The golf cart map for %d beach and golf towns." % len(C.regions())), sub)
         self.assertIn('href="/app"', h)
-        # og/meta description untouched: still ends "Free to use."
-        self.assertTrue(re.search(r'og:description" content="([^"]*)"', h).group(1).endswith("Free to use."))
+        # Homepage og description: "Free to use." removed (Max t826u). The /app page keeps it.
+        self.assertNotRegex(re.search(r'og:description" content="([^"]*)"', h).group(1), r"(?i)free")
 
 
 if __name__ == "__main__":
