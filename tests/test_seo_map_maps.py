@@ -21,7 +21,7 @@ class T(unittest.TestCase):
         self.assertRegex(title, r"Golf Cart Maps: golf cart map for \d+ towns")
         desc = re.search(r'<meta name="description" content="([^"]*)"', h).group(1)
         self.assertTrue(has_both(desc), desc)
-        self.assertRegex(desc, SING); self.assertIn("Free to use", desc)
+        self.assertRegex(desc, SING); self.assertNotRegex(desc, r"(?i)free")   # Max t826u
         self.assertIn("Is it Golf Cart Map or Golf Cart Maps?", h)
 
     def test_schema_alternate_names(self):

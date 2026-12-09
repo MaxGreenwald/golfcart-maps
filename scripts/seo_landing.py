@@ -6,7 +6,6 @@ from seo_common import *
 from site_videos import video_tag, video_ld
 
 FAQ = [
-    (POS.COST_Q, POS.COST_A),
     ("Which towns does Golf Cart Maps cover?", "%(n)d beach and golf towns in %(s)d states, from San Diego to The Villages, 30A and Key West."),
     ("What is the difference between a golf cart and an LSV?", "An LSV is street-legal: VIN, plate, insurance, 20 to 25 mph top speed. Most states allow LSVs on roads posted 35 mph or less. Plain golf carts usually get fewer roads."),
     ("Where do the rules come from?", "State vehicle codes, local ordinances and posted speed limits. Each town page cites the law behind each rule."),
@@ -68,7 +67,7 @@ def render():
     L = lsv_limits()
     faq = [(q, a % {"n": n, "s": ns, "lsv": lsv_line(L)} if "%(" in a else a) for q, a in FAQ]
     title = f"Golf Cart Maps: golf cart map for {n} towns | LSV Map"
-    desc = f"Golf Cart Maps: golf cart map and LSV map app for {n} beach and golf towns, with the law behind each rule." + POS.LANDING_DESC_TAIL
+    desc = f"Golf Cart Maps: golf cart map and LSV map app for {n} beach and golf towns, with the law behind each rule."
     cta = lambda pos: f'<a class="cta" href="/map" target="_blank" rel="noopener" data-ev="cta_try_map_click" data-p=\'{{"position":"{pos}"}}\'>Open the map</a>'
     k = lambda x: f"{x:,}"
     grid = "".join(f'<li><a href="/{r["slug"]}" data-ev="region_link_click" data-p=\'{{"region":"{e(r["id"])}"}}\'>{e(r["name"])}<small>{e(STATES.get(r["state"], r["state"]))}</small></a></li>' for r in sorted(regs, key=lambda r: (STATES.get(r["state"], r["state"]), r["name"])))
@@ -76,7 +75,7 @@ def render():
     towns_json = json.dumps([{"name": r["name"], "slug": r["slug"], "id": r["id"], "state": STATES.get(r["state"], r["state"])} for r in sorted(regs, key=lambda r: r["name"])], ensure_ascii=False)
     body = f"""<section class="hero">
 <div class="hero-copy">
-<span class="pill">Free map · {n} beach &amp; golf towns · iPhone + CarPlay</span>
+<span class="pill">Golf cart &amp; LSV map · {n} beach &amp; golf towns · iPhone + CarPlay</span>
 <h1>Know which roads your golf cart can legally ride.</h1>
 <p class="sub">The golf cart map for {n} beach and golf towns. Green means go, red means skip. Pick your town, hop in the cart, and cruise the roads your city actually allows.</p>
 <form class="find" id="townFind" action="/map" method="get" role="search">
@@ -87,7 +86,6 @@ def render():
 <div class="hero-actions">{cta("hero")}
 <a class="cta-outline" href="{APPSTORE}" data-ev="app_store_click" data-p='{{"position":"hero_outline"}}'>Get it on iPhone</a></div>
 <p><a class="appstore" href="{APPSTORE}" data-ev="app_store_click" data-p='{{"position":"hero"}}'><img src="/download-on-the-app-store.svg" width="143" height="48" alt="Download on the App Store"></a></p>
-<p class="muted">Works in any browser. App Store live with Apple CarPlay.</p>
 <p><label><input type="checkbox" id="remember"> Always open the map when I visit</label></p>
 <p><a href="/golf-cart-maps">Golf cart maps by town</a> · <a href="/lsv">LSV map app</a> · <a href="/app">Golf Cart Maps app</a></p>
 </div>
@@ -112,7 +110,7 @@ def render():
 <p class="promo-links"><a href="/for-rental-shops" data-ev="sales_click" data-p='{{"section":"home_video_shops"}}'>For rental shops</a> · <a href="/for-manufacturers" data-ev="partner_click" data-p='{{"section":"home_video_dealers"}}'>For manufacturers and dealers</a></p>
 </section>
 <section class="teasers" aria-label="Partners">
-<a class="shop" href="/for-rental-shops" data-ev="sales_click" data-p='{{"section":"home_teaser_shops"}}'><strong>For rental shops</strong><span>Hand every renter a free legal-roads map.</span><span class="muted"> Design partners get it at no cost.</span></a>
+<a class="shop" href="/for-rental-shops" data-ev="sales_click" data-p='{{"section":"home_teaser_shops"}}'><strong>For rental shops</strong><span>Hand every renter a legal-roads map.</span></a>
 <a class="mfg" href="/for-manufacturers" data-ev="partner_click" data-p='{{"section":"home_teaser_mfg"}}'><strong>For manufacturers</strong><span>CarPlay maps as a dealer add-on.</span><span class="muted"> Talk with Max about a pilot.</span></a>
 </section>
 <!-- Trusted by: empty on purpose. Add partner names or logos only with that partner's written permission. -->
@@ -145,7 +143,7 @@ def render():
     tail = ("<script>addEventListener('load',function(){var T=window.GCMTrack,c=document.getElementById('remember');try{c.checked=localStorage.getItem('gcm_skip_landing')==='1'}catch(_){}"
             "T&&T.track('landing_view',{});c.onchange=function(){try{if(c.checked){localStorage.setItem('gcm_skip_landing','1');document.cookie='gcm_skip=1; Max-Age=31536000; Path=/; SameSite=Lax'}else{localStorage.removeItem('gcm_skip_landing');document.cookie='gcm_skip=; Max-Age=0; Path=/'}}catch(_){}T&&T.track('remember_map_toggle',{on:c.checked})};"
             "document.querySelectorAll('a.cta').forEach(function(a){a.addEventListener('click',function(){try{sessionStorage.setItem('gcm_from_landing','1')}catch(_){}})});document.querySelectorAll('video[data-ev]').forEach(function(v){v.addEventListener('play',function(){T&&T.track(v.dataset.ev,JSON.parse(v.dataset.p||'{}'))},{once:true})})}) </script>")
-    return page(title, desc, "/", body, ld, head + "<style>" + LCSS + "</style>").replace("</body>", find_js + tail + "</body>")
+    return page(title, desc, "/", body, ld, head + "<style>" + LCSS + "</style>", footer_status="").replace("</body>", find_js + tail + "</body>")
 
 if __name__ == "__main__":
     print(render()[:300])

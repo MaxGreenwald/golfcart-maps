@@ -36,7 +36,7 @@ class PartnerPages(unittest.TestCase):
         h = self.shops
         self.assertIn("Get your renters on the legal roads", h)
         self.assertIn("Get your shop on the map", h)
-        self.assertIn("at no cost", h)
+        self.assertNotRegex(h, r"(?i)design.partner shops get|at no cost")   # Max t829u
         self.assertIn("subject=Rental%20shop%3A%20get%20on%20the%20map", h)
         self.assertNotRegex(h, r"\$\d")
         self.assertNotIn("portal", h.lower())

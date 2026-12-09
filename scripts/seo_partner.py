@@ -31,11 +31,10 @@ def shops_page():
     n, ns = len(regs), len({r["state"] for r in regs})
     st = _stats()
     title = "For rental shops | Golf Cart Maps"
-    desc = ("Get your renters on the legal roads without a counter lecture. Design-partner shops get Golf Cart Maps "
-            "at no cost while we shape the product with you.")
+    desc = "Get your renters on the legal roads without a counter lecture."
     body = f"""<nav aria-label="Breadcrumb" class="muted"><a href="/">Home</a> › For Rental Shops</nav>
 <h1>Get your renters on the legal roads, without a counter lecture</h1>
-<p>Golf Cart Maps shows which streets golf carts and LSVs may use in your town. Design-partner shops get it at no cost while we shape the product with you.</p>
+<p>Golf Cart Maps shows which streets golf carts and LSVs may use in your town.</p>
 <div class="cta-row"><a class="cta" href="{SHOP_MAIL}" data-ev="sales_click" data-p='{{"section":"rental_shops"}}'>Get your shop on the map</a></div>
 <h2>Why shops care</h2>
 <ul>
