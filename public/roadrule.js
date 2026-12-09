@@ -31,7 +31,12 @@ const nextBand=m=>m%5?m+1:m+(m===25?1:5);
 // (TX, SC, AZ, OH, many towns), so On always differs from Off. Legal limits stay: cart paths only, designated roads, local bans.
 // Only the main map and CarPlay use modeRule; partner pages keep ruleFor for the shop's vehicle (AGENTS.md rule 29).
 const GOLF_CART_MODE_MAX=25;
-function modeRule(rules,reg,mode){const r=ruleFor(rules,reg,mode);
+// A town whose own law has no separate LSV rule (region.rule.carts_same_as_lsv; Galveston Sec. 34-202 counts NEVs as golf carts) gets the
+// LSV rule for both switch positions, so the switch changes no road colour there and golf cart mode has no 25 mph cap.
+const sameRule=reg=>!!(reg&&reg.rule&&reg.rule.carts_same_as_lsv);
+function modeRule(rules,reg,mode){
+  if(sameRule(reg)){const r=ruleFor(rules,reg,'lsv');r.veh=mode==='golf_cart'?'golf_cart':'lsv';return r}
+  const r=ruleFor(rules,reg,mode);
   if(r.veh==='golf_cart'&&!r.not_street_legal&&!(r.max_posted<=GOLF_CART_MODE_MAX))r.max_posted=GOLF_CART_MODE_MAX;
   return r}
 // Stored switch value ('gcm-veh'). Only an explicit 'golf_cart' (the user turned the switch on; it was always off by default)
@@ -40,6 +45,8 @@ const MODE_VERSION='2';
 function storedMode(v){return v==='golf_cart'?'golf_cart':DEFAULT_VEH}
 // Switch copy. The title names the mode; the line under it describes whichever side is active.
 const MODE_TITLE='Golf cart mode (25 mph roads only)';
+const SAME_TITLE='Golf cart mode (same roads as LSVs here)';
+const modeTitle=reg=>sameRule(reg)?SAME_TITLE:MODE_TITLE;
 // cartLaw: the town's golf cart rule before the 25 cap (ruleFor). Where it already allows the LSV limit
 // (Texas: both 35), Off says so plainly, so a rental customer leaves the switch off.
 const cartsShareLsv=(R,cartLaw)=>!!(R&&cartLaw&&!cartLaw.not_street_legal&&!cartLaw.designated_only&&cartLaw.max_posted>=R.max_posted);
@@ -72,7 +79,7 @@ function switchName(R){if(!R||R.veh==='lsv')return 'Street-legal LSV';
  if(n>0)return 'Under '+n+' mph roads only';
  return 'Plain golf cart rules'}
 // One line under the switch. The 35 mph sentence is only for a town whose LSV cap is 35 or higher.
-function lsvHint(R,cartLaw){const n=R&&+R.max_posted;if(n>0&&cartsShareLsv(R,cartLaw))return 'Here golf carts and LSVs may both use roads posted '+n+' mph or less. Leave this off unless you want 25 mph roads only.';if(n>=35)return 'Most street-legal LSVs can use 35 mph roads';
+function lsvHint(R,cartLaw,reg){const n=R&&+R.max_posted;if(n>0&&sameRule(reg))return 'Here golf carts and LSVs follow the same rule: roads posted '+n+' mph or less. This switch changes nothing here.';if(n>0&&cartsShareLsv(R,cartLaw))return 'Here golf carts and LSVs may both use roads posted '+n+' mph or less. Leave this off unless you want 25 mph roads only.';if(n>=35)return 'Most street-legal LSVs can use 35 mph roads';
  if(n>0)return 'Street-legal LSVs here use roads posted '+n+' mph or under';
  return ''}
 // Shown when a search finds nothing or stops. Names the setting that is on, so a
@@ -84,6 +91,6 @@ function routeStop(R,o){o=o||{};const mode=switchName(R);
  if(o.risky)return head+' Even short stretches of faster roads (up to 500 ft) don’t connect these points.'+lsv;
  if(R.veh==='golf_cart')return head+lsv;
  return head+' Try ⚠️ Risky to see short stretches of faster roads.'}
-const api={DEFAULT_VEH,GOLF_CART_MODE_MAX,MODE_VERSION,MODE_TITLE,modeRule,storedMode,modeSub,noRoute,routeStop,switchName,lsvHint,VEHICLES,VNAME,ruleFor,cls,desig,why,vname,nextBand};
+const api={DEFAULT_VEH,GOLF_CART_MODE_MAX,MODE_VERSION,MODE_TITLE,modeTitle,sameRule,modeRule,storedMode,modeSub,noRoute,routeStop,switchName,lsvHint,VEHICLES,VNAME,ruleFor,cls,desig,why,vname,nextBand};
 if(typeof module==='object'&&module.exports)module.exports=api;else root.GCMRule=api;
 })(typeof window!=='undefined'?window:globalThis);

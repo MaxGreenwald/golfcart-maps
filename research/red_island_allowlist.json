@@ -4100,6 +4100,26 @@
    "cite": []
   },
   {
+   "region": "galveston",
+   "road": "Stewart Road",
+   "at": [
+    29.25571,
+    -94.85062
+   ],
+   "m": 653,
+   "mph": [
+    45
+   ],
+   "sides": [
+    35
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "Galveston Code Sec. 34-59(b)(5): Stewart Road from 85th Street to the westerly city limits 45 mph (research/galveston_ordinance/ch34_speed_sections.txt); Mapillary 45 mph sign at 29.25437,-94.85402; Mark Searcy, Mark's Karts, call with Max Dec 8 2026 (red from 85th St west to the cross street 0.58 mi east of 99th St, green on both sides)"
+   ]
+  },
+  {
    "region": "madison",
    "road": "John Nolen Drive",
    "at": [

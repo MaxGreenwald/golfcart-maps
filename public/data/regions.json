@@ -316,7 +316,13 @@
    -94.72
   ],
   "cover": "Galveston Island only. Pick another city in the menu above.",
-  "slug": "galveston"
+  "slug": "galveston",
+  "rule": {
+   "carts_same_as_lsv": true,
+   "max_posted": 35,
+   "cite": "Galveston Code Sec. 34-202 and 34-203(b) (Ord. 21-023): the city counts neighborhood electric vehicles as golf carts and has no separate LSV rule. Neither may use a street posted over 35 mph, Avenue O (53rd to 15th) or Avenue P (19th to 53rd), the Pelican Island Causeway or the state-highway streets. Both follow the same roads.",
+   "url": "https://www.galvestontx.gov/DocumentCenter/View/12508/Golf-Cart-Ordinance-June-2021"
+  }
  },
  {
   "id": "ocoast",
