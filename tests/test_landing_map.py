@@ -21,7 +21,7 @@ class Landing(unittest.TestCase):
         self.assertEqual(len(re.findall(r'class="cta" href="/map" target="_blank" rel="noopener"', h)), 2)
         first_p = re.search(r'<p class="sub">(.*?)</p>', h, re.S).group(1); self.assertLessEqual(len(first_p.split()), 60)
         ld = json.loads(re.search(r'application/ld\+json">(.*?)</script>', h, re.S).group(1))
-        self.assertEqual({x["@type"] for x in ld}, {"Organization", "WebSite", "SoftwareApplication", "MobileApplication", "FAQPage"})
+        self.assertEqual({x["@type"] for x in ld}, {"Organization", "WebSite", "SoftwareApplication", "MobileApplication", "FAQPage", "VideoObject"})
         self.assertNotIn("offers", [x for x in ld if x["@type"] == "SoftwareApplication"][0])
         for q in [x for x in ld if x["@type"] == "FAQPage"][0]["mainEntity"]: self.assertIn(C.e(q["acceptedAnswer"]["text"]), h)
         self.assertNotRegex(re.sub(r"<[^>]+>", " ", h), r"(?i)\bbeta\b|verified|android")
