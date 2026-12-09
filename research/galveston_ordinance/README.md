@@ -84,6 +84,6 @@ Threshold check: public/roadrule.js cls() forbids a road when `s[2] > R.max_post
 allowed. Galveston (region rule) and Texas (rules.json) both set max_posted 35. The north Mile Rds are red in the old data
 because they are stored at 45 mph, not because of an off-by-one at 35 or 45. No threshold was changed.
 
-State law: Tex. Transp. Code 551.303(a) lets a neighborhood electric vehicle use a street posted 45 mph or less (it may not
-drive faster than 35). 551.304 is the separate limited-operation section (35 mph, daytime, within 2 miles, golf course trips).
+Basis: the north Mile Rds at 45 mph are green on Mark Searcy's word per Max's call (t672u), not on a statute.
+Golf carts in Texas are otherwise limited to roads posted 35 mph or less (Tex. Transp. Code 551.403 and 551.404).
 Galveston Code Sec. 34-203(b) is stricter: no carts on streets posted over 35 mph.
