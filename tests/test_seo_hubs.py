@@ -29,7 +29,7 @@ class Hubs(unittest.TestCase):
         self.assertEqual(h1, "Know which roads your golf cart can legally ride.")
         self.assertIn("Golf Cart Maps", desc)
         self.assertIn("golf cart map", desc)
-        self.assertIn("Free to use", desc)
+        self.assertNotRegex(h, r"(?i)\bfree\b")   # Max t826u: no "free" on the homepage
         self.assertIn('href="/golf-cart-maps"', h)
         self.assertIn('href="/lsv"', h)
         self.assertIn('<link rel="canonical" href="https://golfcartmap.com/">', h)
