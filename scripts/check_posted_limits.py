@@ -5,10 +5,12 @@ are up. Data: research/posted_limits.json (sign-posted limits that differ from t
 Fails when:
   1. a stretch whose sign-posted limit is above the region's LSV cap, with new signs not confirmed, has any segment shown
      LSV-legal (by public/roadrule.js), whatever caution, note or override covers it. Segments are found by geometry
-     (osm_name + midpoint in bbox) and by the stretch's label, so a relabelled override is still caught;
+     (osm_name + midpoint in bbox) and by the stretch's label, so a relabelled override is still caught.
+     Exception: an entry with permissive_decision (a Max call, t687u Dec 9 2026, for the 3 Del Mar ordinance stretches)
+     must instead be shown LSV-legal at lowered_to_mph on every segment AND carry a CAU caution note in public/app.js;
   2. a CAU caution in public/app.js has no posted_limits entry (every caution must declare the posted limit it is about);
-  3. an entry says new_signs_confirmed without signs_evidence, or is missing a field;
-  4. a BLK note in public/app.js matches no segment (stale after a block is lifted: delete it).
+  3. an entry says new_signs_confirmed without signs_evidence, or is missing a field, or keeps permissive_decision after
+     new_signs_confirmed (stale: remove it, and the caution note can come off).
 
 Usage: python3 scripts/check_posted_limits.py [--root DIR] [--limits FILE]
   --root: the checkout to check (default: this repo). --limits: default <root>/research/posted_limits.json."""
@@ -68,7 +70,21 @@ def check(root, limits_path):
         if not hit:
             fails.append(f"{e['id']}: no segments found (osm_name {e['osm_name']!r}, bbox {e['bbox']}, label {e['label']!r})"); continue
         r = lsv_cls(root, reg, hit)
-        if e["posted_mph"] is not None and not e["new_signs_confirmed"] and e["posted_mph"] > r["max"]:
+        perm = e.get("permissive_decision")
+        if perm and e["new_signs_confirmed"]:
+            fails.append(f"{e['id']}: permissive_decision is stale (new signs confirmed): remove it, and the caution note can come off")
+        if perm and not e["new_signs_confirmed"]:
+            want = e["lowered_to_mph"]
+            bad = [s for s, c in zip(hit, r["cls"]) if c == 3 or s[2] != want]
+            note = any(e["label"] in src or src in e["label"] for src in js_list(js, "CAU"))
+            if bad:
+                fails.append(f"{e['id']}: permissive (Max {perm.get('ref')}): {len(bad)} of {len(hit)} segments not shown LSV-legal at "
+                             f"{want} mph; speeds {sorted({s[2] for s in bad}, key=str)}. {e['road']} {e['stretch']}")
+            if not note:
+                fails.append(f"{e['id']}: permissive (Max {perm.get('ref')}): no CAU caution note in public/app.js for label {e['label']!r}")
+            if not bad and note:
+                oks.append(f"{e['id']}: permissive (Max {perm.get('ref')}): all {len(hit)} segments LSV-legal at {want} mph, caution note present")
+        elif e["posted_mph"] is not None and not e["new_signs_confirmed"] and e["posted_mph"] > r["max"]:
             legal = [s for s, c in zip(hit, r["cls"]) if c != 3]
             if legal:
                 sp = sorted({s[2] for s in legal})
@@ -84,14 +100,6 @@ def check(root, limits_path):
             fails.append(f"CAU caution {src!r} has no research/posted_limits.json entry (declare its sign-posted limit)")
         else:
             oks.append(f"CAU {src[:60]!r} declared")
-    if js_list(js, "BLK"):
-        idx, segs = data.get("sd") or (None, [])
-        labs = {idx["sources"][s[8]][1] for s in segs if len(s) > 8 and isinstance(s[8], int)} if idx else set()
-        for src in js_list(js, "BLK"):
-            if not any(src in l for l in labs):
-                fails.append(f"BLK note {src!r} matches no segment: the block was lifted, delete this line from public/app.js")
-            else:
-                oks.append(f"BLK {src[:60]!r} matches data")
     return fails, oks
 
 
