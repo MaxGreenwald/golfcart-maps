@@ -3,6 +3,7 @@
 import os, sys, glob, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from seo_common import *
+from site_videos import video_tag, video_ld
 
 FAQ = [
     (POS.COST_Q, POS.COST_A),
@@ -107,9 +108,7 @@ def render():
 <section class="promo" id="shops-video" aria-labelledby="shopsVideoH">
 <h2 id="shopsVideoH">For rental shops and dealers</h2>
 <p>See how Golf Cart Map gives your renters and buyers a map of the legal cart roads, branded for your shop. 1 minute.</p>
-<video controls playsinline muted preload="none" poster="/video/home-prospect-poster.jpg" width="1280" height="720" data-ev="promo_video" aria-label="How Golf Cart Map works for rental shops and dealers">
-<source src="/video/home-prospect.mp4" type="video/mp4">
-</video>
+{video_tag("home")}
 <p class="promo-links"><a href="/for-rental-shops" data-ev="sales_click" data-p='{{"section":"home_video_shops"}}'>For rental shops</a> · <a href="/for-manufacturers" data-ev="partner_click" data-p='{{"section":"home_video_dealers"}}'>For manufacturers and dealers</a></p>
 </section>
 <section class="teasers" aria-label="Partners">
@@ -130,7 +129,7 @@ def render():
 <h2>FAQ</h2>
 {''.join(f'<h3>{e(q)}</h3><p>{e(a)}</p>' for q, a in faq)}
 <p>{cta("footer")}</p>"""
-    ld = [org(), website(), software(), mobile_app(), faq_schema(faq)]
+    ld = [org(), website(), software(), mobile_app(), faq_schema(faq), video_ld("home")]
     head = ("<script>if(window.Capacitor||/^(capacitor|ionic):/.test(location.protocol))location.replace('map.html'+location.search);"
             "else if(location.hash.length>1){document.cookie='gcm_rd=hash; Max-Age=60; Path=/';location.replace('/map'+location.search+location.hash)}"
             "else{try{if(localStorage.getItem('gcm_skip_landing')==='1'&&!/[?&]stay=1/.test(location.search)){document.cookie='gcm_rd=cookie; Max-Age=60; Path=/';location.replace('/map'+location.search)}}catch(_){}}</script>")

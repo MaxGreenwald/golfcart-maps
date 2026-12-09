@@ -4,6 +4,7 @@ Design partners at no cost. No dollar prices, no booking links, no partner names
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from seo_common import *
+from site_videos import video_tag, video_ld
 
 SHOP_MAIL = "mailto:max@golfcartmap.com?subject=Rental%20shop%3A%20get%20on%20the%20map"
 MFG_MAIL = "mailto:max@golfcartmap.com?subject=Manufacturer%20%2F%20dealer%20pilot"
@@ -14,6 +15,7 @@ PCSS = (".steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin
         ".proof div{background:#0b6e86;color:#fff;border-radius:14px;padding:14px;text-align:center}"
         ".proof b{display:block;font-size:26px;line-height:1.1}"
         ".cta-row{margin:22px 0}"
+        ".qrvid video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;background:#04202c}"
         "@media(max-width:700px){.steps,.proof{grid-template-columns:1fr}}")
 
 
@@ -54,6 +56,10 @@ def shops_page():
 <li><b>2. Stick a QR</b>Put a QR on each dash. Renters scan and open your town map.</li>
 <li><b>3. Ride</b>Renters use the free map for your town. You get fewer wrong-road calls.</li>
 </ol>
+<section class="qrvid" id="qr-video" aria-labelledby="qrVideoH">
+<h2 id="qrVideoH">See the QR sticker in action</h2>
+{video_tag("shops_qr")}
+</section>
 <h2>Coverage</h2>
 <div class="proof" role="list">
 <div role="listitem"><b>{st["road_mi"]:,}</b><span>road miles mapped</span></div>
@@ -64,7 +70,7 @@ def shops_page():
 <p class="muted">Or email <a href="mailto:{CONTACT}">{CONTACT}</a>. No prices on this page. Drivers keep using the map free.</p></div>"""
     webpage = {"@context": "https://schema.org", "@type": "WebPage", "name": title,
                "url": SITE + "/for-rental-shops", "isPartOf": {"@id": SITE + "/#website"}}
-    ld = [org(), website(), webpage, crumbs([("Home", "/"), ("For Rental Shops", "/for-rental-shops")])]
+    ld = [org(), website(), webpage, crumbs([("Home", "/"), ("For Rental Shops", "/for-rental-shops")]), video_ld("shops_qr")]
     return page(title, desc, "/for-rental-shops", body, ld, "<style>" + PCSS + "</style>")
 
 
