@@ -74,7 +74,7 @@ done
 case "$mode" in
   production)
     # Before build, unit tests, or wrangler. Same gate the worker deploy uses.
-    bash scripts/prod_gate.sh --max-ok "$max_ok" --new-region-ok "$new_region_ok" --live-commit "$live_commit" --paths public functions lib \
+    bash scripts/prod_gate.sh --step web --max-ok "$max_ok" --new-region-ok "$new_region_ok" --live-commit "$live_commit" --paths public functions lib \
       --dirty-msg "uncommitted changes in public/ functions/ lib/; commit first"
     branch=master
     ;;
@@ -107,6 +107,6 @@ if [ "$mode" = production ]; then
   rc=$?
   set -e
   if [ "$rc" -eq 0 ]; then status=PASS; else status=FAIL; fi
-  bash scripts/prod_gate.sh --append-log --max-ok "${max_ok:-new-region-ok:$new_region_ok}" --status "$status"
+  bash scripts/prod_gate.sh --append-log --step web --max-ok "${max_ok:-new-region-ok:$new_region_ok}" --status "$status"
   exit "$rc"
 fi
