@@ -1,5 +1,5 @@
 {
- "_note": "Per-state rule profiles. lsv/golf_cart: max_posted = highest posted mph allowed; designated_only = only cart paths + designated roads; assume_designated = OSM highway classes treated as designated where the region says so (UNVERIFIED unless sourced); radius_mi = max distance from home/registration; daylight_only; cross = may cross faster roads at intersections. golf_cart = plain golf cart / PTV / motorized cart (no VIN-based FMVSS 500 compliance); lsv = street-legal low-speed vehicle / NEV. not_street_legal = plain golf carts may not use public roads (cart paths only). The app's vehicle toggle picks which profile applies (public/roadrule.js).",
+ "_note": "Per-state rule profiles. lsv/golf_cart: max_posted = highest posted mph allowed; designated_only = only cart paths + designated roads; assume_designated = OSM highway classes treated as designated where the region says so (UNVERIFIED unless sourced); radius_mi = max distance from home/registration; daylight_only; cross = may cross faster roads at intersections. golf_cart = plain golf cart / PTV / motorized cart (no VIN-based FMVSS 500 compliance); lsv = street-legal low-speed vehicle / NEV. not_street_legal = plain golf carts may not use public roads (cart paths only). The app's vehicle toggle picks which profile applies (public/roadrule.js). carts_same_as_lsv (state level, Texas): golf cart mode uses the LSV rule there, with no 25 mph cap.",
  "CA": {
   "name": "California",
   "lsv": {
@@ -60,6 +60,7 @@
  },
  "TX": {
   "name": "Texas",
+  "carts_same_as_lsv": true,
   "lsv": {
    "max_posted": 35,
    "cross": true,

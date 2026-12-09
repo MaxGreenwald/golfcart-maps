@@ -1,6 +1,6 @@
 """Settings > Golf cart mode (25 mph roads only). Off (default): street-legal LSV, roads posted 35 mph or less.
-On: golf carts, roads posted 25 mph or less in every state, including Texas where state law alone would allow 35.
-Checks the default, the stored-value migration, rendering and routing at 35 vs 25 in Galveston (TX), low-confidence
+On: golf carts, roads posted 25 mph or less in every state except Texas, where golf carts and LSVs follow one 35 mph rule.
+Checks the default, the stored-value migration, rendering and routing at 35 in Galveston (TX; no separate LSV rule, so On is the same as Off) the Texas-wide same rule in South Padre, and the 25 cap in Myrtle Beach (SC), low-confidence
 roads drawn dotted green (never yellow) with a Confidence: Low popup, and the legend labels.
 Screenshots go to $SHOTS (default /tmp/)."""
 from playwright.sync_api import sync_playwright
@@ -25,7 +25,7 @@ with sync_playwright() as p:
     pg.goto(URL+GAL);ready(pg)
     ck("default is Off (street-legal LSV, 35 mph)",pg.evaluate("MODE")=="lsv" and pg.evaluate("$('vehCart').checked")==False and pg.evaluate("RULE.max_posted")==35,pg.evaluate("[MODE,RULE.max_posted]"))
     ck("first visit stores the default and the mode version",pg.evaluate("[localStorage.getItem('gcm-veh'),localStorage.getItem('gcm-veh-v')]")==["lsv",pg.evaluate("GCMRule.MODE_VERSION")])
-    ck("Texas: Off sublabel says golf carts and LSVs share 35; hint says leave it off",pg.inner_text("#vehTitle")=="Golf cart mode (25 mph roads only)" and pg.inner_text("#vehSub")=="Golf carts and LSVs: roads posted 35 mph or less" and "Leave this off" in pg.inner_text("#vehHint"),pg.inner_text("#vehTitle")+" | "+pg.inner_text("#vehSub")+" | "+pg.inner_text("#vehHint"))
+    ck("Galveston (no separate LSV rule): title and hint say the switch changes nothing; sublabel says golf carts and LSVs share 35",pg.inner_text("#vehTitle")=="Golf cart mode (same roads as LSVs here)" and pg.inner_text("#vehSub")=="Golf carts and LSVs: roads posted 35 mph or less" and "changes nothing here" in pg.inner_text("#vehHint"),pg.inner_text("#vehTitle")+" | "+pg.inner_text("#vehSub")+" | "+pg.inner_text("#vehHint"))
     ck("legend: Unverified Neighborhood Road, 40+ mph / major: avoid, no em dash",pg.inner_text("#lgUnv")=="Unverified Neighborhood Road" and pg.inner_text("#lgNo")=="40+ mph / major: avoid" and "—" not in pg.inner_text("#legend"),pg.inner_text("#legend"))
     ck("legend: Risky stretch hidden while Risky is off",not pg.is_visible("#lgRisk"))
     ck("legend: dotted green swatch for Unverified Neighborhood Road","#4cc38a" in (pg.get_attribute("#lgUnv i","style") or "").lower())
@@ -43,17 +43,23 @@ with sync_playwright() as p:
     sub=pg.inner_text("#sub");ck("route summary has no em dash",r_off["mi"] and "—" not in sub,sub)
     pg.screenshot(path=OUT+"galveston-off-route.png");pg.evaluate("$('reset').click(),0");pg.wait_for_timeout(500)
     toggle(pg,True)
-    ck("On: golf cart mode capped at 25 in Texas",pg.evaluate("RULE.max_posted")==25 and pg.evaluate("RULE.veh")=="golf_cart" and pg.inner_text("#vehSub")=="Golf cart: roads posted 25 mph or less",pg.evaluate("[RULE.max_posted,RULE.veh]"))
+    ck("On in Galveston: golf cart mode is the same 35 mph rule, no 25 cap (Mark Searcy via Max, Dec 8 2026)",pg.evaluate("RULE.max_posted")==35 and pg.evaluate("RULE.veh")=="golf_cart" and pg.inner_text("#vehSub")=="Golf cart: roads posted 35 mph or less",pg.evaluate("[RULE.max_posted,RULE.veh]"))
     v35=pg.evaluate(SEG,["Rosenberg Avenue - 25th Street",35,"v"]);v30=pg.evaluate(SEG,["Avenue S",30,"v"]);lo2=pg.evaluate(SEG,["Church Street - Avenue F",25,"i","tertiary"])
-    ck("On: verified 35 and 30 roads not allowed",v35["c"]==3 and v30["c"]==3,[v35,v30])
+    ck("On in Galveston: verified 35 and 30 roads still allowed, same as Off",v35["c"]!=3 and v30["c"]!=3,[v35,v30])
     ck("On: assumed 25 road still allowed",lo2["c"]!=3)
-    o=pg.evaluate(LINE,v35["p"]);ck("On: verified 35 road drawn red",o and o["color"]=="#e5484d",o and o["color"])
-    ck("legend in golf cart mode: 26+ mph / major: avoid",pg.inner_text("#lgNo")=="26+ mph / major: avoid",pg.inner_text("#lgNo"))
+    o=pg.evaluate(LINE,v35["p"]);ck("On in Galveston: verified 35 road drawn green, not red",o and o["color"]!="#e5484d",o and o["color"])
+    ck("legend in Galveston golf cart mode is the Off legend: 40+ mph / major: avoid",pg.inner_text("#lgNo")=="40+ mph / major: avoid",pg.inner_text("#lgNo"))
     pg.evaluate("map.closePopup(),map.setView([29.2990,-94.7900],15),0");pg.wait_for_timeout(1800);pg.screenshot(path=OUT+"galveston-on.png")
-    r_on=pg.evaluate(ROUTE%(A,B));ck("On: route never uses a road posted over 25",r_on["mi"] is None or (r_on["max"] is not None and r_on["max"]<=25),r_on)
+    r_on=pg.evaluate(ROUTE%(A,B));ck("On in Galveston: route is the same as Off (no 25 mph cap)",r_on["mi"]==r_off["mi"] and r_on["max"]==r_off["max"],[r_off,r_on])
     pg.screenshot(path=OUT+"galveston-on-route.png");pg.evaluate("$('reset').click(),0");pg.wait_for_timeout(500)
-    ck("Off route uses a 30/35 road the On route avoids",r_off["max"] is not None and r_off["max"]>25 and r_off["max"]<=35,[r_off,r_on])
+    ck("Off route uses a 30/35 road, and so does On in Galveston",r_off["max"] is not None and r_off["max"]>25 and r_off["max"]<=35 and r_on["max"]>25,[r_off,r_on])
     pg.goto(URL+GAL);ready(pg);ck("On persists after reload",pg.evaluate("MODE")=="golf_cart")
+    # South Padre (TX): Texas-wide same rule, so golf cart mode has no 25 cap there either
+    pg.goto(URL+"?r=southpadre");ready(pg);toggle(pg,True)
+    ck("On: golf cart mode is the 35 mph LSV rule in South Padre (Texas has no 25 cap)",pg.evaluate("RULE.max_posted")==35 and pg.evaluate("RULE.veh")=="golf_cart" and pg.inner_text("#vehSub")=="Golf cart: roads posted 35 mph or less" and pg.inner_text("#vehTitle")=="Golf cart mode (same roads as LSVs here)",pg.evaluate("[RULE.max_posted,RULE.veh]"))
+    # Myrtle Beach (SC, separate golf cart rule): golf cart mode is still capped at 25 where state law allows 35
+    pg.goto(URL+"?r=myrtle");ready(pg);toggle(pg,True)
+    ck("On: golf cart mode capped at 25 outside Texas (Myrtle Beach)",pg.evaluate("RULE.max_posted")==25 and pg.evaluate("RULE.veh")=="golf_cart" and pg.inner_text("#vehSub")=="Golf cart: roads posted 25 mph or less" and pg.inner_text("#vehTitle")=="Golf cart mode (25 mph roads only)",pg.evaluate("[RULE.max_posted,RULE.veh]"))
     # Coronado (CA): screenshots in both states
     pg.goto(URL+COR);ready(pg);pg.wait_for_timeout(2000);pg.screenshot(path=OUT+"coronado-on.png")
     ck("Coronado On: 30/35 posted roads closed",pg.evaluate("D.segs.filter(s=>(s[2]===30||s[2]===35)&&s[3]==='v').every(s=>cls(s)===3)"))

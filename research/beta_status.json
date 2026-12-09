@@ -2350,6 +2350,29 @@
    "pct_bans_in": 89.8,
    "pct_nonban": 89.8,
    "reports": 0
+  },
+  "grandstrand": {
+   "access_check": false,
+   "assumed_mi": 191.8,
+   "ban_mi": 85.8,
+   "ban_sourced_mi": 85.8,
+   "conflicts": 51,
+   "corridor_mi_to_70": 142.9,
+   "corridors_to_70": 54,
+   "county_assumed_mi": 0,
+   "exempt": false,
+   "grid_mi": 0,
+   "important_mi": 459.4,
+   "missing": [
+    "47.0% < 70% (bans in)",
+    "non-ban 37.1% < 50% floor",
+    "no local-rules check recorded"
+   ],
+   "override": null,
+   "passes": false,
+   "pct_bans_in": 47.0,
+   "pct_nonban": 37.1,
+   "reports": 0
   }
  },
  "rule": "v3 (official, Max 2026-10-22): pass = >=70% of important miles (town grids excluded) sourced by v/m/o/d+source with cited bans counted as sourced, AND >=50% of non-ban important miles sourced, AND a local-rules check recorded (ordinance/map or state law when no local ordinance); grids and reports stay on the check list; sd exempt (never beta); per-region overrides approved by Max in research/beta_overrides.json (galveston)"

@@ -73,12 +73,16 @@ skips_allowlist() {
   esac
 }
 
+# step_args: --step worker|web (which release step this deploy is) and, for the web
+# step, --status PASS|FAIL from verify_live. Only a ref with "steps" reads them.
+step_args=()
+
 allowlist_check() {
-  python3 "$ROOT/scripts/check_deploy_ref.py" check --ref "$1"
+  python3 "$ROOT/scripts/check_deploy_ref.py" check --ref "$1" "${step_args[@]}"
 }
 
 allowlist_mark() {
-  python3 "$ROOT/scripts/check_deploy_ref.py" mark --ref "$1"
+  python3 "$ROOT/scripts/check_deploy_ref.py" mark --ref "$1" "${step_args[@]}"
 }
 
 prod_gate() {
@@ -86,6 +90,13 @@ prod_gate() {
   local -a paths=()
   while [ $# -gt 0 ]; do
     case "$1" in
+      --step)
+        case "${2:-}" in
+          worker|web) step_args+=(--step "$2") ;;
+          *) refuse "--step must be worker or web" ;;
+        esac
+        shift 2
+        ;;
       --max-ok)
         if [ $# -lt 2 ]; then
           refuse "--max-ok <ref> is required (Max chat or card id)"
@@ -174,6 +185,13 @@ append_bot_log() {
   local max_ok="" status=""
   while [ $# -gt 0 ]; do
     case "$1" in
+      --step)
+        case "${2:-}" in
+          worker|web) step_args+=(--step "$2") ;;
+          *) refuse "--step must be worker or web" ;;
+        esac
+        shift 2
+        ;;
       --max-ok)
         if [ $# -lt 2 ]; then
           refuse "--max-ok <ref> is required (Max chat or card id)"
@@ -198,6 +216,7 @@ append_bot_log() {
     PASS|FAIL) ;;
     *) refuse "--status must be PASS or FAIL" ;;
   esac
+  step_args+=(--status "$status")
   if ! skips_allowlist "$max_ok"; then
     allowlist_check "$max_ok"
   fi
@@ -218,6 +237,13 @@ mark_used() {
   local max_ok=""
   while [ $# -gt 0 ]; do
     case "$1" in
+      --step)
+        case "${2:-}" in
+          worker|web) step_args+=(--step "$2") ;;
+          *) refuse "--step must be worker or web" ;;
+        esac
+        shift 2
+        ;;
       --max-ok)
         if [ $# -lt 2 ]; then
           refuse "--max-ok <ref> is required (Max chat or card id)"

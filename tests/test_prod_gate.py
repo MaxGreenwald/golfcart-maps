@@ -560,5 +560,123 @@ class Allowlist(ProdGate):
         self.assertFalse(os.path.exists(self.used_path()))
 
 
+class RefSteps(ProdGate):
+    """A one_time ref with "steps" covers a Worker plus web release; refs without it are unchanged."""
+
+    def row(self, ref, steps=None):
+        r = self.allow_row(ref, one_time=True)
+        if steps is not None:
+            r["steps"] = steps
+        return r
+
+    def setUp(self):
+        super().setUp()
+        # prod_gate also requires master; these cases go through it on a temp master repo.
+        self.repo = self.make_repo("ref-steps")
+
+    def gate(self, *args):
+        return self.run_script(os.path.join(self.repo, "scripts/prod_gate.sh"), list(args), self.repo)
+
+    def ref(self, cmd, ref, step=None, status=None):
+        args = [cmd, "--ref", ref]
+        if step:
+            args += ["--step", step]
+        if status:
+            args += ["--status", status]
+        return subprocess.run(
+            ["python3", os.path.join(ROOT, "scripts/check_deploy_ref.py"), *args],
+            env=self.env, capture_output=True, text=True,
+        )
+
+    def used(self):
+        p = self.used_path()
+        if not os.path.exists(p):
+            return {"refs": []}
+        with open(p, encoding="utf-8") as handle:
+            return json.load(handle)
+
+    def test_multi_step_ref_survives_worker_and_is_used_after_web_pass(self):
+        ref = "release-both"
+        self.seed_allowlist([self.row(ref, ["worker", "web"])])
+        # Worker step.
+        self.assertEqual(self.ref("check", ref, "worker").returncode, 0)
+        self.assertEqual(self.gate("--mark-used", "--step", "worker", "--max-ok", ref).returncode, 0)
+        self.assertNotIn(ref, self.used()["refs"])
+        self.assertEqual(self.used()["steps"][ref], ["worker"])
+        # The worker step cannot run twice.
+        again = self.ref("check", ref, "worker")
+        self.assertEqual(again.returncode, 1)
+        self.assertIn("worker step was already deployed", again.stderr)
+        # Web step: allowed, and a failed verify_live does not use the ref up.
+        self.assertEqual(self.ref("check", ref, "web").returncode, 0)
+        self.assertEqual(self.gate("--append-log", "--step", "web", "--max-ok", ref, "--status", "FAIL").returncode, 0)
+        self.assertNotIn(ref, self.used()["refs"])
+        self.assertEqual(self.ref("check", ref, "web").returncode, 0)
+        # Web step passes verify_live: used up.
+        self.assertEqual(self.gate("--append-log", "--step", "web", "--max-ok", ref, "--status", "PASS").returncode, 0)
+        self.assertIn(ref, self.used()["refs"])
+        for step in ("worker", "web"):
+            proc = self.ref("check", ref, step)
+            self.assertEqual(proc.returncode, 1, step)
+            self.assertIn("one_time and was already used", proc.stderr)
+
+    def test_steps_run_in_order_web_before_worker_refused(self):
+        ref = "release-order"
+        self.seed_allowlist([self.row(ref, ["worker", "web"])])
+        proc = self.ref("check", ref, "web")
+        self.assertEqual(proc.returncode, 1)
+        self.assertIn("next step is worker", proc.stderr)
+
+    def test_ref_covering_one_step_is_used_after_that_step(self):
+        web_only, worker_only, plain = "web-only", "worker-only", "plain-once"
+        self.seed_allowlist([
+            self.row(web_only, ["web"]),
+            self.row(worker_only, ["worker"]),
+            self.row(plain),
+        ])
+        self.assertEqual(self.gate("--mark-used", "--step", "worker", "--max-ok", worker_only).returncode, 0)
+        self.assertIn(worker_only, self.used()["refs"])
+        self.assertEqual(self.ref("check", worker_only, "worker").returncode, 1)
+        self.assertEqual(self.gate("--append-log", "--step", "web", "--max-ok", web_only, "--status", "PASS").returncode, 0)
+        self.assertIn(web_only, self.used()["refs"])
+        self.assertEqual(self.ref("check", web_only, "web").returncode, 1)
+        # No "steps": today's behavior, the worker deploy uses it up.
+        self.assertEqual(self.gate("--mark-used", "--step", "worker", "--max-ok", plain).returncode, 0)
+        self.assertIn(plain, self.used()["refs"])
+        proc = self.ref("check", plain, "web")
+        self.assertEqual(proc.returncode, 1)
+        self.assertIn("one_time and was already used", proc.stderr)
+
+    def test_steps_ref_without_step_flag_refused(self):
+        ref = "release-nostep"
+        self.seed_allowlist([self.row(ref, ["worker", "web"])])
+        proc = self.ref("check", ref)
+        self.assertEqual(proc.returncode, 1)
+        self.assertIn("this deploy must say --step", proc.stderr)
+
+    def test_invalid_steps_refused(self):
+        for bad in ([], ["db"], ["web", "web"], "web"):
+            row = self.row("bad-steps")
+            row["steps"] = bad
+            self.seed_allowlist([row])
+            proc = self.gate("--step", "web", "--max-ok", "bad-steps")
+            self.assertEqual(proc.returncode, 1, bad)
+            self.assertIn("approval allowlist is invalid", proc.stderr)
+        row = self.allow_row("reuse-steps", one_time=False)
+        row["steps"] = ["worker", "web"]
+        self.seed_allowlist([row])
+        proc = self.gate("--step", "worker", "--max-ok", "reuse-steps")
+        self.assertEqual(proc.returncode, 1)
+        self.assertIn("steps needs one_time true", proc.stderr)
+
+    def test_deploy_scripts_pass_their_step(self):
+        with open(os.path.join(ROOT, "scripts/deploy_worker.sh"), encoding="utf-8") as f:
+            worker = f.read()
+        with open(os.path.join(ROOT, "scripts/deploy_web.sh"), encoding="utf-8") as f:
+            web = f.read()
+        self.assertEqual(worker.count("prod_gate.sh --step worker") + worker.count("prod_gate.sh --mark-used --step worker"), 2)
+        self.assertEqual(web.count("prod_gate.sh --step web") + web.count("prod_gate.sh --append-log --step web"), 2)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -47,6 +47,18 @@
    "rule": "LSVs on county-jurisdiction roads must display the county LSV safety sticker",
    "citation": "Walton County Sheriff LSV laws",
    "source_url": "https://waltonso.org/lsv/"
+  },
+  {
+   "topic": "Carillon Beach",
+   "rule": "Only association-approved companies may rent golf carts or LSVs for use on Carillon Beach property",
+   "citation": "Carillon Beach golf cart policy (2022)",
+   "source_url": "https://carillonbeach.com/wp-content/media/Carillon_Beach_Golf_Cart_Policy_2022.pdf"
+  },
+  {
+   "topic": "Prominence",
+   "rule": "The Prominence POA has an exclusive vendor for short-term LSV rentals; no other vendor is permitted",
+   "citation": "Prominence LSV policy",
+   "source_url": "https://prom30a.com/Prominence-LSV-Policy.pdf"
   }
  ],
  "banned_roads": [
@@ -97,6 +109,10 @@
   {
    "q": "Where do I get the LSV safety sticker?",
    "a": "The Walton County Sheriff's Office hands it out at its Santa Rosa Beach administration office, 133 Sheriff Drive, weekdays 8 am to 5 pm."
+  },
+  {
+   "q": "Can I take a rental LSV into Carillon Beach or Prominence?",
+   "a": "Only from an approved vendor. Carillon Beach allows only association-approved rental companies, and Prominence allows only its POA's exclusive vendor. Owners' carts follow each community's rules."
   }
  ],
  "rental_shops": [],
@@ -118,10 +134,12 @@
  ],
  "zoom": 15,
  "published": "2026-10-21",
- "last_checked": "2026-10-21",
+ "last_checked": "2026-12-04",
  "checked_by": "Golf Cart Maps",
  "sources": [
   "https://waltonso.org/lsv/",
-  "https://waltonso.org/wp-content/uploads/2022/10/lsv_map_102022.png"
+  "https://waltonso.org/wp-content/uploads/2022/10/lsv_map_102022.png",
+  "https://carillonbeach.com/wp-content/media/Carillon_Beach_Golf_Cart_Policy_2022.pdf",
+  "https://prom30a.com/Prominence-LSV-Policy.pdf"
  ]
 }

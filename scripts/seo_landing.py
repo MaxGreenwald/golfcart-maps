@@ -44,6 +44,8 @@ LCSS = (".appstore{display:inline-block;vertical-align:middle;line-height:0}.app
         ".grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;padding:0;list-style:none}"
         ".grid li a{display:block;padding:10px 12px;border:1px solid #cfe5ea;border-radius:12px;text-decoration:none;font-weight:700;background:#fff}"
         ".grid li a small{display:block;font-weight:400;color:#5a7684}.towns{font-size:15px}"
+        ".promo{margin:30px 0;padding:22px;border-radius:18px;background:#0b3c50;color:#fff}.promo h2{color:#fff;margin:0 0 6px}.promo p{color:#cfe9ee;margin:0 0 14px}"
+        ".promo video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;background:#04202c}.promo .promo-links{margin:14px 0 0}.promo .promo-links a{color:#9fe7f0;font-weight:700}"
         ".band{padding:22px;border-radius:16px;margin:26px 0}.app{background:linear-gradient(135deg,#0b7d91,#0b6e86);color:#fff}.app .cta{background:#fff;color:#0b6e86}"
         "@media(max-width:860px){.hero{grid-template-columns:1fr}.hero h1{font-size:32px}.how-grid,.teasers,.stats{grid-template-columns:1fr 1fr}}"
         "@media(max-width:600px){.hero h1{font-size:28px}.stats,.how-grid,.teasers{grid-template-columns:1fr}.stats b{font-size:24px}}")
@@ -102,6 +104,14 @@ def render():
 <li><span class="n">3</span><b>Ride with CarPlay</b>Take the same map on your iPhone and on your cart's dashboard screen.</li>
 </ol>
 </section>
+<section class="promo" id="shops-video" aria-labelledby="shopsVideoH">
+<h2 id="shopsVideoH">For rental shops and dealers</h2>
+<p>See how Golf Cart Map gives your renters and buyers a map of the legal cart roads, branded for your shop. 1 minute.</p>
+<video controls playsinline muted preload="none" poster="/video/home-prospect-poster.jpg" width="1280" height="720" data-ev="promo_video" aria-label="How Golf Cart Map works for rental shops and dealers">
+<source src="/video/home-prospect.mp4" type="video/mp4">
+</video>
+<p class="promo-links"><a href="/for-rental-shops" data-ev="sales_click" data-p='{{"section":"home_video_shops"}}'>For rental shops</a> · <a href="/for-manufacturers" data-ev="partner_click" data-p='{{"section":"home_video_dealers"}}'>For manufacturers and dealers</a></p>
+</section>
 <section class="teasers" aria-label="Partners">
 <a class="shop" href="/for-rental-shops" data-ev="sales_click" data-p='{{"section":"home_teaser_shops"}}'><strong>For rental shops</strong><span>Hand every renter a free legal-roads map.</span><span class="muted"> Design partners get it at no cost.</span></a>
 <a class="mfg" href="/for-manufacturers" data-ev="partner_click" data-p='{{"section":"home_teaser_mfg"}}'><strong>For manufacturers</strong><span>CarPlay maps as a dealer add-on.</span><span class="muted"> Talk with Max about a pilot.</span></a>
@@ -135,7 +145,7 @@ def render():
                "document.addEventListener('click',function(ev){if(!form.contains(ev.target)){list.hidden=true;list.style.display='none'}})})();</script>") % towns_json
     tail = ("<script>addEventListener('load',function(){var T=window.GCMTrack,c=document.getElementById('remember');try{c.checked=localStorage.getItem('gcm_skip_landing')==='1'}catch(_){}"
             "T&&T.track('landing_view',{});c.onchange=function(){try{if(c.checked){localStorage.setItem('gcm_skip_landing','1');document.cookie='gcm_skip=1; Max-Age=31536000; Path=/; SameSite=Lax'}else{localStorage.removeItem('gcm_skip_landing');document.cookie='gcm_skip=; Max-Age=0; Path=/'}}catch(_){}T&&T.track('remember_map_toggle',{on:c.checked})};"
-            "document.querySelectorAll('a.cta').forEach(function(a){a.addEventListener('click',function(){try{sessionStorage.setItem('gcm_from_landing','1')}catch(_){}})})})</script>")
+            "document.querySelectorAll('a.cta').forEach(function(a){a.addEventListener('click',function(){try{sessionStorage.setItem('gcm_from_landing','1')}catch(_){}})});document.querySelectorAll('video[data-ev]').forEach(function(v){v.addEventListener('play',function(){T&&T.track(v.dataset.ev,JSON.parse(v.dataset.p||'{}'))},{once:true})})}) </script>")
     return page(title, desc, "/", body, ld, head + "<style>" + LCSS + "</style>").replace("</body>", find_js + tail + "</body>")
 
 if __name__ == "__main__":

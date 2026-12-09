@@ -326,16 +326,24 @@ function loginView() {
   const dev = me && me.dev_auth;
   return `<div id="login" class="card">
     <h2>Sign in</h2>
-    <p class="muted">Shop owners use Google (Gmail). Super admin: Max’s allowlisted emails.</p>
-    ${invite ? `<p class="msg">You opened a shop claim link. Sign in with the Google account you want to manage this shop with.</p>` : ''}
-    ${me && me.google ? `<p><a class="btn" id="googleStart" href="/api/partner/auth/start">Continue with Google</a></p>` : ''}
+    <p class="muted">Sign in or create your shop account with your email${me && me.google ? ' or Google' : ''}.</p>
+    ${state.err ? `<div class="msg err">${esc(state.err)}</div>` : ''}
+    ${invite ? `<p class="msg">You opened a shop claim link. Sign in with the email or Google account you want to manage this shop with.</p>` : ''}
+    ${me && me.email_login ? `<form id="emailLoginForm" class="email-login">
+      <label for="loginEmail">Email</label>
+      <input id="loginEmail" type="email" autocomplete="email" required placeholder="you@yourshop.com">
+      <p style="margin-top:12px"><button class="btn" id="emailLogin" type="submit">Email me a sign-in link</button></p>
+      <p class="muted">New here? Same button. We email you a link that works once for 15 minutes. No password.</p>
+      <p class="msg ok hidden" id="emailSent" role="status"></p>
+    </form>` : ''}
+    ${me && me.google ? `<p><a class="btn${me && me.email_login ? ' alt' : ''}" id="googleStart" href="/api/partner/auth/start">Continue with Google</a></p>` : ''}
     ${dev ? `<div>
       <p class="msg">Mock login is on (DEV_AUTH_EMAIL). Google OAuth secrets are not set on this preview.</p>
       <label>Email</label>
       <input id="devEmail" value="${esc(me.dev_auth && !invite ? 'maxgreenwald.assistant@gmail.com' : '')}" placeholder="you@gmail.com">
       ${invite ? `<input type="hidden" id="inviteTok" value="${esc(invite)}"><p class="muted">Claim link present. Any email can claim this shop.</p>` : ''}
       <p style="margin-top:12px"><button class="btn" id="devLogin" type="button">Sign in (mock)</button></p>
-    </div>` : (!me || !me.google) ? `<p class="msg err">Neither Google OAuth nor DEV_AUTH_EMAIL is available. Set worker secrets — see research/partner_portal_mvp.md.</p>` : ''}
+    </div>` : (!me || (!me.google && !me.email_login)) ? `<p class="msg err">Neither Google OAuth nor DEV_AUTH_EMAIL is available. Set worker secrets: see research/partner_portal_mvp.md.</p>` : ''}
     ${invite ? `<p class="muted">After sign-in this shop is linked to your account.</p>` : ''}
   </div>`;
 }
@@ -344,12 +352,13 @@ function superView() {
   const rows = (state.shops || []).map(s => `<tr>
     <td><b>${esc(s.name)}</b><div class="muted">/${esc(s.slug)} · ${esc(s.region_id)}</div></td>
     <td>${esc(s.owner_email || '—')}</td>
-    <td><span class="pill ${s.disabled ? 'off' : ''}">${s.disabled ? 'disabled' : 'active'}</span></td>
+    <td><span class="pill ${s.disabled ? 'off' : ''}">${s.disabled ? 'disabled' : 'active'}</span>${s.live === false ? ' <span class="pill off">private</span>' : ''}</td>
     <td>
       <button class="btn" data-open-shop="${esc(s.id)}" data-shop-name="${esc(s.name)}" type="button">Edit shop</button>
       ${s.owner_email ? '' : `<button class="btn alt" data-invite="${esc(s.id)}" type="button">Copy claim link</button>
       <button class="btn alt" data-revoke-invite="${esc(s.id)}" type="button">Revoke link</button>`}
       <button class="btn warn" data-toggle="${esc(s.id)}" data-off="${s.disabled ? 0 : 1}" type="button">${s.disabled ? 'Enable' : 'Disable'}</button>
+      <button class="btn alt" data-live="${esc(s.id)}" data-on="${s.live === false ? 1 : 0}" type="button">${s.live === false ? 'Make public' : 'Make private'}</button>
       <a class="btn alt" href="/p/${esc(s.slug)}" target="_blank" rel="noopener">Brand page</a>
     </td>
   </tr>`).join('') || '<tr><td colspan="4" class="muted">No shops yet.</td></tr>';
@@ -593,9 +602,68 @@ async function addStarter(ride, btn) {
   }
 }
 
+/** A signed-in account with no shop sets one up here. It stays private until Golf Cart Maps turns it on. */
+function createShopView() {
+  return `<div class="card" id="createShopCard"><h2>Set up your shop</h2>
+    <p class="muted">Add your rental shop. You can brand it, add rides and make renter codes right away. Your public page turns on after a quick check by Golf Cart Maps.</p>
+    ${state.msg ? `<div class="msg ok">${esc(state.msg)}</div>` : ''}
+    ${state.err ? `<div class="msg err">${esc(state.err)}</div>` : ''}
+    <label for="newShopName">Shop name</label><input id="newShopName" maxlength="80" placeholder="Sunny Cart Rentals">
+    <label for="newShopSlug">Page link</label><input id="newShopSlug" maxlength="48" placeholder="sunny-cart-rentals">
+    <div class="muted">Your page: golfcartmap.com/p/<span id="newShopSlugShow">your-shop</span></div>
+    <label for="newShopRegion">City / region</label><select id="newShopRegion">${regionOptions('')}</select>
+    <label for="newShopLogo">Logo link (optional)</label><input id="newShopLogo" type="url" placeholder="https://...">
+    <p style="margin-top:12px"><button class="btn" id="newShopCreate" type="button">Create my shop</button></p>
+    <p class="muted">Joining someone else's shop? Ask the owner to add your email as staff.</p>
+  </div>`;
+}
+
+function slugify(name) {
+  let s = String(name || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '');
+  s = s.replace(/&/g, ' and ').replace(/['\u2019]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  if (s && !/^[a-z]/.test(s)) s = 'shop-' + s;
+  return s.slice(0, 48).replace(/-+$/g, '');
+}
+
+function shopRole(shopId) {
+  if (me && me.user && me.user.super) return 'super';
+  return me && me.shop && me.shop.id === shopId ? (me.shop.role || 'owner') : 'owner';
+}
+
+function staffCard(s) {
+  const owner = shopRole(s.id) !== 'staff';
+  return `<div class="card" id="staffCard"><h2>Staff</h2>
+    <p class="muted">${owner ? 'Add people who help run this shop. They get an email link to sign in, and can edit rides, places and codes. Only you can add or remove staff.' : 'People who help run this shop.'}</p>
+    <div id="staffList" class="muted">Loading...</div>
+    ${owner ? `<label for="staffEmail">Add staff by email</label>
+    <input id="staffEmail" type="email" placeholder="helper@example.com">
+    <p style="margin-top:12px"><button class="btn" id="staffAdd" type="button">Send invite</button></p>
+    <p class="msg hidden" id="staffMsg" role="status"></p>` : ''}
+  </div>`;
+}
+
+async function loadStaff() {
+  const box = $('#staffList');
+  if (!box) return;
+  try {
+    const j = await api('/shop/staff');
+    const owner = shopRole(state.shopBundle && state.shopBundle.shop && state.shopBundle.shop.id) !== 'staff';
+    const rows = [`<tr><td>${esc(j.owner_email || '(no owner yet)')}</td><td><span class="pill">owner</span></td><td></td></tr>`]
+      .concat((j.members || []).map(m => `<tr><td>${esc(m.email)}</td><td><span class="pill ${m.accepted ? '' : 'off'}">${m.accepted ? 'staff' : 'invited'}</span></td>
+        <td>${owner ? `<button class="btn warn" data-staff-remove="${esc(m.email)}" type="button">Remove</button>` : ''}</td></tr>`));
+    box.innerHTML = `<table><tbody>${rows.join('')}</tbody></table>`;
+    box.classList.remove('muted');
+    document.querySelectorAll('[data-staff-remove]').forEach(b => b.onclick = async () => {
+      if (!confirm('Remove ' + b.dataset.staffRemove + ' from this shop?')) return;
+      try { await api('/shop/staff/remove', { method: 'POST', body: JSON.stringify({ email: b.dataset.staffRemove }) }); loadStaff(); }
+      catch (e) { flash(false, e.message); }
+    });
+  } catch (e) { box.textContent = e.message; }
+}
+
 function shopView() {
   const b = state.shopBundle;
-  if (!b || !b.shop) return `<div class="card"><p class="msg err">No shop linked to this account yet. Accept an invite from Max.</p></div>`;
+  if (!b || !b.shop) return createShopView();
   const s = b.shop;
   const actingBanner = state.actingShop ? `<div class="card super-banner" id="superBanner" role="status"><b>Editing ${esc(s.name)} as super-admin.</b>
     Changes go live on the shop's page. <button class="btn alt" id="backToShops" type="button">Back to all shops</button></div>` : '';
@@ -623,15 +691,18 @@ function shopView() {
     <td><code>${esc(c.code)}</code>${c.cart_label ? `<div class="muted code-cart">Cart ${esc(c.cart_label)}</div>` : ''}</td>
     <td class="muted">uses ${c.uses}${c.max_uses ? '/' + c.max_uses : ''} · ${c.multi_use ? 'multi' : 'single'}
       <div class="code-exp">${c.expires_at ? (c.expires_at * 1000 < Date.now() ? 'Expired ' : 'Expires ') + esc(new Date(c.expires_at * 1000).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })) : 'Never expires'}</div></td>
-    <td><a href="/p/${esc(s.slug)}/go?code=${esc(c.code)}" target="_blank" rel="noopener">Open renter link</a></td>
+    <td>${c.revoked_at ? '<span class="pill off">Turned off</span>' : `<a href="/p/${esc(s.slug)}/go?code=${esc(c.code)}" target="_blank" rel="noopener">Open renter link</a>
+      ${c.expires_at && c.expires_at * 1000 < Date.now() ? '' : `<button class="btn warn" data-code-off="${esc(c.code)}" type="button">Turn off</button>`}`}</td>
   </tr>`).join('') || '<tr><td colspan="3" class="muted">No codes yet.</td></tr>';
   return `${actingBanner}
   <div class="card"><h2>${esc(s.name)}</h2>
     <p>Brand page: <a href="/p/${esc(s.slug)}" target="_blank">/p/${esc(s.slug)}</a>
       · City: <span class="pill">${esc(s.region_id)}</span></p>
+    ${s.live === false ? `<div class="msg" id="pendingNote">Your public page is private for now. Golf Cart Maps turns it on after a quick check. You can set everything up in the meantime.</div>` : ''}
     ${state.msg ? `<div class="msg ok">${esc(state.msg)}</div>` : ''}
     ${state.err ? `<div class="msg err">${esc(state.err)}</div>` : ''}
   </div>
+  ${staffCard(s)}
   ${dashCard()}
   <div class="card"><h2>Brand</h2>
     <label>Display name</label><input id="brandName" value="${esc(s.name)}">
@@ -736,6 +807,8 @@ function shopView() {
     <table><thead><tr><th>Affiliate</th><th></th></tr></thead><tbody>${afRows}</tbody></table>
   </div>
   ${window.GCMQuizAdmin ? GCMQuizAdmin.card(s) : ''}
+  ${shopCodeCard(s, b.codes)}
+  ${window.GCMQrLinks ? GCMQrLinks.card() : ''}
   <div class="card"><h2>Renter access codes</h2>
     <p class="muted">Give this link after they pay the extra $5–10 in your own checkout. Multi-use.</p>
     <label for="codeDays">Code lasts</label>
@@ -749,6 +822,26 @@ function shopView() {
     <table><thead><tr><th>Code</th><th>Usage</th><th>Link</th></tr></thead><tbody>${codeRows}</tbody></table>
     ${qrKitBlock(s, b.codes)}
     ${fleetBlock(b.codes)}
+  </div>`;
+}
+
+/** The shop code: one private code the QR stickers carry. Owners change it here. */
+function shopCodeCard(s, codes) {
+  const main = s.main_code || '';
+  const link = main ? location.origin + '/p/' + s.slug + '/go?code=' + main : '';
+  return `<div class="card" id="shopCodeCard"><h2>Your shop code</h2>
+    <p class="muted">Your QR stickers and link carry this code, so renters get in with one scan and never type it. Anyone without the code or link only sees a preview.</p>
+    ${main ? `<p>Code: <code id="mainCode">${esc(main)}</code></p>
+      <p>Link: <a id="mainCodeLink" href="${esc(link)}" target="_blank" rel="noopener">${esc(link)}</a>
+      <button class="btn alt" id="copyMainLink" type="button">Copy link</button></p>` : '<p class="muted">No shop code yet. Make one below.</p>'}
+    <label for="mainCodeNew">${main ? 'New code' : 'Code'} (optional, 4 to 12 letters or numbers)</label>
+    <input id="mainCodeNew" maxlength="12" placeholder="Leave empty for a random code">
+    ${main ? `<fieldset class="code-retire"><legend>What happens to the old code ${esc(main)}?</legend>
+      <label><input type="radio" name="mainRetire" value="keep" checked> Keep it working. Printed stickers keep working. Anyone who already has the old link can still get in.</label>
+      <label><input type="radio" name="mainRetire" value="week"> Stop it in 7 days. Time to put up new stickers first.</label>
+      <label><input type="radio" name="mainRetire" value="now"> Stop it now. Old stickers and shared links stop working right away, so reprint stickers first.</label>
+    </fieldset>` : ''}
+    <p><button class="btn" id="mainCodeMake" type="button">${main ? 'Change shop code' : 'Make shop code'}</button></p>
   </div>`;
 }
 
@@ -1475,6 +1568,23 @@ function bindLogin() {
   const gs = $('#googleStart');
   const inviteQ = new URLSearchParams(location.search).get('invite');
   if (gs && inviteQ) gs.href = '/api/partner/auth/start?invite=' + encodeURIComponent(inviteQ);
+  const form = $('#emailLoginForm');
+  if (form) form.onsubmit = async (ev) => {
+    ev.preventDefault();
+    const out = $('#emailSent');
+    const btn = $('#emailLogin');
+    btn.disabled = true;
+    try {
+      const j = await api('/auth/email/start', { method: 'POST', body: JSON.stringify({ email: $('#loginEmail').value.trim(), invite: inviteQ || '' }) });
+      out.textContent = j.message || 'Check your inbox for a sign-in link.';
+      out.classList.remove('hidden', 'err');
+      out.classList.add('ok');
+    } catch (e) {
+      out.textContent = e.message;
+      out.classList.remove('hidden', 'ok');
+      out.classList.add('err');
+    } finally { btn.disabled = false; }
+  };
   const btn = $('#devLogin');
   if (!btn) return;
   btn.onclick = async () => {
@@ -1488,6 +1598,49 @@ function bindLogin() {
 }
 
 function bindApp() {
+  const nsName = $('#newShopName');
+  if (nsName) {
+    const slugIn = $('#newShopSlug');
+    const show = () => { $('#newShopSlugShow').textContent = slugIn.value || 'your-shop'; };
+    nsName.oninput = () => { if (!slugIn.dataset.edited) slugIn.value = slugify(nsName.value); show(); };
+    slugIn.oninput = () => { slugIn.dataset.edited = slugIn.value ? '1' : ''; show(); };
+    $('#newShopCreate').onclick = async () => {
+      try {
+        const made = await api('/shop/create', { method: 'POST', body: JSON.stringify({
+          name: nsName.value.trim(), slug: slugIn.value.trim(), region_id: $('#newShopRegion').value, logo_url: $('#newShopLogo').value.trim(),
+        }) });
+        if (made && made.shop) {
+          me = await api('/auth/me');
+          state.msg = 'Shop created. Set up your brand, rides and codes below.';
+          state.err = '';
+          await refreshShop();
+        }
+      } catch (e) {
+        if (e.body && e.body.suggestion) { slugIn.value = e.body.suggestion; slugIn.dataset.edited = '1'; show(); }
+        state.err = e.message;
+        const card = $('#createShopCard .msg.err');
+        if (card) card.textContent = e.message; else render();
+      }
+    };
+  }
+  if ($('#staffCard')) loadStaff();
+  const staffAdd = $('#staffAdd');
+  if (staffAdd) staffAdd.onclick = async () => {
+    const out = $('#staffMsg');
+    try {
+      const j = await api('/shop/staff', { method: 'POST', body: JSON.stringify({ email: $('#staffEmail').value.trim() }) });
+      out.textContent = j.mail === 'sent' ? 'Invite sent.' : 'Added. They can sign in with that email address.';
+      out.className = 'msg ok';
+      $('#staffEmail').value = '';
+      loadStaff();
+    } catch (e) { out.textContent = e.message; out.className = 'msg err'; }
+  };
+  document.querySelectorAll('[data-live]').forEach(b => b.onclick = async () => {
+    try {
+      await api('/admin/shops/' + b.dataset.live, { method: 'PATCH', body: JSON.stringify({ live: b.dataset.on === '1' }) });
+      await refreshSuper();
+    } catch (e) { flash(false, e.message); }
+  });
   const create = $('#createShop');
   if (create) create.onclick = async () => {
     try {
@@ -1553,7 +1706,7 @@ function bindApp() {
       const img = $('#logoPreview');
       if (img) { img.hidden = false; img.src = url; }
       if (note) note.textContent = 'Logo ready. Click Save brand to keep it.';
-    } catch (e) { if (note) note.textContent = e.message; }
+    } catch (e) { if (note) note.textContent = (e.body && e.body.code === 'media_off') ? e.message : e.message + ' You can also paste a link to your logo in the Logo URL box.'; }
   };
 
   const saveBrand = $('#saveBrand');
@@ -1739,6 +1892,7 @@ function bindApp() {
   wireDash();
   if (window.GCMBookings) GCMBookings.bind();
   if (window.GCMReports) GCMReports.bind();
+  if (window.GCMQrLinks) GCMQrLinks.bind();
   const regionSel = $('#brandRegion');
   if (regionSel) regionSel.addEventListener('change', () => loadStarters());
   const vehSel = $('#brandVehicle');
@@ -1789,6 +1943,26 @@ function bindApp() {
       flash(true, 'Page copied (' + (n.experiences || 0) + ' rides).' + extra);
     } catch (e) { flash(false, e.message); }
   };
+  const mainMake = $('#mainCodeMake');
+  if (mainMake) mainMake.onclick = async () => {
+    try {
+      const pick = document.querySelector('input[name=mainRetire]:checked');
+      const j = await api('/shop/main-code', { method: 'POST', body: JSON.stringify({ code: $('#mainCodeNew').value.trim(), retire: pick ? pick.value : 'keep' }) });
+      const oldNote = j.old_code ? (j.retire === 'now' ? ' The old code is off.' : j.retire === 'week' ? ' The old code stops in 7 days.' : ' The old code still works.') : '';
+      state.msg = 'Shop code is now ' + j.code + '. Print new stickers from the QR kit below.' + oldNote;
+      state.err = '';
+      await refreshShop();
+    } catch (e) { flash(false, e.message); }
+  };
+  const copyMain = $('#copyMainLink');
+  if (copyMain) copyMain.onclick = async () => {
+    try { await navigator.clipboard.writeText($('#mainCodeLink').href); copyMain.textContent = 'Copied'; } catch (_) { flash(false, 'Copy did not work. Select the link and copy it.'); }
+  };
+  document.querySelectorAll('[data-code-off]').forEach(b => b.onclick = async () => {
+    if (!confirm('Turn off code ' + b.dataset.codeOff + '? Anyone using it, including printed stickers with it, loses access.')) return;
+    try { await api('/shop/codes/' + encodeURIComponent(b.dataset.codeOff) + '/off', { method: 'POST', body: '{}' }); await refreshShop(); }
+    catch (e) { flash(false, e.message); }
+  });
   if (genCode) genCode.onclick = async () => {
     try {
       const never = !!$('#codeChips [data-days=never].on');
@@ -1873,6 +2047,12 @@ const CLAIM_ERRORS = {
   super: "Admins cannot claim a shop. Sign in with the shop owner's Google account.",
 };
 
+const LOGIN_ERRORS = {
+  invalid: 'That sign-in link is not valid. Ask for a new one.',
+  used: 'That sign-in link was already used. Ask for a new one.',
+  expired: 'That sign-in link expired. Ask for a new one.',
+};
+
 async function boot() {
   await loadMe();
   const qs = new URLSearchParams(location.search);
@@ -1880,6 +2060,12 @@ async function boot() {
   if (qs.get('claimed') === '1') {
     history.replaceState({}, '', '/partner');
     state.msg = 'Shop claimed. Welcome to your portal.';
+  } else if (qs.get('joined') === '1') {
+    history.replaceState({}, '', '/partner');
+    state.msg = 'You joined the shop as staff. Welcome.';
+  } else if (qs.get('login_error')) {
+    history.replaceState({}, '', '/partner');
+    state.err = LOGIN_ERRORS[qs.get('login_error')] || LOGIN_ERRORS.invalid;
   } else if (qs.get('claim_error')) {
     history.replaceState({}, '', '/partner');
     state.err = CLAIM_ERRORS[qs.get('claim_error')] || CLAIM_ERRORS.invalid;
@@ -1898,7 +2084,7 @@ async function boot() {
     await refreshSuper();
   } else {
     try { await refreshShop(); }
-    catch (e) { state.err = e.message; state.shopBundle = null; state.view = 'shop'; render(); }
+    catch (e) { if (e.status !== 404) state.err = e.message; state.shopBundle = null; state.view = 'shop'; render(); }
   }
 }
 

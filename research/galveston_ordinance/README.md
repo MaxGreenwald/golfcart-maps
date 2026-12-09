@@ -54,3 +54,36 @@ north of Stewart Rd; Apffel Park Rd from Lake Side Dr to the park (40 mph, 34-59
   Mapillary show 35 / 30. Kept the posted-sign value; needs a check.
 - Every other unknown-speed (99i) city street: the same 30 mph default would apply region-wide. Not done (region
   default needs Max's OK).
+
+## Dec 8 2026 changes from Mark Searcy (Mark's Karts, call with Max Dec 8 2026)
+
+Source for all four: "Mark Searcy, Mark's Karts, call with Max Dec 8 2026" (shop feedback), cross-checked here against
+Chapter 34 (extracts in this folder).
+
+1. Golf cart and LSV give the same answer in Galveston. Region rule `carts_same_as_lsv` in public/data/regions.json
+   (roadrule.js `sameRule`). Agrees with Sec. 34-202 (NEVs count as golf carts) and 34-203(b) (one ban list for both).
+2. 45th Street: a 30 mph speed_names entry, so it draws solid green. Agrees with 34-56 (unlisted streets are 30).
+3. Mile Roads: 7 Mile, 7 1/2 Mile south, 8 Mile south set to 30 and green. DISAGREES with the code for the north
+   stretches: 34-59(b) lists 45 mph for 7 1/2, 8, 9 and 10 Mile, so 7 1/2 and 8 Mile north (Stewart to FM 3005) stay
+   red at 45, and 9 Mile and 10 Mile north stay red (already closed above). One-line flip each if Max wants Mark's
+   word to win, or once a Street View sign check shows 35 or less.
+4. Stewart Rd: new `segment_speeds` mechanism (build_region.py) marks Stewart Rd 45 mph inside a bbox, from the
+   first junction about 0.58 mi east of 99th St to 85th St (34-59(b)(5), Mapillary 45 sign, Mark). Green east and west
+   per Mark and the Street View signs. The code says 45 mph for Stewart west of 85th too, so west of the stretch
+   DISAGREES with the code; kept as is (same note as above). The red run has an entry in red_island_allowlist.json.
+
+Left alone: 13 Mile, FM 3005 / San Luis Pass Rd (state highway, 34-203(b)), Park Road 66, Avenue O/P and Broadway bans.
+
+## Max t672u (Dec 8 2026, 1:50 PM PT): "trust mark, whatever he says update"
+
+The north stretches of 7 1/2, 8, 9 and 10 Mile Rds (city code Sec. 34-59(b)(7) to (10) lists 45 mph) are now green at 30 mph.
+The data labels name the source: Mark Searcy, Mark's Karts, call with Max Dec 8 2026 (shop owner), per Max t672u, and keep
+the city code citation so the disagreement stays visible. Basis: Max's own call to follow the shop owner.
+
+Threshold check: public/roadrule.js cls() forbids a road when `s[2] > R.max_posted`, so a road posted exactly at the cap is
+allowed. Galveston (region rule) and Texas (rules.json) both set max_posted 35. The north Mile Rds are red in the old data
+because they are stored at 45 mph, not because of an off-by-one at 35 or 45. No threshold was changed.
+
+Basis: the north Mile Rds at 45 mph are green on Mark Searcy's word per Max's call (t672u), not on a statute.
+Golf carts in Texas are otherwise limited to roads posted 35 mph or less (Tex. Transp. Code 551.403 and 551.404).
+Galveston Code Sec. 34-203(b) is stricter: no carts on streets posted over 35 mph.

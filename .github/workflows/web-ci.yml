@@ -3,15 +3,18 @@ name: web-ci
 on:
   push:
   pull_request:
+# Least privilege: no job writes to the repo, so the GITHUB_TOKEN only reads contents.
+permissions:
+  contents: read
 jobs:
   data:
     name: unit tests + data validation
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with: {fetch-depth: 0}   # all branch tips: test_web_build.py replays history; check_agents_md.py tells merged branches from open ones
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with: {node-version: "22"}   # node:sqlite for the in-process partner Worker harness
       - name: public/ is the only copy of the web app (no committed ios/android/dist bundles)
         run: python scripts/check_single_source.py
@@ -57,6 +60,12 @@ jobs:
         run: node --test tests/partner_access.test.mjs
       - name: Partner Worker harness (real Worker code on node:sqlite)
         run: node --test tests/partner_worker_harness.test.mjs
+      - name: Partner email sign-in, self-serve shops, staff, bot create-shop (node --test)
+        run: node --test tests/partner_magic_link.test.mjs
+      - name: Partner shop code (rotate, keep or stop the old code, turn codes off)
+        run: node --test tests/partner_shop_code.test.mjs
+      - name: "QR short links (/q/<code> 302s, custom URL checks, owner/staff/super-admin rights, audit, popup config, bot routes)"
+        run: node --test tests/partner_qr_links.test.mjs tests/qr_short_link.test.mjs
       - name: Partner self-serve claim links + bot admin token (node --test)
         run: node --test tests/partner_claim.test.mjs
       - name: Mark's Karts owner_email backfill (empty field only)
@@ -123,8 +132,12 @@ jobs:
         run: node --test tests/places.test.mjs
       - name: Offline city download (node --test)
         run: node --test tests/offline.test.mjs
-      - uses: actions/setup-python@v5
+      - name: Shop QR card helpers (node --test)
+        run: node --test tests/shopcard.test.mjs
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with: {python-version: "3.12"}
+      - name: OpenCV QR reader for tests/test_qr_levels.py (logo-in-the-middle stickers still scan)
+        run: pip install opencv-python-headless==4.10.0.84
       - name: Unit tests (roundabout rule, validators, SW cache name, single source)
         run: python -m unittest discover -s tests -v
       - name: "Road rule unit tests (golf cart vs LSV; CA golf carts <=25, CVC 21716)"
@@ -133,6 +146,8 @@ jobs:
         run: python scripts/check_enforcement.py
       - name: "Validate built region data (red islands / ring codes vs baseline; same-road islands vs research/red_island_allowlist.json)"
         run: python scripts/validate_data.py
+      - name: "Posted-limit guard (a stretch signed over the LSV cap stays not LSV-legal until new signs are confirmed; research/posted_limits.json)"
+        run: python scripts/check_posted_limits.py
   browser:
     name: browser tests (Chromium + WebKit)
     runs-on: ubuntu-latest
@@ -145,10 +160,10 @@ jobs:
       # a hung fonts.googleapis.com stylesheet cannot stall Page.goto(load).
       PYTHONPATH: ${{ github.workspace }}/scripts/ci_harness
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with: {node-version: "22"}   # scripts/partner_dev.mjs (partner Worker on node:sqlite) for partner browser tests
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with: {python-version: "3.12"}
       - name: Playwright
         run: pip install playwright && python -m playwright install --with-deps chromium webkit
@@ -181,12 +196,14 @@ jobs:
         run: python scripts/test_analytics.py
       - name: "test_road_report (Report this road posts to /api/road-report, dead-end prompt prefilled, route_failed event; mocked, nothing sent)"
         run: python scripts/test_road_report.py
-      - name: test_delmar_warning (Del Mar posted-limit warning shows until Nov 19 2026, then hides)
+      - name: "test_delmar_warning (Del Mar stretches still signed 40-45 stay not LSV-legal with a note; expired Nov 19 warning never returns)"
         run: python scripts/test_delmar_warning.py
       - name: "test_safety_caution (SD stretches where signs or OSM show a higher limit; dashed orange, popup, route steps)"
         run: python scripts/test_safety_caution.py
       - name: "test_islands_ui (same-road islands: Soledad Mtn Rd carriageway green; 'sources disagree' caution)"
         run: python scripts/test_islands_ui.py
+      - name: "test_shop_card (shop QR card on /map/grandstrand: Yes zooms in, outside keeps the area, Not now remembered; Grand Strand view; NMB Ocean Blvd red in golf cart mode)"
+        run: python scripts/test_shop_card.py
       - name: "test_city_chip (city chip in the top row, A-Z, San Diego default, switching re-centers, back/forward)"
         run: python scripts/test_city_chip.py
       - name: "test_regions (saved choice, Villages routes, Greenwich within 50 mi, far-away defaults to San Diego)"
@@ -213,6 +230,8 @@ jobs:
         run: python -m unittest tests.test_partner_brand_color -v
       - name: test_partner_qr (cart sticker and counter card print page)
         run: python -m unittest tests.test_partner_qr -v
+      - name: test_partner_qr_links (QR codes card, PNG/SVG downloads, popup preview, retarget, renter scan and unlock)
+        run: python -m unittest tests.test_partner_qr_links -v
       - name: test_partner_fleet (cart codes from the local Worker, six-per-page sheet, PNG download, renter sees the cart)
         run: python -m unittest tests.test_partner_fleet -v
       - name: test_partner_experience_stops (edit a stop and reorder, then the save sticks)
@@ -279,7 +298,7 @@ jobs:
         run: python -m unittest tests.test_foldable -v
       - name: "test_partner_latest_map (renter/partner pages skip cached map data; offline shows 'map may be outdated')"
         run: python -m unittest tests.test_partner_latest_map -v
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: failure()
         with: {name: ci-shots, path: ci-shots, if-no-files-found: ignore}
   # Push events have no pull request body. pull_request payloads do.
@@ -290,7 +309,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Check PR body for Summary, Evidence, and Merge danger
         env:
           PR_BODY: ${{ github.event.pull_request.body }}

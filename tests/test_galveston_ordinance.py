@@ -61,7 +61,9 @@ class GalvestonOrdinance(unittest.TestCase):
             self.assertEqual(bad, [], f"{what}: expected {'legal' if want else 'closed'} at cap {cap}")
 
     def test_no_region_default_change(self):
-        self.assertNotIn("rule", REG)
+        # the only region rule is "golf carts and LSVs are one vehicle" (Mark Searcy via Max, Dec 8 2026); no cap or limit changes
+        self.assertEqual(set(REG["rule"]) - {"cite", "url"}, {"carts_same_as_lsv", "max_posted"})
+        self.assertEqual(REG["rule"]["max_posted"], 35)
         self.assertEqual(self.CAPS, [35, 35])
 
     def test_seawall_open_6th_to_61st(self):
@@ -86,7 +88,7 @@ class GalvestonOrdinance(unittest.TestCase):
                 s = [x for x in s if mid(x)[1] < 29.3122]   # south of Harborside Dr
             self.assertAll(s, True, road)
             self.assertGreater(sum(map(miles, s)), min_mi, road)
-        self.assertAll(pick(r"^Stewart Road$", -94.8505, -94.828), True, "Stewart Rd 61st to 85th and east of 61st")
+        self.assertAll(pick(r"^Stewart Road$", -94.8499, -94.828), True, "Stewart Rd 61st to 85th and east of 61st")   # 85th St is -94.85009; west of it Mark's red stretch starts (tests/test_galveston_mark_dec8.py)
 
     def test_banned_roads_closed(self):
         for road in [r"^Broadway", r"^Harborside Drive$", r"^Ferry Road$", r"^61st Stre?e?t$", r"^Teichman Road$",
@@ -101,8 +103,8 @@ class GalvestonOrdinance(unittest.TestCase):
 
     def test_speed_schedule_over_35_closed(self):
         self.assertAll(pick(r"^Seawolf Parkway$", lon_min=-94.8078), False, "Seawolf Pkwy from Bradner")
-        self.assertAll(pick(r"^9 Mile Road$", lat_min=29.2332), False, "9 Mile Rd north of Stewart")
-        self.assertAll(pick(r"^10 Mile Road$", lat_min=29.2277), False, "10 Mile Rd north of Stewart")
+        # 9 and 10 Mile Rd north of Stewart: the city speed schedule lists 45 mph, but the shop owner Mark Searcy says they are
+        # legal and Max said to trust Mark (t672u, Dec 8 2026). Covered by tests/test_galveston_mark_dec8.py.
         self.assertAll(pick(r"^Apffel Park Road$", lon_min=-94.7586), False, "Apffel Park Rd past Lakeside Dr")
         self.assertAll(pick(r"^Apffel Park Road$", lon_max=-94.7586), True, "Apffel Park Rd Seawall to Lakeside Dr")
 

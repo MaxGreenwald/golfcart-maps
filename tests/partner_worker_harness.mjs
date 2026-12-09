@@ -35,7 +35,7 @@ function sqlFor(db) {
 
 /**
  * makePartner({ env, fetch }) -> { call(path, init), login(email), store, env, alarm(), outbox }
- * env vars default to the wrangler.toml [vars] minus Google (so /auth/dev works).
+ * env vars include ALLOW_DEV_AUTH=1 so /auth/dev works in tests. Preview and production must omit that flag.
  * fetch replaces globalThis.fetch while a call runs (regions.json, mailer, analytics).
  */
 export function makePartner(opts = {}) {
@@ -51,6 +51,7 @@ export function makePartner(opts = {}) {
   const env = {
     SUPER_ADMINS: 'max@golfcartmap.com,maxgreenwald.assistant@gmail.com',
     DEV_AUTH_EMAIL: 'maxgreenwald.assistant@gmail.com',
+    ALLOW_DEV_AUTH: '1',
     PARTNER_SESSION_SECRET: 'test-secret',
     ...(opts.env || {}),
   };

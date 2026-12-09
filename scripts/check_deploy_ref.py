@@ -19,6 +19,12 @@ gary-relay-*) is refused even when a row lists it.
 
 one_time use is recorded only by `mark`, which deploy logging (--append-log)
 and a finished worker deploy (--mark-used) call. `check` does not write.
+
+steps   optional list of release steps this one_time ref covers, in order,
+        e.g. ["worker","web"]. Each step deploys once. The ref is used up only
+        after its last step is recorded. The web step is recorded only when the
+        web deploy's verify_live passed. Steps must run in order. A ref without
+        steps is one production deploy, as before.
 A one_time ref is already used when either record cites it:
 
   - deploy_refs_used.json next to the allowlist: {"refs":["<ref>", ...]}
@@ -99,8 +105,35 @@ def load_allowlist(path):
             )
         if ref in rows:
             fail("approval allowlist is invalid: %s (duplicate ref %s)" % (path, json.dumps(ref)))
-        rows[ref] = {"source": row["source"], "scope": row["scope"], "one_time": one_time}
+        rows[ref] = {
+            "source": row["source"],
+            "scope": row["scope"],
+            "one_time": one_time,
+            "steps": parse_steps(row, index, path, one_time),
+        }
     return rows
+
+
+STEPS = ("worker", "web")
+
+
+def parse_steps(row, index, path, one_time):
+    if "steps" not in row:
+        return None
+    steps = row["steps"]
+    if (
+        not isinstance(steps, list)
+        or not steps
+        or not all(s in STEPS for s in steps)
+        or len(set(steps)) != len(steps)
+    ):
+        fail(
+            'approval allowlist is invalid: %s (refs[%d].steps must be a list of distinct "worker"/"web" steps)'
+            % (path, index)
+        )
+    if not one_time:
+        fail("approval allowlist is invalid: %s (refs[%d].steps needs one_time true)" % (path, index))
+    return steps
 
 
 def require_text(row, key, index, path):
@@ -113,22 +146,36 @@ def require_text(row, key, index, path):
     return value
 
 
-def load_used(path):
-    if not os.path.exists(path):
-        return []
-    if not os.path.isfile(path):
-        fail("used-ref record is not a file: %s" % path)
+def read_json_file(path, what):
     try:
         with open(path, encoding="utf-8") as handle:
-            data = json.load(handle)
+            return json.load(handle)
     except OSError as exc:
-        fail("used-ref record is unreadable: %s (%s)" % (path, exc.strerror or exc))
+        fail("%s is unreadable: %s (%s)" % (what, path, exc.strerror or exc))
     except json.JSONDecodeError as exc:
-        fail("used-ref record is invalid: %s (%s)" % (path, exc.msg))
+        fail("%s is invalid: %s (%s)" % (what, path, exc.msg))
+
+
+def load_used_record(path):
+    """Returns {"refs": [fully used refs], "steps": {ref: [done steps]}}."""
+    if not os.path.exists(path):
+        return {"refs": [], "steps": {}}
+    if not os.path.isfile(path):
+        fail("used-ref record is not a file: %s" % path)
+    data = read_json_file(path, "used-ref record")
     refs = data.get("refs") if isinstance(data, dict) else None
     if not isinstance(refs, list) or not all(isinstance(item, str) and item for item in refs):
         fail('used-ref record is invalid: %s (want {"refs":["<ref>", ...]})' % path)
-    return refs
+    steps = data.get("steps", {})
+    if not isinstance(steps, dict) or not all(
+        isinstance(k, str) and isinstance(v, list) and all(x in STEPS for x in v) for k, v in steps.items()
+    ):
+        fail('used-ref record is invalid: %s ("steps" must map refs to lists of "worker"/"web")' % path)
+    return {"refs": refs, "steps": steps}
+
+
+def load_used(path):
+    return load_used_record(path)["refs"]
 
 
 def log_cites(ref):
@@ -166,7 +213,18 @@ def ensure_recordable(path):
         fail("used-ref record directory is not writable: %s" % directory)
 
 
+def save_used_record(path, data):
+    out = {"refs": data["refs"]}
+    if data.get("steps"):
+        out["steps"] = data["steps"]
+    save_json(path, out)
+
+
 def save_used(path, refs):
+    save_json(path, {"refs": refs})
+
+
+def save_json(path, obj):
     directory = os.path.dirname(os.path.abspath(path)) or "."
     try:
         fd, tmp = tempfile.mkstemp(prefix="deploy_refs_used.", suffix=".tmp", dir=directory)
@@ -174,7 +232,7 @@ def save_used(path, refs):
         fail("used-ref record directory is not writable: %s (%s)" % (directory, exc.strerror or exc))
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as handle:
-            json.dump({"refs": refs}, handle)
+            json.dump(obj, handle)
             handle.write("\n")
             handle.flush()
             os.fsync(handle.fileno())
@@ -188,14 +246,21 @@ def save_used(path, refs):
 
 
 def record(path, ref):
-    refs = load_used(path)
-    if ref in refs:
+    data = load_used_record(path)
+    if ref in data["refs"]:
         return
-    refs.append(ref)
-    save_used(path, refs)
+    data["refs"].append(ref)
+    save_used_record(path, data)
 
 
-def run(cmd, ref):
+def next_step(steps, done):
+    for step in steps:
+        if step not in done:
+            return step
+    return None
+
+
+def run(cmd, ref, step=None, status=None):
     if looks_relayed(ref):
         fail(
             "--max-ok ref %s looks relayed (matches *relay* or gary-relay-*); "
@@ -208,6 +273,9 @@ def run(cmd, ref):
     if row is None:
         fail("--max-ok ref %s is not in the approval allowlist (%s)" % (json.dumps(ref), path))
     used = used_path(path)
+    steps = row["steps"]
+    if steps is not None:
+        return run_steps(cmd, ref, row, used, step, status)
     if cmd == "check":
         # check never writes. A dry run can call it twice and still pass.
         if row["one_time"] and already_used(ref, path):
@@ -224,11 +292,61 @@ def run(cmd, ref):
     fail("unknown allowlist command")
 
 
+def run_steps(cmd, ref, row, used, step, status):
+    """A one_time ref with "steps": each step deploys once, in order; used up after the last."""
+    steps = row["steps"]
+    q = json.dumps(ref)
+    if step not in STEPS:
+        fail(
+            "--max-ok ref %s covers steps %s; this deploy must say --step %s"
+            % (q, json.dumps(steps), "|".join(steps))
+        )
+    data = load_used_record(used)
+    done = data["steps"].get(ref, [])
+    if ref in data["refs"] or next_step(steps, done) is None:
+        fail("--max-ok ref %s is one_time and was already used" % q)
+    if step not in steps:
+        fail("--max-ok ref %s does not cover the %s step (steps %s)" % (q, step, json.dumps(steps)))
+    want = next_step(steps, done)
+    if step in done:
+        fail("--max-ok ref %s: the %s step was already deployed (next step %s)" % (q, step, want))
+    if step != want:
+        fail("--max-ok ref %s: steps run in order; next step is %s, not %s" % (q, want, step))
+    ensure_recordable(used)
+    if cmd == "check":
+        return
+    if cmd != "mark":
+        fail("unknown allowlist command")
+    if step == "web" and status != "PASS":
+        # The web step counts only after verify_live passes, so a failed verify can be re-run.
+        print("ref %s: web step not recorded (verify_live %s)" % (q, status or "unknown"), file=sys.stderr)
+        return
+    done = done + [step]
+    data["steps"][ref] = done
+    if next_step(steps, done) is None:
+        data["refs"].append(ref)
+        del data["steps"][ref]
+    save_used_record(used, data)
+
+
 def main(argv):
-    if len(argv) != 4 or argv[1] not in ("check", "mark") or argv[2] != "--ref":
-        print("usage: scripts/check_deploy_ref.py check|mark --ref <ref>", file=sys.stderr)
+    usage = "usage: scripts/check_deploy_ref.py check|mark --ref <ref> [--step worker|web] [--status PASS|FAIL]"
+    if len(argv) < 4 or argv[1] not in ("check", "mark") or argv[2] != "--ref":
+        print(usage, file=sys.stderr)
         return 2
-    run(argv[1], argv[3])
+    ref = argv[3]
+    step = status = None
+    rest = argv[4:]
+    while rest:
+        if len(rest) >= 2 and rest[0] == "--step":
+            step = rest[1]
+        elif len(rest) >= 2 and rest[0] == "--status":
+            status = rest[1]
+        else:
+            print(usage, file=sys.stderr)
+            return 2
+        rest = rest[2:]
+    run(argv[1], ref, step, status)
     return 0
 
 
