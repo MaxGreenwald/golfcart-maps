@@ -17,6 +17,7 @@ import { cleanReport, reportPhotoKey, reportEmail, reportRow, REPORT_KINDS, REPO
 import { parseCarts, fleetPlan, cleanCartLabel, cartOrder } from '../../../lib/partner_fleet.js';
 import { MAGIC_TTL_S, INVITE_TTL_S, SESSION_TTL_S, MAX_STAFF, GENERIC_SENT, LOGIN_ERRORS, cleanLoginEmail, authMailState, rateBucket, clientIp, slugFromName, cleanLogoUrl, cleanShopName, magicProblem, magicEmail, confirmPage } from '../../../lib/partner_auth.js';
 import { CLAIM_TTL_S, CLAIM_MESSAGES, sha256Hex, botAuthorized, cleanClaimToken, claimProblem, signOAuthState, readOAuthState } from '../../../lib/partner_claim.js';
+import { ensureQrTables, qrStoreRoute, cleanQrCode, defaultTarget, qrShortUrl } from '../../../lib/partner_qr.js';
 
 const J = (o, s = 200, extra = {}) => new Response(JSON.stringify(o), {
   status: s,
@@ -217,6 +218,7 @@ export class PartnerStore extends DurableObject {
       'markskarts',
     );
     this.ensureAuth();
+    ensureQrTables(this.sql); // QR short links (lib/partner_qr.js), additive tables only
   }
   ensureAuth() {
     // Email sign-in tokens (SHA-256 only), send rate buckets, shop staff, and the live flag.
@@ -440,6 +442,8 @@ export class PartnerStore extends DurableObject {
       try { body = await req.json(); } catch { body = {}; }
     }
     try {
+      // ---- QR short links (lib/partner_qr.js) ----
+      if (path.startsWith('/qr/')) return qrStoreRoute(this, path, method, body, u);
       // ---- Email sign-in ----
       if (path === '/auth/magic/issue' && method === 'POST') {
         const email = cleanLoginEmail(body.email);
@@ -1264,10 +1268,62 @@ async function siteRegions(req, env) {
   return { ids: [], slugs: [] };
 }
 
+/** Add short_url (golfcartmap.com/q/<code>) and default_url previews to QR link answers. */
+async function withQrUrls(res, origin) {
+  let j;
+  try { j = await res.clone().json(); } catch { return res; }
+  const add = l => (l && l.code ? { ...l, short_url: qrShortUrl(origin, l.code) } : l);
+  if (j.link) j.link = add(j.link);
+  if (Array.isArray(j.links)) j.links = j.links.map(add);
+  return J(j, res.status);
+}
+
 function redirect(location, cookies = [], status = 302) {
   const headers = new Headers({ location, 'cache-control': 'no-store', 'referrer-policy': 'no-referrer' });
   for (const c of cookies) headers.append('set-cookie', c);
   return new Response(null, { status, headers });
+}
+
+// ---- QR short links: where /q/<code> sends people ----
+// The site origin the scan came through. Only our own hosts are trusted from the Pages proxy
+// header, so a crafted header can never turn /q/ into an open redirect to someone else's site.
+const QR_HOSTS = /^(?:(?:www\.)?golfcartmap\.com|[a-z0-9-]+\.golfcart-maps\.pages\.dev|golfcartmap\.test|localhost|127\.0\.0\.1)$/;
+function qrSiteOrigin(req, env) {
+  for (const raw of [req.headers.get('x-partner-origin'), env.PUBLIC_ORIGIN, env.SITE_ORIGIN]) {
+    try {
+      const o = new URL(String(raw || ''));
+      if ((o.protocol === 'https:' || o.hostname === 'localhost' || o.hostname === '127.0.0.1') && QR_HOSTS.test(o.hostname)) return o.origin;
+    } catch { /* next */ }
+  }
+  return 'https://golfcartmap.com';
+}
+let qrRegionCache = { at: 0, origin: '', map: null };
+async function qrRegionSlug(req, env, regionId) {
+  const t = Date.now();
+  const origin = qrSiteOrigin(req, env);
+  if (!qrRegionCache.map || qrRegionCache.origin !== origin || t - qrRegionCache.at > 10 * 60 * 1000) {
+    const r = await siteRegions(req, env);
+    if (r.ids.length) qrRegionCache = { at: t, origin, map: Object.fromEntries(r.ids.map((id, i) => [id, r.slugs[i]])) };
+  }
+  return (qrRegionCache.map && qrRegionCache.map[regionId]) || '';
+}
+async function qrRedirect(req, env, doFetch, rawCode) {
+  const origin = qrSiteOrigin(req, env);
+  const go = (location, why) => new Response(null, {
+    status: 302,
+    headers: { location, 'cache-control': 'private, no-store', 'x-robots-tag': 'noindex', 'x-gcm-qr': why },
+  });
+  const code = cleanQrCode(rawCode);
+  if (!code) return go(origin + '/', 'unknown');
+  let j;
+  try {
+    const r = await doFetch('/qr/resolve/' + code + (req.method === 'GET' ? '?count=1' : ''));
+    if (!r.ok) return go(origin + '/', r.status === 410 ? 'off' : 'unknown');
+    j = await r.json();
+  } catch { return go(origin + '/', 'error'); }
+  if (j.target_mode === 'custom' && j.custom_url) return go(j.custom_url, 'custom');
+  const regionSlug = await qrRegionSlug(req, env, j.shop.region_id).catch(() => '');
+  return go(defaultTarget({ origin, shop: j.shop, regionSlug, code, mainCode: j.main_code, codeMode: j.code_mode }), 'default');
 }
 
 // Shown when a logo or photo upload reaches a Worker with no R2 MEDIA binding.
@@ -1304,6 +1360,10 @@ export default {
 
     const store = await stub(env);
     const doFetch = (path, init) => store.fetch(new Request('https://do' + path, init));
+
+    // ---- QR short link: golfcartmap.com/q/<code> (Pages function functions/q/[code].js forwards here) ----
+    const qrm = /^\/q\/([^/]+)\/?$/.exec(u.pathname);
+    if (qrm && (req.method === 'GET' || req.method === 'HEAD')) return qrRedirect(req, env, doFetch, qrm[1]);
 
     // ---- Auth ----
     if (u.pathname === '/auth/me' && req.method === 'GET') {
@@ -1519,6 +1579,23 @@ export default {
         console.log(JSON.stringify({ audit: 'bot_admin', action: 'create_shop', shop_id: rj.shop && rj.shop.id, status: res.status }));
         return res;
       }
+      // QR links: list, create, change, and the shop popup. The bot acts with admin rights (role 'bot').
+      const bq = /^\/bot\/shops\/([a-f0-9]{8,64})\/(qr|qr-popup)$/.exec(u.pathname);
+      if (bq) {
+        let b = {}; if (req.method !== 'GET') { try { b = await req.json(); } catch { b = {}; } }
+        const who = { ...b, actor: 'bot', role: 'bot' };
+        console.log(JSON.stringify({ audit: 'bot_admin', action: 'qr_' + bq[2] + '_' + req.method.toLowerCase(), shop_id: bq[1] }));
+        if (bq[2] === 'qr' && req.method === 'GET') return withQrUrls(await doFetch('/qr/shop/' + bq[1] + '?audit=1'), qrSiteOrigin(req, env));
+        if (bq[2] === 'qr' && req.method === 'POST') return withQrUrls(await post('/qr/shop/' + bq[1], who), qrSiteOrigin(req, env));
+        if (bq[2] === 'qr-popup' && req.method === 'POST') return post('/qr/popup/' + bq[1], who);
+        return J({ error: 'method not allowed' }, 405);
+      }
+      const bl = /^\/bot\/qr\/([^/]+)$/.exec(u.pathname);
+      if (bl && (req.method === 'PATCH' || req.method === 'POST')) {
+        let b = {}; try { b = await req.json(); } catch { b = {}; }
+        console.log(JSON.stringify({ audit: 'bot_admin', action: 'qr_link_update', code: cleanQrCode(bl[1]) }));
+        return withQrUrls(await post('/qr/link/' + encodeURIComponent(bl[1]), { ...b, actor: 'bot', role: 'bot' }), qrSiteOrigin(req, env));
+      }
       const m = /^\/bot\/shops\/([a-f0-9]{8,64})(\/claim-link|\/claim-link\/revoke|\/owner)?$/.exec(u.pathname);
       if (!m) return J({ error: 'not found' }, 404);
       const sid = m[1], sub = m[2] || '';
@@ -1724,6 +1801,28 @@ export default {
       const a = await access(null);
       if (!a.shopId) return deny(a);
       return doFetch('/shops/' + a.shopId + '/bundle');
+    }
+    // ---- QR codes tab (lib/partner_qr.js decides who may change what) ----
+    const qrPath = /^\/shop\/(qr|qr-popup)(?:\/([^/]+))?$/.exec(u.pathname);
+    if (qrPath) {
+      const body = req.method === 'GET' ? null : await readBody();
+      const a = await access(body);
+      if (!a.shopId) return deny(a);
+      const role = isSuper ? 'super' : (((a.owned || []).find(s => s.id === a.shopId) || {}).role || 'owner');
+      const who = { ...(body || {}), shop_id: a.shopId, actor: sess.email, role };
+      const site = qrSiteOrigin(req, env);
+      if (qrPath[1] === 'qr' && !qrPath[2] && req.method === 'GET') {
+        const r = await doFetch('/qr/shop/' + a.shopId + (role === 'super' ? '?audit=1' : ''));
+        const j = await r.json();
+        if (!r.ok) return J(j, r.status);
+        return withQrUrls(J({ ...j, role }), site);
+      }
+      if (qrPath[1] === 'qr' && !qrPath[2] && req.method === 'POST') return withQrUrls(await send('/qr/shop/' + a.shopId, 'POST', who), site);
+      if (qrPath[1] === 'qr' && qrPath[2] && (req.method === 'PATCH' || req.method === 'POST')) {
+        return withQrUrls(await send('/qr/link/' + encodeURIComponent(qrPath[2]), 'PATCH', who), site);
+      }
+      if (qrPath[1] === 'qr-popup' && !qrPath[2] && req.method === 'POST') return send('/qr/popup/' + a.shopId, 'POST', who);
+      return J({ error: 'method not allowed' }, 405);
     }
     // ---- Rules quiz ----
     async function quizFor(shop) {
@@ -1972,6 +2071,23 @@ export default {
           'access-control-allow-origin': '*',
         },
       });
+    }
+    // Popup config for the map (the "brought to you by" card on a QR scan). Public and cacheable:
+    // shop name, logo, color, headline, message, and whether to ask for a code. Never the code itself.
+    const pop = /^\/public\/([a-z0-9-]{1,64})\/popup$/.exec(u.pathname);
+    if (pop && req.method === 'GET') {
+      const r = await doFetch('/qr/popup-public/' + pop[1]);
+      return new Response(r.body, {
+        status: r.status,
+        headers: { 'content-type': 'application/json', 'cache-control': r.ok ? 'public, max-age=300' : 'public, max-age=60', 'access-control-allow-origin': '*' },
+      });
+    }
+    // Saved-unlock check for the QR map lock (Max t671u). POST so the grant is not in a URL or log line.
+    const gk = /^\/public\/([a-z0-9-]{1,64})\/qr-grant-ok$/.exec(u.pathname);
+    if (gk && req.method === 'POST') {
+      let b = {}; try { b = await req.json(); } catch { b = {}; }
+      const r = await doFetch('/qr/grant-ok/' + gk[1], { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ grant: String((b && b.grant) || '') }) });
+      return new Response(r.body, { status: r.status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store', 'access-control-allow-origin': '*' } });
     }
     if (u.pathname.startsWith('/public/')) {
       if (req.method === 'POST' && /^\/public\/[^/]+\/handoff$/.test(u.pathname)) {

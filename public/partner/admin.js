@@ -808,6 +808,7 @@ function shopView() {
   </div>
   ${window.GCMQuizAdmin ? GCMQuizAdmin.card(s) : ''}
   ${shopCodeCard(s, b.codes)}
+  ${window.GCMQrLinks ? GCMQrLinks.card() : ''}
   <div class="card"><h2>Renter access codes</h2>
     <p class="muted">Give this link after they pay the extra $5–10 in your own checkout. Multi-use.</p>
     <label for="codeDays">Code lasts</label>
@@ -1891,6 +1892,7 @@ function bindApp() {
   wireDash();
   if (window.GCMBookings) GCMBookings.bind();
   if (window.GCMReports) GCMReports.bind();
+  if (window.GCMQrLinks) GCMQrLinks.bind();
   const regionSel = $('#brandRegion');
   if (regionSel) regionSel.addEventListener('change', () => loadStarters());
   const vehSel = $('#brandVehicle');

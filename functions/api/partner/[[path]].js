@@ -48,7 +48,10 @@ export async function onRequest(context) {
   }
   const out = new Headers(res.headers);
   const media = path.startsWith('/media/');
-  out.set('cache-control', media ? (res.headers.get('cache-control') || 'public, max-age=86400') : 'no-store');
+  // The QR popup config is public and cacheable (5 min) so a busy sticker does not hit the Worker per scan.
+  const popup = /^\/public\/[a-z0-9-]{1,64}\/popup$/.test(path);
+  out.set('cache-control', media ? (res.headers.get('cache-control') || 'public, max-age=86400')
+    : popup ? (res.headers.get('cache-control') || 'public, max-age=300') : 'no-store');
   // Public shop pages and photos are read from the iOS app too (capacitor://localhost).
   if (media || path.startsWith('/public/') || path === '/public-code/unlock') {
     out.set('access-control-allow-origin', '*');

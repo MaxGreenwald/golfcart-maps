@@ -69,6 +69,14 @@ const server = http.createServer(async (req, res) => {
     res.end(/^image\//.test(out['content-type']) ? r.bytes : (typeof r.body === 'string' ? r.body : JSON.stringify(r.body)));
     return;
   }
+  // /q/<code>: what functions/q/[code].js does on Pages (forward the scan, pass the 302 back).
+  if (/^\/q\/[^/]+\/?$/.test(u.pathname)) {
+    const r = await partner.call(u.pathname, { method: req.method === 'HEAD' ? 'HEAD' : 'GET' });
+    const loc = (r.headers.get('location') || '/').replace(/^https:\/\/golfcartmap\.test/, 'http://' + req.headers.host);
+    res.writeHead(302, { location: loc, 'cache-control': 'no-store' });
+    res.end();
+    return;
+  }
   const f = path.join(PUB, fileFor(u.pathname));
   if (!f.startsWith(PUB) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); res.end('not found'); return; }
   res.writeHead(200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream' });

@@ -444,13 +444,13 @@ $('city').onchange=e=>{setURL(e.target.value,true);window._regHow='picker';loadR
  const how0=(pid&&id===pid)||(q&&id===q)?'link':(saved&&id===saved)?'restore':id?'auto':'default';
  if(!window._regHow)window._regHow=how0;const P=new URLSearchParams(location.search),la=+P.get('lat'),lo=+P.get('lon');
  if(anyAt&&!(la&&lo))await loadGeneral(anyAt);else{await loadRegion(id||'sd');if(!REG.hidden)setURL(REG.id,false)}
- if(la&&lo){const ll=L.latLng(la,lo);if(!covers(ll))await fitArea([ll]);map.setView(ll,+P.get('z')||17)}try{await window.gcmPartnerOverlay?.(P)}catch(_){}
+ if(la&&lo){const ll=L.latLng(la,lo);if(!covers(ll))await fitArea([ll]);map.setView(ll,+P.get('z')||17)}try{window.gcmPartnerOverlayDone=Promise.resolve(window.gcmPartnerOverlay?.(P)).catch(()=>false);await window.gcmPartnerOverlayDone}catch(_){}  // qrpopup.js waits for gcmPartnerOverlayDone before deciding the QR map lock
  try{if(window.GCMShopCard&&!P.get('partner'))GCMShopCard.run({params:P,fetchJSON:u=>fetch(u).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}),region:()=>REG,inRegion:(la,lo)=>covers(L.latLng(la,lo)),locate:pos=>locate(pos),note:t=>{$('sub').textContent=t},doc:document,ss:(()=>{try{return sessionStorage}catch(_){return null}})(),geo:navigator.geolocation})}catch(_){}})();  // shop QR card (shopcard.js)
 // Partner overlay: when /map?partner=<slug>&code=… unlocks, lock the city chip and draw larger affiliate pins + experience stops.
 window.gcmPartnerOverlay=async function(P){
   const slug=P.get('partner'),code=(P.get('code')||'').trim(); if(!slug||!code)return;
   const r=await fetch((window.GCM_NATIVE?'https://golfcartmap.com':'')+'/api/partner/public/'+encodeURIComponent(slug)+'/unlock?code='+encodeURIComponent(code));
-  if(!r.ok)return; const j=await r.json(); if(!j.unlocked||!j.shop)return;
+  if(!r.ok)return false; const j=await r.json(); if(!j.unlocked||!j.shop)return false;  // false/true: qrpopup.js shows whether a typed code worked
   try{localStorage.setItem('gcm_partner_access',JSON.stringify({slug,code:j.code||code,at:Date.now(),shop:j.shop,experiences:j.experiences,affiliates:j.affiliates,booking:j.booking||null}))}catch(_){}  // CarPlay Experiences
   try{if(j.grant)localStorage.setItem('gcm_partner_grant:'+slug,j.grant)}catch(_){}
 
@@ -464,6 +464,7 @@ window.gcmPartnerOverlay=async function(P){
   if(bounds.length)try{map.fitBounds(bounds,{padding:[40,40],maxZoom:15})}catch(_){}
   const tip=document.createElement('div'); tip.id='partnerTip'; tip.style.cssText='position:absolute;left:50%;transform:translateX(-50%);top:10px;z-index:500;background:#0b3c50;color:#fff;padding:8px 12px;border-radius:12px;font:700 13px Nunito;box-shadow:0 4px 14px #0005';
   tip.textContent=(j.shop.name||'Partner')+' · partner offers (★) and experience stops'; document.body.appendChild(tip);
+  return true;
 };
 
 

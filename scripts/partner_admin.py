@@ -15,6 +15,13 @@ needs no super-admin Google sign-in. The token only reaches /bot/* routes on the
       [--logo-url https://...] [--owner EMAIL] [--pending]   # live unless --pending
   scripts/partner_admin.py update-shop <shop_id> [--name NAME] [--logo-url URL]
       [--enable | --disable] [--live | --pending]
+QR short links (golfcartmap.com/q/<code>, Max t668u). The code never changes; the target can:
+  scripts/partner_admin.py qr-list <shop_id>        # links, targets, scans, popup, change history
+  scripts/partner_admin.py qr-create <shop_id> [--label LABEL] [--url https://...]   # default: shop map + popup
+  scripts/partner_admin.py qr-set <code> [--label LABEL] [--url https://... | --default]
+      [--enable | --disable] [--lock | --unlock]
+  scripts/partner_admin.py qr-popup <shop_id> [--headline TEXT] [--message TEXT]
+      [--logo | --no-logo] [--code off|ask|auto]   # off: card renters can close; ask: code required, locks the map; auto: code in the QR link
 
 Env: GCM_PARTNER_BOT_TOKEN_FILE (default /workspace/gcm/secrets/partner_bot_admin_token),
 GCM_PARTNER_URL (default the production Worker; the Pages proxy does not forward Authorization),
@@ -147,9 +154,106 @@ def shop_cmd(argv):
     return 0
 
 
+def print_link(prefix, l):
+    target = l.get("custom_url") if l.get("target_mode") == "custom" else "shop-map"
+    print("%s code=%s url=%s label=%s target=%s disabled=%s locked=%s scans=%d updated_by=%s" % (
+        prefix, l["code"], l.get("short_url", ""), json.dumps(l.get("label", "")), target,
+        "yes" if l.get("disabled") else "no", "yes" if l.get("locked") else "no", l.get("scans", 0), l.get("updated_by") or "(none)"))
+
+
+def qr_cmd(argv):
+    """qr-list, qr-create, qr-set, qr-popup. Returns an exit code."""
+    cmd = argv[0]
+    ap = argparse.ArgumentParser(prog="partner_admin.py " + cmd)
+    ap.add_argument("code" if cmd == "qr-set" else "shop_id")
+    if cmd in ("qr-create", "qr-set"):
+        ap.add_argument("--label")
+        if cmd == "qr-create":
+            ap.add_argument("--url")
+        else:
+            t = ap.add_mutually_exclusive_group()
+            t.add_argument("--url")
+            t.add_argument("--default", action="store_true", help="back to the shop map with its popup")
+            g = ap.add_mutually_exclusive_group()
+            g.add_argument("--enable", action="store_true")
+            g.add_argument("--disable", action="store_true")
+            k = ap.add_mutually_exclusive_group()
+            k.add_argument("--lock", action="store_true")
+            k.add_argument("--unlock", action="store_true")
+    if cmd == "qr-popup":
+        ap.add_argument("--headline")
+        ap.add_argument("--message")
+        lg = ap.add_mutually_exclusive_group()
+        lg.add_argument("--logo", action="store_true")
+        lg.add_argument("--no-logo", action="store_true")
+        ap.add_argument("--code", choices=["off", "ask", "auto"])
+    a = ap.parse_args(argv[1:])
+    if cmd != "qr-set" and not SHOP_ID.match(a.shop_id):
+        die("shop_id must be the shop's hex id, not the slug (use find <slug>)")
+    if cmd == "qr-list":
+        status, j = call("GET", "/bot/shops/%s/qr" % a.shop_id)
+    elif cmd == "qr-create":
+        body = {}
+        if a.label is not None:
+            body["label"] = a.label
+        if a.url:
+            body.update(target_mode="custom", custom_url=a.url)
+        status, j = call("POST", "/bot/shops/%s/qr" % a.shop_id, body)
+    elif cmd == "qr-set":
+        if not re.match(r"^[a-z0-9]{6,16}$", a.code.lower()):
+            die("code must be the short code from the QR link (8 letters and numbers)")
+        body = {}
+        if a.label is not None:
+            body["label"] = a.label
+        if a.url:
+            body.update(target_mode="custom", custom_url=a.url)
+        if a.default:
+            body["target_mode"] = "default"
+        if a.enable or a.disable:
+            body["disabled"] = bool(a.disable)
+        if a.lock or a.unlock:
+            body["locked"] = bool(a.lock)
+        if not body:
+            die("qr-set needs at least one of --label --url --default --enable --disable --lock --unlock")
+        status, j = call("PATCH", "/bot/qr/" + a.code.lower(), body)
+    else:
+        body = {}
+        if a.headline is not None:
+            body["headline"] = a.headline
+        if a.message is not None:
+            body["message"] = a.message
+        if a.logo or a.no_logo:
+            body["show_logo"] = bool(a.logo)
+        if a.code:
+            body["code_mode"] = a.code
+        if not body:
+            die("qr-popup needs at least one of --headline --message --logo --no-logo --code")
+        status, j = call("POST", "/bot/shops/%s/qr-popup" % a.shop_id, body)
+    if status >= 400:
+        print("FAIL %s HTTP %d: %s" % (cmd, status, j.get("error", "")))
+        return 1
+    if cmd == "qr-list":
+        for l in j.get("links", []):
+            print_link("link", l)
+        p = j.get("popup") or {}
+        print("popup headline=%s message=%s show_logo=%s code=%s" % (json.dumps(p.get("headline", "")), json.dumps(p.get("message", "")),
+                                                                   "yes" if p.get("show_logo") else "no", p.get("code_mode", "off")))
+        for e in (j.get("audit") or [])[:10]:
+            print("change at=%d actor=%s action=%s code=%s" % (e["at"], e["actor"], e["action"], e.get("code") or "-"))
+    elif cmd == "qr-popup":
+        p = j["popup"]
+        print("popup headline=%s message=%s show_logo=%s code=%s" % (json.dumps(p["headline"]), json.dumps(p["message"]),
+                                                                   "yes" if p["show_logo"] else "no", p["code_mode"]))
+    else:
+        print_link("created" if cmd == "qr-create" else "updated", j["link"])
+    return 0
+
+
 def main(argv):
     if argv and argv[0] in {"find", "create-shop", "update-shop"}:
         return shop_cmd(argv)
+    if argv and argv[0] in {"qr-list", "qr-create", "qr-set", "qr-popup"}:
+        return qr_cmd(argv)
     if len(argv) < 2 or argv[0] not in {"show", "claim-link", "reissue", "revoke", "set-owner", "clear-owner"}:
         die(__doc__.strip(), 2)
     cmd, sid = argv[0], argv[1]
