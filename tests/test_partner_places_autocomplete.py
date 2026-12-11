@@ -15,6 +15,9 @@ try:
     from playwright.sync_api import sync_playwright
 except ImportError:  # unit-test CI job has no browser; the browser job runs this file
     sync_playwright = None
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _env import need_playwright  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUB = os.path.join(ROOT, "public")
@@ -50,7 +53,7 @@ class _S(socketserver.ThreadingMixIn, http.server.HTTPServer):
     daemon_threads = True
 
 
-@unittest.skipIf(sync_playwright is None, "playwright not installed (runs in the browser CI job)")
+@need_playwright()
 class PlacesAutocomplete(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

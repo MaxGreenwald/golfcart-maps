@@ -22,6 +22,8 @@ jobs:
         run: python scripts/check_agents_md.py
       - name: "scripts/test_*.py cannot print FAIL and still exit 0"
         run: python scripts/check_test_exit.py
+      - name: "No hand-written Playwright/node skips in tests/; every need_playwright module runs in the browser job"
+        run: python scripts/check_env_skips_run.py
       - name: No 'verified' claims outside the coastal-SD verified badge
         run: python scripts/check_verified_wording.py
       - name: No conversation residue in code
@@ -140,6 +142,8 @@ jobs:
         run: pip install opencv-python-headless==4.10.0.84
       - name: Unit tests (roundabout rule, validators, SW cache name, single source)
         run: python -m unittest discover -s tests -v
+        # This job has node 22 but no Playwright (the browser job runs those tests), so only need_node() fails here.
+        env: {REQUIRE_TEST_ENV: node}
       - name: "Road rule unit tests (golf cart vs LSV; CA golf carts <=25, CVC 21716)"
         run: node scripts/test_roadrule.js && node scripts/test_range.js
       - name: "Local enforcement gate (every live region records its sheriff/police/city cart source check)"
@@ -159,6 +163,8 @@ jobs:
       # Sitecustomize: default goto to domcontentloaded and stub Google Fonts so
       # a hung fonts.googleapis.com stylesheet cannot stall Page.goto(load).
       PYTHONPATH: ${{ github.workspace }}/scripts/ci_harness
+      # Playwright and node 22 are both installed below, so a missing one must fail, never skip (tests/_env.py).
+      REQUIRE_TEST_ENV: "1"
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
@@ -182,6 +188,8 @@ jobs:
       - name: Offline city (download, then routes and roads with network off)
         run: python scripts/test_offline.py
         env: {URL: "http://localhost:8765/"}
+      - name: "test_ci_browser_harness (the sitecustomize hook patches Playwright's goto, go_back and go_forward)"
+        run: python -m unittest tests.test_ci_browser_harness -v
       - name: "test_search_keep_text (typed destination text survives GPS ticks; Phoenix->Sun City and SD)"
         run: python -m unittest tests.test_search_keep_text -v
       - name: Local-first search + saved places (browser)

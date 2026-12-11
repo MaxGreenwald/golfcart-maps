@@ -21,6 +21,9 @@ try:
     from playwright.sync_api import sync_playwright
 except ImportError:
     sync_playwright = None
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _env import need_playwright  # noqa: E402
 
 try:
     from test_live_nav import _S, _Quiet, START, PUB, UNLOCK
@@ -38,7 +41,7 @@ def angdiff(a, b):
     return abs(((a - b) % 360 + 540) % 360 - 180)
 
 
-@unittest.skipIf(sync_playwright is None, "playwright not installed")
+@need_playwright()
 class NavStart(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

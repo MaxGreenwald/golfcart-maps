@@ -19,6 +19,9 @@ try:
     from playwright.sync_api import sync_playwright
 except ImportError:
     sync_playwright = None
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _env import need_playwright  # noqa: E402
 
 try:
     from test_turn_by_turn import UNLOCK, START, PUB
@@ -80,7 +83,7 @@ def drag(pg, cdp, x, y, dx, dy):
 VIEW = "(() => { const m = window.__gcmMap; const c = m.getCenter(); return [c.lat, c.lng, m.getZoom()] })()"
 
 
-@unittest.skipIf(sync_playwright is None, "playwright not installed (runs in the browser CI job)")
+@need_playwright()
 class LiveNav(unittest.TestCase):
     CLUTTER = {"map": ["#top", "#chips", "#city", "#cNorm", "#cRisk", "#loc", "#sheet", "#range"],
                "renter": [".sheet", "header.top", "#goQ"]}

@@ -23,6 +23,9 @@ try:
     from playwright.sync_api import sync_playwright
 except ImportError:
     sync_playwright = None
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _env import need_playwright  # noqa: E402
 
 STOPS = [("Crystal Pier", 32.7963, -117.2559), ("Law Street Beach", 32.8005, -117.2558),
          ("Tourmaline Surf Park", 32.8053, -117.2622), ("Bird Rock Coffee", 32.8130, -117.2700),
@@ -38,7 +41,7 @@ def exp(nearest=None):
     return e
 
 
-@unittest.skipIf(sync_playwright is None, "playwright not installed (runs in the browser CI job)")
+@need_playwright()
 class NearestStart(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

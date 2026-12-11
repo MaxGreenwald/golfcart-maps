@@ -13,7 +13,10 @@ Beaufort County Engineering (Kevin Sullivan, AICP, Transportation Planner), emai
 - The roughly 2 mi nearest US 278: no speed given, stays closed.
 - School Road on Daufuskie Island: no information (outside his area). Left unchanged at 25 mph, noted as unconfirmed.
 Config and notes: research/regions/hhi.json (speed_names, unverified)."""
-import json, os, unittest
+import json, os, sys, unittest
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _env import need_node  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HHI = os.path.join(ROOT, "public", "data", "hhi")
@@ -156,11 +159,10 @@ class BeaufortSpeedsDec8(unittest.TestCase):
 
 
 class BeaufortRouteChecks(unittest.TestCase):
+    @need_node(sqlite=False)
     def test_node_route_checks(self):
         # Runs tests/hhi_bluffton_parkway_routes.test.mjs (cross streets still cross Bluffton Parkway).
-        import shutil, subprocess
-        if not shutil.which("node"):
-            self.skipTest("node not installed")
+        import subprocess
         r = subprocess.run(["node", "--test", os.path.join(ROOT, "tests", "hhi_bluffton_parkway_routes.test.mjs")],
                            capture_output=True, text=True, timeout=180)
         self.assertEqual(r.returncode, 0, r.stdout[-3000:] + r.stderr[-2000:])

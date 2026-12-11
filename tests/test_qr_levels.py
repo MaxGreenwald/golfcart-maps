@@ -11,6 +11,9 @@ import os
 import shutil
 import subprocess
 import unittest
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _env import need_node  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 URLS = [
@@ -175,7 +178,7 @@ def render(rows, blank=None, cell=8, quiet=4):
     return img
 
 
-@unittest.skipIf(shutil.which("node") is None, "needs node")
+@need_node(sqlite=False)
 class QrLevels(unittest.TestCase):
     def test_every_level_reads_back_to_the_standard(self):
         got = qrkit(URLS, ["M", "Q", "H"])
