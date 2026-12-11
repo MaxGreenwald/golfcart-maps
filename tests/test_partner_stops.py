@@ -8,12 +8,13 @@ from urllib.parse import urlsplit
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import test_shop_dashboard as D
+from _env import need_playwright  # noqa: E402
 
 PLACE = {"id": "p1", "name": "Pier Overlook", "category": "view", "lat": 32.8, "lon": -117.258, "note": "", "link": ""}
 AFF = {"id": "a1", "name": "Taco Shack", "lat": 32.7975, "lon": -117.2525, "offer": "Free chips", "coupon": "CART"}
 
 
-@unittest.skipIf(D.sync_playwright is None, "playwright not installed (runs in the browser CI job)")
+@need_playwright()
 class PartnerStops(D.ShopDashboard):
     # Reuse the server and browser setup only; the dashboard tests run from their own module.
     test_dashboard_labels_codes_rides_and_offers = None

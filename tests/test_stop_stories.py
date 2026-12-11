@@ -18,6 +18,9 @@ try:
     from playwright.sync_api import sync_playwright
 except ImportError:
     sync_playwright = None
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _env import need_playwright  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUB = os.path.join(ROOT, "public")
@@ -60,7 +63,7 @@ def _shot(pg, name):
     pg.screenshot(path=os.path.join(SHOTS, name))
 
 
-@unittest.skipIf(sync_playwright is None, "playwright not installed (runs in the browser CI job)")
+@need_playwright()
 class StopStories(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

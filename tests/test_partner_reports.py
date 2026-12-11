@@ -10,12 +10,13 @@ import unittest
 import zlib
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from partner_dev_server import PartnerDev, node_ok, sign_in
+from partner_dev_server import PartnerDev, sign_in
 
 try:
     from playwright.sync_api import sync_playwright
 except ImportError:
     sync_playwright = None
+from _env import need_node, need_playwright  # noqa: E402
 
 SHOTS = os.environ.get("SHOTS_DIR") or os.environ.get("SHOTS") or ""
 SEED = {"slug": "beachmode", "name": "Beach Mode Rentals", "owner": "owner@example.com", "region_id": "sd",
@@ -47,7 +48,8 @@ def renter_page(b, url):
     return ctx, pg
 
 
-@unittest.skipIf(sync_playwright is None or not node_ok(), "needs playwright and node 22+ (browser CI job)")
+@need_playwright()
+@need_node()
 class ProblemReports(unittest.TestCase):
     def test_renter_reports_without_photos_and_shop_marks_fixed(self):
         with PartnerDev(SEED) as dev, sync_playwright() as pw:

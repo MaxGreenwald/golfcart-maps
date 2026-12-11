@@ -6,12 +6,13 @@ import sys
 import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from partner_dev_server import PartnerDev, node_ok, sign_in
+from partner_dev_server import PartnerDev, sign_in
 
 try:
     from playwright.sync_api import sync_playwright
 except ImportError:
     sync_playwright = None
+from _env import need_node, need_playwright  # noqa: E402
 
 SHOTS = os.environ.get("SHOTS_DIR") or os.environ.get("SHOTS") or ""
 SEED = {"slug": "lajollacartco", "name": "La Jolla Cart Co", "owner": "owner@example.com", "region_id": "sd",
@@ -19,7 +20,8 @@ SEED = {"slug": "lajollacartco", "name": "La Jolla Cart Co", "owner": "owner@exa
                  "rental": {"return_spot": "Side lot on Prospect St", "rules": "Drivers 16 and up. Seat belts on.", "phone": "858-555-0100"}}}
 
 
-@unittest.skipIf(sync_playwright is None or not node_ok(), "needs playwright and node 22+ (browser CI job)")
+@need_playwright()
+@need_node()
 class WelcomeFlow(unittest.TestCase):
     def test_add_renter_preview_and_list(self):
         with PartnerDev(SEED) as dev, sync_playwright() as pw:

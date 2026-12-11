@@ -18,6 +18,9 @@ try:
     from playwright.sync_api import sync_playwright
 except ImportError:
     sync_playwright = None
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _env import need_playwright  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUB = os.path.join(ROOT, "public")
@@ -85,8 +88,8 @@ def _stamped():
     return os.path.isfile(f) and re.search(r"const C='gcm-[0-9a-f]{12}'", read(f)) is not None
 
 
-@unittest.skipIf(sync_playwright is None or not _stamped(),
-                 "needs playwright and a stamped dist/ (python scripts/build_web.py)")
+@need_playwright()
+@unittest.skipIf(not _stamped(), "needs a stamped dist/ (python scripts/build_web.py)")
 class LatestMapBrowser(unittest.TestCase):
     def test_online_fresh_offline_notice(self):
         srv = _S(("127.0.0.1", 0), functools.partial(_H, directory=DIST))

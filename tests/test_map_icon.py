@@ -16,6 +16,9 @@ try:
     from playwright.sync_api import sync_playwright
 except ImportError:
     sync_playwright = None
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _env import need_playwright  # noqa: E402
 
 try:
     from test_live_nav import _S, _Quiet, START, PUB
@@ -48,7 +51,7 @@ def big_png():
             + chunk(b"IDAT", zlib.compress(b"".join(rows), 6)) + chunk(b"IEND", b""))
 
 
-@unittest.skipIf(sync_playwright is None, "playwright not installed")
+@need_playwright()
 class MapIcon(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

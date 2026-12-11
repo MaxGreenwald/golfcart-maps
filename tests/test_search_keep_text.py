@@ -7,13 +7,16 @@ try:
     from playwright.sync_api import sync_playwright
 except ImportError:   # the unit-test CI job has no browser; the browser job runs this file explicitly
     sync_playwright = None
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _env import need_playwright  # noqa: E402
 PUB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "public")
 
 class _Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 class _S(socketserver.ThreadingMixIn, http.server.HTTPServer): daemon_threads = True
 
-@unittest.skipIf(sync_playwright is None, "playwright not installed (runs in the browser CI job)")
+@need_playwright()
 class SearchKeepsText(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
