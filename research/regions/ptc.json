@@ -1,7 +1,7 @@
 {
  "unverified": [
   "Golf cart mode: only OSM golf_cart-tagged paths/roads are allowed; PTC city ordinance lets carts use some city streets (not yet digitized).",
-  "Path network completeness depends on OSM golf_cart tags; city GIS import license unverified."
+  "Path network: OSM golf_cart tags plus 18 pieces (0.86 mi) from the City of Peachtree City GIS Cart Paths layer, added by scripts/add_gis_paths.py after any rebuild. The city states no reuse license for that layer."
  ],
  "overrides": [],
  "bans": [
@@ -22,7 +22,8 @@
  ],
  "sources": [
   "https://costacarts.com/are-golf-carts-street-legal-by-state/",
-  "O.C.G.A. 40-6-331 (local designation), 40-6-362 (LSV \u226435)"
+  "O.C.G.A. 40-6-331 (local designation), 40-6-362 (LSV \u226435)",
+  "City of Peachtree City GIS, Cart Paths layer (public cart path map): https://gis.peachtree-city.org/arcgis/rest/services/Public_Services/PeachtreeCityGolfCartPath/MapServer/3 (retrieved 2026-12-12)"
  ],
  "status": "HIDDEN beta on expansion-15 test branch (2026-10-14); ?r=ptc loads it",
  "enforcement": {
@@ -42,5 +43,12 @@
   "missing": [
    "Peachtree Parkway / N Peachtree Parkway: ordinance bars carts except at crossings; we show 0.34 mi (posted 25-30) as OK for golf carts."
   ]
+ },
+ "gis_paths": {
+  "extract": "research/ptc_city_gis/extract.json",
+  "tool": "scripts/add_gis_paths.py",
+  "url": "https://gis.peachtree-city.org/arcgis/rest/services/Public_Services/PeachtreeCityGolfCartPath/MapServer/3",
+  "credit": "City of Peachtree City GIS",
+  "note": "public Path, Park, Bridge and Tunnel features only; run after a rebuild of ptc"
  }
 }
