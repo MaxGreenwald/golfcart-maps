@@ -14,7 +14,7 @@ road crossings, road entrances and exits, and private paths.
 `scripts/add_gis_paths.py ptc research/ptc_city_gis/extract.json` adds them to `public/data/ptc` as cart paths (code c, 20 mph like the other
 cart paths), with the city source on each segment so the road popup links to it. The ends are joined to the network: to a node within 15 m, or by splitting
 a cart path (15 m) or a street (8 m) at the nearest point. Splits keep the same points, speed, code and flags; the router needs a shared node to join two segments. Four ends stay loose
-(three at parking lots, one at Meade Field).
+(the Public Works lot, the dog park, Meade Field and Presidio Park).
 
 Not touched: the 2.3 mi inside the city limits that we have and the city layer does not, and everything outside the city.
 
