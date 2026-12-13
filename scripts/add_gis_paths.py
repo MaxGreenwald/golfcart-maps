@@ -14,7 +14,7 @@ import glob, json, math, os, sys
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 SNAP_M, STREET_M, TS = 15.0, 8.0, 0.1
 rid, ext = sys.argv[1], json.load(open(sys.argv[2])); dry = "--dry-run" in sys.argv
-D = os.path.join(ROOT, "public", "data", rid)
+D = os.environ.get("GCM_OUT_DIR") or os.path.join(ROOT, "public", "data", rid)   # GCM_OUT_DIR: same as build_region.py, for builds written elsewhere
 ix = json.load(open(os.path.join(D, "index.json"))); T = {}
 for f in sorted(glob.glob(os.path.join(D, "tiles", "*.json"))): T[os.path.basename(f)] = json.load(open(f))
 KX, KY = 92.9e3, 111e3
