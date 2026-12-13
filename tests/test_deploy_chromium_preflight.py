@@ -30,6 +30,7 @@ SCRIPTS = (
     "check_new_region_only.py",
     "check_deploy_ref.py",
     "check_playwright_chromium.py",
+    "check_cloudflare_account.py",
 )
 MISSING_MSG = "Playwright Chromium missing; run: python3 -m playwright install chromium"
 
@@ -59,6 +60,8 @@ class ChromiumPreflight(unittest.TestCase):
         self.env["PATH"] = bindir + os.pathsep + self.env.get("PATH", "")
         self.env["WRANGLER"] = os.path.join(bindir, "wrangler")
         self.env.pop("CLOUDFLARE_API_TOKEN", None)
+        # Dummy, not a real account: the account preflight runs before the Chromium one.
+        self.env["CLOUDFLARE_ACCOUNT_ID"] = "test-account-id"
         self.env.pop("GIT_DIR", None)
         self.env.pop("GIT_WORK_TREE", None)
         self.log = os.path.join(self.tmp.name, "bot-log.md")
@@ -125,7 +128,11 @@ class ChromiumPreflight(unittest.TestCase):
         with open(os.path.join(ROOT, "scripts/deploy_web.sh"), encoding="utf-8") as f:
             text = f.read()
         check = text.index("python3 scripts/check_playwright_chromium.py")
-        self.assertLess(text.index("bash scripts/prod_gate.sh --max-ok"), check)
+        account = text.index("python3 scripts/check_cloudflare_account.py")
+        self.assertLess(text.index("bash scripts/prod_gate.sh --step web --max-ok"), account)
+        self.assertLess(account, text.index("python3 scripts/build_web.py"))
+        self.assertLess(account, text.index("pages deploy dist"))
+        self.assertLess(text.index("bash scripts/prod_gate.sh --step web --max-ok"), check)
         self.assertLess(check, text.index("python3 scripts/build_web.py"))
         self.assertLess(check, text.index("pages deploy dist"))
 
