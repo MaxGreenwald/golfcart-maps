@@ -99,6 +99,10 @@ label input[type=checkbox]{width:auto;margin-right:8px}
 .qr-preview-wrap{margin-top:10px;padding:14px;border-radius:14px;background:#d4dadc}
 #qrPopupPreview{position:static !important;transform:none !important;margin:0 auto;width:min(100%,400px) !important}
 #qrAudit td{font-size:12px;word-break:break-word}
+.sticker-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}@media (max-width:640px){.sticker-grid{grid-template-columns:1fr}}
+.sticker-pick{display:block;font-weight:700;margin:4px 0}.sticker-pick input{width:auto;margin-right:8px}.sticker-carts{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:0 8px}
+.sticker-proof{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;padding:12px;border-radius:14px;background:#eef6f7;min-height:140px}.sticker-fig{margin:0}.sticker-fig svg{width:100%;height:auto;display:block}
+.sticker-price{margin-top:10px}.sticker-total{margin:0;font-size:26px;color:var(--deep)}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -123,6 +127,9 @@ label input[type=checkbox]{width:auto;margin-right:8px}
 <script src="/partner/bookings.js"></script>
 <script src="/partner/reports.js"></script>
 <script src="/partner/qrlinks.js"></script>
+<script src="/stickerprice.js"></script>
+<script src="/partner/stickers.js"></script>
+<script src="/partner/printables.js"></script>
 <script src="/sales.js"></script>
 <script src="/partner/salescard.js"></script>
 <script src="/partner/admin.js"></script>
