@@ -379,7 +379,8 @@ function superView() {
   </div>
   <div class="card"><h2>Shops</h2>
     <table><thead><tr><th>Shop</th><th>Owner</th><th>Status</th><th></th></tr></thead><tbody>${rows}</tbody></table>
-  </div>`;
+  </div>
+  ${window.GCMStickerAdmin ? GCMStickerAdmin.card() : ''}`;
 }
 
 function dashCard() {
@@ -809,6 +810,8 @@ function shopView() {
   ${window.GCMQuizAdmin ? GCMQuizAdmin.card(s) : ''}
   ${shopCodeCard(s, b.codes)}
   ${window.GCMQrLinks ? GCMQrLinks.card() : ''}
+  ${window.GCMStickers ? GCMStickers.card() : ''}
+  ${window.GCMPrintables ? GCMPrintables.card() : ''}
   <div class="card"><h2>Renter access codes</h2>
     <p class="muted">Give this link after they pay the extra $5–10 in your own checkout. Multi-use.</p>
     <label for="codeDays">Code lasts</label>
@@ -1893,6 +1896,9 @@ function bindApp() {
   if (window.GCMBookings) GCMBookings.bind();
   if (window.GCMReports) GCMReports.bind();
   if (window.GCMQrLinks) GCMQrLinks.bind();
+  if (window.GCMStickers) GCMStickers.bind();
+  if (window.GCMPrintables) GCMPrintables.bind();
+  if (window.GCMStickerAdmin) GCMStickerAdmin.bind();
   const regionSel = $('#brandRegion');
   if (regionSel) regionSel.addEventListener('change', () => loadStarters());
   const vehSel = $('#brandVehicle');

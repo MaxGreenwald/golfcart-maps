@@ -18,6 +18,8 @@ import { parseCarts, fleetPlan, cleanCartLabel, cartOrder } from '../../../lib/p
 import { MAGIC_TTL_S, INVITE_TTL_S, SESSION_TTL_S, MAX_STAFF, GENERIC_SENT, LOGIN_ERRORS, cleanLoginEmail, authMailState, rateBucket, clientIp, slugFromName, cleanLogoUrl, cleanShopName, magicProblem, magicEmail, confirmPage } from '../../../lib/partner_auth.js';
 import { CLAIM_TTL_S, CLAIM_MESSAGES, sha256Hex, botAuthorized, cleanClaimToken, claimProblem, signOAuthState, readOAuthState } from '../../../lib/partner_claim.js';
 import { ensureQrTables, qrStoreRoute, cleanQrCode, defaultTarget, qrShortUrl } from '../../../lib/partner_qr.js';
+import { ensureStickerTables, stickerStoreRoute } from '../../../lib/partner_stickers.js';
+import { printRoutes } from '../../../lib/partner_print_routes.js';
 
 const J = (o, s = 200, extra = {}) => new Response(JSON.stringify(o), {
   status: s,
@@ -219,6 +221,7 @@ export class PartnerStore extends DurableObject {
     );
     this.ensureAuth();
     ensureQrTables(this.sql); // QR short links (lib/partner_qr.js), additive tables only
+    ensureStickerTables(this.sql); // sticker orders (lib/partner_stickers.js), additive tables only
   }
   ensureAuth() {
     // Email sign-in tokens (SHA-256 only), send rate buckets, shop staff, and the live flag.
@@ -444,6 +447,7 @@ export class PartnerStore extends DurableObject {
     try {
       // ---- QR short links (lib/partner_qr.js) ----
       if (path.startsWith('/qr/')) return qrStoreRoute(this, path, method, body, u);
+      if (path.startsWith('/stickers/')) return stickerStoreRoute(this, path, method, body, u);
       // ---- Email sign-in ----
       if (path === '/auth/magic/issue' && method === 'POST') {
         const email = cleanLoginEmail(body.email);
@@ -1802,6 +1806,9 @@ export default {
       if (!a.shopId) return deny(a);
       return doFetch('/shops/' + a.shopId + '/bundle');
     }
+    // ---- Sticker orders and printables (lib/partner_print_routes.js) ----
+    const printed = await printRoutes({ req, env, u, sess, isSuper, access, deny, doFetch, send, readBody, site: qrSiteOrigin(req, env), dataOrigin: originOf(req, env) });
+    if (printed) return printed;
     // ---- QR codes tab (lib/partner_qr.js decides who may change what) ----
     const qrPath = /^\/shop\/(qr|qr-popup)(?:\/([^/]+))?$/.exec(u.pathname);
     if (qrPath) {
