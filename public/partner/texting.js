@@ -22,7 +22,7 @@
 
   function card() {
     return '<div class="card" id="textingCard"><h2>Texts and review requests</h2>' +
-      '<p class="muted">Text renters a welcome and a "head back soon" reminder, then ask happy renters for a Google review. Renters only get texts if you check the box when you add them, and every text says how to reply STOP.</p>' +
+      '<p class="muted">Text renters a welcome and a "head back soon" reminder, then ask renters for a Google review. Renters only get texts if you check the box when you add them, and every text says how to reply STOP.</p>' +
       '<p class="msg" id="txState"></p>' +
       '<div id="txForm"><p class="muted">Loading…</p></div>' +
       '<h3 style="margin:18px 0 6px">Message log</h3>' +
@@ -45,7 +45,7 @@
       '<label for="txReviewUrl">Your Google review link</label>' +
       '<input id="txReviewUrl" inputmode="url" autocomplete="off" placeholder="https://g.page/r/..." value="' + esc(s.review_url) + '">' +
       '<p class="muted">In Google Business Profile, open "Ask for reviews" and copy the link. Review requests apply to renters you add from now on.</p>' +
-      '<label class="tx-row"><input type="checkbox" id="txGate"' + (s.review_gate ? ' checked' : '') + '> Ask "how was it?" first: thumbs up goes to Google, thumbs down goes privately to you. The page always keeps a Google link too.</label>' +
+      '<label class="tx-row"><input type="checkbox" id="txGate"' + (s.review_gate ? ' checked' : '') + '> Ask "how was it?" first: thumbs up goes to Google, thumbs down goes privately to you. Off by default: every renter gets the Google review link, with a private note to you beside it. The Google policy discourages review gating, so leave this off unless you accept that risk.</label>' +
       '<p><button class="btn" id="saveTexting" type="button">Save texting settings</button></p><p class="msg" id="txNote" hidden></p>';
   }
 

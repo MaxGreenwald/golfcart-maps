@@ -58,6 +58,8 @@ class TextingAndReviews(unittest.TestCase):
             self.assertIn("off for now", pg.inner_text("#txState"))
             self.assertIn("Would send", pg.inner_text("#txState"))
             self.assertEqual(pg.input_value("#txReviewVia"), "off")
+            self.assertFalse(pg.is_checked("#txGate"), "the review gate is off by default")
+            self.assertIn("The Google policy discourages review gating", pg.inner_text("#textingCard"))
 
             # Review requests need the Google link.
             pg.select_option("#txReviewVia", "text")
@@ -101,9 +103,22 @@ class TextingAndReviews(unittest.TestCase):
             for t in reviews:
                 rp = mobile.new_page()
                 rp.goto(dev.url + "/r/" + t, wait_until="domcontentloaded")
-                self.assertIn("How was your ride?", rp.inner_text("body"))
                 names[t] = rp
             first, second = reviews
+            # Default, ask everyone: the Google link for every renter, private feedback beside it.
+            rp = names[first]
+            body = rp.inner_text("body")
+            self.assertIn("Leave a Google review", body)
+            self.assertIn("privately", body)
+            self.assertEqual(rp.get_attribute("a.up", "href"), GOOGLE)
+            self.assertEqual(rp.locator("button[value=down]").count(), 0, "no thumbs gate by default")
+            shot(rp, "review-ask-everyone.png")
+            # The shop turns the gate on: thumbs up and thumbs down.
+            pg.check("#txGate")
+            pg.click("#saveTexting")
+            pg.wait_for_function("() => document.body.innerText.includes('Texting settings saved')", timeout=8000)
+            for t in reviews:
+                names[t].goto(dev.url + "/r/" + t, wait_until="domcontentloaded")
             # Thumbs down: private note.
             rp = names[first]
             shot(rp, "review-ask.png")

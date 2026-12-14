@@ -19,6 +19,7 @@ import { parseCarts, fleetPlan, cleanCartLabel, cartOrder } from '../../../lib/p
 import { MAGIC_TTL_S, INVITE_TTL_S, SESSION_TTL_S, MAX_STAFF, GENERIC_SENT, LOGIN_ERRORS, cleanLoginEmail, authMailState, rateBucket, clientIp, slugFromName, cleanLogoUrl, cleanShopName, magicProblem, magicEmail, confirmPage } from '../../../lib/partner_auth.js';
 import { CLAIM_TTL_S, CLAIM_MESSAGES, sha256Hex, botAuthorized, cleanClaimToken, claimProblem, signOAuthState, readOAuthState } from '../../../lib/partner_claim.js';
 import { ensureQrTables, qrStoreRoute, cleanQrCode, defaultTarget, qrShortUrl } from '../../../lib/partner_qr.js';
+import { ensureScanTables, scansStoreRoute, bumpCodeUse, digestState, cleanRange } from '../../../lib/partner_scans.js';
 import { ensureStickerTables, stickerStoreRoute } from '../../../lib/partner_stickers.js';
 import { printRoutes } from '../../../lib/partner_print_routes.js';
 
@@ -223,6 +224,7 @@ export class PartnerStore extends DurableObject {
     );
     this.ensureAuth();
     ensureQrTables(this.sql); // QR short links (lib/partner_qr.js), additive tables only
+    ensureScanTables(this.sql); // scan dashboard and weekly digest (lib/partner_scans.js), additive tables only
     ensureStickerTables(this.sql); // sticker orders (lib/partner_stickers.js), additive tables only
   }
   ensureAuth() {
@@ -452,6 +454,7 @@ export class PartnerStore extends DurableObject {
       // ---- QR short links (lib/partner_qr.js) ----
       if (path.startsWith('/qr/')) return qrStoreRoute(this, path, method, body, u);
       if (path.startsWith('/texting/')) return textingStoreRoute(this, path, method, body);
+      if (path.startsWith('/scans/')) return scansStoreRoute(this, path, method, body, u);
       if (path.startsWith('/stickers/')) return stickerStoreRoute(this, path, method, body, u);
       // ---- Email sign-in ----
       if (path === '/auth/magic/issue' && method === 'POST') {
@@ -1193,6 +1196,7 @@ export class PartnerStore extends DurableObject {
         if (!c.multi_use && c.uses > 0) return J({ error: 'Code already used', shop }, 403);
         if (c.max_uses > 0 && c.uses >= c.max_uses) return J({ error: 'Code use limit reached', shop }, 403);
         this.sql.exec('UPDATE codes SET uses=uses+1 WHERE code=?', code);
+        bumpCodeUse((...a) => this.sql.exec(...a), code);
         return J({ ...this.unlockAnswer(sh, shop, c, true), slug: sh.slug });
       }
       // Public brand + unlock
@@ -1222,6 +1226,7 @@ export class PartnerStore extends DurableObject {
           if (!c.multi_use && c.uses > 0) return J({ error: 'Code already used', shop }, 403);
           if (c.max_uses > 0 && c.uses >= c.max_uses) return J({ error: 'Code use limit reached', shop }, 403);
           this.sql.exec('UPDATE codes SET uses=uses+1 WHERE code=?', code);
+        bumpCodeUse((...a) => this.sql.exec(...a), code);
           return J(this.unlockAnswer(sh, shop, c, true));
         }
         if (parts[1] === 'redeem') {
@@ -1352,6 +1357,15 @@ const HTML = (t, s = 200) => new Response(t, {
 });
 
 export default {
+  /**
+   * Monday cron (wrangler.toml [triggers]). Does nothing unless WEEKLY_DIGEST is "on" and the mailer
+   * is set up, so a deploy alone never sends mail. Each shop-week is claimed once, so a retry is safe.
+   */
+  async scheduled(event, env) {
+    if (!digestState(env).on) return;
+    const store = await stub(env);
+    await store.fetch(new Request('https://do/scans/digest-run', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ origin: env.PUBLIC_ORIGIN || 'https://golfcartmap.com' }) }));
+  },
   async fetch(req, env) {
     const u = new URL(req.url);
     if (req.method === 'OPTIONS') {
@@ -1608,6 +1622,9 @@ export default {
         if (bq[2] === 'qr-popup' && req.method === 'POST') return post('/qr/popup/' + bq[1], who);
         return J({ error: 'method not allowed' }, 405);
       }
+      // Weekly digest preview for one shop (read only; nothing is sent).
+      const bd = /^\/bot\/shops\/([a-f0-9]{8,64})\/digest$/.exec(u.pathname);
+      if (bd && req.method === 'GET') return doFetch('/scans/digest/' + bd[1] + '?origin=' + encodeURIComponent(qrSiteOrigin(req, env)));
       const bl = /^\/bot\/qr\/([^/]+)$/.exec(u.pathname);
       if (bl && (req.method === 'PATCH' || req.method === 'POST')) {
         let b = {}; try { b = await req.json(); } catch { b = {}; }
@@ -1843,6 +1860,33 @@ export default {
         return withQrUrls(await send('/qr/link/' + encodeURIComponent(qrPath[2]), 'PATCH', who), site);
       }
       if (qrPath[1] === 'qr-popup' && !qrPath[2] && req.method === 'POST') return send('/qr/popup/' + a.shopId, 'POST', who);
+      return J({ error: 'method not allowed' }, 405);
+    }
+    // ---- Scan dashboard and weekly digest (lib/partner_scans.js) ----
+    const scanPath = /^\/shop\/(scans|digest|digest-pref|digests)$/.exec(u.pathname);
+    if (scanPath) {
+      const kind = scanPath[1];
+      if (kind === 'digests') {
+        if (!isSuper) return J({ error: 'forbidden' }, 403);
+        return doFetch('/scans/digests');
+      }
+      const body = req.method === 'GET' ? null : await readBody();
+      const a = await access(body);
+      if (!a.shopId) return deny(a);
+      const role = isSuper ? 'super' : (((a.owned || []).find(s => s.id === a.shopId) || {}).role || 'owner');
+      if (kind === 'scans' && req.method === 'GET') return doFetch('/scans/shop/' + a.shopId + '?days=' + cleanRange(u.searchParams.get('days')));
+      if (kind === 'digest' && req.method === 'GET') {
+        const r = await doFetch('/scans/digest/' + a.shopId + '?origin=' + encodeURIComponent(qrSiteOrigin(req, env)));
+        const j = await r.json();
+        if (!r.ok) return J(j, r.status);
+        if (u.searchParams.get('format') === 'html') return HTML(j.html);
+        const { html, text, subject, digest, off } = j;
+        return J({ subject, html, text, digest, off, email: digestState(env), role });
+      }
+      if (kind === 'digest-pref' && req.method === 'POST') {
+        if (role === 'staff') return J({ error: 'Only the shop owner can do that.' }, 403);
+        return send('/scans/digest-pref/' + a.shopId, 'POST', { off: !!(body && body.off), actor: sess.email });
+      }
       return J({ error: 'method not allowed' }, 405);
     }
     // ---- Rules quiz ----
@@ -2126,6 +2170,12 @@ export default {
     if (gk && req.method === 'POST') {
       let b = {}; try { b = await req.json(); } catch { b = {}; }
       const r = await doFetch('/qr/grant-ok/' + gk[1], { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ grant: String((b && b.grant) || '') }) });
+      return new Response(r.body, { status: r.status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store', 'access-control-allow-origin': '*' } });
+    }
+    // A visit that began on a sticker searched a route (public/qrattrib.js). Just a count on the link and day.
+    if (u.pathname === '/public/qr-route' && req.method === 'POST') {
+      let b = {}; try { b = await req.json(); } catch { b = {}; }
+      const r = await doFetch('/scans/route', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code: String((b && b.code) || '') }) });
       return new Response(r.body, { status: r.status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store', 'access-control-allow-origin': '*' } });
     }
     if (u.pathname.startsWith('/public/')) {

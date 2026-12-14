@@ -9,7 +9,7 @@ import { makePartner } from './partner_worker_harness.mjs';
 import { smsState, smsProvider, sendSms, twilioSignature, verifyTwilioSignature } from '../lib/partner_sms.js';
 import {
   toE164, nationalKey, maskPhone, inboundKeyword, withOptOut, quietUntil, rateDecision, cleanSettings, cleanReviewUrl,
-  reminderSms, reviewSms, reviewEmail, reviewPage, cleanFeedback, DEFAULT_SETTINGS,
+  reminderSms, reviewSms, reviewEmail, reviewPage, cleanFeedback, DEFAULT_SETTINGS, settingsFrom,
 } from '../lib/partner_texting.js';
 
 const regions = JSON.parse(readFileSync(new URL('../public/data/regions.json', import.meta.url)));
@@ -101,7 +101,9 @@ test('settings: review link must be a Google https link; review requests need it
   const ok = cleanSettings({ review_via: 'email', review_url: GOOGLE, review_delay_min: 60, review_gate: false }, {});
   assert.deepEqual([ok.settings.review_via, ok.settings.review_delay_min, ok.settings.review_gate], ['email', 60, false]);
   assert.equal(DEFAULT_SETTINGS.review_via, 'off', 'off by default');
-  assert.equal(DEFAULT_SETTINGS.review_gate, true);
+  assert.equal(DEFAULT_SETTINGS.review_gate, false, 'ask everyone by default; the gate is opt-in');
+  assert.equal(settingsFrom({}).review_gate, false);
+  assert.equal(settingsFrom({ review_gate: true }).review_gate, true, 'a shop can turn the gate on');
 });
 
 test('message wording: link, STOP line, no em dash, review page escapes shop names', () => {
@@ -389,10 +391,10 @@ test('changing the lead time moves queued reminder texts with it', async () => {
 });
 
 // ---- review requests and the gate ----
-test('review request by text: due after return, link goes to the how-was-it page, thumbs up goes to Google', async () => {
+test('review gate on (shop opt-in): due after return, link goes to the how-was-it page, thumbs up goes to Google', async () => {
   const calls = [];
   const { p, owner } = await shop({ ...SMS_ON }, calls);
-  const set = await p.call('/shop/texting', { as: owner, json: { review_via: 'text', review_url: GOOGLE, review_delay_min: 60 } });
+  const set = await p.call('/shop/texting', { as: owner, json: { review_via: 'text', review_url: GOOGLE, review_delay_min: 60, review_gate: true } });
   assert.equal(set.status, 200, JSON.stringify(set.body));
   const at = nowSec() + 2 * 3600;
   await book(p, owner, { return_at: at });
@@ -424,9 +426,9 @@ test('review request by text: due after return, link goes to the how-was-it page
   assert.equal(again.headers.get('location'), GOOGLE);
 });
 
-test('thumbs down: private note to the shop, never to Google; the page still offers a public link', async () => {
+test('gate on, thumbs down: private note to the shop, never to Google; the page still offers a public link', async () => {
   const { p, owner } = await shop({ ...SMS_ON }, []);
-  await p.call('/shop/texting', { as: owner, json: { review_via: 'text', review_url: GOOGLE } });
+  await p.call('/shop/texting', { as: owner, json: { review_via: 'text', review_url: GOOGLE, review_gate: true } });
   await book(p, owner);
   p.db.prepare("UPDATE msg_log SET send_at=?, due_at=? WHERE kind='review'").run(nowSec() - 5, nowSec() - 5);
   await p.alarm();
@@ -451,10 +453,11 @@ test('thumbs down: private note to the shop, never to Google; the page still off
   assert.equal((await p.call('/review/' + 'zz')).status, 404);
 });
 
-test('review gate off sends the Google link directly; review by email uses the mailer; email off reads would send', async () => {
+test('default asks everyone: the page shows the Google link to every renter beside a private tell-the-shop link; review by email uses the mailer; email off reads would send', async () => {
   const calls = [];
   const { p, owner } = await shop({ ...MAIL_ON }, calls);
-  await p.call('/shop/texting', { as: owner, json: { review_via: 'email', review_url: GOOGLE, review_gate: false } });
+  const set = await p.call('/shop/texting', { as: owner, json: { review_via: 'email', review_url: GOOGLE } });
+  assert.equal(set.body.settings.review_gate, false, 'gate is off unless the shop turns it on');
   await book(p, owner);
   p.db.prepare("UPDATE msg_log SET send_at=?, due_at=? WHERE kind='review'").run(nowSec() - 5, nowSec() - 5);
   await p.alarm();
@@ -462,8 +465,27 @@ test('review gate off sends the Google link directly; review by email uses the m
   assert.equal(mails.length, 2, 'welcome email and the review email');
   assert.equal(mails[1].body.subject, 'How was your ride with La Jolla Cart Co?');
   assert.deepEqual(mails[1].body.to, ['jamie@example.com']);
-  assert.ok(mails[1].body.text.includes(GOOGLE));
   assert.equal(byKind(await log(p, owner), 'review')[0].status, 'sent');
+  const token = tokenOf(await log(p, owner));
+  assert.ok(mails[1].body.text.includes('/r/' + token), 'the email links to our page, which offers Google to everyone');
+  assert.ok(!mails[1].body.text.includes(GOOGLE), 'the Google link is on the page, not a filter');
+  const page = await p.call('/review/' + token);
+  assert.equal(page.status, 200);
+  assert.match(page.body, /Leave a Google review/);
+  assert.ok(page.body.includes('href="' + GOOGLE + '"'), 'every renter gets the Google link');
+  assert.ok(page.body.includes('href="/r/' + token + '/feedback"'), 'private feedback link beside it');
+  assert.doesNotMatch(page.body, /rating/, 'no thumbs gate by default');
+  const form = await p.call('/review/' + token + '/feedback');
+  assert.equal(form.status, 200);
+  assert.match(form.body, /What happened\?/);
+  assert.match(form.body, /leave a public Google review/);
+  const sent = await p.call('/review/' + token + '/feedback', { method: 'POST', headers: FORM, body: new URLSearchParams({ feedback: 'The charger was missing', contact: '' }).toString() });
+  assert.match(sent.body, /will read this/);
+  const fb = (await p.call('/shop/feedback', { as: owner })).body;
+  assert.equal(fb.items.length, 1);
+  assert.equal(fb.items[0].feedback, 'The charger was missing');
+  assert.deepEqual([fb.up, fb.down], [0, 0], 'a private note without the gate is not a thumbs down');
+  assert.match((await p.call('/review/' + token)).body, /will read this/);
   const off = await shop({}, []);
   await off.p.call('/shop/texting', { as: off.owner, json: { review_via: 'email', review_url: GOOGLE } });
   await book(off.p, off.owner);

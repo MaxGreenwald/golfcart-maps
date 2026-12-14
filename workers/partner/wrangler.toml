@@ -54,6 +54,11 @@ SUPER_ADMINS = "max@golfcartmap.com,maxgreenwald.assistant@gmail.com"
 ANALYTICS_STATS_URL = "https://gcm-analytics.maxgreenwald-assistant.workers.dev"
 MAILER_URL = "https://gcm-mailer.maxgreenwald-assistant.workers.dev"
 
+# Monday scan digest (lib/partner_scans.js): the cron runs every Monday 16:00 UTC (8 am PT) but does
+# nothing unless the var WEEKLY_DIGEST is "on" (and MAILER_KEY is set). Off by default. Max turns it on.
+[triggers]
+crons = ["0 16 * * 1"]
+
 [[durable_objects.bindings]]
 name = "STORE"
 class_name = "PartnerStore"

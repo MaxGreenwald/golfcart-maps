@@ -8,8 +8,10 @@ shop's message log (portal, "Texts and review requests") as "Would send" and not
 
 - Welcome text at booking, with the map link, return time and "Reply STOP to opt out."
 - Reminder text a shop-chosen number of minutes before the return time (uses the existing "Return reminders" lead time).
-- Google review request after the return time (text or email, shop setting) with a "how was it?" page:
-  thumbs up goes to the shop's Google review link, thumbs down opens a private note to the shop.
+- Google review request after the return time (text or email, shop setting). By default the renter page asks everyone:
+  every renter sees the shop's Google review link, with an optional private "tell the shop" link beside it.
+  A shop can turn on the "how was it?" gate instead (thumbs up goes to Google, thumbs down opens a private note).
+  It is off by default because Google's policy discourages review gating.
 - Consent checkbox on each booking. A number without it is never texted and never queued.
 - STOP handling: the provider webhook (`POST /sms/inbound`, signature checked) adds the number to a suppression list that
   covers every shop; START removes it. The provider's own STOP handling stays on as well.
@@ -59,10 +61,9 @@ Prices can change without notice; re-check before signing up.
 ## Google review gate: policy risk
 
 Google's Maps user content policy says not to "selectively solicit positive reviews" (support.google.com/contributionpolicy/answer/7400114).
-Sending only happy renters to Google and unhappy ones to a private form is that pattern, and Google can remove reviews or
-suspend a listing for it. The default build keeps the gate on, because that was the request, but softens it: the
-thumbs-down page always links to the shop's public Google review. Safer settings, both already in the portal: turn the gate
-off (every request links straight to Google), or keep it on and treat the private note as extra, not a filter.
+The default is therefore "ask everyone": every renter gets the Google review link, and a private note to the shop is offered beside it,
+not instead of it. The thumbs-up/down gate stays available as a shop setting that is off by default, and its help text says Google's
+policy discourages gating.
 
 ## Data this stores (rule 16: Max decides)
 

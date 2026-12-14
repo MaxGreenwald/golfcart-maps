@@ -66,6 +66,8 @@ jobs:
         run: node --test tests/partner_shop_code.test.mjs
       - name: "QR short links (/q/<code> 302s, custom URL checks, owner/staff/super-admin rights, audit, popup config, bot routes)"
         run: node --test tests/partner_qr_links.test.mjs tests/qr_short_link.test.mjs
+      - name: "Scan dashboard and Monday digest (scans per sticker and cart, route-search attribution, digest email, weekly email flag off)"
+        run: node --test tests/partner_scans.test.mjs
       - name: Partner self-serve claim links + bot admin token (node --test)
         run: node --test tests/partner_claim.test.mjs
       - name: Mark's Karts owner_email backfill (empty field only)
@@ -240,6 +242,8 @@ jobs:
         run: python -m unittest tests.test_partner_qr -v
       - name: test_partner_qr_links (QR codes card, PNG/SVG downloads, popup preview, retarget, renter scan and unlock)
         run: python -m unittest tests.test_partner_qr_links -v
+      - name: test_partner_scans (scan dashboard card, 30 and 90 days, digest preview, route-search count, do not track)
+        run: python -m unittest tests.test_partner_scans -v
       - name: test_partner_fleet (cart codes from the local Worker, six-per-page sheet, PNG download, renter sees the cart)
         run: python -m unittest tests.test_partner_fleet -v
       - name: test_partner_stickers (order stickers with live proof and price, super admin fulfills by hand, rack card and dash placard)
