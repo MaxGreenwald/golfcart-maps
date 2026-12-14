@@ -810,6 +810,7 @@ function shopView() {
   ${window.GCMQuizAdmin ? GCMQuizAdmin.card(s) : ''}
   ${shopCodeCard(s, b.codes)}
   ${window.GCMQrLinks ? GCMQrLinks.card() : ''}
+  ${window.GCMScans ? GCMScans.card() : ''}
   ${window.GCMStickers ? GCMStickers.card() : ''}
   ${window.GCMPrintables ? GCMPrintables.card() : ''}
   <div class="card"><h2>Renter access codes</h2>
@@ -1896,6 +1897,7 @@ function bindApp() {
   if (window.GCMBookings) GCMBookings.bind();
   if (window.GCMReports) GCMReports.bind();
   if (window.GCMQrLinks) GCMQrLinks.bind();
+  if (window.GCMScans) GCMScans.bind();
   if (window.GCMStickers) GCMStickers.bind();
   if (window.GCMPrintables) GCMPrintables.bind();
   if (window.GCMStickerAdmin) GCMStickerAdmin.bind();

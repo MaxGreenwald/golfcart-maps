@@ -39,6 +39,8 @@ async function seed() {
   for (const p of s.places || []) await partner.call('/shop/places', { as: owner, json: p });
   for (const a of s.affiliates || []) await partner.call('/shop/affiliates', { as: owner, json: a });
   for (const [p, body] of s.calls || []) await partner.call(p, { as: owner, json: body });
+  // Raw SQL on the in-memory database (local previews only): [[statement, ...binds], ...]. Used to backdate scan counts.
+  for (const [q, ...binds] of s.sql || []) partner.db.prepare(q).run(...binds);
 }
 
 function fileFor(p) {
