@@ -32,6 +32,14 @@
 # (same value as the analytics Worker's STATS_KEY):
 #   wrangler secret put ANALYTICS_STATS_KEY [--env preview]
 # Until that secret is set, /shop/stats answers ready:false and the admin says so.
+# Renter texts and Google review requests. Off until RENTER_SMS = "on" and a provider is set up
+# (lib/partner_sms.js; Twilio is the default). With it off, every text is logged as "would send".
+# Setup, costs and 10DLC steps: research/texting_setup.md. Secrets and vars (same for [env.preview]):
+#   wrangler secret put TWILIO_ACCOUNT_SID
+#   wrangler secret put TWILIO_AUTH_TOKEN
+#   TWILIO_FROM (var, E.164) or TWILIO_MESSAGING_SERVICE_SID (var, MG...)
+#   SMS_WEBHOOK_URL (var): the exact URL Twilio posts STOP replies to, https://<worker host>/sms/inbound
+#   RENTER_SMS (var): "on" turns texting on. Optional SMS_SHOP_PER_HOUR (60) and SMS_NUMBER_PER_DAY (6).
 # Place search in the partner admin (Places API New). Never put this in [vars]
 # or the pages bundle; the Worker proxy is the only caller:
 #   wrangler secret put GOOGLE_PLACES_API_KEY [--env preview]

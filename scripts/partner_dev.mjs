@@ -28,6 +28,10 @@ if (devEnv.DEV_MEMORY_MEDIA) {
   };
   delete devEnv.DEV_MEMORY_MEDIA;
 }
+// DEV_FIRE_ALARMS: run the Durable Object alarm after each call when it is due (past-due texts and
+// reminders go through the same code as production). Off unless a test asks for it.
+const fireAlarms = !!devEnv.DEV_FIRE_ALARMS;
+delete devEnv.DEV_FIRE_ALARMS;
 const partner = makePartner({ regions, env: devEnv });
 
 async function seed() {
@@ -62,6 +66,7 @@ const server = http.createServer(async (req, res) => {
     if (req.headers['content-type']) headers['content-type'] = req.headers['content-type'];
     const r = await partner.call(u.pathname.slice('/api/partner'.length) + u.search, { method: req.method, headers, body: raw || undefined });
     const out = { 'content-type': r.headers.get('content-type') || 'application/json', 'cache-control': 'no-store' };
+    if (fireAlarms && partner.alarmAt() != null && partner.alarmAt() <= Date.now() + 2000) await partner.alarm();
     const sc = r.headers.get('set-cookie');
     if (sc) out['set-cookie'] = sc.replace(/; Secure/g, '');
     res.writeHead(r.status, out);
@@ -75,6 +80,18 @@ const server = http.createServer(async (req, res) => {
     const loc = (r.headers.get('location') || '/').replace(/^https:\/\/golfcartmap\.test/, 'http://' + req.headers.host);
     res.writeHead(302, { location: loc, 'cache-control': 'no-store' });
     res.end();
+    return;
+  }
+  // /r/<token>[/rate|/feedback]: what functions/r/[[path]].js does on Pages (the how-was-it page).
+  const rv = /^\/r\/([0-9a-f]{16,64})(\/(rate|feedback))?\/?$/.exec(u.pathname);
+  if (rv && (req.method === 'GET' || req.method === 'POST')) {
+    const chunks = [];
+    for await (const c of req) chunks.push(c);
+    const raw = Buffer.concat(chunks).toString('utf8');
+    const r = await partner.call('/review/' + rv[1] + (rv[2] || ''), { method: req.method, headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: req.method === 'POST' ? raw : undefined });
+    const loc = r.headers.get('location');
+    res.writeHead(r.status, loc ? { location: loc } : { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' });
+    res.end(typeof r.body === 'string' ? r.body : JSON.stringify(r.body));
     return;
   }
   const f = path.join(PUB, fileFor(u.pathname));

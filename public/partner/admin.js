@@ -744,6 +744,7 @@ function shopView() {
     <p style="margin-top:12px"><button class="btn" id="saveRental" type="button">Save rental info</button></p>
   </div>
   ${window.GCMBookings ? GCMBookings.card() : ''}
+  ${window.GCMTexting ? GCMTexting.card() : ''}
   ${rentalCard(s)}
   ${window.GCMReports ? GCMReports.card() : ''}
   <div class="card"><h2>Experiences</h2>
@@ -1891,6 +1892,7 @@ function bindApp() {
   if (daysIn) daysIn.oninput = () => chips.forEach(x => x.classList.toggle('on', x.dataset.days === daysIn.value));
   wireDash();
   if (window.GCMBookings) GCMBookings.bind();
+  if (window.GCMTexting) GCMTexting.bind();
   if (window.GCMReports) GCMReports.bind();
   if (window.GCMQrLinks) GCMQrLinks.bind();
   const regionSel = $('#brandRegion');
