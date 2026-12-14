@@ -1332,7 +1332,37 @@ async function quizGate() {
   return true;
 }
 
+// Cart home page (public/cartpage.js): a fresh scan of a fleet cart sticker opens that cart's page
+// first (phone, return time, report, charging tips, local rules and sign-off, spots). Open the map goes on.
+let cartHomeDone = false;
+async function cartHome() {
+  if (cartHomeDone || !window.GCMCartPage || !unlocked) return false;
+  if (!GCMCartPage.shouldShow({ cart: unlocked.cart, codeParam, params })) return false;
+  cartHomeDone = true;
+  const shop = unlocked.shop || {};
+  const code = unlocked.code || codeParam;
+  applyShop(shop, true);
+  blurbEl.textContent = 'Cart ' + unlocked.cart + ': help, rules, and the map for this cart.';
+  ticker.hidden = true;
+  const top = document.getElementById('goTop'); if (top) top.hidden = true;
+  let rule = null;
+  try {
+    const [regs, rr] = [await loadRegions(), await loadRules()];
+    const reg = regs.find(r => r.id === shop.region_id);
+    if (reg && rr && rr[reg.state]) rule = GCMRule.ruleFor(rr, reg, shopVeh());
+  } catch (e) { rule = null; }
+  const r = shop.rental || {};
+  const phoneText = (window.GCMHelp && GCMHelp.display && GCMHelp.display(r.phone || shop.phone)) || '';
+  GCMCartPage.mount(panel, {
+    api: API, slug, code, data: unlocked, rule, vehicle: shopVeh(), storage: localStorage, phoneText,
+    report: slot => { if (window.GCMReport) GCMReport.mount(slot, { api: API, slug, code, cart: unlocked.cart || '', shopName: shop.name, phone: phoneText }); },
+    onMap: () => { unlockedView(); },
+  });
+  return true;
+}
+
 async function unlockedView() {
+  if (await cartHome()) return;
   if (await quizGate()) return;
   const shop = unlocked.shop;
   trackShop('partner_open', { code: unlocked.code || codeParam });

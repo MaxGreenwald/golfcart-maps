@@ -18,6 +18,7 @@ import { parseCarts, fleetPlan, cleanCartLabel, cartOrder } from '../../../lib/p
 import { MAGIC_TTL_S, INVITE_TTL_S, SESSION_TTL_S, MAX_STAFF, GENERIC_SENT, LOGIN_ERRORS, cleanLoginEmail, authMailState, rateBucket, clientIp, slugFromName, cleanLogoUrl, cleanShopName, magicProblem, magicEmail, confirmPage } from '../../../lib/partner_auth.js';
 import { CLAIM_TTL_S, CLAIM_MESSAGES, sha256Hex, botAuthorized, cleanClaimToken, claimProblem, signOAuthState, readOAuthState } from '../../../lib/partner_claim.js';
 import { ensureQrTables, qrStoreRoute, cleanQrCode, defaultTarget, qrShortUrl } from '../../../lib/partner_qr.js';
+import { ensureCartpageTables, cartpageStoreRoute, cartpageWorkerRoute } from '../../../lib/partner_cartpage.js';
 
 const J = (o, s = 200, extra = {}) => new Response(JSON.stringify(o), {
   status: s,
@@ -95,6 +96,7 @@ export class PartnerStore extends DurableObject {
     super(ctx, env);
     this.sql = ctx.storage.sql;
     this.ensureReports();
+    ensureCartpageTables(this);
     this.sql.exec(`
       CREATE TABLE IF NOT EXISTS shops(
         id TEXT PRIMARY KEY, slug TEXT UNIQUE NOT NULL, name TEXT NOT NULL,
@@ -444,6 +446,7 @@ export class PartnerStore extends DurableObject {
     try {
       // ---- QR short links (lib/partner_qr.js) ----
       if (path.startsWith('/qr/')) return qrStoreRoute(this, path, method, body, u);
+      if (path.startsWith('/cartpage/')) return cartpageStoreRoute(this, path, method, body);
       // ---- Email sign-in ----
       if (path === '/auth/magic/issue' && method === 'POST') {
         const email = cleanLoginEmail(body.email);
@@ -1990,6 +1993,10 @@ export default {
       const payload = req.method === 'PATCH' && rm[1] === 'experiences' ? withPush(body, a) : body;
       return send('/' + rm[1] + '/' + rm[2], req.method, payload);
     }
+
+    // ---- Cart home page: rules sign-off log and shop zones (lib/partner_cartpage.js) ----
+    const cp = await cartpageWorkerRoute({ u, req, send, doFetch, access, deny, readBody, siteOrigin: originOf(req, env) });
+    if (cp) return cp;
 
     // ---- Problem reports ----
     if (u.pathname === '/shop/reports' && req.method === 'GET') {
