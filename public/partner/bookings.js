@@ -42,6 +42,11 @@
     }[b.remind] || '';
     return txt ? `<span class="pill" data-remind="${esc(b.remind)}">${esc(txt)}</span>` : '';
   }
+  // Text status for one booking. A number without the consent box checked is never texted.
+  function smsLabel(b) {
+    if (!b.sms_consent) return (info.sms && info.sms.on) ? 'Text: no consent' : 'Text: not set up';
+    return { sent: 'Texted', failed: 'Text failed', pending: 'Text waiting', off: (info.sms && info.sms.on) ? 'Text not sent' : 'Text would send' }[b.sms] || 'Text would send';
+  }
   function linkFor(b) {
     const s = state.shopBundle && state.shopBundle.shop;
     return location.origin + '/p/' + encodeURIComponent((s && s.slug) || '') + '/go?code=' + encodeURIComponent(b.code);
@@ -56,7 +61,7 @@
         <td><b>${esc(b.renter_name)}</b><div class="muted">${esc(b.email)}${b.phone ? ' · ' + esc(b.phone) : ''}</div>
           <div class="muted">Code <code>${esc(b.code)}</code></div></td>
         <td>Return ${esc(whenLabel(b))}<div><span class="pill ${st[0]}" data-welcome="${esc(b.welcome)}">${esc(st[1])}</span>
-          ${b.phone ? `<span class="pill" data-sms="${esc(b.sms)}">${b.sms === 'sent' ? 'Texted' : 'Text: not set up'}</span>` : ''}
+          ${b.phone ? `<span class="pill" data-sms="${esc(b.sms)}">${esc(smsLabel(b))}</span>` : ''}
           ${remindPill(b)}</div></td>
         <td><div class="ex-actions">
           <button class="btn alt" type="button" data-bk-copy="${esc(b.id)}">Copy link</button>
@@ -70,7 +75,9 @@
     const m = info.mail || {};
     const bits = [];
     if (!m.on) bits.push(esc(m.reason || 'Renter email is off for now.') + ' Bookings still save, and each renter gets a link you can copy and send yourself.');
-    bits.push('Text messages are not set up yet, so a phone number is kept for your records only.');
+    bits.push((info.sms && info.sms.on)
+      ? 'Texting is on for renters who agreed to texts.'
+      : 'Texting is off for now. Texts for renters who agreed are saved in the message log as "Would send".');
     return bits.join(' ');
   }
 
@@ -87,7 +94,8 @@
         <div><label for="bkEmail">Renter email</label><input id="bkEmail" type="email" autocomplete="off" placeholder="jamie@example.com"></div>
       </div>
       <div class="row">
-        <div><label for="bkPhone">Phone (optional)</label><input id="bkPhone" inputmode="tel" autocomplete="off" placeholder="858-555-0100"></div>
+        <div><label for="bkPhone">Phone (optional)</label><input id="bkPhone" inputmode="tel" autocomplete="off" placeholder="858-555-0100">
+          <label class="tx-row" for="bkConsent"><input type="checkbox" id="bkConsent"> Renter agreed to texts about this rental (msg and data rates may apply, reply STOP to opt out)</label></div>
         <div><label for="bkReturn">Return time</label><input id="bkReturn" type="datetime-local" value="${esc(defaultReturn(s, new Date()))}"></div>
       </div>
       <label for="bkCode">Access code</label>
@@ -105,6 +113,7 @@
     return {
       renter_name: $('#bkName').value, email: $('#bkEmail').value, phone: $('#bkPhone').value,
       return_at: at, tz: Intl.DateTimeFormat().resolvedOptions().timeZone, code: $('#bkCode').value,
+      sms_consent: !!($('#bkConsent') && $('#bkConsent').checked),
     };
   }
 
@@ -149,6 +158,7 @@
       info = { bookings: [], mail: { on: false, reason: e.message }, sms: { on: false } };
     }
     paint();
+    if (window.GCMTexting) GCMTexting.refresh();
   }
 
   function bind() {
@@ -157,6 +167,7 @@
       try {
         const j = await api('/shop/bookings', { method: 'POST', body: JSON.stringify(form()) });
         ['#bkName', '#bkEmail', '#bkPhone'].forEach(s => { $(s).value = ''; });
+        $('#bkConsent').checked = false;
         await load();
         const m = j.mail || {};
         flashKeep(m.status !== 'failed', m.status === 'sent'

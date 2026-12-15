@@ -379,7 +379,8 @@ function superView() {
   </div>
   <div class="card"><h2>Shops</h2>
     <table><thead><tr><th>Shop</th><th>Owner</th><th>Status</th><th></th></tr></thead><tbody>${rows}</tbody></table>
-  </div>`;
+  </div>
+  ${window.GCMStickerAdmin ? GCMStickerAdmin.card() : ''}`;
 }
 
 function dashCard() {
@@ -746,6 +747,7 @@ function shopView() {
     <p style="margin-top:12px"><button class="btn" id="saveRental" type="button">Save rental info</button></p>
   </div>
   ${window.GCMBookings ? GCMBookings.card() : ''}
+  ${window.GCMTexting ? GCMTexting.card() : ''}
   ${rentalCard(s)}
   ${window.GCMReports ? GCMReports.card() : ''}
   ${window.GCMSignoffs ? GCMSignoffs.card() : ''}
@@ -812,6 +814,9 @@ function shopView() {
   ${window.GCMQuizAdmin ? GCMQuizAdmin.card(s) : ''}
   ${shopCodeCard(s, b.codes)}
   ${window.GCMQrLinks ? GCMQrLinks.card() : ''}
+  ${window.GCMScans ? GCMScans.card() : ''}
+  ${window.GCMStickers ? GCMStickers.card() : ''}
+  ${window.GCMPrintables ? GCMPrintables.card() : ''}
   <div class="card"><h2>Renter access codes</h2>
     <p class="muted">Give this link after they pay the extra $5–10 in your own checkout. Multi-use.</p>
     <label for="codeDays">Code lasts</label>
@@ -1895,9 +1900,14 @@ function bindApp() {
   if (daysIn) daysIn.oninput = () => chips.forEach(x => x.classList.toggle('on', x.dataset.days === daysIn.value));
   wireDash();
   if (window.GCMBookings) GCMBookings.bind();
+  if (window.GCMTexting) GCMTexting.bind();
   if (window.GCMReports) GCMReports.bind();
   if (window.GCMSignoffs) GCMSignoffs.bind();
   if (window.GCMQrLinks) GCMQrLinks.bind();
+  if (window.GCMScans) GCMScans.bind();
+  if (window.GCMStickers) GCMStickers.bind();
+  if (window.GCMPrintables) GCMPrintables.bind();
+  if (window.GCMStickerAdmin) GCMStickerAdmin.bind();
   const regionSel = $('#brandRegion');
   if (regionSel) regionSel.addEventListener('change', () => loadStarters());
   const vehSel = $('#brandVehicle');
