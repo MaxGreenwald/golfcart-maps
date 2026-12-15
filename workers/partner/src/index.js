@@ -22,6 +22,7 @@ import { ensureQrTables, qrStoreRoute, cleanQrCode, defaultTarget, qrShortUrl } 
 import { ensureScanTables, scansStoreRoute, bumpCodeUse, digestState, cleanRange } from '../../../lib/partner_scans.js';
 import { ensureStickerTables, stickerStoreRoute } from '../../../lib/partner_stickers.js';
 import { printRoutes } from '../../../lib/partner_print_routes.js';
+import { ensureCartpageTables, cartpageStoreRoute, cartpageWorkerRoute } from '../../../lib/partner_cartpage.js';
 
 const J = (o, s = 200, extra = {}) => new Response(JSON.stringify(o), {
   status: s,
@@ -99,6 +100,7 @@ export class PartnerStore extends DurableObject {
     super(ctx, env);
     this.sql = ctx.storage.sql;
     this.ensureReports();
+    ensureCartpageTables(this);
     this.sql.exec(`
       CREATE TABLE IF NOT EXISTS shops(
         id TEXT PRIMARY KEY, slug TEXT UNIQUE NOT NULL, name TEXT NOT NULL,
@@ -456,6 +458,7 @@ export class PartnerStore extends DurableObject {
       if (path.startsWith('/texting/')) return textingStoreRoute(this, path, method, body);
       if (path.startsWith('/scans/')) return scansStoreRoute(this, path, method, body, u);
       if (path.startsWith('/stickers/')) return stickerStoreRoute(this, path, method, body, u);
+      if (path.startsWith('/cartpage/')) return cartpageStoreRoute(this, path, method, body);
       // ---- Email sign-in ----
       if (path === '/auth/magic/issue' && method === 'POST') {
         const email = cleanLoginEmail(body.email);
@@ -2073,6 +2076,10 @@ export default {
       const payload = req.method === 'PATCH' && rm[1] === 'experiences' ? withPush(body, a) : body;
       return send('/' + rm[1] + '/' + rm[2], req.method, payload);
     }
+
+    // ---- Cart home page: rules sign-off log and shop zones (lib/partner_cartpage.js) ----
+    const cp = await cartpageWorkerRoute({ u, req, send, doFetch, access, deny, readBody, siteOrigin: originOf(req, env) });
+    if (cp) return cp;
 
     // ---- Problem reports ----
     if (u.pathname === '/shop/reports' && req.method === 'GET') {

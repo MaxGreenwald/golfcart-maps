@@ -742,12 +742,15 @@ function shopView() {
     <label for="rentalRulesEs">Cart rules in Spanish (optional)</label><textarea id="rentalRulesEs" maxlength="800" lang="es" placeholder="Reglas del carrito para quienes leen en español">${esc((s.rental && s.rental.rules_es) || '')}</textarea>
     <div class="muted">Renters who switch the page to Español see this instead of your cart rules.</div>
     <label for="rentalDies">If the cart dies</label><textarea id="rentalDies" maxlength="800" placeholder="Call the shop. Stay with the cart.">${esc((s.rental && s.rental.if_cart_dies) || '')}</textarea>
+    <label for="rentalCharging">Battery and charging tips</label><textarea id="rentalCharging" maxlength="600" placeholder="Plug in at the shop charger overnight. Head back at a quarter charge.">${esc((s.rental && s.rental.charging) || '')}</textarea>
+    <div class="muted">Shown on each cart's sticker page. Leave it empty for our short default tips.</div>
     <p style="margin-top:12px"><button class="btn" id="saveRental" type="button">Save rental info</button></p>
   </div>
   ${window.GCMBookings ? GCMBookings.card() : ''}
   ${window.GCMTexting ? GCMTexting.card() : ''}
   ${rentalCard(s)}
   ${window.GCMReports ? GCMReports.card() : ''}
+  ${window.GCMSignoffs ? GCMSignoffs.card() : ''}
   <div class="card"><h2>Experiences</h2>
     <p class="muted">Ordered joyride stops. Search a place or drop a pin and name it yourself. Edit an experience to change a stop or its order.</p>
     ${starterBlock()}
@@ -1742,6 +1745,7 @@ function bindApp() {
         rules: $('#rentalRules').value,
         if_cart_dies: $('#rentalDies').value,
         rules_es: $('#rentalRulesEs') ? $('#rentalRulesEs').value : '',
+        charging: $('#rentalCharging') ? $('#rentalCharging').value : '',
       } }) });
       await refreshShop();
       flash(true, 'Rental info saved');
@@ -1898,6 +1902,7 @@ function bindApp() {
   if (window.GCMBookings) GCMBookings.bind();
   if (window.GCMTexting) GCMTexting.bind();
   if (window.GCMReports) GCMReports.bind();
+  if (window.GCMSignoffs) GCMSignoffs.bind();
   if (window.GCMQrLinks) GCMQrLinks.bind();
   if (window.GCMScans) GCMScans.bind();
   if (window.GCMStickers) GCMStickers.bind();

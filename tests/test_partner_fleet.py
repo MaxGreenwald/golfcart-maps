@@ -76,6 +76,10 @@ class FleetStickers(unittest.TestCase):
             self.assertIn(code, first)
             rp = ctx.new_page()
             rp.goto(dev.url + "/p/lajollacartco/go?code=" + code, wait_until="domcontentloaded")
+            # A cart sticker opens that cart's page first (tests/test_cart_page.py); Open the map goes on.
+            rp.wait_for_selector("#cartPage")
+            self.assertIn("Cart 2", rp.inner_text("#cartPage"))
+            rp.click("#cpMap")
             rp.wait_for_selector(".yay")
             self.assertIn("cart 2", rp.inner_text(".yay"))
             b.close()
