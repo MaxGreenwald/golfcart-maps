@@ -75,6 +75,7 @@ test('cart page html: call link, return time, rules, record note, zones, spots w
   assert.match(h, /not legal advice/);
   assert.ok(h.includes(CP.RECORD_NOTE));
   assert.match(h, /I\u2019ve read the local cart rules/);
+  assert.ok(!h.includes('cpName') && !/initials/i.test(h), 'no name or initials field');
   assert.match(h, /Boardwalk/);
   assert.match(h, /<code>CART10<\/code>/);
   assert.match(h, /Sunset Cliffs/);
@@ -88,15 +89,15 @@ test('cart page html: call link, return time, rules, record note, zones, spots w
   assert.ok(!noBooking.includes('cpReturn') && !noBooking.includes('cpZones') && !noBooking.includes('cpSpots'));
 });
 
-test('CSV: header, quoting, and no spreadsheet formulas from a renter name', () => {
+test('CSV: header, quoting, and no spreadsheet formulas', () => {
   assert.equal(csvCell('a,b'), '"a,b"');
   assert.equal(csvCell('say "hi"'), '"say ""hi"""');
   assert.equal(csvCell('=HYPERLINK("x")'), '"\'=HYPERLINK(""x"")"');
   assert.equal(csvCell('+1'), "'+1");
-  const csv = signoffCsv([{ signed_at: Date.UTC(2026, 11, 14, 20, 5) / 1000, cart: '7', code: 'ABC123', name: '@me', rules_version: 'r-00000001', rules_text: 'Line 1\nLine 2' }], 'America/Los_Angeles');
+  const csv = signoffCsv([{ signed_at: Date.UTC(2026, 11, 14, 20, 5) / 1000, cart: '@7', code: 'ABC123', rules_version: 'r-00000001', rules_text: 'Line 1\nLine 2' }], 'America/Los_Angeles');
   const [head, row] = csv.split('\r\n');
-  assert.equal(head, 'signed_at_utc,signed_at_local,cart,code,name_or_initials,rules_version,rules_text');
-  assert.match(row, /^2026-12-14T20:05:00.000Z,"12\/14\/2026, 12:05\sPM PST",7,ABC123,'@me,r-00000001,"Line 1/);
+  assert.equal(head, 'signed_at_utc,signed_at_local,cart,code,rules_version,rules_text');
+  assert.match(row, /^2026-12-14T20:05:00.000Z,"12\/14\/2026, 12:05\sPM PST",'@7,ABC123,r-00000001,"Line 1/);
 });
 
 test('worker: a cart scan signs off; the shop lists and exports the log; checks and limits hold', async () => {
@@ -115,7 +116,7 @@ test('worker: a cart scan signs off; the shop lists and exports the log; checks 
   const version = CP.rulesVersion(lines);
   assert.equal(version, shopRules({ shop: unlock.body.shop, regions, rules }).version);
 
-  const ok = await p.call('/public/' + shop.slug + '/signoff', { json: { code: cart2.code.toLowerCase(), name: '  J.S.  ', version } });
+  const ok = await p.call('/public/' + shop.slug + '/signoff', { json: { code: cart2.code.toLowerCase(), name: 'J.S.', version } });
   assert.equal(ok.status, 201, JSON.stringify(ok.body));
   const stale = await p.call('/public/' + shop.slug + '/signoff', { json: { code: cart2.code, version: 'r-deadbeef' } });
   assert.equal(stale.status, 409);
@@ -129,7 +130,7 @@ test('worker: a cart scan signs off; the shop lists and exports the log; checks 
   const row = list.body.signoffs[0];
   assert.equal(row.cart, '2');
   assert.equal(row.code, cart2.code);
-  assert.equal(row.name, 'J.S.');
+  assert.ok(!('name' in row), 'the log keeps no renter name');
   assert.equal(row.rules_version, version);
   assert.equal(row.rules_text, lines.join('\n'));
   assert.match(row.rules_text, /From the shop: Drivers 16 and up\./);
@@ -137,9 +138,10 @@ test('worker: a cart scan signs off; the shop lists and exports the log; checks 
   const csv = await p.call('/shop/signoffs?format=csv&tz=America/New_York', { as: owner });
   assert.equal(csv.status, 200);
   assert.match(csv.headers.get('content-type'), /text\/csv/);
+  assert.ok(!csv.body.includes('J.S.'), 'a name posted by a client is not stored or exported');
   assert.match(csv.headers.get('content-disposition'), /attachment; filename="rules-signoffs-\d{4}-\d{2}-\d{2}\.csv"/);
   assert.match(csv.body, /^signed_at_utc,/);
-  assert.match(csv.body, new RegExp(',2,' + cart2.code + ',J\\.S\\.,' + version + ','));
+  assert.match(csv.body, new RegExp(',2,' + cart2.code + ',' + version + ','));
 
   // Only the shop's own people see the log.
   assert.equal((await p.call('/shop/signoffs')).status, 401);

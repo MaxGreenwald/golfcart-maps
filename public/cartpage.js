@@ -8,7 +8,6 @@
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.GCMCartPage = api;
 })(typeof self !== 'undefined' ? self : this, function () {
-  const NAME_MAX = 60;
   const DEFAULT_CHARGING = [
     'Plug in with the shop\u2019s charger whenever you park for a while.',
     'Hills, extra riders, lights and speakers drain the battery faster.',
@@ -79,8 +78,6 @@
   }
 
   function signedKey(slug, code, version) { return 'gcm_rules_signed:' + String(slug).toLowerCase() + ':' + String(code).toUpperCase() + ':' + version; }
-  function cleanName(v) { return String(v || '').replace(/\s+/g, ' ').trim().slice(0, NAME_MAX); }
-
   /** Spots and deals the shop pinned: places (note) and partner offers (offer and coupon). */
   function spots(data) {
     const out = [];
@@ -110,8 +107,7 @@
       '<section class="rental cp-rules" id="cpRules"><h2 class="sec">Local cart rules</h2><ul>' + lines.map(l => '<li>' + esc(l) + '</li>').join('') + '</ul>' +
         (signed
           ? '<p class="msg" id="cpSigned" role="status">\u2705 Thanks. The shop has a record that you read these rules.</p>'
-          : '<form id="cpSign" class="cp-sign" novalidate><label class="rp-l" for="cpName">Your name or initials (optional)</label>' +
-            '<input id="cpName" maxlength="' + NAME_MAX + '" autocomplete="name" placeholder="For example: J.S.">' +
+          : '<form id="cpSign" class="cp-sign" novalidate>' +
             '<button class="start" id="cpSignBtn" type="submit">I\u2019ve read the local cart rules</button>' +
             '<p class="fine">' + esc(RECORD_NOTE) + '</p><p class="msg" id="cpSignMsg" hidden role="status"></p></form>') +
       '</section>' +
@@ -150,7 +146,7 @@
       try {
         const res = await (o.fetch || fetch)((o.api || '/api/partner') + '/public/' + encodeURIComponent(o.slug) + '/signoff', {
           method: 'POST', headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ code: o.code, name: cleanName(panel.querySelector('#cpName').value), version }),
+          body: JSON.stringify({ code: o.code, version }),
         });
         const j = await res.json().catch(() => ({}));
         if (!res.ok) { say(false, j.error || 'Could not save. Try again.'); return; }
@@ -163,5 +159,5 @@
     return { version, lines };
   }
 
-  return { NAME_MAX, DEFAULT_CHARGING, DISCLAIMER, RECORD_NOTE, rulesLines, rulesVersion, chargingTips, returnLabel, shouldShow, signedKey, cleanName, spots, html, mount, telHref };
+  return { DEFAULT_CHARGING, DISCLAIMER, RECORD_NOTE, rulesLines, rulesVersion, chargingTips, returnLabel, shouldShow, signedKey, spots, html, mount, telHref };
 });
