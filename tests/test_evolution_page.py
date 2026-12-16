@@ -63,6 +63,8 @@ class EvolutionPage(unittest.TestCase):
         self.assertIn("Demo for review", self.html)
         self.assertNotIn("Not yet approved", self.html)
         self.assertNotIn("public dealer locator, checked", self.html)
+        self.assertIn("Not allowed</span>", self.html)
+        self.assertNotIn("Faster roads", self.html)
         self.assertTrue(os.path.exists(os.path.join(self.out, "evolution", "evolution-logo.png")))
 
     def test_copy_rules(self):

@@ -20,7 +20,7 @@ body{display:flex;flex-direction:column;height:100dvh}
 .layout{flex:1;display:grid;grid-template-columns:1fr 400px;min-height:0}
 .mapwrap{position:relative;min-height:0}
 #map{position:absolute;inset:0}
-.legend{position:absolute;left:10px;bottom:22px;z-index:500;background:#fff;border-radius:10px;padding:6px 10px;font-size:12px;box-shadow:0 2px 8px #0002;display:flex;gap:10px;flex-wrap:wrap}
+.legend{position:absolute;right:10px;bottom:22px;z-index:500;background:#fff;border-radius:10px;padding:6px 10px;font-size:12px;box-shadow:0 2px 8px #0002;display:flex;gap:10px;flex-wrap:wrap}
 .legend i{display:inline-block;width:16px;height:4px;border-radius:2px;margin-right:4px;vertical-align:middle}
 .lg{background:#12a150}.la{background:#4cc38a}.lr{background:#e5484d}.ld{background:var(--evo);width:10px!important;height:10px!important;border-radius:50%!important;border:2px solid #fff;box-shadow:0 0 0 1px var(--evo)}
 .mapnote{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:500;margin:0;background:#fff;border-radius:999px;padding:6px 12px;font-size:12.5px;box-shadow:0 2px 8px #0002;max-width:90%;text-align:center}
@@ -55,5 +55,5 @@ body{display:flex;flex-direction:column;height:100dvh}
  .panel{border-left:0;border-top:1px solid var(--line);flex:1}
  .brand h1{font-size:16px}.logo{width:48px}
  .tools{width:100%}.tools #searchForm{flex:1}#q{min-width:0;flex:1;width:100%}
- .legend{font-size:11px;gap:6px}
+ .legend{font-size:11px;gap:6px;left:10px}
 }
