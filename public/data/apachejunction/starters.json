@@ -1,1 +1,1 @@
-{"region":"apachejunction","vehicles":{"golf_cart":[],"lsv":[]}}
+{"region":"apachejunction","vehicles":{"golf_cart":[],"lsv":[{"key":"food","title":"Food stops","description":"Food stops on roads that are legal for your carts. Edit any stop before renters see it.","miles":14.4,"stops":[{"label":"Droosserts","lat":33.42155,"lon":-111.54628,"note":""},{"label":"Aerial Coffee Co.","lat":33.41671,"lon":-111.54777,"note":""},{"label":"Starbucks","lat":33.41406,"lon":-111.54465,"note":""}]}]}}

@@ -1,1 +1,1 @@
-{"region":"chinagrove","vehicles":{"golf_cart":[],"lsv":[]}}
+{"region":"chinagrove","vehicles":{"golf_cart":[],"lsv":[{"key":"food","title":"Food stops","description":"Food stops on roads that are legal for your carts. Edit any stop before renters see it.","miles":1.9,"stops":[{"label":"Hardee's","lat":35.56861,"lon":-80.57388,"note":""},{"label":"China Grove Family House","lat":35.56975,"lon":-80.58153,"note":""},{"label":"Bojangles'","lat":35.57074,"lon":-80.57055,"note":""}]}]}}

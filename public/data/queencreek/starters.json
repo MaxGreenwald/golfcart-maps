@@ -1,1 +1,1 @@
-{"region":"queencreek","vehicles":{"golf_cart":[],"lsv":[]}}
+{"region":"queencreek","vehicles":{"golf_cart":[{"key":"food","title":"Food stops","description":"Food stops on roads that are legal for your carts. Edit any stop before renters see it.","miles":0.8,"stops":[{"label":"Ahipoki","lat":33.25574,"lon":-111.63868,"note":""},{"label":"Dickey's Barbecue Pit","lat":33.25742,"lon":-111.63777,"note":""},{"label":"Original ChopShop","lat":33.25557,"lon":-111.63646,"note":""}]}],"lsv":[]}}

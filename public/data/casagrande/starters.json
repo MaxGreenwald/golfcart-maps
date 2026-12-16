@@ -1,1 +1,1 @@
-{"region":"casagrande","vehicles":{"golf_cart":[],"lsv":[]}}
+{"region":"casagrande","vehicles":{"golf_cart":[],"lsv":[{"key":"food","title":"Food stops","description":"Food stops on roads that are legal for your carts. Edit any stop before renters see it.","miles":4.3,"stops":[{"label":"Angry Crab Shack","lat":32.87891,"lon":-111.71843,"note":""},{"label":"Peter Piper Pizza","lat":32.87728,"lon":-111.72902,"note":""},{"label":"Texas Roadhouse","lat":32.88025,"lon":-111.70475,"note":""}]}]}}

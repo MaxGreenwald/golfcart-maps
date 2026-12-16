@@ -1,1 +1,1 @@
-{"region":"mooresville","vehicles":{"golf_cart":[],"lsv":[]}}
+{"region":"mooresville","vehicles":{"golf_cart":[],"lsv":[{"key":"food","title":"Food stops","description":"Food stops on roads that are legal for your carts. Edit any stop before renters see it.","miles":0.6,"stops":[{"label":"Acqua Ragazza","lat":35.58279,"lon":-80.8097,"note":""},{"label":"Mooresville Ice Cream Company","lat":35.58408,"lon":-80.81201,"note":""},{"label":"Performance Coffee House","lat":35.58239,"lon":-80.81391,"note":""}]}]}}

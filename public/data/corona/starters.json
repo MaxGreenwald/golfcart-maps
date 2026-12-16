@@ -1,1 +1,1 @@
-{"region":"corona","vehicles":{"golf_cart":[],"lsv":[]}}
+{"region":"corona","vehicles":{"golf_cart":[],"lsv":[{"key":"food","title":"Food stops","description":"Food stops on roads that are legal for your carts. Edit any stop before renters see it.","miles":2.2,"stops":[{"label":"Alberto's Mexican Food","lat":33.87755,"lon":-117.58495,"note":""},{"label":"Mariscos El Barco","lat":33.87715,"lon":-117.59197,"note":""},{"label":"Palapas Brunch & Lounge","lat":33.8689,"lon":-117.59467,"note":""}]}]}}
