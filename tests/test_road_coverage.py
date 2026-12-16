@@ -96,6 +96,29 @@ class RoadCoverage(unittest.TestCase):
         for needle in ('id="rmap"', "Validation checks", "Miles by class", "Change history", "Key dates", "/roadrule.js", 'data-veh="golf_cart"'):
             self.assertIn(needle, html)
 
+    def test_automated_road_class_model_in_total_coverage(self):
+        """Max t731u / t731s4190: high-confidence small residential roads count toward total speed coverage."""
+        st = json.loads(subprocess.run(["node", os.path.join(ROOT, "scripts", "road_coverage_stats.js")], capture_output=True, text=True, check=True).stdout)
+        road = sum(s["road_mi"] for s in st)
+        posted = sum(RC.posted_mi(s) for s in st)
+        model = sum(RC.model_mi(s) for s in st)
+        self.assertGreater(model, 0)
+        for s in st:
+            self.assertGreaterEqual(RC.posted_mi(s) + RC.model_mi(s), RC.posted_mi(s), s["id"])
+            self.assertLessEqual(RC.posted_mi(s) + RC.model_mi(s) + RC.cartpath_mi(s), s["road_mi"] + 1e-6, s["id"])
+        self.assertGreaterEqual(posted + model, posted)
+        self.assertIn("Total speed coverage", self.index)
+        self.assertIn(f'<div class="kv">{RC.pct1(posted + model, road)}%</div>', self.index)
+        self.assertIn(f"{RC.pct1(posted, road)}% posted/official + {RC.pct1(model, road)}% Automated Road-Class Model", self.index)
+        self.assertIn(">Speed coverage</th>", self.index)
+        self.assertNotIn("Posted or official speed on record", self.index)
+        staug = next(r for r in self.regions if r["id"] == "staug")
+        html = self.pages[os.path.join(staug["slug"], "index.html")]
+        self.assertIn("Total speed coverage", html)
+        self.assertIn("Automated Road-Class Model", html)
+        for name, page in self.pages.items():
+            self.assertIn("Not legal advice; posted signs and local law win.", page, name)
+
 
 if __name__ == "__main__":
     unittest.main()

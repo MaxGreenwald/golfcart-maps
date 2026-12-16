@@ -15,17 +15,21 @@ function cat(s,R0,reg){if(s[3]==='c')return 'cartpath';const c=R.cls(s,R0);if(c=
   const unk=reg.id!=='sd'&&reg.id!=='villages'&&s[3]==='i'&&/^(secondary|tertiary|unclassified)/.test(s[1]);
   return c===1||unk?'likely':'legal'}
 const short=t=>t.length<=90?t:t.slice(0,88).replace(/\s+\S*$/,'').replace(/[,;(]+$/,'')+'...';
+// Small residential classes only. Untagged secondary/tertiary/unclassified/primary/trunk roads and links stay out (genuinely uncertain).
+const MODEL_HW=/^(residential|living_street|service)$/;
 const z=()=>({legal:0,likely:0,cartpath:0,no:0});
 const out=[];
 for(const reg of regs){const d=P+reg.id+'/';if(!fs.existsSync(d+'tiles'))continue;
  const ix=JSON.parse(fs.readFileSync(d+'index.json')),src=ix.sources||[],meta=ix.meta||{};
  const RL=R.modeRule(rules,reg,'lsv'),RC=R.modeRule(rules,reg,'golf_cart'),law=R.ruleFor(rules,reg,'golf_cart');
- const o={id:reg.id,segments:0,road_mi:0,lsv:z(),cart:z(),lsv_n:z(),posted_mi:0,src:{gov:{n:0,mi:0},sign:{n:0,mi:0},other:{n:0,mi:0}},groups:{},codes:{}};
+ const o={id:reg.id,segments:0,road_mi:0,lsv:z(),cart:z(),lsv_n:z(),posted_mi:0,src:{gov:{n:0,mi:0},sign:{n:0,mi:0},other:{n:0,mi:0}},groups:{},codes:{},model_mi:0};
  const seen=new Set();
  for(const f of fs.readdirSync(d+'tiles').sort())for(const s of JSON.parse(fs.readFileSync(d+'tiles/'+f))){
   const g=s[7],k=s[5]+'|'+s[6]+'|'+g[0]+'|'+g[g.length-1]+'|'+g.length;if(seen.has(k))continue;seen.add(k);
   let m=0;for(let i=1;i<g.length;i++)m+=hav(g[i-1],g[i]);
   o.segments++;o.road_mi+=m;o.codes[s[3]]=(o.codes[s[3]]||0)+m;
+  // Automated Road-Class Model: small neighborhood streets with no recorded speed, drawn at the 25 mph road-type default.
+  if(s[3]==='i'&&MODEL_HW.test(s[1]))o.model_mi+=m;
   const cl=cat(s,RL,reg);o.lsv[cl]+=m;o.lsv_n[cl]++;o.cart[cat(s,RC,reg)]+=m;
   if(s[2]!=null&&s[2]!==99)o.posted_mi+=m;
   const si=s.length>8?s[8]:-1;if(si!=null&&si>=0&&si<src.length){const kd=kind(src[si]);if(kd){o.src[kd].n++;o.src[kd].mi+=m;

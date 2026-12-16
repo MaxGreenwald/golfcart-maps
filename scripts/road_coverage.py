@@ -250,6 +250,24 @@ def posted_mi(s):
     return sum(v for k, v in s["codes"].items() if k in "tvmsdorknq")
 
 
+def model_mi(s):
+    """Automated Road-Class Model (Max t731u, t731s4190): small residential streets with no recorded speed, at the road-type default."""
+    return s.get("model_mi", 0)
+
+
+def cartpath_mi(s):
+    return s["codes"].get("c", 0)
+
+
+def pct1(a, b):
+    return f"{100 * a / b:.1f}" if b else "0.0"
+
+
+def speed_sub(posted, model, road):
+    # One decimal so the two parts add up to the headline total.
+    return f"{pct1(posted, road)}% posted/official + {pct1(model, road)}% Automated Road-Class Model"
+
+
 def source_links(row):
     """Unique http(s) links cited for a region: road-level sources, enforcement record, access source."""
     ix = json.loads(read(os.path.join(PUB, "data", row["r"]["id"], "index.json")))
@@ -302,6 +320,9 @@ def overview(M):
     lsv = {k: tot(lambda x, k=k: x["s"]["lsv"][k]) for k, _, _ in CLS}
     cart = {k: tot(lambda x, k=k: x["s"]["cart"][k]) for k, _, _ in CLS}
     posted = tot(lambda x: posted_mi(x["s"]))
+    model = tot(lambda x: model_mi(x["s"]))
+    cpath = tot(lambda x: cartpath_mi(x["s"]))
+    rest = road - posted - model - cpath
     src_mi = tot(lambda x: x["s"]["src"]["gov"]["mi"] + x["s"]["src"]["sign"]["mi"] + x["s"]["src"]["other"]["mi"])
     gov_mi = tot(lambda x: x["s"]["src"]["gov"]["mi"]); sign_mi = tot(lambda x: x["s"]["src"]["sign"]["mi"])
     links = set().union(*(source_links(x) for x in rows)) if rows else set()
@@ -316,7 +337,7 @@ def overview(M):
          kpi("Road miles mapped", fmt_mi(road), f"{segs:,} road segments classified"),
          kpi("LSV-legal miles", fmt_mi(legal(lsv)), f"{pct(legal(lsv), road)}% of mapped roads"),
          kpi("Golf cart legal miles", fmt_mi(legal(cart)), f"{fmt_mi(cart['cartpath'])} mi of cart paths"),
-         kpi("Posted or official speed on record", f"{pct(posted, road)}%", f"{fmt_mi(posted)} mi; the rest use the road-type default"),
+         kpi("Total speed coverage", f"{pct1(posted + model, road)}%", speed_sub(posted, model, road)),
          kpi("Source links cited", f"{len(links):,}", f"{fmt_mi(src_mi)} mi tied to a cited source"),
          kpi("Local enforcement sources checked", f"{enf} of {len(rows)}", "sheriff, police, city or county rules"),
          kpi("Road data updates, last 30 days", f"{len(last30)}", f"touching {reg30} regions")]
@@ -347,7 +368,7 @@ def overview(M):
         trs.append(f'<tr data-st="{e(r["state"])}" data-status="{x["ck"]["status"]}"><td data-v="{e(r["name"])}"><a href="{PATH}/{e(r["slug"])}/">{e(r["name"])}</a></td>'
                    f'<td data-v="{e(r["state"])}">{e(r["state"])}</td><td data-v="{s["road_mi"]:.1f}" class="n">{fmt_mi(s["road_mi"])}</td>'
                    f'<td data-v="{legal(s["lsv"]):.1f}" class="n">{fmt_mi(legal(s["lsv"]))}</td><td data-v="{legal(s["cart"]):.1f}" class="n">{fmt_mi(legal(s["cart"]))}</td>'
-                   f'<td data-v="{pct(posted_mi(s), s["road_mi"])}" class="n">{pct(posted_mi(s), s["road_mi"])}%</td>'
+                   f'<td data-v="{pct1(posted_mi(s) + model_mi(s), s["road_mi"])}" class="n" title="{e(speed_sub(posted_mi(s), model_mi(s), s["road_mi"]))}">{pct1(posted_mi(s) + model_mi(s), s["road_mi"])}%</td>'
                    f'<td data-v="{ {"pass": 0, "watch": 1, "fail": 2}[x["ck"]["status"]]}"><span class="sd {x["ck"]["status"]}"></span>{ {"pass": "Passing", "watch": "Tracked", "fail": "Attention"}[x["ck"]["status"]]}</td>'
                    f'<td data-v="{e(last)}">{e(last)}</td></tr>')
     mapdata = [{"n": x["r"]["name"], "u": f'{PATH}/{x["r"]["slug"]}/', "c": x["r"]["center"], "mi": round(x["s"]["road_mi"]), "ok": round(legal(x["s"]["lsv"])), "st": x["ck"]["status"]} for x in rows]
@@ -366,7 +387,10 @@ def overview(M):
 <section class="card"><h2>What backs the data</h2><p class="muted">Miles of road tied to a cited source, by source type.</p>
 {bar([("gov", gov_mi, "Government records and codes"), ("sign", sign_mi, "Street-level sign images"), ("oth", src_mi - gov_mi - sign_mi, "Other published sources")], src_mi)}
 <div class="lgd"><span><i class="gov"></i>Government records and codes, {fmt_mi(gov_mi)} mi</span><span><i class="sign"></i>Street-level sign images, {fmt_mi(sign_mi)} mi</span><span><i class="oth"></i>Other published sources, {fmt_mi(src_mi - gov_mi - sign_mi)} mi</span></div>
-<p>{pct(posted, road)}% of mapped miles carry a posted or official speed limit (sign image, government record, or OpenStreetMap speed tag). Roads without one get the road-type default and show as likely legal, so riders know to check the signs.</p></section>
+<h3>Speed coverage: {pct1(posted + model, road)}% of mapped miles</h3>
+{bar([("sign", posted, "Posted or official speed"), ("mdl", model, "Automated Road-Class Model"), ("cp", cpath, "Cart paths"), ("rest", rest, "Untagged through-roads")], road)}
+<div class="lgd"><span><i class="sign"></i>Posted or official speed, {pct1(posted, road)}%</span><span><i class="mdl"></i>Automated Road-Class Model, {pct1(model, road)}%</span><span><i class="cp"></i>Cart paths, {pct1(cpath, road)}%</span><span><i class="rest"></i>Untagged through-roads, {pct1(rest, road)}%</span></div>
+<p>{pct1(posted, road)}% of mapped miles carry a posted or official speed limit (sign image, government record, or OpenStreetMap speed tag). Another {pct1(model, road)}% are small residential neighborhood streets (residential, living street and service roads) with no recorded speed; the Automated Road-Class Model assigns them the 25 mph road-type default. Together that is {pct1(posted + model, road)}% speed coverage. Cart paths ({pct1(cpath, road)}%) have no speed limit of their own. The remaining {pct1(rest, road)}% are larger through-roads (secondary, tertiary, unclassified and similar) with no recorded speed; they show as likely legal, so riders know to check the posted signs.</p></section>
 </div>
 <div class="grid2">
 <section class="card"><h2>Road data updates per week</h2><p class="muted">Commits that changed road data, last {WEEKS} weeks (git history).</p>{svg_bars(wk, wl, "Road data updates per week")}</section>
@@ -378,7 +402,7 @@ def overview(M):
 </div>
 <section class="card"><h2>All regions</h2>
 <div class="filters"><input id="q" type="search" placeholder="Filter regions" aria-label="Filter regions"><select id="stf" aria-label="State"><option value="">All states</option>{''.join(f'<option>{e(s)}</option>' for s in states)}</select><span class="muted" id="cnt"></span></div>
-<div class="tblwrap"><table id="regions" class="sortable"><thead><tr><th data-t="s">Region</th><th data-t="s">State</th><th data-t="n" class="n">Road mi</th><th data-t="n" class="n">LSV-legal mi</th><th data-t="n" class="n">Golf cart mi</th><th data-t="n" class="n">Posted limit</th><th data-t="n">Checks</th><th data-t="s">Last change</th></tr></thead>
+<div class="tblwrap"><table id="regions" class="sortable"><thead><tr><th data-t="s">Region</th><th data-t="s">State</th><th data-t="n" class="n">Road mi</th><th data-t="n" class="n">LSV-legal mi</th><th data-t="n" class="n">Golf cart mi</th><th data-t="n" class="n">Speed coverage</th><th data-t="n">Checks</th><th data-t="s">Last change</th></tr></thead>
 <tbody>{''.join(trs)}</tbody></table></div></section>
 </main>{foot(today)}
 <script>window.RC={js_data({"regions": mapdata, "dealers": dd})};</script>
@@ -403,7 +427,7 @@ def rule_block(title, sub, cite):
 def region_page(M, x):
     r, s, ck, today = x["r"], x["s"], x["ck"], M["today"]
     names = {y["r"]["id"]: (y["r"]["short"], y["r"]["slug"]) for y in M["rows"]}
-    road = s["road_mi"]; posted = posted_mi(s)
+    road = s["road_mi"]; posted = posted_mi(s); model = model_mi(s)
     src_mi = sum(s["src"][k]["mi"] for k in ("gov", "sign", "other"))
     links = source_links(x)
     rec = ck["enforcement"]
@@ -412,7 +436,7 @@ def region_page(M, x):
     k = [kpi("Road miles mapped", fmt_mi(road), f"{s['segments']:,} segments"),
          kpi("LSV-legal miles", fmt_mi(legal(s["lsv"])), f"{pct(legal(s['lsv']), road)}% of mapped roads"),
          kpi("Golf cart legal miles", fmt_mi(legal(s["cart"])), f"{fmt_mi(s['cart']['cartpath'])} mi of cart paths"),
-         kpi("Posted or official speed", f"{pct(posted, road)}%", f"{fmt_mi(posted)} mi on record"),
+         kpi("Total speed coverage", f"{pct1(posted + model, road)}%", speed_sub(posted, model, road)),
          kpi("Source links cited", f"{len(links):,}", f"{fmt_mi(src_mi)} mi tied to a source"),
          kpi("Road data changes", f"{len(x['hist'])}", "commits in git history")]
     srcs = []
