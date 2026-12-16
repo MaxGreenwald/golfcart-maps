@@ -63,7 +63,7 @@ NEW = [
  # Phoenix East Valley and Casa Grande
  ("tempe", "Tempe & east Phoenix", "AZ", "tempe", [("tempe", "Tempe", 33.4255, -111.9400)], [(33.422243, -111.98379)], None),
  ("gilbert", "Gilbert", "AZ", "gilbert", [("gilbert", "Gilbert", 33.3528, -111.7890)], [(33.350324, -111.826782)], None),
- ("queencreek", "Queen Creek & southeast Mesa", "AZ", "queencreek", [("queen-creek", "Queen Creek", 33.2487, -111.6343), ("mesa", "Mesa", 33.2848, -111.6475)], [(33.244592, -111.612332), (33.284786, -111.647524)], None),
+ ("queencreek", "Queen Creek", "AZ", "queencreek", [("queen-creek", "Queen Creek", 33.2487, -111.6343), ("mesa", "Mesa", 33.2848, -111.6475)], [(33.244592, -111.612332), (33.284786, -111.647524)], None),
  ("apachejunction", "Apache Junction", "AZ", "apachejunction", [("apache-junction", "Apache Junction", 33.4151, -111.5496)], [(33.395438, -111.547045)], None),
  ("casagrande", "Casa Grande", "AZ", "casagrande", [("casa-grande", "Casa Grande", 32.8795, -111.7574)], [(32.879214, -111.74044)], None),
  # Tampa Bay
