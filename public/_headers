@@ -54,3 +54,9 @@
   X-Robots-Tag: noindex, nofollow
 /evolution/*
   X-Robots-Tag: noindex, nofollow
+
+# /road-coverage dashboard is unlisted (Max t727u, Dec 16 2026): keep it out of search results.
+/road-coverage
+  X-Robots-Tag: noindex, nofollow
+/road-coverage/*
+  X-Robots-Tag: noindex, nofollow
