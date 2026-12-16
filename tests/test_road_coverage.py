@@ -1,6 +1,6 @@
 """/road-coverage: unlisted Road Coverage dashboard (Max t727u, Dec 16 2026). Noindex, not in the sitemap, not linked
 from any other page; one drill-down per live region; numbers come from the data (scripts/road_coverage_stats.js)."""
-import json, os, re, subprocess, sys, tempfile, unittest
+import html, json, os, re, subprocess, sys, tempfile, unittest
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import build_web as B
@@ -58,7 +58,7 @@ class RoadCoverage(unittest.TestCase):
             p = os.path.join(r["slug"], "index.html")
             self.assertIn(p, self.pages, r["id"])
             self.assertIn(f'href="/road-coverage/{r["slug"]}/"', self.index, r["id"])
-            self.assertIn(r["name"].replace("&", "&amp;"), self.pages[p], r["id"])
+            self.assertIn(html.escape(r["name"], quote=True), self.pages[p], r["id"])
         self.assertEqual(len(self.pages), len(self.regions) + 1)
 
     def test_copy_rules(self):
