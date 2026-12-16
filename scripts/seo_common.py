@@ -1,5 +1,6 @@
 """Shared bits for the static SEO pages (region, town, compare, landing). Plain HTML, no map JS.
-Product name on these pages: "Golf Cart Maps" (Max, Oct 19). Never "beta" (Max Oct 22: say "Free to use"), never "verified", no CarPlay/Android claims."""
+Product name on these pages: "Golf Cart Maps" (Max, Oct 19). Never "beta" (Max Oct 22: say "Free to use"), never "verified".
+The word android is blocked on every page except /for-manufacturers, which may promise Android Auto (Max, Dec 15 2026)."""
 import html, json, os, re, subprocess, datetime
 import positioning as POS
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
@@ -91,8 +92,10 @@ CSS = ("body{margin:0;font:17px/1.55 -apple-system,system-ui,Segoe UI,Roboto,san
        "@media(max-width:640px){nav a.nav-app{margin-left:0}}")
 
 def page(title, desc, path, body, ld, extra_head="", footer_status=None):
+    # Max, Dec 15 2026: /for-manufacturers may promise Android Auto. Other pages still block it.
+    banned = re.compile(r"(?i)\bbeta\b|verified") if path == "/for-manufacturers" else BANNED
     for t in (title, desc, body, json.dumps(ld)):
-        m = BANNED.search(re.sub(r"<[^>]+>", " ", t))
+        m = banned.search(re.sub(r"<[^>]+>", " ", t))
         if m: raise SystemExit(f"banned word {m.group(0)!r} in page {path}")
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">

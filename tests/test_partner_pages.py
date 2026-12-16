@@ -30,6 +30,7 @@ class PartnerPages(unittest.TestCase):
             self.assertIn(">Get the App</a>", html)
             self.assertIn(C.APPSTORE, html)
             self.assertNotIn(EM, html)
+        for html in (self.home, self.shops):
             self.assertNotIn(CAL, html)
 
     def test_shops_page(self):
@@ -47,10 +48,21 @@ class PartnerPages(unittest.TestCase):
         h = self.mfg
         self.assertIn("Put legal-road maps on every cart", h)
         self.assertIn("Talk with Max about a pilot", h)
+        self.assertIn("Book a call with Max", h)
         self.assertIn("CarPlay", h)
+        self.assertIn("Android Auto", h)
+        self.assertIn("touchscreen", h.lower())
+        self.assertIn("dealer pilot", h.lower())
         self.assertIn("subject=Manufacturer%20%2F%20dealer%20pilot", h)
+        self.assertIn("https://calendar.app.google/hvY38eXj8zG1LsnKA", h)
+        self.assertIn(CAL, h)
         self.assertNotRegex(h, r"\$\d")
-        self.assertNotIn(CAL, h)
+        self.assertNotRegex(h, r"(?i)exclusiv")
+        text = re.sub(r"<[^>]+>", " ", h)
+        self.assertNotRegex(text, r"(?i)\bfree\s+(?:\w+\s+){0,4}pilot\b|\bpilot\b(?:\s+\w+){0,6}\s+free\b|\bfree\s+pilot\b")
+        for name in ("carplay-home.webp", "carplay-preview.webp", "carplay-guidance.webp"):
+            self.assertIn(f"/mfg/{name}", h)
+            self.assertTrue(os.path.exists(os.path.join(C.PUB, "mfg", name)), name)
         for n in NAMES: self.assertNotIn(n, h)
         self.assertTrue(os.path.exists(os.path.join(self.out, "for-manufacturers.html")))
 
