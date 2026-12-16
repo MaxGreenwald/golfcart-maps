@@ -263,11 +263,6 @@ def pct1(a, b):
     return f"{100 * a / b:.1f}" if b else "0.0"
 
 
-def speed_sub(posted, model, road):
-    # One decimal so the two parts add up to the headline total.
-    return f"{pct1(posted, road)}% posted/official + {pct1(model, road)}% Automated Road-Class Model"
-
-
 def source_links(row):
     """Unique http(s) links cited for a region: road-level sources, enforcement record, access source."""
     ix = json.loads(read(os.path.join(PUB, "data", row["r"]["id"], "index.json")))
@@ -337,7 +332,7 @@ def overview(M):
          kpi("Road miles mapped", fmt_mi(road), f"{segs:,} road segments classified"),
          kpi("LSV-legal miles", fmt_mi(legal(lsv)), f"{pct(legal(lsv), road)}% of mapped roads"),
          kpi("Golf cart legal miles", fmt_mi(legal(cart)), f"{fmt_mi(cart['cartpath'])} mi of cart paths"),
-         kpi("Total speed coverage", f"{pct1(posted + model, road)}%", speed_sub(posted, model, road)),
+         kpi("Total speed coverage", f"{pct1(posted + model, road)}%", f"{fmt_mi(posted + model)} mi covered"),
          kpi("Source links cited", f"{len(links):,}", f"{fmt_mi(src_mi)} mi tied to a cited source"),
          kpi("Local enforcement sources checked", f"{enf} of {len(rows)}", "sheriff, police, city or county rules"),
          kpi("Road data updates, last 30 days", f"{len(last30)}", f"touching {reg30} regions")]
@@ -368,7 +363,7 @@ def overview(M):
         trs.append(f'<tr data-st="{e(r["state"])}" data-status="{x["ck"]["status"]}"><td data-v="{e(r["name"])}"><a href="{PATH}/{e(r["slug"])}/">{e(r["name"])}</a></td>'
                    f'<td data-v="{e(r["state"])}">{e(r["state"])}</td><td data-v="{s["road_mi"]:.1f}" class="n">{fmt_mi(s["road_mi"])}</td>'
                    f'<td data-v="{legal(s["lsv"]):.1f}" class="n">{fmt_mi(legal(s["lsv"]))}</td><td data-v="{legal(s["cart"]):.1f}" class="n">{fmt_mi(legal(s["cart"]))}</td>'
-                   f'<td data-v="{pct1(posted_mi(s) + model_mi(s), s["road_mi"])}" class="n" title="{e(speed_sub(posted_mi(s), model_mi(s), s["road_mi"]))}">{pct1(posted_mi(s) + model_mi(s), s["road_mi"])}%</td>'
+                   f'<td data-v="{pct1(posted_mi(s) + model_mi(s), s["road_mi"])}" class="n">{pct1(posted_mi(s) + model_mi(s), s["road_mi"])}%</td>'
                    f'<td data-v="{ {"pass": 0, "watch": 1, "fail": 2}[x["ck"]["status"]]}"><span class="sd {x["ck"]["status"]}"></span>{ {"pass": "Passing", "watch": "Tracked", "fail": "Attention"}[x["ck"]["status"]]}</td>'
                    f'<td data-v="{e(last)}">{e(last)}</td></tr>')
     mapdata = [{"n": x["r"]["name"], "u": f'{PATH}/{x["r"]["slug"]}/', "c": x["r"]["center"], "mi": round(x["s"]["road_mi"]), "ok": round(legal(x["s"]["lsv"])), "st": x["ck"]["status"]} for x in rows]
@@ -436,7 +431,7 @@ def region_page(M, x):
     k = [kpi("Road miles mapped", fmt_mi(road), f"{s['segments']:,} segments"),
          kpi("LSV-legal miles", fmt_mi(legal(s["lsv"])), f"{pct(legal(s['lsv']), road)}% of mapped roads"),
          kpi("Golf cart legal miles", fmt_mi(legal(s["cart"])), f"{fmt_mi(s['cart']['cartpath'])} mi of cart paths"),
-         kpi("Total speed coverage", f"{pct1(posted + model, road)}%", speed_sub(posted, model, road)),
+         kpi("Total speed coverage", f"{pct1(posted + model, road)}%", f"{fmt_mi(posted + model)} mi covered"),
          kpi("Source links cited", f"{len(links):,}", f"{fmt_mi(src_mi)} mi tied to a source"),
          kpi("Road data changes", f"{len(x['hist'])}", "commits in git history")]
     srcs = []
@@ -481,7 +476,7 @@ def region_page(M, x):
 </div>
 <div class="grid2">
 <section class="card"><h2>Key dates</h2><dl class="dates">{''.join(f'<div><dt>{e(a)}</dt><dd>{e(datetime.date.fromisoformat(b).strftime("%b %-d, %Y"))}</dd></div>' for a, b in dates if b)}</dl></section>
-<section class="card"><h2>Road-level sources</h2>{f'<table class="mini src"><tr><th>Source</th><th class="n">Segments</th><th class="n">Miles</th></tr>{grp_tr}</table>' if grp_tr else '<p class="muted">Speeds here come from OpenStreetMap speed tags and road-type defaults.</p>'}</section>
+<section class="card"><h2>Road-level sources</h2><p class="muted">{pct1(posted, road)}% of this region's mapped miles carry a posted or official speed limit (sign image, government record, or OpenStreetMap speed tag), and {pct1(model, road)}% are small residential neighborhood streets with no recorded speed, covered by the Automated Road-Class Model at the 25 mph road-type default. Together that is {pct1(posted + model, road)}% speed coverage.</p>{f'<table class="mini src"><tr><th>Source</th><th class="n">Segments</th><th class="n">Miles</th></tr>{grp_tr}</table>' if grp_tr else '<p class="muted">Speeds here come from OpenStreetMap speed tags and road-type defaults.</p>'}</section>
 </div>
 <div class="grid2 feedgrid">
 <section class="card"><h2>Change history</h2>{feed(x["hist"], names, REGION_FEED_N)}</section>
