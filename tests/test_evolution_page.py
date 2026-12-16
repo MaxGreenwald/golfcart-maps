@@ -1,0 +1,80 @@
+"""/evolution: Evolution dealer locator demo (Max t718u, Dec 16 2026). Unlisted, not in the sitemap,
+and it must not change /for-manufacturers (which still bans manufacturer names)."""
+import json, os, re, sys, tempfile, unittest
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import build_web as B
+
+SRC = os.path.join(ROOT, "public", "evolution")
+
+
+class EvolutionPage(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.t = tempfile.TemporaryDirectory()
+        cls.out = os.path.join(cls.t.name, "w")
+        B.build(out=cls.out, native=False)
+        cls.html = open(os.path.join(cls.out, "evolution", "index.html"), encoding="utf-8").read()
+        cls.js = open(os.path.join(cls.out, "evolution", "evolution.js"), encoding="utf-8").read()
+        cls.data = json.load(open(os.path.join(cls.out, "evolution", "dealers.json"), encoding="utf-8"))
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.t.cleanup()
+
+    def test_unlisted(self):
+        self.assertRegex(self.html, r'<meta name="robots" content="noindex,nofollow">')
+        headers = open(os.path.join(ROOT, "public", "_headers"), encoding="utf-8").read()
+        self.assertRegex(headers, r"(?m)^/evolution\n  X-Robots-Tag: noindex, nofollow$")
+        self.assertRegex(headers, r"(?m)^/evolution/\*\n  X-Robots-Tag: noindex, nofollow$")
+
+    def test_not_in_sitemap_or_linked(self):
+        sm = open(os.path.join(self.out, "sitemap.xml"), encoding="utf-8").read()
+        self.assertNotIn("/evolution", sm)
+        for page in ("index.html", "for-manufacturers.html", "for-rental-shops.html"):
+            p = os.path.join(self.out, page)
+            if os.path.exists(p):
+                self.assertNotIn('href="/evolution', open(p, encoding="utf-8").read(), page)
+
+    def test_dealer_data(self):
+        ds = self.data["dealers"]
+        self.assertEqual(self.data["count"], len(ds))
+        self.assertEqual(len(ds), 288)
+        self.assertEqual(len({d["id"] for d in ds}), len(ds))
+        self.assertIn("evolutionelectricvehicle.com/dealer-locator", self.data["source"])
+        for d in ds:
+            self.assertTrue(d["name"].strip(), d)
+            self.assertTrue(-90 <= d["lat"] <= 90 and -180 <= d["lng"] <= 180, d["name"])
+            self.assertTrue(15 <= d["lat"] <= 50 and -125 <= d["lng"] <= -66 or d["state"] == "HI", d["name"])
+            if d["website"]:
+                self.assertRegex(d["website"], r"^https?://", d["name"])
+
+    def test_features(self):
+        for needle in ('id="nearMe"', 'id="list"', 'id="card"', 'id="map"', 'Dealers near me'):
+            self.assertIn(needle, self.html)
+        for needle in ("navigator.geolocation", ">Call</a>", ">Directions</a>", ">Website</a>", "tel:", "google.com/maps/dir/"):
+            self.assertIn(needle, self.js)
+        self.assertIn("GCMRule.modeRule", self.js)   # same road rule as the main map
+        self.assertIn("/roadrule.js", self.html)
+
+    def test_branding_and_demo_label(self):
+        self.assertIn("Evolution dealer locator", self.html)
+        self.assertIn("brought to you by Evolution", self.html)
+        self.assertIn("Demo for review", self.html)
+        self.assertTrue(os.path.exists(os.path.join(self.out, "evolution", "evolution-logo.png")))
+
+    def test_copy_rules(self):
+        css = open(os.path.join(self.out, "evolution", "evolution.css"), encoding="utf-8").read()
+        for txt in (self.html, self.js, css):
+            self.assertNotIn("\u2014", txt)
+            self.assertNotRegex(txt, r"(?i)\bfree\b")
+            self.assertNotRegex(txt, r"(?i)exclusiv")
+            self.assertNotRegex(txt, r"\$\d")
+
+    def test_manufacturers_page_unchanged_rule(self):
+        mfg = open(os.path.join(self.out, "for-manufacturers.html"), encoding="utf-8").read()
+        self.assertNotIn("Evolution", mfg)
+
+
+if __name__ == "__main__":
+    unittest.main()

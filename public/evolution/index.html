@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Evolution dealer locator (demo) | Golf Cart Maps</title>
+<meta name="description" content="Demo: find Evolution dealers near you on the Golf Cart Maps legal-road map.">
+<meta name="theme-color" content="#0b0b0d">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="/evolution/evolution.css">
+</head><body>
+<div class="demo" role="note">Demo for review. Dealer list from Evolution's public dealer locator, checked Dec 16, 2026. Not yet approved by Evolution.</div>
+<header class="top">
+  <div class="brand">
+    <img class="logo" src="/evolution/evolution-logo.png" width="60" height="42" alt="Evolution Electric Vehicles">
+    <div><h1>Evolution dealer locator</h1><p>Golf Cart Maps, brought to you by Evolution</p></div>
+  </div>
+  <div class="tools">
+    <button type="button" id="nearMe" class="btn primary">Dealers near me</button>
+    <form id="searchForm" role="search"><label class="sr" for="q">City, ZIP or address</label><input id="q" type="search" placeholder="City, ZIP or address" autocomplete="off"><button class="btn" type="submit">Search</button></form>
+    <label class="veh">Roads for <select id="veh"><option value="lsv">Street-legal LSV</option><option value="golf_cart">Golf cart</option></select></label>
+  </div>
+</header>
+<main class="layout">
+  <section class="mapwrap" aria-label="Map">
+    <div id="map"></div>
+    <div class="legend" aria-label="Map legend"><span><i class="lg"></i>Legal roads</span><span><i class="la"></i>Likely legal (check signs)</span><span><i class="lr"></i>Faster roads</span><span><i class="ld"></i>Evolution dealer</span></div>
+    <p class="mapnote" id="mapNote">Zoom in on a mapped town to see which roads golf carts and LSVs can use.</p>
+  </section>
+  <aside class="panel" aria-label="Dealers">
+    <div id="card" class="card" hidden></div>
+    <div class="listhead"><h2 id="listTitle">All Evolution dealers</h2><p id="listSub" class="muted"></p></div>
+    <ol id="list" class="list"></ol>
+    <p class="fine">Road colors are a guide, not legal advice. Posted signs and local law win. Dealer details come from Evolution's public dealer locator; confirm hours and services with the dealer. <a href="/">Golf Cart Maps</a></p>
+  </aside>
+</main>
+<script defer src="/hubspot.js"></script>
+<script src="/vendor/leaflet/leaflet.js"></script>
+<script src="/roadrule.js"></script>
+<script src="/geosearch.js"></script>
+<script src="/evolution/evolution.js"></script>
+</body></html>
