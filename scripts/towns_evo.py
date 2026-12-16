@@ -66,6 +66,10 @@ def text(st, rid, town):
         return ("Street-legal LSVs yes, plain golf carts no. In {n}, LSVs may use roads posted 35 mph or less. Delaware does not allow golf carts on its highways.",
                 ("no", "Not on public roads", "n/a", "Delaware DMV"), LSV_ROW, [DELSV, DEGC],
                 [("Can I drive a regular golf cart in {n}?", "No. The Delaware DMV says golf carts are not allowed on Delaware highways.")])
+    if st == "GA" and rid != "brunswickga":
+        return ("Street-legal LSVs yes. Plain golf carts are red on this map for now. In {n}, LSVs may use roads posted 35 mph or less. Georgia leaves golf carts to city and county ordinances, and {n}'s rules are not drawn here yet.",
+                ("limited", "Only where the city or county allows", "n/a", "Not drawn on this map yet"), LSV_ROW, [GALSV, GAGC],
+                [("Can I drive a regular golf cart in {n}?", RED_FAQ.format(why="Georgia leaves golf carts to local ordinances, and the town's street rules are not drawn here."))])
     if st == "GA":
         return ("Street-legal LSVs yes. Plain golf carts are red on this map for now. In {n}, LSVs may use roads posted 35 mph or less. Brunswick regulates golf carts by city ordinance, and its street rules are not drawn here yet.",
                 ("limited", "Only where the city allows", "n/a", "Not drawn on this map yet"), LSV_ROW, [GALSV, GAGC],

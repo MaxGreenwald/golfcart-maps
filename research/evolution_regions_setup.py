@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Regions around Evolution Electric Vehicles dealers that the map did not cover (Max, Dec 16 2026, t719u:
-"Also we should add any regions around their dealers we dont have"). Dealer list: Evolution's public dealer locator.
+"Also we should add any regions around their dealers we dont have"; batch 2, t730u: "Yes keep going to the remaining
+deal towns and states next"). Dealer list: Evolution's public dealer locator.
 Idempotent upsert into public/data/regions.json, research/regions/<id>.json, research/access_sources.json,
 research/validation_baseline.json and content/region_resources.json. Town pages: scripts/towns_evo.py.
 
@@ -17,7 +18,7 @@ Rule for this batch (Max t562u: never mark a road legal without an official sour
 import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, "..")
 sys.path.insert(0, HERE)
-from evolution_regions_table import NEW
+from evolution_regions_table import NEW, BATCH2
 def J(p): return json.load(open(os.path.join(ROOT, p)))
 def W(p, d, indent=1):
     fp = os.path.join(ROOT, p)
@@ -82,6 +83,7 @@ LOCAL = {
  "gilbert": ("https://www.gilbertaz.gov/departments/police/community-engagement/transportation-devices-and-rules", "Gilbert police: a registered, insured golf cart with a licensed driver may use streets posted 35 mph or less."),
  "queencreek": ("https://www.queencreekaz.gov/government/police-department/motorized-devices", "Queen Creek police: a golf cart on a public street is a motor vehicle; it needs a licensed driver, registration and insurance."),
  "foley": (FOLEY_GC, "Foley designates golf cart streets by ordinance (signed, posted 25 mph or less). The city says state-approved LSVs may use streets posted 35 mph or less."),
+ "bridgecity": ("https://library.municode.com/tx/bridge_city/codes/code_of_ordinances?nodeId=PTIICOOR_CH16STSI", "Bridge City Code Chapter 16, Article V allows golf carts in daylight on city streets posted 35 mph or less, never on state highways except to cross."),
  "brunswickga": (BRUNSWICK, "Brunswick adopted Ordinance 1090 (April 15, 2026), amending Chapter 14 on certain vehicles on city streets."),
 }
 # Town ordinance bans this batch applies (both vehicles; the ordinances cover NEVs too). A named segment is banned end to end (stricter).
@@ -91,6 +93,11 @@ BANS = {
  "katy": [{"names": r"^(Avenue D|Morton Road|Kingsland Boulevard|Franz Road|Katyland Drive|Katy Hockley Cut-Off|Katy-Hockley Cut Off Road|Katy Hockley Road|Katy-Hockley Road|Katy Mills Circle)$|(^|;)US ?90( Alternate)?($|;)", "url": KATY,
            "label": "City of Katy golf cart ordinance (April 2026), as reported: no golf carts or NEVs on Avenue D, Highway 90, Morton Road, Kingsland Boulevard, Franz Road (Katyland Drive to Scott Ranch Road), Katyland Drive, Katy Hockley Cut-Off, Katy Hockley Road or Katy Mills Circle"}],
 }
+
+NOT_FOUND = "No town golf cart or LSV ordinance was found in the Dec 16 search. "
+# Batch 2 (t730u): the search was screened by result titles and snippets, and town codes were not read in full.
+NOT_FOUND2 = "The Dec 16 search results (titles and snippets) did not show a town golf cart ordinance or LSV road ban; town codes were not read in full. "
+SEARCH2 = {}
 
 def cart_red(note, cite, url, desig=False):
     o = {"not_street_legal": True, "max_posted": 0, "cross": False} if not desig else {"designated_only": True, "max_posted": 25, "cross": True}
@@ -146,6 +153,11 @@ def profile(rid, st, town):
         enf = [src("21 Del. C. 2113A", DE2113), src("Delaware DMV special vehicles", DEDMV)]
         law = "21 Del. C. 2113A (LSVs on roads posted 35 mph or less; not on dual highways outside towns except to cross). Delaware DMV: golf carts are not allowed on Delaware highways."
         law_url = DE2113
+    elif st == "GA" and rid != "brunswickga":
+        rule = {"golf_cart": cart_red(f"Georgia allows personal transportation vehicles (golf carts) on streets only where a city or county ordinance allows them. {town}'s own rules are not drawn on this map yet, so plain golf carts stay red here.", "O.C.G.A. 40-6-331: personal transportation vehicles only where a local ordinance allows them.", GA331)}
+        enf = [src("O.C.G.A. 40-6-362", GA362), src("O.C.G.A. 40-6-331", GA331)]
+        law = "O.C.G.A. 40-6-362 (LSVs on roads posted 35 mph or less) and 40-6-331 (PTVs only by local ordinance)."
+        law_url = GA362
     elif st == "GA":
         rule = {"golf_cart": cart_red("Brunswick regulates golf carts by city ordinance (Ord. 1090, 2026). Its street rules are not drawn on this map yet, so plain golf carts stay red here.", "O.C.G.A. 40-6-331: personal transportation vehicles only where a local ordinance allows them. Brunswick Ordinance 1090 (2026) amends Chapter 14 on certain vehicles on city streets.", BRUNSWICK)}
         enf = [src("O.C.G.A. 40-6-362", GA362), src("O.C.G.A. 40-6-331", GA331), src("Brunswick Ordinance 1090", BRUNSWICK)]
@@ -183,7 +195,7 @@ def build():
         cfg = {"poly": rect(*bb), "bans": bans, "unverified": unv,
                "sources": [f'{x["label"]} {x["url"]}' for x in enf] + ["OpenStreetMap", "FHWA HPMS speed limits"],
                "enforcement": {"checked": DAY, "result": "bans_applied" if bans else "none_found", "sources": enf,
-                               "note": (LOCAL[rid][1] + " " if rid in LOCAL else "No town golf cart or LSV ordinance was found in the Dec 16 search. ") +
+                               "note": (LOCAL[rid][1] + " " if rid in LOCAL else SEARCH2.get(rid, NOT_FOUND2 if rid in BATCH2 else NOT_FOUND)) +
                                        ("Its named road bans are applied for golf carts and LSVs. " if bans else "No town road ban for LSVs was found. ") +
                                        "Posted signs do not lift a ban. A golf cart street list that is not digitized stays red for plain golf carts."},
                "status": f"Added (evolution dealers, {DAY})"}
@@ -193,7 +205,7 @@ def build():
             acc_kind = "regions"
         else:
             acc = {"text": "state law, no local ordinance found", "law": law, "law_url": law_url,
-                   "searched": f"Web search '{town} {st} golf cart ordinance city streets' on {DAY} and the town code results it returned. No town golf cart ordinance was found."}
+                   "searched": (f"Web search '{town} {st} golf cart ordinance' on {DAY} (batch 2: result titles and snippets screened, town codes not read in full)." if rid in BATCH2 else f"Web search '{town} {st} golf cart ordinance city streets' on {DAY} and the town code results it returned.") + " No town golf cart ordinance was found."}
             acc_kind = "state_law"
         lead = {"TX": "Texas's neighborhood electric vehicle statute", "FL": "Florida's LSV statute", "CA": "California's LSV and golf cart statutes",
                 "SC": "South Carolina's LSV and golf cart statutes", "NC": "North Carolina's LSV statute", "AZ": "Arizona's NEV statute",

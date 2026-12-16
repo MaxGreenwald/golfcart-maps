@@ -4321,5 +4321,1760 @@
    }
   },
   "beta": true
+ },
+ {
+  "id": "beaumont",
+  "name": "Beaumont, TX",
+  "short": "Beaumont",
+  "state": "TX",
+  "center": [
+   30.13,
+   -94.164
+  ],
+  "zoom": 13,
+  "bbox": [
+   30.09,
+   -94.209,
+   30.17,
+   -94.119
+  ],
+  "cover": "Beaumont and the streets around them only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "beaumont",
+  "rule": {
+   "carts_same_as_lsv": false,
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "Texas lets a city or county open its streets to golf carts (Tex. Transp. Code 551.404). Beaumont's own golf cart rules and city limits are not drawn on this map yet, so plain golf carts stay red here. The narrow state allowance (daytime, within 5 miles of where the cart is parked, to or from a golf course) is not drawn.",
+    "cite": "Tex. Transp. Code 551.403 and 551.404: outside a master-planned community or a beach, a golf cart may use a road posted 35 mph or less only in daytime within 5 miles of where it is parked on a golf trip, or where a city or eligible county authorizes it.",
+    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
+   }
+  },
+  "beta": true
+ },
+ {
+  "id": "harlingen",
+  "name": "Harlingen, TX",
+  "short": "Harlingen",
+  "state": "TX",
+  "center": [
+   26.19,
+   -97.696
+  ],
+  "zoom": 13,
+  "bbox": [
+   26.15,
+   -97.741,
+   26.23,
+   -97.651
+  ],
+  "cover": "Harlingen and the streets around them only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "harlingen",
+  "rule": {
+   "carts_same_as_lsv": false,
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "Texas lets a city or county open its streets to golf carts (Tex. Transp. Code 551.404). Harlingen's own golf cart rules and city limits are not drawn on this map yet, so plain golf carts stay red here. The narrow state allowance (daytime, within 5 miles of where the cart is parked, to or from a golf course) is not drawn.",
+    "cite": "Tex. Transp. Code 551.403 and 551.404: outside a master-planned community or a beach, a golf cart may use a road posted 35 mph or less only in daytime within 5 miles of where it is parked on a golf trip, or where a city or eligible county authorizes it.",
+    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
+   }
+  },
+  "beta": true
+ },
+ {
+  "id": "saintjo",
+  "name": "Saint Jo, TX",
+  "short": "Saint Jo",
+  "state": "TX",
+  "center": [
+   33.697,
+   -97.525
+  ],
+  "zoom": 13,
+  "bbox": [
+   33.657,
+   -97.57,
+   33.737,
+   -97.48
+  ],
+  "cover": "Saint Jo and the streets around them only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "saintjo",
+  "rule": {
+   "carts_same_as_lsv": false,
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "Texas lets a city or county open its streets to golf carts (Tex. Transp. Code 551.404). Saint Jo's own golf cart rules and city limits are not drawn on this map yet, so plain golf carts stay red here. The narrow state allowance (daytime, within 5 miles of where the cart is parked, to or from a golf course) is not drawn.",
+    "cite": "Tex. Transp. Code 551.403 and 551.404: outside a master-planned community or a beach, a golf cart may use a road posted 35 mph or less only in daytime within 5 miles of where it is parked on a golf trip, or where a city or eligible county authorizes it.",
+    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
+   }
+  },
+  "beta": true
+ },
+ {
+  "id": "bridgecity",
+  "name": "Bridge City, TX",
+  "short": "Bridge City",
+  "state": "TX",
+  "center": [
+   30.038,
+   -93.843
+  ],
+  "zoom": 13,
+  "bbox": [
+   29.998,
+   -93.888,
+   30.078,
+   -93.798
+  ],
+  "cover": "Bridge City and the streets around them only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "bridgecity",
+  "rule": {
+   "carts_same_as_lsv": false,
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "Texas lets a city or county open its streets to golf carts (Tex. Transp. Code 551.404). Bridge City's own golf cart rules and city limits are not drawn on this map yet, so plain golf carts stay red here. The narrow state allowance (daytime, within 5 miles of where the cart is parked, to or from a golf course) is not drawn.",
+    "cite": "Tex. Transp. Code 551.403 and 551.404: outside a master-planned community or a beach, a golf cart may use a road posted 35 mph or less only in daytime within 5 miles of where it is parked on a golf trip, or where a city or eligible county authorizes it.",
+    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
+   }
+  },
+  "beta": true
+ },
+ {
+  "id": "leaguecity",
+  "name": "League City, TX",
+  "short": "League City",
+  "state": "TX",
+  "center": [
+   29.507,
+   -95.1075
+  ],
+  "zoom": 13,
+  "bbox": [
+   29.469,
+   -95.15,
+   29.545,
+   -95.065
+  ],
+  "cover": "League City and the streets around them only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "leaguecity",
+  "rule": {
+   "carts_same_as_lsv": false,
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "Texas lets a city or county open its streets to golf carts (Tex. Transp. Code 551.404). League City's own golf cart rules and city limits are not drawn on this map yet, so plain golf carts stay red here. The narrow state allowance (daytime, within 5 miles of where the cart is parked, to or from a golf course) is not drawn.",
+    "cite": "Tex. Transp. Code 551.403 and 551.404: outside a master-planned community or a beach, a golf cart may use a road posted 35 mph or less only in daytime within 5 miles of where it is parked on a golf trip, or where a city or eligible county authorizes it.",
+    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
+   }
+  },
+  "beta": true
+ },
+ {
+  "id": "greenvilletx",
+  "name": "Greenville, TX",
+  "short": "Greenville",
+  "state": "TX",
+  "center": [
+   33.06,
+   -96.161
+  ],
+  "zoom": 13,
+  "bbox": [
+   33.02,
+   -96.206,
+   33.1,
+   -96.116
+  ],
+  "cover": "Greenville and the streets around them only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "greenvilletx",
+  "rule": {
+   "carts_same_as_lsv": false,
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "Texas lets a city or county open its streets to golf carts (Tex. Transp. Code 551.404). Greenville's own golf cart rules and city limits are not drawn on this map yet, so plain golf carts stay red here. The narrow state allowance (daytime, within 5 miles of where the cart is parked, to or from a golf course) is not drawn.",
+    "cite": "Tex. Transp. Code 551.403 and 551.404: outside a master-planned community or a beach, a golf cart may use a road posted 35 mph or less only in daytime within 5 miles of where it is parked on a golf trip, or where a city or eligible county authorizes it.",
+    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
+   }
+  },
+  "beta": true
+ },
+ {
+  "id": "canyontx",
+  "name": "Canyon, TX",
+  "short": "Canyon",
+  "state": "TX",
+  "center": [
+   34.987,
+   -101.973
+  ],
+  "zoom": 13,
+  "bbox": [
+   34.947,
+   -102.018,
+   35.027,
+   -101.928
+  ],
+  "cover": "Canyon and the streets around them only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "canyontx",
+  "rule": {
+   "carts_same_as_lsv": false,
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "Texas lets a city or county open its streets to golf carts (Tex. Transp. Code 551.404). Canyon's own golf cart rules and city limits are not drawn on this map yet, so plain golf carts stay red here. The narrow state allowance (daytime, within 5 miles of where the cart is parked, to or from a golf course) is not drawn.",
+    "cite": "Tex. Transp. Code 551.403 and 551.404: outside a master-planned community or a beach, a golf cart may use a road posted 35 mph or less only in daytime within 5 miles of where it is parked on a golf trip, or where a city or eligible county authorizes it.",
+    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
+   }
+  },
+  "beta": true
+ },
+ {
+  "id": "longview",
+  "name": "Longview, TX",
+  "short": "Longview",
+  "state": "TX",
+  "center": [
+   32.545,
+   -94.73
+  ],
+  "zoom": 13,
+  "bbox": [
+   32.505,
+   -94.775,
+   32.585,
+   -94.685
+  ],
+  "cover": "Longview and the streets around them only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "longview",
+  "rule": {
+   "carts_same_as_lsv": false,
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "Texas lets a city or county open its streets to golf carts (Tex. Transp. Code 551.404). Longview's own golf cart rules and city limits are not drawn on this map yet, so plain golf carts stay red here. The narrow state allowance (daytime, within 5 miles of where the cart is parked, to or from a golf course) is not drawn.",
+    "cite": "Tex. Transp. Code 551.403 and 551.404: outside a master-planned community or a beach, a golf cart may use a road posted 35 mph or less only in daytime within 5 miles of where it is parked on a golf trip, or where a city or eligible county authorizes it.",
+    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
+   }
+  },
+  "beta": true
+ },
+ {
+  "id": "lubbock",
+  "name": "Lubbock, TX",
+  "short": "Lubbock",
+  "state": "TX",
+  "center": [
+   33.515,
+   -101.977
+  ],
+  "zoom": 13,
+  "bbox": [
+   33.475,
+   -102.022,
+   33.555,
+   -101.932
+  ],
+  "cover": "Lubbock and the streets around them only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "lubbock",
+  "rule": {
+   "carts_same_as_lsv": false,
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "Texas lets a city or county open its streets to golf carts (Tex. Transp. Code 551.404). Lubbock's own golf cart rules and city limits are not drawn on this map yet, so plain golf carts stay red here. The narrow state allowance (daytime, within 5 miles of where the cart is parked, to or from a golf course) is not drawn.",
+    "cite": "Tex. Transp. Code 551.403 and 551.404: outside a master-planned community or a beach, a golf cart may use a road posted 35 mph or less only in daytime within 5 miles of where it is parked on a golf trip, or where a city or eligible county authorizes it.",
+    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
+   }
+  },
+  "beta": true
+ },
+ {
+  "id": "midlandtx",
+  "name": "Midland, TX",
+  "short": "Midland",
+  "state": "TX",
+  "center": [
+   31.976,
+   -102.118
+  ],
+  "zoom": 13,
+  "bbox": [
+   31.936,
+   -102.163,
+   32.016,
+   -102.073
+  ],
+  "cover": "Midland and the streets around them only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "midlandtx",
+  "rule": {
+   "carts_same_as_lsv": false,
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "Texas lets a city or county open its streets to golf carts (Tex. Transp. Code 551.404). Midland's own golf cart rules and city limits are not drawn on this map yet, so plain golf carts stay red here. The narrow state allowance (daytime, within 5 miles of where the cart is parked, to or from a golf course) is not drawn.",
+    "cite": "Tex. Transp. Code 551.403 and 551.404: outside a master-planned community or a beach, a golf cart may use a road posted 35 mph or less only in daytime within 5 miles of where it is parked on a golf trip, or where a city or eligible county authorizes it.",
+    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
+   }
+  },
+  "beta": true
+ },
+ {
+  "id": "bastrop",
+  "name": "Bastrop, TX",
+  "short": "Bastrop",
+  "state": "TX",
+  "center": [
+   30.235,
+   -97.319
+  ],
+  "zoom": 13,
+  "bbox": [
+   30.195,
+   -97.364,
+   30.275,
+   -97.274
+  ],
+  "cover": "Bastrop and the streets around them only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "bastrop",
+  "rule": {
+   "carts_same_as_lsv": false,
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "Texas lets a city or county open its streets to golf carts (Tex. Transp. Code 551.404). Bastrop's own golf cart rules and city limits are not drawn on this map yet, so plain golf carts stay red here. The narrow state allowance (daytime, within 5 miles of where the cart is parked, to or from a golf course) is not drawn.",
+    "cite": "Tex. Transp. Code 551.403 and 551.404: outside a master-planned community or a beach, a golf cart may use a road posted 35 mph or less only in daytime within 5 miles of where it is parked on a golf trip, or where a city or eligible county authorizes it.",
+    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
+   }
+  },
+  "beta": true
+ },
+ {
+  "id": "corpuschristi",
+  "name": "Corpus Christi, TX",
+  "short": "Corpus Christi",
+  "state": "TX",
+  "center": [
+   27.728,
+   -97.43
+  ],
+  "zoom": 13,
+  "bbox": [
+   27.688,
+   -97.475,
+   27.768,
+   -97.385
+  ],
+  "cover": "Corpus Christi and the streets around them only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "corpuschristi",
+  "rule": {
+   "carts_same_as_lsv": false,
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "Texas lets a city or county open its streets to golf carts (Tex. Transp. Code 551.404). Corpus Christi's own golf cart rules and city limits are not drawn on this map yet, so plain golf carts stay red here. The narrow state allowance (daytime, within 5 miles of where the cart is parked, to or from a golf course) is not drawn.",
+    "cite": "Tex. Transp. Code 551.403 and 551.404: outside a master-planned community or a beach, a golf cart may use a road posted 35 mph or less only in daytime within 5 miles of where it is parked on a golf trip, or where a city or eligible county authorizes it.",
+    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
+   }
+  },
+  "beta": true
+ },
+ {
+  "id": "victoriatx",
+  "name": "Victoria, TX",
+  "short": "Victoria",
+  "state": "TX",
+  "center": [
+   28.847,
+   -96.999
+  ],
+  "zoom": 13,
+  "bbox": [
+   28.807,
+   -97.044,
+   28.887,
+   -96.954
+  ],
+  "cover": "Victoria and the streets around them only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "victoriatx",
+  "rule": {
+   "carts_same_as_lsv": false,
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "Texas lets a city or county open its streets to golf carts (Tex. Transp. Code 551.404). Victoria's own golf cart rules and city limits are not drawn on this map yet, so plain golf carts stay red here. The narrow state allowance (daytime, within 5 miles of where the cart is parked, to or from a golf course) is not drawn.",
+    "cite": "Tex. Transp. Code 551.403 and 551.404: outside a master-planned community or a beach, a golf cart may use a road posted 35 mph or less only in daytime within 5 miles of where it is parked on a golf trip, or where a city or eligible county authorizes it.",
+    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
+   }
+  },
+  "beta": true
+ },
+ {
+  "id": "sanangelo",
+  "name": "San Angelo, TX",
+  "short": "San Angelo",
+  "state": "TX",
+  "center": [
+   31.497,
+   -100.478
+  ],
+  "zoom": 13,
+  "bbox": [
+   31.457,
+   -100.523,
+   31.537,
+   -100.433
+  ],
+  "cover": "San Angelo and the streets around them only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "sanangelo",
+  "rule": {
+   "carts_same_as_lsv": false,
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "Texas lets a city or county open its streets to golf carts (Tex. Transp. Code 551.404). San Angelo's own golf cart rules and city limits are not drawn on this map yet, so plain golf carts stay red here. The narrow state allowance (daytime, within 5 miles of where the cart is parked, to or from a golf course) is not drawn.",
+    "cite": "Tex. Transp. Code 551.403 and 551.404: outside a master-planned community or a beach, a golf cart may use a road posted 35 mph or less only in daytime within 5 miles of where it is parked on a golf trip, or where a city or eligible county authorizes it.",
+    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
+   }
+  },
+  "beta": true
+ },
+ {
+  "id": "tooltx",
+  "name": "Tool, TX",
+  "short": "Tool",
+  "state": "TX",
+  "center": [
+   32.315,
+   -96.21
+  ],
+  "zoom": 13,
+  "bbox": [
+   32.275,
+   -96.255,
+   32.355,
+   -96.165
+  ],
+  "cover": "Tool and the streets around them only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "tooltx",
+  "rule": {
+   "carts_same_as_lsv": false,
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "Texas lets a city or county open its streets to golf carts (Tex. Transp. Code 551.404). Tool's own golf cart rules and city limits are not drawn on this map yet, so plain golf carts stay red here. The narrow state allowance (daytime, within 5 miles of where the cart is parked, to or from a golf course) is not drawn.",
+    "cite": "Tex. Transp. Code 551.403 and 551.404: outside a master-planned community or a beach, a golf cart may use a road posted 35 mph or less only in daytime within 5 miles of where it is parked on a golf trip, or where a city or eligible county authorizes it.",
+    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
+   }
+  },
+  "beta": true
+ },
+ {
+  "id": "tyler",
+  "name": "Tyler, TX",
+  "short": "Tyler",
+  "state": "TX",
+  "center": [
+   32.351,
+   -95.325
+  ],
+  "zoom": 13,
+  "bbox": [
+   32.311,
+   -95.37,
+   32.391,
+   -95.28
+  ],
+  "cover": "Tyler and the streets around them only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "tyler",
+  "rule": {
+   "carts_same_as_lsv": false,
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "Texas lets a city or county open its streets to golf carts (Tex. Transp. Code 551.404). Tyler's own golf cart rules and city limits are not drawn on this map yet, so plain golf carts stay red here. The narrow state allowance (daytime, within 5 miles of where the cart is parked, to or from a golf course) is not drawn.",
+    "cite": "Tex. Transp. Code 551.403 and 551.404: outside a master-planned community or a beach, a golf cart may use a road posted 35 mph or less only in daytime within 5 miles of where it is parked on a golf trip, or where a city or eligible county authorizes it.",
+    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
+   }
+  },
+  "beta": true
+ },
+ {
+  "id": "thousandoaks",
+  "name": "Thousand Oaks, CA",
+  "short": "Thousand Oaks",
+  "state": "CA",
+  "center": [
+   34.192,
+   -118.952
+  ],
+  "zoom": 13,
+  "bbox": [
+   34.152,
+   -118.997,
+   34.232,
+   -118.907
+  ],
+  "cover": "Thousand Oaks and the streets around them only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "thousandoaks",
+  "beta": true
+ },
+ {
+  "id": "tracy",
+  "name": "Tracy, CA",
+  "short": "Tracy",
+  "state": "CA",
+  "center": [
+   37.753,
+   -121.461
+  ],
+  "zoom": 13,
+  "bbox": [
+   37.713,
+   -121.506,
+   37.793,
+   -121.416
+  ],
+  "cover": "Tracy and the streets around them only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "tracy",
+  "beta": true
+ },
+ {
+  "id": "auburnca",
+  "name": "Auburn, CA",
+  "short": "Auburn",
+  "state": "CA",
+  "center": [
+   39.042,
+   -121.093
+  ],
+  "zoom": 13,
+  "bbox": [
+   39.002,
+   -121.138,
+   39.082,
+   -121.048
+  ],
+  "cover": "Auburn and the streets around them only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "auburnca",
+  "beta": true
+ },
+ {
+  "id": "danvilleca",
+  "name": "Danville, CA",
+  "short": "Danville",
+  "state": "CA",
+  "center": [
+   37.821,
+   -121.998
+  ],
+  "zoom": 13,
+  "bbox": [
+   37.781,
+   -122.043,
+   37.861,
+   -121.953
+  ],
+  "cover": "Danville and the streets around them only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "danvilleca",
+  "beta": true
+ },
+ {
+  "id": "ventura",
+  "name": "Ventura, CA",
+  "short": "Ventura",
+  "state": "CA",
+  "center": [
+   34.246,
+   -119.227
+  ],
+  "zoom": 13,
+  "bbox": [
+   34.206,
+   -119.272,
+   34.286,
+   -119.182
+  ],
+  "cover": "Ventura and the streets around them only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "ventura",
+  "beta": true
+ },
+ {
+  "id": "gilroy",
+  "name": "Gilroy, CA",
+  "short": "Gilroy",
+  "state": "CA",
+  "center": [
+   37.019,
+   -121.576
+  ],
+  "zoom": 13,
+  "bbox": [
+   36.979,
+   -121.621,
+   37.059,
+   -121.531
+  ],
+  "cover": "Gilroy and the streets around them only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "gilroy",
+  "beta": true
+ },
+ {
+  "id": "redwoodcity",
+  "name": "Redwood City, CA",
+  "short": "Redwood City",
+  "state": "CA",
+  "center": [
+   37.486,
+   -122.187
+  ],
+  "zoom": 13,
+  "bbox": [
+   37.446,
+   -122.232,
+   37.526,
+   -122.142
+  ],
+  "cover": "Redwood City and the streets around them only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "redwoodcity",
+  "beta": true
+ },
+ {
+  "id": "citrusheights",
+  "name": "Citrus Heights, CA",
+  "short": "Citrus Heights",
+  "state": "CA",
+  "center": [
+   38.678,
+   -121.322
+  ],
+  "zoom": 13,
+  "bbox": [
+   38.638,
+   -121.367,
+   38.718,
+   -121.277
+  ],
+  "cover": "Citrus Heights and the streets around them only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "citrusheights",
+  "beta": true
+ },
+ {
+  "id": "middletownca",
+  "name": "Middletown, CA",
+  "short": "Middletown",
+  "state": "CA",
+  "center": [
+   38.786,
+   -122.57
+  ],
+  "zoom": 13,
+  "bbox": [
+   38.746,
+   -122.615,
+   38.826,
+   -122.525
+  ],
+  "cover": "Middletown and the streets around them only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "middletownca",
+  "beta": true
+ },
+ {
+  "id": "copperopolis",
+  "name": "Copperopolis, CA",
+  "short": "Copperopolis",
+  "state": "CA",
+  "center": [
+   37.985,
+   -120.647
+  ],
+  "zoom": 13,
+  "bbox": [
+   37.945,
+   -120.692,
+   38.025,
+   -120.602
+  ],
+  "cover": "Copperopolis and the streets around them only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "copperopolis",
+  "beta": true
+ },
+ {
+  "id": "modesto",
+  "name": "Modesto, CA",
+  "short": "Modesto",
+  "state": "CA",
+  "center": [
+   37.652,
+   -120.994
+  ],
+  "zoom": 13,
+  "bbox": [
+   37.612,
+   -121.039,
+   37.692,
+   -120.949
+  ],
+  "cover": "Modesto and the streets around them only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "modesto",
+  "beta": true
+ },
+ {
+  "id": "bakersfield",
+  "name": "Bakersfield, CA",
+  "short": "Bakersfield",
+  "state": "CA",
+  "center": [
+   35.388,
+   -119.059
+  ],
+  "zoom": 13,
+  "bbox": [
+   35.348,
+   -119.104,
+   35.428,
+   -119.014
+  ],
+  "cover": "Bakersfield and the streets around them only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "bakersfield",
+  "beta": true
+ },
+ {
+  "id": "murrieta",
+  "name": "Murrieta, CA",
+  "short": "Murrieta",
+  "state": "CA",
+  "center": [
+   33.533,
+   -117.179
+  ],
+  "zoom": 13,
+  "bbox": [
+   33.493,
+   -117.224,
+   33.573,
+   -117.134
+  ],
+  "cover": "Murrieta and the streets around them only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "murrieta",
+  "beta": true
+ },
+ {
+  "id": "madera",
+  "name": "Madera, CA",
+  "short": "Madera",
+  "state": "CA",
+  "center": [
+   36.907,
+   -119.794
+  ],
+  "zoom": 13,
+  "bbox": [
+   36.867,
+   -119.839,
+   36.947,
+   -119.749
+  ],
+  "cover": "Madera and the streets around them only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "madera",
+  "beta": true
+ },
+ {
+  "id": "santaclarita",
+  "name": "Santa Clarita, CA",
+  "short": "Santa Clarita",
+  "state": "CA",
+  "center": [
+   34.434,
+   -118.584
+  ],
+  "zoom": 13,
+  "bbox": [
+   34.394,
+   -118.629,
+   34.474,
+   -118.539
+  ],
+  "cover": "Santa Clarita and the streets around them only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "santaclarita",
+  "beta": true
+ },
+ {
+  "id": "sebring",
+  "name": "Sebring, FL",
+  "short": "Sebring",
+  "state": "FL",
+  "center": [
+   27.485,
+   -81.433
+  ],
+  "zoom": 13,
+  "bbox": [
+   27.445,
+   -81.478,
+   27.525,
+   -81.388
+  ],
+  "cover": "Sebring and the streets around them only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "sebring",
+  "beta": true
+ },
+ {
+  "id": "dundee",
+  "name": "Dundee, FL",
+  "short": "Dundee",
+  "state": "FL",
+  "center": [
+   28.038,
+   -81.638
+  ],
+  "zoom": 13,
+  "bbox": [
+   27.998,
+   -81.683,
+   28.078,
+   -81.593
+  ],
+  "cover": "Dundee and the streets around them only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "dundee",
+  "beta": true
+ },
+ {
+  "id": "crawfordville",
+  "name": "Crawfordville, FL",
+  "short": "Crawfordville",
+  "state": "FL",
+  "center": [
+   30.141,
+   -84.313
+  ],
+  "zoom": 13,
+  "bbox": [
+   30.101,
+   -84.358,
+   30.181,
+   -84.268
+  ],
+  "cover": "Crawfordville and the streets around them only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "crawfordville",
+  "beta": true
+ },
+ {
+  "id": "jacksonvillew",
+  "name": "West Jacksonville, FL",
+  "short": "West Jacksonville",
+  "state": "FL",
+  "center": [
+   30.316,
+   -81.736
+  ],
+  "zoom": 13,
+  "bbox": [
+   30.276,
+   -81.781,
+   30.356,
+   -81.691
+  ],
+  "cover": "West Jacksonville and the streets around them only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "westjacksonville",
+  "beta": true
+ },
+ {
+  "id": "ocala",
+  "name": "Ocala, FL",
+  "short": "Ocala",
+  "state": "FL",
+  "center": [
+   29.16,
+   -82.131
+  ],
+  "zoom": 13,
+  "bbox": [
+   29.12,
+   -82.176,
+   29.2,
+   -82.086
+  ],
+  "cover": "Ocala and the streets around them only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "ocala",
+  "beta": true
+ },
+ {
+  "id": "portcharlotte",
+  "name": "Port Charlotte, FL",
+  "short": "Port Charlotte",
+  "state": "FL",
+  "center": [
+   26.96,
+   -82.068
+  ],
+  "zoom": 13,
+  "bbox": [
+   26.92,
+   -82.113,
+   27.0,
+   -82.023
+  ],
+  "cover": "Port Charlotte and the streets around them only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "portcharlotte",
+  "beta": true
+ },
+ {
+  "id": "jacksonvilles",
+  "name": "South Jacksonville, FL",
+  "short": "South Jacksonville",
+  "state": "FL",
+  "center": [
+   30.202,
+   -81.62
+  ],
+  "zoom": 13,
+  "bbox": [
+   30.162,
+   -81.665,
+   30.242,
+   -81.575
+  ],
+  "cover": "South Jacksonville and the streets around them only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "southjacksonville",
+  "beta": true
+ },
+ {
+  "id": "poinciana",
+  "name": "Poinciana, FL",
+  "short": "Poinciana",
+  "state": "FL",
+  "center": [
+   28.139,
+   -81.469
+  ],
+  "zoom": 13,
+  "bbox": [
+   28.099,
+   -81.514,
+   28.179,
+   -81.424
+  ],
+  "cover": "Poinciana and the streets around them only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "poinciana",
+  "beta": true
+ },
+ {
+  "id": "puntagorda",
+  "name": "Punta Gorda, FL",
+  "short": "Punta Gorda",
+  "state": "FL",
+  "center": [
+   26.846,
+   -81.98
+  ],
+  "zoom": 13,
+  "bbox": [
+   26.806,
+   -82.025,
+   26.886,
+   -81.935
+  ],
+  "cover": "Punta Gorda and the streets around them only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "puntagorda",
+  "beta": true
+ },
+ {
+  "id": "auburndale",
+  "name": "Auburndale, FL",
+  "short": "Auburndale",
+  "state": "FL",
+  "center": [
+   28.056,
+   -81.825
+  ],
+  "zoom": 13,
+  "bbox": [
+   28.016,
+   -81.87,
+   28.096,
+   -81.78
+  ],
+  "cover": "Auburndale and the streets around them only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "auburndale",
+  "beta": true
+ },
+ {
+  "id": "clermont",
+  "name": "Clermont, FL",
+  "short": "Clermont",
+  "state": "FL",
+  "center": [
+   28.546,
+   -81.69
+  ],
+  "zoom": 13,
+  "bbox": [
+   28.506,
+   -81.735,
+   28.586,
+   -81.645
+  ],
+  "cover": "Clermont and the streets around them only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "clermont",
+  "beta": true
+ },
+ {
+  "id": "greenwoodsc",
+  "name": "Greenwood, SC",
+  "short": "Greenwood",
+  "state": "SC",
+  "center": [
+   34.22,
+   -82.186
+  ],
+  "zoom": 13,
+  "bbox": [
+   34.18,
+   -82.231,
+   34.26,
+   -82.141
+  ],
+  "cover": "Greenwood and the streets around them only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "greenwoodsc",
+  "beta": true
+ },
+ {
+  "id": "boilingsprings",
+  "name": "Boiling Springs, SC",
+  "short": "Boiling Springs",
+  "state": "SC",
+  "center": [
+   35.019,
+   -82.024
+  ],
+  "zoom": 13,
+  "bbox": [
+   34.979,
+   -82.069,
+   35.059,
+   -81.979
+  ],
+  "cover": "Boiling Springs and the streets around them only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "boilingsprings",
+  "beta": true
+ },
+ {
+  "id": "mccormick",
+  "name": "McCormick, SC",
+  "short": "McCormick",
+  "state": "SC",
+  "center": [
+   33.897,
+   -82.311
+  ],
+  "zoom": 13,
+  "bbox": [
+   33.857,
+   -82.356,
+   33.937,
+   -82.266
+  ],
+  "cover": "McCormick and the streets around them only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "mccormick",
+  "beta": true
+ },
+ {
+  "id": "greenvillesc",
+  "name": "Greenville, SC",
+  "short": "Greenville",
+  "state": "SC",
+  "center": [
+   34.793,
+   -82.393
+  ],
+  "zoom": 13,
+  "bbox": [
+   34.753,
+   -82.438,
+   34.833,
+   -82.348
+  ],
+  "cover": "Greenville and the streets around them only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "greenvillesc",
+  "beta": true
+ },
+ {
+  "id": "goosecreek",
+  "name": "Goose Creek, SC",
+  "short": "Goose Creek",
+  "state": "SC",
+  "center": [
+   32.986,
+   -80.04
+  ],
+  "zoom": 13,
+  "bbox": [
+   32.946,
+   -80.085,
+   33.026,
+   -79.995
+  ],
+  "cover": "Goose Creek and the streets around them only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "goosecreek",
+  "beta": true
+ },
+ {
+  "id": "summerville",
+  "name": "Summerville, SC",
+  "short": "Summerville",
+  "state": "SC",
+  "center": [
+   33.02,
+   -80.22
+  ],
+  "zoom": 13,
+  "bbox": [
+   32.98,
+   -80.265,
+   33.06,
+   -80.175
+  ],
+  "cover": "Summerville and the streets around them only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "summerville",
+  "beta": true
+ },
+ {
+  "id": "ravenel",
+  "name": "Ravenel, SC",
+  "short": "Ravenel",
+  "state": "SC",
+  "center": [
+   32.776,
+   -80.252
+  ],
+  "zoom": 13,
+  "bbox": [
+   32.736,
+   -80.297,
+   32.816,
+   -80.207
+  ],
+  "cover": "Ravenel and the streets around them only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "ravenel",
+  "beta": true
+ },
+ {
+  "id": "easley",
+  "name": "Easley, SC",
+  "short": "Easley",
+  "state": "SC",
+  "center": [
+   34.826,
+   -82.568
+  ],
+  "zoom": 13,
+  "bbox": [
+   34.786,
+   -82.613,
+   34.866,
+   -82.523
+  ],
+  "cover": "Easley and the streets around them only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "easley",
+  "beta": true
+ },
+ {
+  "id": "greer",
+  "name": "Greer, SC",
+  "short": "Greer",
+  "state": "SC",
+  "center": [
+   34.949,
+   -82.221
+  ],
+  "zoom": 13,
+  "bbox": [
+   34.909,
+   -82.266,
+   34.989,
+   -82.176
+  ],
+  "cover": "Greer and the streets around them only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "greer"
+ },
+ {
+  "id": "thomasvillega",
+  "name": "Thomasville, GA",
+  "short": "Thomasville",
+  "state": "GA",
+  "center": [
+   30.863,
+   -84.004
+  ],
+  "zoom": 13,
+  "bbox": [
+   30.823,
+   -84.049,
+   30.903,
+   -83.959
+  ],
+  "cover": "Thomasville and the streets around them only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "thomasvillega",
+  "rule": {
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "Georgia allows personal transportation vehicles (golf carts) on streets only where a city or county ordinance allows them. Thomasville's own rules are not drawn on this map yet, so plain golf carts stay red here.",
+    "cite": "O.C.G.A. 40-6-331: personal transportation vehicles only where a local ordinance allows them.",
+    "url": "https://law.justia.com/codes/georgia/title-40/chapter-6/article-13/part-1/section-40-6-331/"
+   }
+  },
+  "beta": true
+ },
+ {
+  "id": "athensga",
+  "name": "Athens, GA",
+  "short": "Athens",
+  "state": "GA",
+  "center": [
+   33.939,
+   -83.477
+  ],
+  "zoom": 13,
+  "bbox": [
+   33.899,
+   -83.522,
+   33.979,
+   -83.432
+  ],
+  "cover": "Athens and the streets around them only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "athensga",
+  "rule": {
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "Georgia allows personal transportation vehicles (golf carts) on streets only where a city or county ordinance allows them. Athens's own rules are not drawn on this map yet, so plain golf carts stay red here.",
+    "cite": "O.C.G.A. 40-6-331: personal transportation vehicles only where a local ordinance allows them.",
+    "url": "https://law.justia.com/codes/georgia/title-40/chapter-6/article-13/part-1/section-40-6-331/"
+   }
+  },
+  "beta": true
+ },
+ {
+  "id": "dallasga",
+  "name": "Dallas, GA",
+  "short": "Dallas",
+  "state": "GA",
+  "center": [
+   34.003,
+   -84.759
+  ],
+  "zoom": 13,
+  "bbox": [
+   33.963,
+   -84.804,
+   34.043,
+   -84.714
+  ],
+  "cover": "Dallas and the streets around them only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "dallasga",
+  "rule": {
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "Georgia allows personal transportation vehicles (golf carts) on streets only where a city or county ordinance allows them. Dallas's own rules are not drawn on this map yet, so plain golf carts stay red here.",
+    "cite": "O.C.G.A. 40-6-331: personal transportation vehicles only where a local ordinance allows them.",
+    "url": "https://law.justia.com/codes/georgia/title-40/chapter-6/article-13/part-1/section-40-6-331/"
+   }
+  },
+  "beta": true
+ },
+ {
+  "id": "savannah",
+  "name": "Savannah, GA",
+  "short": "Savannah",
+  "state": "GA",
+  "center": [
+   32.03,
+   -81.116
+  ],
+  "zoom": 13,
+  "bbox": [
+   31.99,
+   -81.161,
+   32.07,
+   -81.071
+  ],
+  "cover": "Savannah and the streets around them only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "savannah",
+  "rule": {
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "Georgia allows personal transportation vehicles (golf carts) on streets only where a city or county ordinance allows them. Savannah's own rules are not drawn on this map yet, so plain golf carts stay red here.",
+    "cite": "O.C.G.A. 40-6-331: personal transportation vehicles only where a local ordinance allows them.",
+    "url": "https://law.justia.com/codes/georgia/title-40/chapter-6/article-13/part-1/section-40-6-331/"
+   }
+  },
+  "beta": true
+ },
+ {
+  "id": "macon",
+  "name": "Macon, GA",
+  "short": "Macon",
+  "state": "GA",
+  "center": [
+   32.783,
+   -83.666
+  ],
+  "zoom": 13,
+  "bbox": [
+   32.743,
+   -83.711,
+   32.823,
+   -83.621
+  ],
+  "cover": "Macon and the streets around them only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "macon",
+  "rule": {
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "Georgia allows personal transportation vehicles (golf carts) on streets only where a city or county ordinance allows them. Macon's own rules are not drawn on this map yet, so plain golf carts stay red here.",
+    "cite": "O.C.G.A. 40-6-331: personal transportation vehicles only where a local ordinance allows them.",
+    "url": "https://law.justia.com/codes/georgia/title-40/chapter-6/article-13/part-1/section-40-6-331/"
+   }
+  },
+  "beta": true
+ },
+ {
+  "id": "waynesboroga",
+  "name": "Waynesboro, GA",
+  "short": "Waynesboro",
+  "state": "GA",
+  "center": [
+   33.104,
+   -82.004
+  ],
+  "zoom": 13,
+  "bbox": [
+   33.064,
+   -82.049,
+   33.144,
+   -81.959
+  ],
+  "cover": "Waynesboro and the streets around them only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "waynesboroga",
+  "rule": {
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "Georgia allows personal transportation vehicles (golf carts) on streets only where a city or county ordinance allows them. Waynesboro's own rules are not drawn on this map yet, so plain golf carts stay red here.",
+    "cite": "O.C.G.A. 40-6-331: personal transportation vehicles only where a local ordinance allows them.",
+    "url": "https://law.justia.com/codes/georgia/title-40/chapter-6/article-13/part-1/section-40-6-331/"
+   }
+  },
+  "beta": true
+ },
+ {
+  "id": "dawsonville",
+  "name": "Dawsonville, GA",
+  "short": "Dawsonville",
+  "state": "GA",
+  "center": [
+   34.335,
+   -84.021
+  ],
+  "zoom": 13,
+  "bbox": [
+   34.295,
+   -84.066,
+   34.375,
+   -83.976
+  ],
+  "cover": "Dawsonville and the streets around them only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "dawsonville",
+  "rule": {
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "Georgia allows personal transportation vehicles (golf carts) on streets only where a city or county ordinance allows them. Dawsonville's own rules are not drawn on this map yet, so plain golf carts stay red here.",
+    "cite": "O.C.G.A. 40-6-331: personal transportation vehicles only where a local ordinance allows them.",
+    "url": "https://law.justia.com/codes/georgia/title-40/chapter-6/article-13/part-1/section-40-6-331/"
+   }
+  },
+  "beta": true
+ },
+ {
+  "id": "alpharetta",
+  "name": "Alpharetta, GA",
+  "short": "Alpharetta",
+  "state": "GA",
+  "center": [
+   34.061,
+   -84.305
+  ],
+  "zoom": 13,
+  "bbox": [
+   34.021,
+   -84.35,
+   34.101,
+   -84.26
+  ],
+  "cover": "Alpharetta and the streets around them only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "alpharetta",
+  "rule": {
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "Georgia allows personal transportation vehicles (golf carts) on streets only where a city or county ordinance allows them. Alpharetta's own rules are not drawn on this map yet, so plain golf carts stay red here.",
+    "cite": "O.C.G.A. 40-6-331: personal transportation vehicles only where a local ordinance allows them.",
+    "url": "https://law.justia.com/codes/georgia/title-40/chapter-6/article-13/part-1/section-40-6-331/"
+   }
+  },
+  "beta": true
+ },
+ {
+  "id": "bloomingdalega",
+  "name": "Bloomingdale, GA",
+  "short": "Bloomingdale",
+  "state": "GA",
+  "center": [
+   32.124,
+   -81.272
+  ],
+  "zoom": 13,
+  "bbox": [
+   32.084,
+   -81.317,
+   32.164,
+   -81.227
+  ],
+  "cover": "Bloomingdale and the streets around them only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "bloomingdalega",
+  "rule": {
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "Georgia allows personal transportation vehicles (golf carts) on streets only where a city or county ordinance allows them. Bloomingdale's own rules are not drawn on this map yet, so plain golf carts stay red here.",
+    "cite": "O.C.G.A. 40-6-331: personal transportation vehicles only where a local ordinance allows them.",
+    "url": "https://law.justia.com/codes/georgia/title-40/chapter-6/article-13/part-1/section-40-6-331/"
+   }
+  },
+  "beta": true
+ },
+ {
+  "id": "lakehavasucity",
+  "name": "Lake Havasu City, AZ",
+  "short": "Lake Havasu City",
+  "state": "AZ",
+  "center": [
+   34.467,
+   -114.338
+  ],
+  "zoom": 13,
+  "bbox": [
+   34.427,
+   -114.383,
+   34.507,
+   -114.293
+  ],
+  "cover": "Lake Havasu City and the streets around them only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "lakehavasucity",
+  "rule": {
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "Arizona treats a golf cart on a public road as a motor vehicle that must be registered and insured. Lake Havasu City's own golf cart rules are not drawn on this map yet, so plain golf carts stay red here.",
+    "cite": "A.R.S. 28-966 covers neighborhood electric vehicles (35 mph or less). No street network for plain golf carts is on file for this town.",
+    "url": "https://www.azleg.gov/ars/28/00966.htm"
+   }
+  },
+  "beta": true
+ },
+ {
+  "id": "prescott",
+  "name": "Prescott, AZ",
+  "short": "Prescott",
+  "state": "AZ",
+  "center": [
+   34.543,
+   -112.492
+  ],
+  "zoom": 13,
+  "bbox": [
+   34.503,
+   -112.537,
+   34.583,
+   -112.447
+  ],
+  "cover": "Prescott and the streets around them only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "prescott",
+  "rule": {
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "Arizona treats a golf cart on a public road as a motor vehicle that must be registered and insured. Prescott's own golf cart rules are not drawn on this map yet, so plain golf carts stay red here.",
+    "cite": "A.R.S. 28-966 covers neighborhood electric vehicles (35 mph or less). No street network for plain golf carts is on file for this town.",
+    "url": "https://www.azleg.gov/ars/28/00966.htm"
+   }
+  },
+  "beta": true
+ },
+ {
+  "id": "tucson",
+  "name": "Tucson, AZ",
+  "short": "Tucson",
+  "state": "AZ",
+  "center": [
+   32.177,
+   -110.92
+  ],
+  "zoom": 13,
+  "bbox": [
+   32.137,
+   -110.965,
+   32.217,
+   -110.875
+  ],
+  "cover": "Tucson and the streets around them only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "tucson",
+  "rule": {
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "Arizona treats a golf cart on a public road as a motor vehicle that must be registered and insured. Tucson's own golf cart rules are not drawn on this map yet, so plain golf carts stay red here.",
+    "cite": "A.R.S. 28-966 covers neighborhood electric vehicles (35 mph or less). No street network for plain golf carts is on file for this town.",
+    "url": "https://www.azleg.gov/ars/28/00966.htm"
+   }
+  },
+  "beta": true
+ },
+ {
+  "id": "yuma",
+  "name": "Yuma, AZ",
+  "short": "Yuma",
+  "state": "AZ",
+  "center": [
+   32.676,
+   -114.561
+  ],
+  "zoom": 13,
+  "bbox": [
+   32.636,
+   -114.606,
+   32.716,
+   -114.516
+  ],
+  "cover": "Yuma and the streets around them only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "yuma",
+  "rule": {
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "Arizona treats a golf cart on a public road as a motor vehicle that must be registered and insured. Yuma's own golf cart rules are not drawn on this map yet, so plain golf carts stay red here.",
+    "cite": "A.R.S. 28-966 covers neighborhood electric vehicles (35 mph or less). No street network for plain golf carts is on file for this town.",
+    "url": "https://www.azleg.gov/ars/28/00966.htm"
+   }
+  },
+  "beta": true
+ },
+ {
+  "id": "showlow",
+  "name": "Show Low, AZ",
+  "short": "Show Low",
+  "state": "AZ",
+  "center": [
+   34.257,
+   -110.024
+  ],
+  "zoom": 13,
+  "bbox": [
+   34.217,
+   -110.069,
+   34.297,
+   -109.979
+  ],
+  "cover": "Show Low and the streets around them only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "showlow",
+  "rule": {
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "Arizona treats a golf cart on a public road as a motor vehicle that must be registered and insured. Show Low's own golf cart rules are not drawn on this map yet, so plain golf carts stay red here.",
+    "cite": "A.R.S. 28-966 covers neighborhood electric vehicles (35 mph or less). No street network for plain golf carts is on file for this town.",
+    "url": "https://www.azleg.gov/ars/28/00966.htm"
+   }
+  },
+  "beta": true
+ },
+ {
+  "id": "tucsonnw",
+  "name": "Northwest Tucson, AZ",
+  "short": "Northwest Tucson",
+  "state": "AZ",
+  "center": [
+   32.331,
+   -111.056
+  ],
+  "zoom": 13,
+  "bbox": [
+   32.291,
+   -111.101,
+   32.371,
+   -111.011
+  ],
+  "cover": "Northwest Tucson and the streets around them only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "tucsonnw",
+  "rule": {
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "Arizona treats a golf cart on a public road as a motor vehicle that must be registered and insured. Northwest Tucson's own golf cart rules are not drawn on this map yet, so plain golf carts stay red here.",
+    "cite": "A.R.S. 28-966 covers neighborhood electric vehicles (35 mph or less). No street network for plain golf carts is on file for this town.",
+    "url": "https://www.azleg.gov/ars/28/00966.htm"
+   }
+  },
+  "beta": true
+ },
+ {
+  "id": "youngsville",
+  "name": "Youngsville, NC",
+  "short": "Youngsville",
+  "state": "NC",
+  "center": [
+   36.033,
+   -78.5
+  ],
+  "zoom": 13,
+  "bbox": [
+   35.993,
+   -78.545,
+   36.073,
+   -78.455
+  ],
+  "cover": "Youngsville and the streets around them only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "youngsville",
+  "rule": {
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "North Carolina allows plain golf carts on streets only where a town or county ordinance allows them. Youngsville's rules are not drawn on this map yet, so plain golf carts stay red here.",
+    "cite": "N.C.G.S. 160A-300.6 and 153A-245: golf carts on public streets only where a town or county ordinance allows them.",
+    "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_160A/GS_160A-300.6.html"
+   }
+  },
+  "beta": true
+ },
+ {
+  "id": "winstonsalem",
+  "name": "Winston-Salem, NC",
+  "short": "Winston-Salem",
+  "state": "NC",
+  "center": [
+   36.07,
+   -80.269
+  ],
+  "zoom": 13,
+  "bbox": [
+   36.03,
+   -80.314,
+   36.11,
+   -80.224
+  ],
+  "cover": "Winston-Salem and the streets around them only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "winstonsalem",
+  "rule": {
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "North Carolina allows plain golf carts on streets only where a town or county ordinance allows them. Winston-Salem's rules are not drawn on this map yet, so plain golf carts stay red here.",
+    "cite": "N.C.G.S. 160A-300.6 and 153A-245: golf carts on public streets only where a town or county ordinance allows them.",
+    "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_160A/GS_160A-300.6.html"
+   }
+  },
+  "beta": true
+ },
+ {
+  "id": "norwoodnc",
+  "name": "Norwood, NC",
+  "short": "Norwood",
+  "state": "NC",
+  "center": [
+   35.219,
+   -80.114
+  ],
+  "zoom": 13,
+  "bbox": [
+   35.179,
+   -80.159,
+   35.259,
+   -80.069
+  ],
+  "cover": "Norwood and the streets around them only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "norwoodnc",
+  "rule": {
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "North Carolina allows plain golf carts on streets only where a town or county ordinance allows them. Norwood's rules are not drawn on this map yet, so plain golf carts stay red here.",
+    "cite": "N.C.G.S. 160A-300.6 and 153A-245: golf carts on public streets only where a town or county ordinance allows them.",
+    "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_160A/GS_160A-300.6.html"
+   }
+  },
+  "beta": true
+ },
+ {
+  "id": "doverde",
+  "name": "Dover, DE",
+  "short": "Dover",
+  "state": "DE",
+  "center": [
+   39.22,
+   -75.574
+  ],
+  "zoom": 13,
+  "bbox": [
+   39.18,
+   -75.619,
+   39.26,
+   -75.529
+  ],
+  "cover": "Dover and the streets around them only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "doverde",
+  "beta": true
  }
 ]

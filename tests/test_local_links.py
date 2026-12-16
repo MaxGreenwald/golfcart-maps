@@ -11,7 +11,7 @@ def all_resources():
 class LocalLinks(unittest.TestCase):
     def test_counts_and_shape(self):
         items = [(p, r) for p, L in all_resources() for r in L]
-        self.assertEqual(len(items), 60 + 23 + 4 + 11 + 24 + 4 + 4 + 68)   # prior batches, plus 24 region pages added to reach 100 towns, plus 4 on the Nov 16 town guides (t151s713), plus 4 Orange Beach Canal Road trail sources, plus 68 Evolution dealer region pages (Dec 16 2026)
+        self.assertEqual(len(items), 60 + 23 + 4 + 11 + 24 + 4 + 4 + 68 + 70)   # prior batches, plus 24 region pages added to reach 100 towns, plus 4 on the Nov 16 town guides (t151s713), plus 4 Orange Beach Canal Road trail sources, plus 68 Evolution dealer region pages (Dec 16 2026), plus 70 more in Evolution dealer region batch 2 (Dec 16 2026)
         urls = [r["url"] for _, r in items]
         by_page = collections.defaultdict(list)
         for p, r in items: by_page[p].append(r["url"])
@@ -26,6 +26,8 @@ class LocalLinks(unittest.TestCase):
             "https://www.azleg.gov/ars/28/00966.htm",  # Arizona LSV law, every new Arizona Evolution dealer town
             "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21260",  # California LSV law, every new California Evolution dealer town
             "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_20/GS_20-121.1.html",  # North Carolina LSV law, every new North Carolina Evolution dealer town
+            "https://delcode.delaware.gov/title21/c021/sc01/index.html",  # Delaware LSV law, Frankford and Dover
+            "https://law.justia.com/codes/georgia/title-40/chapter-6/article-13/part-1/section-40-6-362/",  # Georgia LSV law, every new Georgia Evolution dealer town
         }
         dups = {u for u, n in collections.Counter(urls).items() if n > 1}
         self.assertEqual(dups, shared)
