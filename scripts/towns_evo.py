@@ -1,0 +1,87 @@
+"""Town-page profiles for the regions added around Evolution dealers (Dec 16 2026). Imported by gen_town_pages.py.
+Every rule line carries its official source; the same sources are in research/regions/<id>.json."""
+import os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "research"))
+import evolution_regions_setup as S
+P, T, RID = {}, [], {}
+DAY = S.DAY
+
+TXLSV = ("LSV roads", "A registered neighborhood electric vehicle may use a road posted 45 mph or less and may not travel faster than 35 mph. This map plans on 35 mph or less.", "Tex. Transp. Code 551.303", S.TX303)
+TXGC = ("Golf carts", "Outside a master-planned community or a beach, a golf cart may use a road posted 35 mph or less only in daytime within 5 miles of where it is parked on a golf trip, or where a city or eligible county authorizes it", "Tex. Transp. Code 551.403 and 551.404", S.TX404)
+FLGC = ("Golf carts", "Plain golf carts only on roads a city or county has designated and signed for carts", "F.S. 316.212", S.FL212)
+FLLSV = ("LSV roads", "Registered, insured LSVs on roads posted 35 mph or less; cross faster roads only at intersections", "F.S. 316.2122", S.FL2122)
+CAGC = ("Golf carts", "Golf carts on highways posted 25 mph or less in a business or residence district", "CVC 21716", S.CVC + "21716")
+CALSV = ("LSV roads", "LSVs on roads posted 35 mph or less; they may cross faster roads at intersections", "CVC 21260", S.CVC + "21260")
+SCGC = ("Golf carts", "Permitted golf carts on secondary roads posted 35 mph or less, in daylight, within 4 miles of the registration address, unless a town ordinance sets other hours or roads", "S.C. Code 56-2-90", S.SC)
+SCLSV = ("LSV roads", "A low-speed vehicle may use a highway posted 35 mph or less and may cross a faster highway at an intersection", "S.C. Code 56-2-100", S.SC)
+NCLSV = ("LSV roads", "Registered, insured LSVs on roads posted 35 mph or less; may cross faster roads at intersections", "N.C.G.S. 20-121.1", S.NCLSV)
+NCGC = ("Golf carts", "Golf carts on public streets only where a town or county ordinance allows them", "N.C.G.S. 160A-300.6", S.NC160)
+AZLSV = ("LSV roads", "A neighborhood electric vehicle may not use a highway posted over 35 mph, except to cross at an intersection", "A.R.S. 28-966", S.ARS966)
+DELSV = ("LSV roads", "LSVs on roads posted 35 mph or less; not on dual highways outside towns except to cross", "21 Del. C. 2113A", S.DE2113)
+DEGC = ("Golf carts", "Golf carts are not allowed on Delaware highways", "Delaware DMV special vehicles", S.DEDMV)
+GALSV = ("LSV roads", "LSVs on roads posted 35 mph or less", "O.C.G.A. 40-6-362", S.GA362)
+GAGC = ("Golf carts", "Personal transportation vehicles only where a local ordinance allows them", "O.C.G.A. 40-6-331", S.GA331)
+LSV_ROW = ("yes", "Roads posted 35 mph or less", "35 mph", "Registered and insured")
+RED_FAQ = "No, not on this map yet. {why} Cart paths tagged for golf carts still show."
+COVER_FAQ = ("Does this map cover all of {n}?", "No. It covers a box around {n} and the nearby streets. Roads outside the box are not drawn.")
+
+def text(st, rid, town):
+    loc = S.LOCAL.get(rid)
+    if st == "TX":
+        return ("Street-legal LSVs yes, under Texas law. In {n}, a registered neighborhood electric vehicle may use roads posted 35 mph or less on this map. Plain golf carts are red here for now: Texas lets a city open its streets to golf carts, and {n}'s own golf cart rules are not drawn yet.",
+                ("limited", "Only where the city or county allows", "n/a", "Not drawn on this map yet"), ("yes", "Roads posted 35 mph or less", "35 mph", "Registered and insured; this map plans on 35 mph"),
+                [TXLSV, TXGC], [("Can I drive a regular golf cart in {n}?", RED_FAQ.format(why="Texas allows it where a city or county authorizes golf carts, or in daytime near a golf course. The town's own rules and city limits are not drawn here."))])
+    if st == "FL":
+        return ("Street-legal LSVs yes. Plain golf carts only on designated streets. In {n}, LSVs may use roads posted 35 mph or less. Florida allows plain golf carts only on streets a city or county has designated and signed, and no designated street list is drawn here yet.",
+                ("limited", "Designated streets only", "n/a", "Street list not drawn yet"), LSV_ROW, [FLGC, FLLSV],
+                [("Can I drive a regular golf cart in {n}?", "Only on streets the city or county has designated and signed. Those lists are not drawn on this map yet, so plain golf carts show red here.")])
+    if st == "CA":
+        return ("Yes, with the California caps. In {n}, a golf cart may use a street posted 25 mph or less in a business or residence district, and a street-legal LSV may use a road posted 35 mph or less.",
+                ("yes", "Streets posted 25 mph or less", "25 mph", "Business or residence district"), LSV_ROW, [CAGC, CALSV],
+                [("Can I take an LSV on a 40 mph road in {n}?", "No. California keeps LSVs on roads posted 35 mph or less. An LSV may cross a faster road at an intersection.")])
+    if st == "SC":
+        if rid == "yorksc":
+            return ("Street-legal LSVs yes, plain golf carts no. In {n}, LSVs may use roads posted 35 mph or less. York City Council voted in August 2026 not to allow golf carts on city streets.",
+                    ("no", "Not on city streets", "n/a", "City council vote, August 2026"), LSV_ROW,
+                    [SCLSV, SCGC, ("City rule", "York City Council voted in August 2026 not to allow golf carts on city streets", "York City Council vote (local news report)", S.YORK)],
+                    [("Can I drive a regular golf cart in {n}?", "Not on city streets. York City Council voted in August 2026 not to allow them.")])
+        return ("Yes, under South Carolina law. In {n}, a permitted golf cart may use secondary roads posted 35 mph or less in daylight within 4 miles of its registration address, and an LSV may use roads posted 35 mph or less.",
+                ("yes", "Secondary roads posted 35 mph or less", "35 mph", "Daylight, within 4 miles of the registration address"), LSV_ROW, [SCGC, SCLSV],
+                [("Do I need a permit for a golf cart in {n}?", "Yes. South Carolina requires a golf cart permit and decal from the DMV, and the 4 mile limit applies.")])
+    if st == "NC":
+        return ("Street-legal LSVs yes. Plain golf carts are red on this map for now. In {n}, LSVs may use roads posted 35 mph or less. North Carolina allows plain golf carts only by town or county ordinance, and {n}'s rules are not drawn here yet.",
+                ("limited", "Only where a town ordinance allows", "n/a", "Not drawn on this map yet"), LSV_ROW, [NCLSV, NCGC],
+                [("Can I drive a regular golf cart in {n}?", RED_FAQ.format(why="North Carolina leaves golf carts to town and county ordinances, and those are not drawn here."))])
+    if st == "AZ":
+        return ("Street-legal LSVs yes. Plain golf carts are red on this map for now. In {n}, a neighborhood electric vehicle may use roads posted 35 mph or less. Town golf cart rules are not drawn here yet.",
+                ("limited", "Registered and insured, where the town allows", "n/a", "Not drawn on this map yet"), LSV_ROW, [AZLSV],
+                [("Can I drive a regular golf cart in {n}?", RED_FAQ.format(why="Arizona treats a golf cart on a public road as a motor vehicle that must be registered and insured, and the town's own rules are not drawn here."))])
+    if st == "AL":
+        return ("Street-legal LSVs yes. Plain golf carts only on designated streets. In {n}, state-approved LSVs may use city streets posted 35 mph or less. Foley designates golf cart streets posted 25 mph or less, and that list is not drawn here yet.",
+                ("limited", "Designated cart streets only", "25 mph", "Permit sticker; street list not drawn yet"), LSV_ROW,
+                [("LSV roads", "State-approved low-speed vehicles may use city streets posted 35 mph or less", "City of Foley (July 2026)", S.FOLEY_LSV),
+                 ("Golf carts", "Golf carts only on designated cart streets, signed and posted 25 mph or less", "City of Foley", S.FOLEY_GC)],
+                [("Can I drive a regular golf cart in {n}?", "Only on Foley's designated cart streets, with a city permit. That street list is not drawn on this map yet, so plain golf carts show red here.")])
+    if st == "DE":
+        return ("Street-legal LSVs yes, plain golf carts no. In {n}, LSVs may use roads posted 35 mph or less. Delaware does not allow golf carts on its highways.",
+                ("no", "Not on public roads", "n/a", "Delaware DMV"), LSV_ROW, [DELSV, DEGC],
+                [("Can I drive a regular golf cart in {n}?", "No. The Delaware DMV says golf carts are not allowed on Delaware highways.")])
+    if st == "GA":
+        return ("Street-legal LSVs yes. Plain golf carts are red on this map for now. In {n}, LSVs may use roads posted 35 mph or less. Brunswick regulates golf carts by city ordinance, and its street rules are not drawn here yet.",
+                ("limited", "Only where the city allows", "n/a", "Not drawn on this map yet"), LSV_ROW, [GALSV, GAGC],
+                [("Can I drive a regular golf cart in {n}?", RED_FAQ.format(why="Georgia leaves golf carts to local ordinances, and Brunswick's street rules are not drawn here."))])
+    raise ValueError(st)
+
+for o in S.build():
+    rid, st, slug = o["rid"], o["st"], o["slug"]
+    town = o["towns"][0][1]
+    a, gc, lsv, rules, faq = text(st, rid, town)
+    rules = list(rules)
+    if o["loc"] and not any(x[3] == o["loc"][0] for x in rules):
+        rules.append(("Local rules", o["loc"][1], f"{town} golf cart rules", o["loc"][0]))
+    banned = [(b["label"].split(": ", 1)[-1][:120], "No golf carts or LSVs", True) for b in o["bans"]] or [("Roads posted over 35 mph", "LSVs cross only, at an intersection", True)]
+    P[rid] = dict(q="Can you drive a golf cart in {n}?", a=a, gc=dict(zip(("allowed", "roads", "speed_line", "notes"), gc)),
+                  lsv=dict(zip(("allowed", "roads", "speed_line", "notes"), lsv)), rules=rules, banned=banned,
+                  faq=list(faq) + [COVER_FAQ], sources=sorted({x[3] for x in rules}), day=DAY)
+    RID[slug] = rid
+    for tslug, name, lat, lng in o["towns"]: T.append((slug, tslug, name, st, lat, lng))

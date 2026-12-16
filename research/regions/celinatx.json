@@ -1,0 +1,62 @@
+{
+ "poly": [
+  [
+   -96.829,
+   33.28
+  ],
+  [
+   -96.739,
+   33.28
+  ],
+  [
+   -96.739,
+   33.36
+  ],
+  [
+   -96.829,
+   33.36
+  ],
+  [
+   -96.829,
+   33.28
+  ]
+ ],
+ "bans": [],
+ "unverified": [
+  "Celina's code has a golf cart section (Sec. 12.03.001). Street lists that open roads to golf carts are not drawn yet.",
+  "Untagged residential, service and unclassified roads are assumed 25 mph. A road posted above the cap would show as legal until a sign or a DOT speed is added. A posted sign still wins.",
+  "This box is drawn around the town, not its city limits, so it can include unincorporated county roads. A county or town can still ban LSVs from a specific road."
+ ],
+ "sources": [
+  "Tex. Transp. Code 551.303 https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.303",
+  "Tex. Transp. Code 551.403 https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.403",
+  "Tex. Transp. Code 551.404 https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404",
+  "Celina local golf cart rules https://ecode360.com/39806979",
+  "OpenStreetMap",
+  "FHWA HPMS speed limits"
+ ],
+ "enforcement": {
+  "checked": "2026-12-16",
+  "result": "none_found",
+  "sources": [
+   {
+    "label": "Tex. Transp. Code 551.303",
+    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.303"
+   },
+   {
+    "label": "Tex. Transp. Code 551.403",
+    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.403"
+   },
+   {
+    "label": "Tex. Transp. Code 551.404",
+    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
+   },
+   {
+    "label": "Celina local golf cart rules",
+    "url": "https://ecode360.com/39806979"
+   }
+  ],
+  "note": "Celina's code has a golf cart section (Sec. 12.03.001). No town road ban for LSVs was found. Posted signs do not lift a ban. A golf cart street list that is not digitized stays red for plain golf carts."
+ },
+ "status": "Added (evolution dealers, 2026-12-16)"
+}

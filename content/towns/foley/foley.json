@@ -1,0 +1,69 @@
+{
+ "slug": "foley",
+ "region": "foley",
+ "name": "Foley",
+ "state": "AL",
+ "question_title": "Can you drive a golf cart in Foley?",
+ "answer_short": "Street-legal LSVs yes. Plain golf carts only on designated streets. In Foley, state-approved LSVs may use city streets posted 35 mph or less. Foley designates golf cart streets posted 25 mph or less, and that list is not drawn here yet.",
+ "golf_cart": {
+  "allowed": "limited",
+  "roads": "Designated cart streets only",
+  "speed_line": "25 mph",
+  "notes": "Permit sticker; street list not drawn yet"
+ },
+ "lsv": {
+  "allowed": "yes",
+  "roads": "Roads posted 35 mph or less",
+  "speed_line": "35 mph",
+  "notes": "Registered and insured"
+ },
+ "rules": [
+  {
+   "topic": "LSV roads",
+   "rule": "State-approved low-speed vehicles may use city streets posted 35 mph or less",
+   "citation": "City of Foley (July 2026)",
+   "source_url": "https://cityoffoley.org/foley-lowers-speed-limit-on-irwin-street-to-improve-access-for-low-speed-vehicles/"
+  },
+  {
+   "topic": "Golf carts",
+   "rule": "Golf carts only on designated cart streets, signed and posted 25 mph or less",
+   "citation": "City of Foley",
+   "source_url": "https://cityoffoley.org/foley-expands-use-of-golf-carts/"
+  }
+ ],
+ "banned_roads": [
+  {
+   "name": "Roads posted over 35 mph",
+   "rule": "LSVs cross only, at an intersection",
+   "crossings_ok": true
+  }
+ ],
+ "faq": [
+  {
+   "q": "Where can I drive my LSV in Foley?",
+   "a": "Roads posted 35 mph or less. Registered and insured. A town or county can still ban LSVs from a specific road, and posted signs win."
+  },
+  {
+   "q": "Can I drive a regular golf cart in Foley?",
+   "a": "Only on Foley's designated cart streets, with a city permit. That street list is not drawn on this map yet, so plain golf carts show red here."
+  },
+  {
+   "q": "Does this map cover all of Foley?",
+   "a": "No. It covers a box around Foley and the nearby streets. Roads outside the box are not drawn."
+  }
+ ],
+ "rental_shops": [],
+ "nearby": [],
+ "map_center": [
+  30.4066,
+  -87.6836
+ ],
+ "zoom": 15,
+ "published": "2026-12-16",
+ "last_checked": "2026-12-16",
+ "checked_by": "Golf Cart Maps",
+ "sources": [
+  "https://cityoffoley.org/foley-expands-use-of-golf-carts/",
+  "https://cityoffoley.org/foley-lowers-speed-limit-on-irwin-street-to-improve-access-for-low-speed-vehicles/"
+ ]
+}

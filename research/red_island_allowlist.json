@@ -4761,6 +4761,2023 @@
    "cite": [
     "SCDOT Speed Limits: 22070026600E posted 45 mph"
    ]
+  },
+  {
+   "region": "weatherford",
+   "road": "East Bankhead Drive",
+   "at": [
+    32.74364,
+    -97.74683
+   ],
+   "m": 198,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "weatherford",
+   "road": "Tin Top Road",
+   "at": [
+    32.7277,
+    -97.79795
+   ],
+   "m": 102,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "midlothian",
+   "road": "Dove Lane",
+   "at": [
+    32.51093,
+    -96.98276
+   ],
+   "m": 173,
+   "mph": [
+    55
+   ],
+   "sides": [
+    35
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "TxDOT Speed Limits: US0067-AG posted 55 mph"
+   ]
+  },
+  {
+   "region": "fortworthnw",
+   "road": "Rockhaven Drive",
+   "at": [
+    32.85235,
+    -97.40707
+   ],
+   "m": 15,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "haltomcity",
+   "road": "Penland Street",
+   "at": [
+    32.76961,
+    -97.29788
+   ],
+   "m": 80,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "haltomcity",
+   "road": "Mercantile Drive",
+   "at": [
+    32.82437,
+    -97.29982
+   ],
+   "m": 366,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25,
+    35
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "celinatx",
+   "road": "Roseland Parkway",
+   "at": [
+    33.29416,
+    -96.74036
+   ],
+   "m": 726,
+   "mph": [
+    40
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "single",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "celinatx",
+   "road": "West Punk Carter Parkway",
+   "at": [
+    33.28583,
+    -96.81275
+   ],
+   "m": 634,
+   "mph": [
+    50
+   ],
+   "sides": [
+    25,
+    35
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "TxDOT Speed Limits: TL0005-LG posted 50 mph",
+    "TxDOT Speed Limits: TL0005-RG posted 50 mph"
+   ]
+  },
+  {
+   "region": "littleelm",
+   "road": "Parkway Towne Crossing",
+   "at": [
+    33.17501,
+    -96.8429
+   ],
+   "m": 19,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "littleelm",
+   "road": "Main Street",
+   "at": [
+    33.15328,
+    -96.86747
+   ],
+   "m": 569,
+   "mph": [
+    45
+   ],
+   "sides": [
+    30
+   ],
+   "kind": "single",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "littleelm",
+   "road": "Parkway Towne Crossing",
+   "at": [
+    33.17517,
+    -96.84274
+   ],
+   "m": 18,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "littleelm",
+   "road": "King Road",
+   "at": [
+    33.15455,
+    -96.89948
+   ],
+   "m": 390,
+   "mph": [
+    45
+   ],
+   "sides": [
+    25,
+    30
+   ],
+   "kind": "single",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "plano",
+   "road": "President George Bush Highway",
+   "at": [
+    33.00233,
+    -96.68588
+   ],
+   "m": 568,
+   "mph": [
+    50
+   ],
+   "sides": [
+    25,
+    30
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "TxDOT Speed Limits: SH0190-AG posted 50 mph"
+   ]
+  },
+  {
+   "region": "plano",
+   "road": "Red Moon Way",
+   "at": [
+    32.99795,
+    -96.70572
+   ],
+   "m": 404,
+   "mph": [
+    45
+   ],
+   "sides": [
+    30
+   ],
+   "kind": "single",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "sanantonion",
+   "road": "Jones Maltsberger Road",
+   "at": [
+    29.52833,
+    -98.48344
+   ],
+   "m": 19,
+   "mph": [
+    45
+   ],
+   "sides": [
+    35
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "TxDOT Speed Limits: US0281-XG posted 45 mph"
+   ]
+  },
+  {
+   "region": "sanantonios",
+   "road": "Roosevelt Avenue",
+   "at": [
+    29.39935,
+    -98.48633
+   ],
+   "m": 264,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25,
+    30
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "sanantonios",
+   "road": "North Alamo Street",
+   "at": [
+    29.42818,
+    -98.48605
+   ],
+   "m": 60,
+   "mph": [
+    99
+   ],
+   "sides": [
+    20,
+    25
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "sanantonios",
+   "road": "Live Oak Street",
+   "at": [
+    29.42798,
+    -98.48063
+   ],
+   "m": 39,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "sanantonios",
+   "road": "Elm Street",
+   "at": [
+    29.4281,
+    -98.48204
+   ],
+   "m": 353,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25,
+    35
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "sanantonios",
+   "road": "South Saint Mary's Street",
+   "at": [
+    29.40174,
+    -98.48635
+   ],
+   "m": 253,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25,
+    30
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "sanantonios",
+   "road": "Commercial Avenue",
+   "at": [
+    29.35576,
+    -98.51629
+   ],
+   "m": 128,
+   "mph": [
+    40
+   ],
+   "sides": [
+    20,
+    25
+   ],
+   "kind": "single",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "sanantonios",
+   "road": "South Alamo Street",
+   "at": [
+    29.41398,
+    -98.50424
+   ],
+   "m": 517,
+   "mph": [
+    55,
+    99
+   ],
+   "sides": [
+    30
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "FHWA 2022 speed limit study (HPMS 2020, NHS roads): SS0536-KG posted 55 mph"
+   ]
+  },
+  {
+   "region": "austinnw",
+   "road": "Duval Road",
+   "at": [
+    30.41908,
+    -97.7469
+   ],
+   "m": 417,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25,
+    35
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "georgetowntx",
+   "road": "Westinghouse Road",
+   "at": [
+    30.58865,
+    -97.65532
+   ],
+   "m": 448,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25,
+    30
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "georgetowntx",
+   "road": "Westinghouse Road",
+   "at": [
+    30.59352,
+    -97.63961
+   ],
+   "m": 503,
+   "mph": [
+    60
+   ],
+   "sides": [
+    35
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "TxDOT Speed Limits: CR24602227-KG posted 60 mph"
+   ]
+  },
+  {
+   "region": "kyle",
+   "road": "Dacy Lane",
+   "at": [
+    30.02824,
+    -97.83045
+   ],
+   "m": 570,
+   "mph": [
+    60
+   ],
+   "sides": [
+    25,
+    30
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "TxDOT Speed Limits: CR10600205-KG posted 60 mph"
+   ]
+  },
+  {
+   "region": "newbraunfels",
+   "road": "State Highway 46 South",
+   "at": [
+    29.70099,
+    -98.09468
+   ],
+   "m": 262,
+   "mph": [
+    45
+   ],
+   "sides": [
+    35
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "FHWA 2022 speed limit study (HPMS 2020, NHS roads): SH0046-KG posted 45 mph"
+   ]
+  },
+  {
+   "region": "conroe",
+   "road": "East Davis Street",
+   "at": [
+    30.31687,
+    -95.4385
+   ],
+   "m": 105,
+   "mph": [
+    55,
+    99
+   ],
+   "sides": [
+    30,
+    35
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "FHWA 2022 speed limit study (HPMS 2020, NHS roads): SH0105-KG posted 55 mph"
+   ]
+  },
+  {
+   "region": "conroe",
+   "road": "North Frazier Street",
+   "at": [
+    30.31185,
+    -95.46164
+   ],
+   "m": 269,
+   "mph": [
+    45,
+    55
+   ],
+   "sides": [
+    30,
+    35
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "FHWA 2022 speed limit study (HPMS 2020, NHS roads): SH0075-KG posted 55 mph"
+   ]
+  },
+  {
+   "region": "conroe",
+   "road": "East Davis Street",
+   "at": [
+    30.31453,
+    -95.44881
+   ],
+   "m": 82,
+   "mph": [
+    55
+   ],
+   "sides": [
+    30,
+    35
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "FHWA 2022 speed limit study (HPMS 2020, NHS roads): SH0105-KG posted 55 mph"
+   ]
+  },
+  {
+   "region": "hempstead",
+   "road": "San Antonio Street",
+   "at": [
+    30.08272,
+    -96.08102
+   ],
+   "m": 237,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "boyntonbeach",
+   "road": "West Boynton Beach Boulevard",
+   "at": [
+    26.52805,
+    -80.08351
+   ],
+   "m": 506,
+   "mph": [
+    40
+   ],
+   "sides": [
+    30,
+    35
+   ],
+   "kind": "single",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "boyntonbeach",
+   "road": "West Boynton Beach Boulevard",
+   "at": [
+    26.52872,
+    -80.08036
+   ],
+   "m": 505,
+   "mph": [
+    40
+   ],
+   "sides": [
+    30,
+    35
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "FHWA 2022 speed limit study (HPMS 2020, NHS roads): 93200000 posted 40 mph"
+   ]
+  },
+  {
+   "region": "boyntonbeach",
+   "road": "Hagen Ranch Road",
+   "at": [
+    26.53013,
+    -80.16401
+   ],
+   "m": 613,
+   "mph": [
+    45
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "single",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "ftlauderdale",
+   "road": "Northwest 21st Avenue",
+   "at": [
+    26.18902,
+    -80.17121
+   ],
+   "m": 102,
+   "mph": [
+    40
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "FDOT Maximum Speed Limit (TDA): 86000176 posted 40 mph"
+   ]
+  },
+  {
+   "region": "ftlauderdale",
+   "road": "West Sunrise Boulevard",
+   "at": [
+    26.13677,
+    -80.14615
+   ],
+   "m": 31,
+   "mph": [
+    40
+   ],
+   "sides": [
+    35
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "FHWA 2022 speed limit study (HPMS 2020, NHS roads): 86110000 posted 40 mph"
+   ]
+  },
+  {
+   "region": "ftlauderdale",
+   "road": "West Sunrise Boulevard",
+   "at": [
+    26.13661,
+    -80.14899
+   ],
+   "m": 24,
+   "mph": [
+    40
+   ],
+   "sides": [
+    35
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "FDOT Maximum Speed Limit (TDA): 86110000 posted 40 mph"
+   ]
+  },
+  {
+   "region": "ftlauderdale",
+   "road": "East Sunrise Boulevard",
+   "at": [
+    26.13694,
+    -80.14233
+   ],
+   "m": 28,
+   "mph": [
+    40
+   ],
+   "sides": [
+    35
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "FHWA 2022 speed limit study (HPMS 2020, NHS roads): 86110000 posted 40 mph"
+   ]
+  },
+  {
+   "region": "ftlauderdale",
+   "road": "West Sunrise Boulevard",
+   "at": [
+    26.13648,
+    -80.15885
+   ],
+   "m": 23,
+   "mph": [
+    40
+   ],
+   "sides": [
+    35
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "FDOT Maximum Speed Limit (TDA): 86110000 posted 40 mph"
+   ]
+  },
+  {
+   "region": "ftlauderdale",
+   "road": "West Sunrise Boulevard",
+   "at": [
+    26.1366,
+    -80.15615
+   ],
+   "m": 27,
+   "mph": [
+    40
+   ],
+   "sides": [
+    35
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "FHWA 2022 speed limit study (HPMS 2020, NHS roads): 86110000 posted 40 mph"
+   ]
+  },
+  {
+   "region": "ftlauderdale",
+   "road": "West Prospect Road",
+   "at": [
+    26.19504,
+    -80.1916
+   ],
+   "m": 701,
+   "mph": [
+    45
+   ],
+   "sides": [
+    35
+   ],
+   "kind": "single",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "ftlauderdale",
+   "road": "West Sunrise Boulevard",
+   "at": [
+    26.13662,
+    -80.15347
+   ],
+   "m": 96,
+   "mph": [
+    40
+   ],
+   "sides": [
+    35
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "FDOT Maximum Speed Limit (TDA): 86110000 posted 40 mph"
+   ]
+  },
+  {
+   "region": "ftlauderdale",
+   "road": "East Sunrise Boulevard",
+   "at": [
+    26.13686,
+    -80.14039
+   ],
+   "m": 100,
+   "mph": [
+    40
+   ],
+   "sides": [
+    35
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "FHWA 2022 speed limit study (HPMS 2020, NHS roads): 86110000 posted 40 mph"
+   ]
+  },
+  {
+   "region": "ftlauderdale",
+   "road": "East Sunrise Boulevard",
+   "at": [
+    26.13698,
+    -80.14092
+   ],
+   "m": 174,
+   "mph": [
+    40
+   ],
+   "sides": [
+    35
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "FDOT Maximum Speed Limit (TDA): 86110000 posted 40 mph"
+   ]
+  },
+  {
+   "region": "ftlauderdale",
+   "road": "Cypress Creek Road",
+   "at": [
+    26.2036,
+    -80.14197
+   ],
+   "m": 427,
+   "mph": [
+    45
+   ],
+   "sides": [
+    30
+   ],
+   "kind": "single",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "ftlauderdale",
+   "road": "West Atlantic Boulevard",
+   "at": [
+    26.23299,
+    -80.18901
+   ],
+   "m": 722,
+   "mph": [
+    45
+   ],
+   "sides": [
+    25,
+    35
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "FHWA 2022 speed limit study (HPMS 2020, NHS roads): 86039000 posted 45 mph"
+   ]
+  },
+  {
+   "region": "miami",
+   "road": "West 21st Street",
+   "at": [
+    25.84055,
+    -80.28963
+   ],
+   "m": 89,
+   "mph": [
+    45
+   ],
+   "sides": [
+    35
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "FDOT Maximum Speed Limit (TDA): 87080900 posted 45 mph"
+   ]
+  },
+  {
+   "region": "miami",
+   "road": "Northwest 72nd Avenue",
+   "at": [
+    25.79224,
+    -80.31274
+   ],
+   "m": 607,
+   "mph": [
+    45
+   ],
+   "sides": [
+    25,
+    35
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "FDOT Maximum Speed Limit (TDA): 87027000 posted 45 mph"
+   ]
+  },
+  {
+   "region": "miami",
+   "road": "Northwest 98th Court",
+   "at": [
+    25.78331,
+    -80.3554
+   ],
+   "m": 11,
+   "mph": [
+    40
+   ],
+   "sides": [
+    25,
+    30
+   ],
+   "kind": "single",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "miami",
+   "road": "Northwest 82nd Avenue",
+   "at": [
+    25.79701,
+    -80.32895
+   ],
+   "m": 134,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "portstlucie",
+   "road": "Southwest Marshall Parkway",
+   "at": [
+    27.23604,
+    -80.44041
+   ],
+   "m": 552,
+   "mph": [
+    45
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "single",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "charlotte",
+   "road": "South Church Street",
+   "at": [
+    35.22268,
+    -80.85199
+   ],
+   "m": 327,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "charlotte",
+   "road": "North College Street",
+   "at": [
+    35.23258,
+    -80.83312
+   ],
+   "m": 89,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "charlotte",
+   "road": "North Caldwell Street",
+   "at": [
+    35.23125,
+    -80.82835
+   ],
+   "m": 445,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "charlotte",
+   "road": "North Church Street",
+   "at": [
+    35.23429,
+    -80.83535
+   ],
+   "m": 66,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "fortmill",
+   "road": "Shelley Mullis Road",
+   "at": [
+    34.95468,
+    -80.8319
+   ],
+   "m": 546,
+   "mph": [
+    45
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "single",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "yorksc",
+   "road": "South Congress Street",
+   "at": [
+    34.98013,
+    -81.24646
+   ],
+   "m": 283,
+   "mph": [
+    45
+   ],
+   "sides": [
+    25,
+    35
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "SCDOT Speed Limits: 46020032100N posted 45 mph"
+   ]
+  },
+  {
+   "region": "chino",
+   "road": "Ramona Avenue",
+   "at": [
+    33.97748,
+    -117.7063
+   ],
+   "m": 394,
+   "mph": [
+    40
+   ],
+   "sides": [
+    25,
+    35
+   ],
+   "kind": "single",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "ranchocucamonga",
+   "road": "Turner Avenue",
+   "at": [
+    34.07082,
+    -117.58459
+   ],
+   "m": 259,
+   "mph": [
+    45
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "single",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "ranchocucamonga",
+   "road": "Mountain View Drive",
+   "at": [
+    34.11538,
+    -117.55737
+   ],
+   "m": 612,
+   "mph": [
+    40
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "single",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "ranchocucamonga",
+   "road": "Hellman Avenue",
+   "at": [
+    34.08927,
+    -117.60226
+   ],
+   "m": 555,
+   "mph": [
+    45
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "single",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "ranchocucamonga",
+   "road": "Hellman Avenue",
+   "at": [
+    34.09648,
+    -117.60228
+   ],
+   "m": 400,
+   "mph": [
+    45
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "single",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "sangabriel",
+   "road": "Loftus Drive",
+   "at": [
+    34.07435,
+    -118.05364
+   ],
+   "m": 10,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25,
+    35
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "riverside",
+   "road": "Mission Inn Avenue",
+   "at": [
+    33.98804,
+    -117.3847
+   ],
+   "m": 161,
+   "mph": [
+    45
+   ],
+   "sides": [
+    25,
+    35
+   ],
+   "kind": "single",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "riverside",
+   "road": "Redwood Drive",
+   "at": [
+    33.98693,
+    -117.38388
+   ],
+   "m": 228,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "riverside",
+   "road": "University Avenue",
+   "at": [
+    33.9863,
+    -117.384
+   ],
+   "m": 698,
+   "mph": [
+    40
+   ],
+   "sides": [
+    25,
+    30
+   ],
+   "kind": "single",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "riverside",
+   "road": "West Rialto Avenue",
+   "at": [
+    34.09951,
+    -117.37964
+   ],
+   "m": 700,
+   "mph": [
+    40
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "single",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "riverside",
+   "road": "Locust Avenue",
+   "at": [
+    34.0746,
+    -117.40956
+   ],
+   "m": 800,
+   "mph": [
+    40
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "single",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "riverside",
+   "road": "Santa Ana Avenue",
+   "at": [
+    34.05587,
+    -117.41819
+   ],
+   "m": 404,
+   "mph": [
+    40
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "single",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "corona",
+   "road": "2nd Street",
+   "at": [
+    33.90964,
+    -117.55953
+   ],
+   "m": 314,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25,
+    35
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "costamesa",
+   "road": "Mesa Drive",
+   "at": [
+    33.65848,
+    -117.884
+   ],
+   "m": 496,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25,
+    35
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "longbeach",
+   "road": "Pacific Coast Highway",
+   "at": [
+    33.78981,
+    -118.14399
+   ],
+   "m": 13,
+   "mph": [
+    60
+   ],
+   "sides": [
+    35
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "FHWA 2022 speed limit study (HPMS 2020, NHS roads): SHS_001._P posted 60 mph"
+   ]
+  },
+  {
+   "region": "longbeach",
+   "road": "Candlewood Street",
+   "at": [
+    33.8538,
+    -118.16205
+   ],
+   "m": 779,
+   "mph": [
+    40
+   ],
+   "sides": [
+    25,
+    35
+   ],
+   "kind": "single",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "longbeach",
+   "road": "Candlewood Street",
+   "at": [
+    33.85384,
+    -118.15062
+   ],
+   "m": 800,
+   "mph": [
+    40
+   ],
+   "sides": [
+    25,
+    35
+   ],
+   "kind": "single",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "longbeach",
+   "road": "Pacific Coast Highway",
+   "at": [
+    33.7901,
+    -118.20309
+   ],
+   "m": 64,
+   "mph": [
+    60
+   ],
+   "sides": [
+    35
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "FHWA 2022 speed limit study (HPMS 2020, NHS roads): SHS_001._P posted 60 mph"
+   ]
+  },
+  {
+   "region": "longbeach",
+   "road": "Pacific Coast Highway",
+   "at": [
+    33.78982,
+    -118.20846
+   ],
+   "m": 601,
+   "mph": [
+    40,
+    60
+   ],
+   "sides": [
+    35
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "FHWA 2022 speed limit study (HPMS 2020, NHS roads): SHS_001._P posted 60 mph"
+   ]
+  },
+  {
+   "region": "longbeach",
+   "road": "South Susana Road",
+   "at": [
+    33.84814,
+    -118.20679
+   ],
+   "m": 192,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "gilbert",
+   "road": "North Arizona Avenue",
+   "at": [
+    33.31748,
+    -111.84159
+   ],
+   "m": 312,
+   "mph": [
+    45
+   ],
+   "sides": [
+    35
+   ],
+   "kind": "single",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "gilbert",
+   "road": "North Hamilton Street",
+   "at": [
+    33.31379,
+    -111.83284
+   ],
+   "m": 790,
+   "mph": [
+    45
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "single",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "queencreek",
+   "road": "South Signal Butte Road",
+   "at": [
+    33.30424,
+    -111.60068
+   ],
+   "m": 752,
+   "mph": [
+    45
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "single",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "apachejunction",
+   "road": "North Idaho Road",
+   "at": [
+    33.41777,
+    -111.54611
+   ],
+   "m": 569,
+   "mph": [
+    45
+   ],
+   "sides": [
+    35
+   ],
+   "kind": "single",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "casagrande",
+   "road": "East Florence Boulevard",
+   "at": [
+    32.87962,
+    -111.70781
+   ],
+   "m": 54,
+   "mph": [
+    45
+   ],
+   "sides": [
+    35
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "FHWA 2022 speed limit study (HPMS 2020, NHS roads):   S 287 posted 45 mph"
+   ]
+  },
+  {
+   "region": "casagrande",
+   "road": "South Thornton Road",
+   "at": [
+    32.86483,
+    -111.77433
+   ],
+   "m": 95,
+   "mph": [
+    50
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "single",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "pinellaspark",
+   "road": "Fairchild Drive",
+   "at": [
+    27.9074,
+    -82.69688
+   ],
+   "m": 97,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "pinellaspark",
+   "road": "126th Avenue North",
+   "at": [
+    27.88642,
+    -82.72923
+   ],
+   "m": 20,
+   "mph": [
+    45
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "FDOT Maximum Speed Limit (TDA): 15000403 posted 45 mph"
+   ]
+  },
+  {
+   "region": "pinellaspark",
+   "road": "62nd Street North",
+   "at": [
+    27.87927,
+    -82.7207
+   ],
+   "m": 784,
+   "mph": [
+    40
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "FDOT Maximum Speed Limit (TDA): 15000400 posted 40 mph"
+   ]
+  },
+  {
+   "region": "pinellaspark",
+   "road": "126th Avenue North",
+   "at": [
+    27.8863,
+    -82.72215
+   ],
+   "m": 761,
+   "mph": [
+    45
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "FDOT Maximum Speed Limit (TDA): 15000403 posted 45 mph"
+   ]
+  },
+  {
+   "region": "pinellaspark",
+   "road": "Park Boulevard North",
+   "at": [
+    27.83947,
+    -82.78582
+   ],
+   "m": 320,
+   "mph": [
+    45
+   ],
+   "sides": [
+    35
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "FDOT Maximum Speed Limit (TDA): 15510000 posted 45 mph"
+   ]
+  },
+  {
+   "region": "pinellaspark",
+   "road": "Park Boulevard North",
+   "at": [
+    27.83929,
+    -82.78015
+   ],
+   "m": 644,
+   "mph": [
+    45
+   ],
+   "sides": [
+    35
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "FHWA 2022 speed limit study (HPMS 2020, NHS roads): 15510000 posted 45 mph"
+   ]
+  },
+  {
+   "region": "pinellaspark",
+   "road": "82nd Avenue North",
+   "at": [
+    27.84648,
+    -82.73687
+   ],
+   "m": 230,
+   "mph": [
+    45
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "FDOT Maximum Speed Limit (TDA): 15000264 posted 45 mph"
+   ]
+  },
+  {
+   "region": "pinellaspark",
+   "road": "62nd Street North",
+   "at": [
+    27.91631,
+    -82.72142
+   ],
+   "m": 17,
+   "mph": [
+    40
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "FDOT Maximum Speed Limit (TDA): 15000256 posted 40 mph"
+   ]
+  },
+  {
+   "region": "pinellaspark",
+   "road": "Belleair Road",
+   "at": [
+    27.93829,
+    -82.73009
+   ],
+   "m": 46,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25,
+    35
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "bradenton",
+   "road": "9th Street",
+   "at": [
+    27.47003,
+    -82.56949
+   ],
+   "m": 184,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "bradenton",
+   "road": "14th Street West",
+   "at": [
+    27.4947,
+    -82.5752
+   ],
+   "m": 277,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25,
+    35
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "bradenton",
+   "road": "44th Avenue East",
+   "at": [
+    27.46215,
+    -82.54252
+   ],
+   "m": 469,
+   "mph": [
+    40,
+    99
+   ],
+   "sides": [
+    25,
+    30
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "FDOT Maximum Speed Limit (TDA): 13000140 posted 40 mph"
+   ]
+  },
+  {
+   "region": "rockledge",
+   "road": "Lake Andrew Drive",
+   "at": [
+    28.2654,
+    -80.73321
+   ],
+   "m": 351,
+   "mph": [
+    40
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "single",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "rockledge",
+   "road": "Lake Andrew Drive",
+   "at": [
+    28.22836,
+    -80.72578
+   ],
+   "m": 192,
+   "mph": [
+    40
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "single",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "rockledge",
+   "road": "Barton Boulevard",
+   "at": [
+    28.33081,
+    -80.74148
+   ],
+   "m": 192,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25,
+    35
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "palmbay",
+   "road": "Emerson Drive Southeast",
+   "at": [
+    27.96743,
+    -80.64868
+   ],
+   "m": 307,
+   "mph": [
+    40
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "FDOT Maximum Speed Limit (TDA): 70000208 posted 40 mph"
+   ]
+  },
+  {
+   "region": "palmbay",
+   "road": "Emerson Drive Southeast",
+   "at": [
+    27.99512,
+    -80.64858
+   ],
+   "m": 67,
+   "mph": [
+    40
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "FDOT Maximum Speed Limit (TDA): 70000208 posted 40 mph"
+   ]
+  },
+  {
+   "region": "palmbay",
+   "road": "Port Malabar Boulevard Northeast",
+   "at": [
+    28.01904,
+    -80.60846
+   ],
+   "m": 530,
+   "mph": [
+    40
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "FDOT Maximum Speed Limit (TDA): 70000045 posted 40 mph"
+   ]
+  },
+  {
+   "region": "palmbay",
+   "road": "Port Malabar Boulevard Northeast",
+   "at": [
+    28.01894,
+    -80.60299
+   ],
+   "m": 39,
+   "mph": [
+    40
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "FDOT Maximum Speed Limit (TDA): 70000045 posted 40 mph"
+   ]
+  },
+  {
+   "region": "brunswickga",
+   "road": "Altama Avenue",
+   "at": [
+    31.17872,
+    -81.48981
+   ],
+   "m": 305,
+   "mph": [
+    40,
+    45,
+    99
+   ],
+   "sides": [
+    35
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "FHWA 2022 speed limit study (HPMS 2020, NHS roads): 1127200132600INC posted 40 mph",
+    "FHWA 2022 speed limit study (HPMS 2020, NHS roads): 1127200132600INC posted 45 mph"
+   ]
+  },
+  {
+   "region": "brunswickga",
+   "road": "New Castle Street",
+   "at": [
+    31.15045,
+    -81.49578
+   ],
+   "m": 530,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "brunswickga",
+   "road": "Old Jesup Highway",
+   "at": [
+    31.21159,
+    -81.50206
+   ],
+   "m": 46,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25,
+    35
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
   }
  ]
 }
