@@ -1,0 +1,69 @@
+{
+ "slug": "bastrop",
+ "region": "bastrop",
+ "name": "Bastrop",
+ "state": "TX",
+ "question_title": "Can you drive a golf cart in Bastrop?",
+ "answer_short": "Street-legal LSVs yes, under Texas law. In Bastrop, a registered neighborhood electric vehicle may use roads posted 35 mph or less on this map. Plain golf carts are red here for now: Texas lets a city open its streets to golf carts, and Bastrop's own golf cart rules are not drawn yet.",
+ "golf_cart": {
+  "allowed": "limited",
+  "roads": "Only where the city or county allows",
+  "speed_line": "n/a",
+  "notes": "Not drawn on this map yet"
+ },
+ "lsv": {
+  "allowed": "yes",
+  "roads": "Roads posted 35 mph or less",
+  "speed_line": "35 mph",
+  "notes": "Registered and insured; this map plans on 35 mph"
+ },
+ "rules": [
+  {
+   "topic": "LSV roads",
+   "rule": "A registered neighborhood electric vehicle may use a road posted 45 mph or less and may not travel faster than 35 mph. This map plans on 35 mph or less.",
+   "citation": "Tex. Transp. Code 551.303",
+   "source_url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.303"
+  },
+  {
+   "topic": "Golf carts",
+   "rule": "Outside a master-planned community or a beach, a golf cart may use a road posted 35 mph or less only in daytime within 5 miles of where it is parked on a golf trip, or where a city or eligible county authorizes it",
+   "citation": "Tex. Transp. Code 551.403 and 551.404",
+   "source_url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
+  }
+ ],
+ "banned_roads": [
+  {
+   "name": "Roads posted over 35 mph",
+   "rule": "LSVs cross only, at an intersection",
+   "crossings_ok": true
+  }
+ ],
+ "faq": [
+  {
+   "q": "Where can I drive my LSV in Bastrop?",
+   "a": "Roads posted 35 mph or less. Registered and insured; this map plans on 35 mph. A town or county can still ban LSVs from a specific road, and posted signs win."
+  },
+  {
+   "q": "Can I drive a regular golf cart in Bastrop?",
+   "a": "No, not on this map yet. Texas allows it where a city or county authorizes golf carts, or in daytime near a golf course. The town's own rules and city limits are not drawn here. Cart paths tagged for golf carts still show."
+  },
+  {
+   "q": "Does this map cover all of Bastrop?",
+   "a": "No. It covers a box around Bastrop and the nearby streets. Roads outside the box are not drawn."
+  }
+ ],
+ "rental_shops": [],
+ "nearby": [],
+ "map_center": [
+  30.235,
+  -97.3189
+ ],
+ "zoom": 15,
+ "published": "2026-12-16",
+ "last_checked": "2026-12-16",
+ "checked_by": "Golf Cart Maps",
+ "sources": [
+  "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.303",
+  "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
+ ]
+}

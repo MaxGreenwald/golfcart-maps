@@ -6778,6 +6778,1388 @@
    "kind": "gap",
    "status": "unreviewed",
    "cite": []
+  },
+  {
+   "region": "beaumont",
+   "road": "Gladys Avenue",
+   "at": [
+    30.09123,
+    -94.18921
+   ],
+   "m": 116,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25,
+    35
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "harlingen",
+   "road": "Dixieland Road",
+   "at": [
+    26.1707,
+    -97.72088
+   ],
+   "m": 277,
+   "mph": [
+    45
+   ],
+   "sides": [
+    25,
+    30
+   ],
+   "kind": "single",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "harlingen",
+   "road": "Dixieland Road",
+   "at": [
+    26.1707,
+    -97.72101
+   ],
+   "m": 78,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25,
+    30
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "saintjo",
+   "road": "South Line Street",
+   "at": [
+    33.69822,
+    -97.52036
+   ],
+   "m": 244,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "leaguecity",
+   "road": "Hobbs Road",
+   "at": [
+    29.48639,
+    -95.11541
+   ],
+   "m": 166,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "leaguecity",
+   "road": "Hobbs Road",
+   "at": [
+    29.48611,
+    -95.11623
+   ],
+   "m": 161,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "canyontx",
+   "road": "Brown Road",
+   "at": [
+    34.98524,
+    -101.95464
+   ],
+   "m": 598,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "midlandtx",
+   "road": "West Michigan Avenue",
+   "at": [
+    31.99813,
+    -102.10131
+   ],
+   "m": 148,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "thousandoaks",
+   "road": "South Reino Road",
+   "at": [
+    34.16241,
+    -118.95675
+   ],
+   "m": 571,
+   "mph": [
+    45
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "Mapillary: 2 posted 45 mph sign(s) detected"
+   ]
+  },
+  {
+   "region": "thousandoaks",
+   "road": "Rancho Conejo Boulevard",
+   "at": [
+    34.19316,
+    -118.92239
+   ],
+   "m": 370,
+   "mph": [
+    40
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "Mapillary: 2 posted 40 mph sign(s) detected"
+   ]
+  },
+  {
+   "region": "thousandoaks",
+   "road": "Old Conejo Road",
+   "at": [
+    34.1919,
+    -118.95168
+   ],
+   "m": 674,
+   "mph": [
+    45
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "Mapillary: 2 posted 45 mph sign(s) detected"
+   ]
+  },
+  {
+   "region": "ventura",
+   "road": "Valentine Road",
+   "at": [
+    34.25158,
+    -119.21177
+   ],
+   "m": 352,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "ventura",
+   "road": "South Seaward Avenue",
+   "at": [
+    34.27339,
+    -119.26648
+   ],
+   "m": 473,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25,
+    30,
+    35
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "ventura",
+   "road": "Johnson Drive",
+   "at": [
+    34.27014,
+    -119.2015
+   ],
+   "m": 208,
+   "mph": [
+    45
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "single",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "ventura",
+   "road": "South Mills Road",
+   "at": [
+    34.26489,
+    -119.24604
+   ],
+   "m": 20,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25,
+    35
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "redwoodcity",
+   "road": "Bay Road",
+   "at": [
+    37.47095,
+    -122.14549
+   ],
+   "m": 411,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "redwoodcity",
+   "road": "Chilco Street",
+   "at": [
+    37.48003,
+    -122.16202
+   ],
+   "m": 382,
+   "mph": [
+    40
+   ],
+   "sides": [
+    25,
+    30
+   ],
+   "kind": "single",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "redwoodcity",
+   "road": "Willow Road",
+   "at": [
+    37.47409,
+    -122.15371
+   ],
+   "m": 173,
+   "mph": [
+    40
+   ],
+   "sides": [
+    35
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "Mapillary: 2 posted 40 mph sign(s) detected"
+   ]
+  },
+  {
+   "region": "redwoodcity",
+   "road": "Jefferson Avenue",
+   "at": [
+    37.48324,
+    -122.22998
+   ],
+   "m": 475,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25,
+    30
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "modesto",
+   "road": "McHenry Avenue",
+   "at": [
+    37.65191,
+    -120.99381
+   ],
+   "m": 774,
+   "mph": [
+    40
+   ],
+   "sides": [
+    30
+   ],
+   "kind": "single",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "modesto",
+   "road": "North Carpenter Road",
+   "at": [
+    37.6651,
+    -121.03121
+   ],
+   "m": 511,
+   "mph": [
+    40,
+    45
+   ],
+   "sides": [
+    30,
+    35
+   ],
+   "kind": "single",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "modesto",
+   "road": "North 9th Street",
+   "at": [
+    37.65026,
+    -121.01439
+   ],
+   "m": 697,
+   "mph": [
+    45
+   ],
+   "sides": [
+    35
+   ],
+   "kind": "single",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "bakersfield",
+   "road": "Brimhall Road",
+   "at": [
+    35.3688,
+    -119.09034
+   ],
+   "m": 226,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "bakersfield",
+   "road": "H Street",
+   "at": [
+    35.36891,
+    -119.02118
+   ],
+   "m": 406,
+   "mph": [
+    40
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "Mapillary: 2 posted 40 mph sign(s) detected"
+   ]
+  },
+  {
+   "region": "murrieta",
+   "road": "Guava Street",
+   "at": [
+    33.54317,
+    -117.19577
+   ],
+   "m": 401,
+   "mph": [
+    45
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "Mapillary: 1 posted 45 mph sign(s) detected"
+   ]
+  },
+  {
+   "region": "murrieta",
+   "road": "Moraga Road",
+   "at": [
+    33.50797,
+    -117.14031
+   ],
+   "m": 132,
+   "mph": [
+    40
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "Mapillary: 2 posted 40 mph sign(s) detected"
+   ]
+  },
+  {
+   "region": "murrieta",
+   "road": "Moraga Road",
+   "at": [
+    33.51134,
+    -117.14084
+   ],
+   "m": 45,
+   "mph": [
+    40
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "single",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "murrieta",
+   "road": "Kalmia Street",
+   "at": [
+    33.55649,
+    -117.21706
+   ],
+   "m": 414,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25,
+    35
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "murrieta",
+   "road": "Monroe Avenue",
+   "at": [
+    33.56571,
+    -117.19983
+   ],
+   "m": 249,
+   "mph": [
+    45
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "Mapillary: 2 posted 45 mph sign(s) detected"
+   ]
+  },
+  {
+   "region": "santaclarita",
+   "road": "Valencia Boulevard",
+   "at": [
+    34.40572,
+    -118.58607
+   ],
+   "m": 237,
+   "mph": [
+    50
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "Mapillary: 2 posted 50 mph sign(s) detected"
+   ]
+  },
+  {
+   "region": "santaclarita",
+   "road": "Avenida Rancho Tesoro",
+   "at": [
+    34.46409,
+    -118.55565
+   ],
+   "m": 94,
+   "mph": [
+    45
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "Mapillary: 2 posted 45 mph sign(s) detected"
+   ]
+  },
+  {
+   "region": "santaclarita",
+   "road": "Avenida Rancho Tesoro",
+   "at": [
+    34.46742,
+    -118.55385
+   ],
+   "m": 78,
+   "mph": [
+    45
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "Mapillary: 3 posted 45 mph sign(s) detected"
+   ]
+  },
+  {
+   "region": "santaclarita",
+   "road": "Boulder Crest Drive",
+   "at": [
+    34.40508,
+    -118.5927
+   ],
+   "m": 373,
+   "mph": [
+    50
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "Mapillary: 2 posted 50 mph sign(s) detected"
+   ]
+  },
+  {
+   "region": "sebring",
+   "road": "Southeast Lakeview Drive",
+   "at": [
+    27.49046,
+    -81.44179
+   ],
+   "m": 709,
+   "mph": [
+    40
+   ],
+   "sides": [
+    25,
+    35
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "Mapillary: 1 posted 40 mph sign(s) detected"
+   ]
+  },
+  {
+   "region": "jacksonvillew",
+   "road": "King Street",
+   "at": [
+    30.30827,
+    -81.69198
+   ],
+   "m": 394,
+   "mph": [
+    99
+   ],
+   "sides": [
+    20,
+    25
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "jacksonvillew",
+   "road": "Stockton Street",
+   "at": [
+    30.32145,
+    -81.69135
+   ],
+   "m": 191,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25,
+    30
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "jacksonvillew",
+   "road": "Stockton Street",
+   "at": [
+    30.3196,
+    -81.69065
+   ],
+   "m": 396,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "jacksonvillew",
+   "road": "King Street",
+   "at": [
+    30.31134,
+    -81.69422
+   ],
+   "m": 287,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25,
+    30
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "jacksonvillew",
+   "road": "Cassat Avenue",
+   "at": [
+    30.29944,
+    -81.7305
+   ],
+   "m": 687,
+   "mph": [
+    40
+   ],
+   "sides": [
+    35
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "Mapillary: 2 posted 40 mph sign(s) detected"
+   ]
+  },
+  {
+   "region": "jacksonvillew",
+   "road": "Edgewood Avenue South",
+   "at": [
+    30.29911,
+    -81.70266
+   ],
+   "m": 606,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25,
+    30
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "jacksonvillew",
+   "road": "Cassat Avenue",
+   "at": [
+    30.2886,
+    -81.73036
+   ],
+   "m": 601,
+   "mph": [
+    40
+   ],
+   "sides": [
+    35
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "Mapillary: 5 posted 40 mph sign(s) detected"
+   ]
+  },
+  {
+   "region": "jacksonvillew",
+   "road": "San Juan Avenue",
+   "at": [
+    30.28216,
+    -81.72671
+   ],
+   "m": 369,
+   "mph": [
+    40
+   ],
+   "sides": [
+    25,
+    35
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "Mapillary: 3 posted 40 mph sign(s) detected"
+   ]
+  },
+  {
+   "region": "jacksonvillew",
+   "road": "Cassat Avenue",
+   "at": [
+    30.28083,
+    -81.73034
+   ],
+   "m": 50,
+   "mph": [
+    40
+   ],
+   "sides": [
+    35
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "Mapillary: 3 posted 40 mph sign(s) detected"
+   ]
+  },
+  {
+   "region": "jacksonvillew",
+   "road": "Cassat Avenue",
+   "at": [
+    30.2958,
+    -81.73045
+   ],
+   "m": 17,
+   "mph": [
+    40
+   ],
+   "sides": [
+    35
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "Mapillary: 2 posted 40 mph sign(s) detected"
+   ]
+  },
+  {
+   "region": "portcharlotte",
+   "road": "East Marion Avenue",
+   "at": [
+    26.93987,
+    -82.0433
+   ],
+   "m": 695,
+   "mph": [
+    40
+   ],
+   "sides": [
+    30,
+    35
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "Mapillary: 3 posted 40 mph sign(s) detected"
+   ]
+  },
+  {
+   "region": "jacksonvilles",
+   "road": "Baymeadows Road",
+   "at": [
+    30.22064,
+    -81.59344
+   ],
+   "m": 108,
+   "mph": [
+    45
+   ],
+   "sides": [
+    35
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "Mapillary: 1 posted 45 mph sign(s) detected",
+    "Mapillary: 3 posted 45 mph sign(s) detected"
+   ]
+  },
+  {
+   "region": "jacksonvilles",
+   "road": "Cypress Plaza Drive",
+   "at": [
+    30.23838,
+    -81.59437
+   ],
+   "m": 98,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "jacksonvilles",
+   "road": "Old Kings Road South",
+   "at": [
+    30.24148,
+    -81.6084
+   ],
+   "m": 204,
+   "mph": [
+    40
+   ],
+   "sides": [
+    25,
+    35
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "Mapillary: 3 posted 40 mph sign(s) detected"
+   ]
+  },
+  {
+   "region": "auburndale",
+   "road": "Recker Highway",
+   "at": [
+    28.05691,
+    -81.81341
+   ],
+   "m": 42,
+   "mph": [
+    55
+   ],
+   "sides": [
+    35
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "Mapillary: 2 posted 55 mph sign(s) detected"
+   ]
+  },
+  {
+   "region": "clermont",
+   "road": "Hartwood Marsh Road",
+   "at": [
+    28.51427,
+    -81.66443
+   ],
+   "m": 190,
+   "mph": [
+    40
+   ],
+   "sides": [
+    25,
+    35
+   ],
+   "kind": "single",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "clermont",
+   "road": "Sandhill View Boulevard",
+   "at": [
+    28.54429,
+    -81.73189
+   ],
+   "m": 398,
+   "mph": [
+    50
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "Mapillary: 7 posted 50 mph sign(s) detected"
+   ]
+  },
+  {
+   "region": "boilingsprings",
+   "road": "Asheville Highway",
+   "at": [
+    34.99892,
+    -82.00289
+   ],
+   "m": 660,
+   "mph": [
+    55
+   ],
+   "sides": [
+    35
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "Mapillary: 2 posted 55 mph sign(s) detected"
+   ]
+  },
+  {
+   "region": "goosecreek",
+   "road": "Henry E Brown Jr Boulevard",
+   "at": [
+    32.98434,
+    -80.00345
+   ],
+   "m": 662,
+   "mph": [
+    50
+   ],
+   "sides": [
+    30
+   ],
+   "kind": "single",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "goosecreek",
+   "road": "Henry E Brown Jr Boulevard",
+   "at": [
+    32.99187,
+    -80.00239
+   ],
+   "m": 718,
+   "mph": [
+    50
+   ],
+   "sides": [
+    30,
+    35
+   ],
+   "kind": "single",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "easley",
+   "road": "Rolling Hills Circle",
+   "at": [
+    34.82779,
+    -82.54027
+   ],
+   "m": 348,
+   "mph": [
+    40
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "single",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "greer",
+   "road": "South Buncombe Road",
+   "at": [
+    34.94175,
+    -82.25873
+   ],
+   "m": 237,
+   "mph": [
+    45
+   ],
+   "sides": [
+    35
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "Mapillary: 2 posted 45 mph sign(s) detected"
+   ]
+  },
+  {
+   "region": "thomasvillega",
+   "road": "Cassidy Road",
+   "at": [
+    30.87158,
+    -83.99174
+   ],
+   "m": 85,
+   "mph": [
+    45
+   ],
+   "sides": [
+    25,
+    35
+   ],
+   "kind": "single",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "athensga",
+   "road": "Jennings Mill Parkway",
+   "at": [
+    33.9362,
+    -83.47925
+   ],
+   "m": 415,
+   "mph": [
+    45
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "single",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "dallasga",
+   "road": "Seven Hills Boulevard",
+   "at": [
+    34.01296,
+    -84.79973
+   ],
+   "m": 558,
+   "mph": [
+    45
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "single",
+   "status": "unreviewed",
+   "cite": [
+    "Mapillary: 1 posted 45 mph sign(s) detected"
+   ]
+  },
+  {
+   "region": "savannah",
+   "road": "Montgomery Street",
+   "at": [
+    32.03012,
+    -81.115
+   ],
+   "m": 13,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "savannah",
+   "road": "Ogeechee Road",
+   "at": [
+    32.05746,
+    -81.12068
+   ],
+   "m": 44,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25,
+    35
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "dawsonville",
+   "road": "Westbrook Road",
+   "at": [
+    34.30102,
+    -84.00327
+   ],
+   "m": 218,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "alpharetta",
+   "road": "Old Alabama Road Connector",
+   "at": [
+    34.02606,
+    -84.28976
+   ],
+   "m": 352,
+   "mph": [
+    45
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "Mapillary: 2 posted 45 mph sign(s) detected"
+   ]
+  },
+  {
+   "region": "alpharetta",
+   "road": "Old Roswell Road",
+   "at": [
+    34.03838,
+    -84.33262
+   ],
+   "m": 598,
+   "mph": [
+    40
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "Mapillary: 2 posted 40 mph sign(s) detected"
+   ]
+  },
+  {
+   "region": "lakehavasucity",
+   "road": "Mesquite Avenue",
+   "at": [
+    34.47536,
+    -114.34552
+   ],
+   "m": 126,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "lakehavasucity",
+   "road": "Swanson Avenue",
+   "at": [
+    34.47259,
+    -114.34329
+   ],
+   "m": 127,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "lakehavasucity",
+   "road": "Palo Verde Boulevard South",
+   "at": [
+    34.48284,
+    -114.3487
+   ],
+   "m": 133,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25,
+    35
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "winstonsalem",
+   "road": "Ebert Street",
+   "at": [
+    36.0652,
+    -80.27701
+   ],
+   "m": 592,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "jacksonvillew",
+   "road": "Luna Street",
+   "at": [
+    30.32042,
+    -81.72007
+   ],
+   "m": 76,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "jacksonvillew",
+   "road": "Rayford Street",
+   "at": [
+    30.32054,
+    -81.70515
+   ],
+   "m": 154,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "jacksonvillew",
+   "road": "Waller Street",
+   "at": [
+    30.32128,
+    -81.70551
+   ],
+   "m": 107,
+   "mph": [
+    50,
+    99
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "Mapillary: 2 posted 50 mph sign(s) detected"
+   ]
+  },
+  {
+   "region": "jacksonvillew",
+   "road": "Cassat Avenue",
+   "at": [
+    30.31408,
+    -81.73071
+   ],
+   "m": 16,
+   "mph": [
+    40
+   ],
+   "sides": [
+    35
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "Mapillary: 2 posted 40 mph sign(s) detected"
+   ]
   }
  ]
 }

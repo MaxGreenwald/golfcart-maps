@@ -597,6 +597,12 @@
    "url": "https://beaufortnc.civicpluswebopen.com/media/13296",
    "label": "Beaufort registers golf carts (Code Secs. 73.04 and 73.05) and keeps them off Highway 70, Highway 101, Live Oak Street north of Cedar Street, Carraway Drive and Turner Street north of Pine Street.",
    "applied": "plain golf carts kept to the state rule or red; LSVs follow the state LSV statute"
+  },
+  "bridgecity": {
+   "kind": "town golf cart rules (street list not digitized)",
+   "url": "https://library.municode.com/tx/bridge_city/codes/code_of_ordinances?nodeId=PTIICOOR_CH16STSI",
+   "label": "Bridge City Code Chapter 16, Article V allows golf carts in daylight on city streets posted 35 mph or less, never on state highways except to cross.",
+   "applied": "plain golf carts kept to the state rule or red; LSVs follow the state LSV statute"
   }
  },
  "candidates": {
@@ -962,6 +968,420 @@
    "law": "N.C.G.S. 20-121.1 (LSVs on roads posted 35 mph or less) and 160A-300.6 / 153A-245 (golf carts only by town or county ordinance).",
    "law_url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_20/GS_20-121.1.html",
    "searched": "Web search 'Ocean Isle Beach mainland NC golf cart ordinance city streets' on 2026-12-16 and the town code results it returned. No town golf cart ordinance was found."
+  },
+  "beaumont": {
+   "text": "state law, no local ordinance found",
+   "law": "Tex. Transp. Code 551.303 (a registered neighborhood electric vehicle on roads posted 45 mph or less, never faster than 35; this map plans on 35 mph or less) and 551.403 and 551.404 (golf carts need a city or county authorization for a street network).",
+   "law_url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.303",
+   "searched": "Web search 'Beaumont TX golf cart ordinance' on 2026-12-16 (batch 2: result titles and snippets screened, town codes not read in full). No town golf cart ordinance was found."
+  },
+  "harlingen": {
+   "text": "state law, no local ordinance found",
+   "law": "Tex. Transp. Code 551.303 (a registered neighborhood electric vehicle on roads posted 45 mph or less, never faster than 35; this map plans on 35 mph or less) and 551.403 and 551.404 (golf carts need a city or county authorization for a street network).",
+   "law_url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.303",
+   "searched": "Web search 'Harlingen TX golf cart ordinance' on 2026-12-16 (batch 2: result titles and snippets screened, town codes not read in full). No town golf cart ordinance was found."
+  },
+  "saintjo": {
+   "text": "state law, no local ordinance found",
+   "law": "Tex. Transp. Code 551.303 (a registered neighborhood electric vehicle on roads posted 45 mph or less, never faster than 35; this map plans on 35 mph or less) and 551.403 and 551.404 (golf carts need a city or county authorization for a street network).",
+   "law_url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.303",
+   "searched": "Web search 'Saint Jo TX golf cart ordinance' on 2026-12-16 (batch 2: result titles and snippets screened, town codes not read in full). No town golf cart ordinance was found."
+  },
+  "leaguecity": {
+   "text": "state law, no local ordinance found",
+   "law": "Tex. Transp. Code 551.303 (a registered neighborhood electric vehicle on roads posted 45 mph or less, never faster than 35; this map plans on 35 mph or less) and 551.403 and 551.404 (golf carts need a city or county authorization for a street network).",
+   "law_url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.303",
+   "searched": "Web search 'League City TX golf cart ordinance' on 2026-12-16 (batch 2: result titles and snippets screened, town codes not read in full). No town golf cart ordinance was found."
+  },
+  "greenvilletx": {
+   "text": "state law, no local ordinance found",
+   "law": "Tex. Transp. Code 551.303 (a registered neighborhood electric vehicle on roads posted 45 mph or less, never faster than 35; this map plans on 35 mph or less) and 551.403 and 551.404 (golf carts need a city or county authorization for a street network).",
+   "law_url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.303",
+   "searched": "Web search 'Greenville TX golf cart ordinance' on 2026-12-16 (batch 2: result titles and snippets screened, town codes not read in full). No town golf cart ordinance was found."
+  },
+  "canyontx": {
+   "text": "state law, no local ordinance found",
+   "law": "Tex. Transp. Code 551.303 (a registered neighborhood electric vehicle on roads posted 45 mph or less, never faster than 35; this map plans on 35 mph or less) and 551.403 and 551.404 (golf carts need a city or county authorization for a street network).",
+   "law_url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.303",
+   "searched": "Web search 'Canyon TX golf cart ordinance' on 2026-12-16 (batch 2: result titles and snippets screened, town codes not read in full). No town golf cart ordinance was found."
+  },
+  "longview": {
+   "text": "state law, no local ordinance found",
+   "law": "Tex. Transp. Code 551.303 (a registered neighborhood electric vehicle on roads posted 45 mph or less, never faster than 35; this map plans on 35 mph or less) and 551.403 and 551.404 (golf carts need a city or county authorization for a street network).",
+   "law_url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.303",
+   "searched": "Web search 'Longview TX golf cart ordinance' on 2026-12-16 (batch 2: result titles and snippets screened, town codes not read in full). No town golf cart ordinance was found."
+  },
+  "lubbock": {
+   "text": "state law, no local ordinance found",
+   "law": "Tex. Transp. Code 551.303 (a registered neighborhood electric vehicle on roads posted 45 mph or less, never faster than 35; this map plans on 35 mph or less) and 551.403 and 551.404 (golf carts need a city or county authorization for a street network).",
+   "law_url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.303",
+   "searched": "Web search 'Lubbock TX golf cart ordinance' on 2026-12-16 (batch 2: result titles and snippets screened, town codes not read in full). No town golf cart ordinance was found."
+  },
+  "midlandtx": {
+   "text": "state law, no local ordinance found",
+   "law": "Tex. Transp. Code 551.303 (a registered neighborhood electric vehicle on roads posted 45 mph or less, never faster than 35; this map plans on 35 mph or less) and 551.403 and 551.404 (golf carts need a city or county authorization for a street network).",
+   "law_url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.303",
+   "searched": "Web search 'Midland TX golf cart ordinance' on 2026-12-16 (batch 2: result titles and snippets screened, town codes not read in full). No town golf cart ordinance was found."
+  },
+  "bastrop": {
+   "text": "state law, no local ordinance found",
+   "law": "Tex. Transp. Code 551.303 (a registered neighborhood electric vehicle on roads posted 45 mph or less, never faster than 35; this map plans on 35 mph or less) and 551.403 and 551.404 (golf carts need a city or county authorization for a street network).",
+   "law_url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.303",
+   "searched": "Web search 'Bastrop TX golf cart ordinance' on 2026-12-16 (batch 2: result titles and snippets screened, town codes not read in full). No town golf cart ordinance was found."
+  },
+  "corpuschristi": {
+   "text": "state law, no local ordinance found",
+   "law": "Tex. Transp. Code 551.303 (a registered neighborhood electric vehicle on roads posted 45 mph or less, never faster than 35; this map plans on 35 mph or less) and 551.403 and 551.404 (golf carts need a city or county authorization for a street network).",
+   "law_url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.303",
+   "searched": "Web search 'Corpus Christi TX golf cart ordinance' on 2026-12-16 (batch 2: result titles and snippets screened, town codes not read in full). No town golf cart ordinance was found."
+  },
+  "victoriatx": {
+   "text": "state law, no local ordinance found",
+   "law": "Tex. Transp. Code 551.303 (a registered neighborhood electric vehicle on roads posted 45 mph or less, never faster than 35; this map plans on 35 mph or less) and 551.403 and 551.404 (golf carts need a city or county authorization for a street network).",
+   "law_url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.303",
+   "searched": "Web search 'Victoria TX golf cart ordinance' on 2026-12-16 (batch 2: result titles and snippets screened, town codes not read in full). No town golf cart ordinance was found."
+  },
+  "sanangelo": {
+   "text": "state law, no local ordinance found",
+   "law": "Tex. Transp. Code 551.303 (a registered neighborhood electric vehicle on roads posted 45 mph or less, never faster than 35; this map plans on 35 mph or less) and 551.403 and 551.404 (golf carts need a city or county authorization for a street network).",
+   "law_url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.303",
+   "searched": "Web search 'San Angelo TX golf cart ordinance' on 2026-12-16 (batch 2: result titles and snippets screened, town codes not read in full). No town golf cart ordinance was found."
+  },
+  "tooltx": {
+   "text": "state law, no local ordinance found",
+   "law": "Tex. Transp. Code 551.303 (a registered neighborhood electric vehicle on roads posted 45 mph or less, never faster than 35; this map plans on 35 mph or less) and 551.403 and 551.404 (golf carts need a city or county authorization for a street network).",
+   "law_url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.303",
+   "searched": "Web search 'Tool TX golf cart ordinance' on 2026-12-16 (batch 2: result titles and snippets screened, town codes not read in full). No town golf cart ordinance was found."
+  },
+  "tyler": {
+   "text": "state law, no local ordinance found",
+   "law": "Tex. Transp. Code 551.303 (a registered neighborhood electric vehicle on roads posted 45 mph or less, never faster than 35; this map plans on 35 mph or less) and 551.403 and 551.404 (golf carts need a city or county authorization for a street network).",
+   "law_url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.303",
+   "searched": "Web search 'Tyler TX golf cart ordinance' on 2026-12-16 (batch 2: result titles and snippets screened, town codes not read in full). No town golf cart ordinance was found."
+  },
+  "thousandoaks": {
+   "text": "state law, no local ordinance found",
+   "law": "CVC 21260 (LSVs on roads posted 35 mph or less) and CVC 21716 (golf carts on highways posted 25 mph or less in a business or residence district).",
+   "law_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21716",
+   "searched": "Web search 'Thousand Oaks CA golf cart ordinance' on 2026-12-16 (batch 2: result titles and snippets screened, town codes not read in full). No town golf cart ordinance was found."
+  },
+  "tracy": {
+   "text": "state law, no local ordinance found",
+   "law": "CVC 21260 (LSVs on roads posted 35 mph or less) and CVC 21716 (golf carts on highways posted 25 mph or less in a business or residence district).",
+   "law_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21716",
+   "searched": "Web search 'Tracy CA golf cart ordinance' on 2026-12-16 (batch 2: result titles and snippets screened, town codes not read in full). No town golf cart ordinance was found."
+  },
+  "auburnca": {
+   "text": "state law, no local ordinance found",
+   "law": "CVC 21260 (LSVs on roads posted 35 mph or less) and CVC 21716 (golf carts on highways posted 25 mph or less in a business or residence district).",
+   "law_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21716",
+   "searched": "Web search 'Auburn CA golf cart ordinance' on 2026-12-16 (batch 2: result titles and snippets screened, town codes not read in full). No town golf cart ordinance was found."
+  },
+  "danvilleca": {
+   "text": "state law, no local ordinance found",
+   "law": "CVC 21260 (LSVs on roads posted 35 mph or less) and CVC 21716 (golf carts on highways posted 25 mph or less in a business or residence district).",
+   "law_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21716",
+   "searched": "Web search 'Danville CA golf cart ordinance' on 2026-12-16 (batch 2: result titles and snippets screened, town codes not read in full). No town golf cart ordinance was found."
+  },
+  "ventura": {
+   "text": "state law, no local ordinance found",
+   "law": "CVC 21260 (LSVs on roads posted 35 mph or less) and CVC 21716 (golf carts on highways posted 25 mph or less in a business or residence district).",
+   "law_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21716",
+   "searched": "Web search 'Ventura CA golf cart ordinance' on 2026-12-16 (batch 2: result titles and snippets screened, town codes not read in full). No town golf cart ordinance was found."
+  },
+  "gilroy": {
+   "text": "state law, no local ordinance found",
+   "law": "CVC 21260 (LSVs on roads posted 35 mph or less) and CVC 21716 (golf carts on highways posted 25 mph or less in a business or residence district).",
+   "law_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21716",
+   "searched": "Web search 'Gilroy CA golf cart ordinance' on 2026-12-16 (batch 2: result titles and snippets screened, town codes not read in full). No town golf cart ordinance was found."
+  },
+  "redwoodcity": {
+   "text": "state law, no local ordinance found",
+   "law": "CVC 21260 (LSVs on roads posted 35 mph or less) and CVC 21716 (golf carts on highways posted 25 mph or less in a business or residence district).",
+   "law_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21716",
+   "searched": "Web search 'Redwood City CA golf cart ordinance' on 2026-12-16 (batch 2: result titles and snippets screened, town codes not read in full). No town golf cart ordinance was found."
+  },
+  "citrusheights": {
+   "text": "state law, no local ordinance found",
+   "law": "CVC 21260 (LSVs on roads posted 35 mph or less) and CVC 21716 (golf carts on highways posted 25 mph or less in a business or residence district).",
+   "law_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21716",
+   "searched": "Web search 'Citrus Heights CA golf cart ordinance' on 2026-12-16 (batch 2: result titles and snippets screened, town codes not read in full). No town golf cart ordinance was found."
+  },
+  "middletownca": {
+   "text": "state law, no local ordinance found",
+   "law": "CVC 21260 (LSVs on roads posted 35 mph or less) and CVC 21716 (golf carts on highways posted 25 mph or less in a business or residence district).",
+   "law_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21716",
+   "searched": "Web search 'Middletown CA golf cart ordinance' on 2026-12-16 (batch 2: result titles and snippets screened, town codes not read in full). No town golf cart ordinance was found."
+  },
+  "copperopolis": {
+   "text": "state law, no local ordinance found",
+   "law": "CVC 21260 (LSVs on roads posted 35 mph or less) and CVC 21716 (golf carts on highways posted 25 mph or less in a business or residence district).",
+   "law_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21716",
+   "searched": "Web search 'Copperopolis CA golf cart ordinance' on 2026-12-16 (batch 2: result titles and snippets screened, town codes not read in full). No town golf cart ordinance was found."
+  },
+  "modesto": {
+   "text": "state law, no local ordinance found",
+   "law": "CVC 21260 (LSVs on roads posted 35 mph or less) and CVC 21716 (golf carts on highways posted 25 mph or less in a business or residence district).",
+   "law_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21716",
+   "searched": "Web search 'Modesto CA golf cart ordinance' on 2026-12-16 (batch 2: result titles and snippets screened, town codes not read in full). No town golf cart ordinance was found."
+  },
+  "bakersfield": {
+   "text": "state law, no local ordinance found",
+   "law": "CVC 21260 (LSVs on roads posted 35 mph or less) and CVC 21716 (golf carts on highways posted 25 mph or less in a business or residence district).",
+   "law_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21716",
+   "searched": "Web search 'Bakersfield CA golf cart ordinance' on 2026-12-16 (batch 2: result titles and snippets screened, town codes not read in full). No town golf cart ordinance was found."
+  },
+  "murrieta": {
+   "text": "state law, no local ordinance found",
+   "law": "CVC 21260 (LSVs on roads posted 35 mph or less) and CVC 21716 (golf carts on highways posted 25 mph or less in a business or residence district).",
+   "law_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21716",
+   "searched": "Web search 'Murrieta CA golf cart ordinance' on 2026-12-16 (batch 2: result titles and snippets screened, town codes not read in full). No town golf cart ordinance was found."
+  },
+  "madera": {
+   "text": "state law, no local ordinance found",
+   "law": "CVC 21260 (LSVs on roads posted 35 mph or less) and CVC 21716 (golf carts on highways posted 25 mph or less in a business or residence district).",
+   "law_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21716",
+   "searched": "Web search 'Madera CA golf cart ordinance' on 2026-12-16 (batch 2: result titles and snippets screened, town codes not read in full). No town golf cart ordinance was found."
+  },
+  "santaclarita": {
+   "text": "state law, no local ordinance found",
+   "law": "CVC 21260 (LSVs on roads posted 35 mph or less) and CVC 21716 (golf carts on highways posted 25 mph or less in a business or residence district).",
+   "law_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21716",
+   "searched": "Web search 'Santa Clarita CA golf cart ordinance' on 2026-12-16 (batch 2: result titles and snippets screened, town codes not read in full). No town golf cart ordinance was found."
+  },
+  "sebring": {
+   "text": "state law, no local ordinance found",
+   "law": "F.S. 316.2122 (LSVs on roads posted 35 mph or less) and F.S. 316.212 (golf carts only on roads a city or county has designated and signed).",
+   "law_url": "https://www.flsenate.gov/Laws/Statutes/2025/316.2122",
+   "searched": "Web search 'Sebring FL golf cart ordinance' on 2026-12-16 (batch 2: result titles and snippets screened, town codes not read in full). No town golf cart ordinance was found."
+  },
+  "dundee": {
+   "text": "state law, no local ordinance found",
+   "law": "F.S. 316.2122 (LSVs on roads posted 35 mph or less) and F.S. 316.212 (golf carts only on roads a city or county has designated and signed).",
+   "law_url": "https://www.flsenate.gov/Laws/Statutes/2025/316.2122",
+   "searched": "Web search 'Dundee FL golf cart ordinance' on 2026-12-16 (batch 2: result titles and snippets screened, town codes not read in full). No town golf cart ordinance was found."
+  },
+  "crawfordville": {
+   "text": "state law, no local ordinance found",
+   "law": "F.S. 316.2122 (LSVs on roads posted 35 mph or less) and F.S. 316.212 (golf carts only on roads a city or county has designated and signed).",
+   "law_url": "https://www.flsenate.gov/Laws/Statutes/2025/316.2122",
+   "searched": "Web search 'Crawfordville FL golf cart ordinance' on 2026-12-16 (batch 2: result titles and snippets screened, town codes not read in full). No town golf cart ordinance was found."
+  },
+  "jacksonvillew": {
+   "text": "state law, no local ordinance found",
+   "law": "F.S. 316.2122 (LSVs on roads posted 35 mph or less) and F.S. 316.212 (golf carts only on roads a city or county has designated and signed).",
+   "law_url": "https://www.flsenate.gov/Laws/Statutes/2025/316.2122",
+   "searched": "Web search 'West Jacksonville FL golf cart ordinance' on 2026-12-16 (batch 2: result titles and snippets screened, town codes not read in full). No town golf cart ordinance was found."
+  },
+  "ocala": {
+   "text": "state law, no local ordinance found",
+   "law": "F.S. 316.2122 (LSVs on roads posted 35 mph or less) and F.S. 316.212 (golf carts only on roads a city or county has designated and signed).",
+   "law_url": "https://www.flsenate.gov/Laws/Statutes/2025/316.2122",
+   "searched": "Web search 'Ocala FL golf cart ordinance' on 2026-12-16 (batch 2: result titles and snippets screened, town codes not read in full). No town golf cart ordinance was found."
+  },
+  "portcharlotte": {
+   "text": "state law, no local ordinance found",
+   "law": "F.S. 316.2122 (LSVs on roads posted 35 mph or less) and F.S. 316.212 (golf carts only on roads a city or county has designated and signed).",
+   "law_url": "https://www.flsenate.gov/Laws/Statutes/2025/316.2122",
+   "searched": "Web search 'Port Charlotte FL golf cart ordinance' on 2026-12-16 (batch 2: result titles and snippets screened, town codes not read in full). No town golf cart ordinance was found."
+  },
+  "jacksonvilles": {
+   "text": "state law, no local ordinance found",
+   "law": "F.S. 316.2122 (LSVs on roads posted 35 mph or less) and F.S. 316.212 (golf carts only on roads a city or county has designated and signed).",
+   "law_url": "https://www.flsenate.gov/Laws/Statutes/2025/316.2122",
+   "searched": "Web search 'South Jacksonville FL golf cart ordinance' on 2026-12-16 (batch 2: result titles and snippets screened, town codes not read in full). No town golf cart ordinance was found."
+  },
+  "poinciana": {
+   "text": "state law, no local ordinance found",
+   "law": "F.S. 316.2122 (LSVs on roads posted 35 mph or less) and F.S. 316.212 (golf carts only on roads a city or county has designated and signed).",
+   "law_url": "https://www.flsenate.gov/Laws/Statutes/2025/316.2122",
+   "searched": "Web search 'Poinciana FL golf cart ordinance' on 2026-12-16 (batch 2: result titles and snippets screened, town codes not read in full). No town golf cart ordinance was found."
+  },
+  "puntagorda": {
+   "text": "state law, no local ordinance found",
+   "law": "F.S. 316.2122 (LSVs on roads posted 35 mph or less) and F.S. 316.212 (golf carts only on roads a city or county has designated and signed).",
+   "law_url": "https://www.flsenate.gov/Laws/Statutes/2025/316.2122",
+   "searched": "Web search 'Punta Gorda FL golf cart ordinance' on 2026-12-16 (batch 2: result titles and snippets screened, town codes not read in full). No town golf cart ordinance was found."
+  },
+  "auburndale": {
+   "text": "state law, no local ordinance found",
+   "law": "F.S. 316.2122 (LSVs on roads posted 35 mph or less) and F.S. 316.212 (golf carts only on roads a city or county has designated and signed).",
+   "law_url": "https://www.flsenate.gov/Laws/Statutes/2025/316.2122",
+   "searched": "Web search 'Auburndale FL golf cart ordinance' on 2026-12-16 (batch 2: result titles and snippets screened, town codes not read in full). No town golf cart ordinance was found."
+  },
+  "clermont": {
+   "text": "state law, no local ordinance found",
+   "law": "F.S. 316.2122 (LSVs on roads posted 35 mph or less) and F.S. 316.212 (golf carts only on roads a city or county has designated and signed).",
+   "law_url": "https://www.flsenate.gov/Laws/Statutes/2025/316.2122",
+   "searched": "Web search 'Clermont FL golf cart ordinance' on 2026-12-16 (batch 2: result titles and snippets screened, town codes not read in full). No town golf cart ordinance was found."
+  },
+  "greenwoodsc": {
+   "text": "state law, no local ordinance found",
+   "law": "S.C. Code 56-2-100 (LSVs on highways posted 35 mph or less) and 56-2-90 (permitted golf carts on secondary highways posted 35 mph or less, in daylight, within 4 miles of the registration address).",
+   "law_url": "https://www.scstatehouse.gov/code/t56c002.php",
+   "searched": "Web search 'Greenwood SC golf cart ordinance' on 2026-12-16 (batch 2: result titles and snippets screened, town codes not read in full). No town golf cart ordinance was found."
+  },
+  "boilingsprings": {
+   "text": "state law, no local ordinance found",
+   "law": "S.C. Code 56-2-100 (LSVs on highways posted 35 mph or less) and 56-2-90 (permitted golf carts on secondary highways posted 35 mph or less, in daylight, within 4 miles of the registration address).",
+   "law_url": "https://www.scstatehouse.gov/code/t56c002.php",
+   "searched": "Web search 'Boiling Springs SC golf cart ordinance' on 2026-12-16 (batch 2: result titles and snippets screened, town codes not read in full). No town golf cart ordinance was found."
+  },
+  "mccormick": {
+   "text": "state law, no local ordinance found",
+   "law": "S.C. Code 56-2-100 (LSVs on highways posted 35 mph or less) and 56-2-90 (permitted golf carts on secondary highways posted 35 mph or less, in daylight, within 4 miles of the registration address).",
+   "law_url": "https://www.scstatehouse.gov/code/t56c002.php",
+   "searched": "Web search 'McCormick SC golf cart ordinance' on 2026-12-16 (batch 2: result titles and snippets screened, town codes not read in full). No town golf cart ordinance was found."
+  },
+  "greenvillesc": {
+   "text": "state law, no local ordinance found",
+   "law": "S.C. Code 56-2-100 (LSVs on highways posted 35 mph or less) and 56-2-90 (permitted golf carts on secondary highways posted 35 mph or less, in daylight, within 4 miles of the registration address).",
+   "law_url": "https://www.scstatehouse.gov/code/t56c002.php",
+   "searched": "Web search 'Greenville SC golf cart ordinance' on 2026-12-16 (batch 2: result titles and snippets screened, town codes not read in full). No town golf cart ordinance was found."
+  },
+  "goosecreek": {
+   "text": "state law, no local ordinance found",
+   "law": "S.C. Code 56-2-100 (LSVs on highways posted 35 mph or less) and 56-2-90 (permitted golf carts on secondary highways posted 35 mph or less, in daylight, within 4 miles of the registration address).",
+   "law_url": "https://www.scstatehouse.gov/code/t56c002.php",
+   "searched": "Web search 'Goose Creek SC golf cart ordinance' on 2026-12-16 (batch 2: result titles and snippets screened, town codes not read in full). No town golf cart ordinance was found."
+  },
+  "summerville": {
+   "text": "state law, no local ordinance found",
+   "law": "S.C. Code 56-2-100 (LSVs on highways posted 35 mph or less) and 56-2-90 (permitted golf carts on secondary highways posted 35 mph or less, in daylight, within 4 miles of the registration address).",
+   "law_url": "https://www.scstatehouse.gov/code/t56c002.php",
+   "searched": "Web search 'Summerville SC golf cart ordinance' on 2026-12-16 (batch 2: result titles and snippets screened, town codes not read in full). No town golf cart ordinance was found."
+  },
+  "ravenel": {
+   "text": "state law, no local ordinance found",
+   "law": "S.C. Code 56-2-100 (LSVs on highways posted 35 mph or less) and 56-2-90 (permitted golf carts on secondary highways posted 35 mph or less, in daylight, within 4 miles of the registration address).",
+   "law_url": "https://www.scstatehouse.gov/code/t56c002.php",
+   "searched": "Web search 'Ravenel SC golf cart ordinance' on 2026-12-16 (batch 2: result titles and snippets screened, town codes not read in full). No town golf cart ordinance was found."
+  },
+  "easley": {
+   "text": "state law, no local ordinance found",
+   "law": "S.C. Code 56-2-100 (LSVs on highways posted 35 mph or less) and 56-2-90 (permitted golf carts on secondary highways posted 35 mph or less, in daylight, within 4 miles of the registration address).",
+   "law_url": "https://www.scstatehouse.gov/code/t56c002.php",
+   "searched": "Web search 'Easley SC golf cart ordinance' on 2026-12-16 (batch 2: result titles and snippets screened, town codes not read in full). No town golf cart ordinance was found."
+  },
+  "greer": {
+   "text": "state law, no local ordinance found",
+   "law": "S.C. Code 56-2-100 (LSVs on highways posted 35 mph or less) and 56-2-90 (permitted golf carts on secondary highways posted 35 mph or less, in daylight, within 4 miles of the registration address).",
+   "law_url": "https://www.scstatehouse.gov/code/t56c002.php",
+   "searched": "Web search 'Greer SC golf cart ordinance' on 2026-12-16 (batch 2: result titles and snippets screened, town codes not read in full). No town golf cart ordinance was found."
+  },
+  "thomasvillega": {
+   "text": "state law, no local ordinance found",
+   "law": "O.C.G.A. 40-6-362 (LSVs on roads posted 35 mph or less) and 40-6-331 (PTVs only by local ordinance).",
+   "law_url": "https://law.justia.com/codes/georgia/title-40/chapter-6/article-13/part-1/section-40-6-362/",
+   "searched": "Web search 'Thomasville GA golf cart ordinance' on 2026-12-16 (batch 2: result titles and snippets screened, town codes not read in full). No town golf cart ordinance was found."
+  },
+  "athensga": {
+   "text": "state law, no local ordinance found",
+   "law": "O.C.G.A. 40-6-362 (LSVs on roads posted 35 mph or less) and 40-6-331 (PTVs only by local ordinance).",
+   "law_url": "https://law.justia.com/codes/georgia/title-40/chapter-6/article-13/part-1/section-40-6-362/",
+   "searched": "Web search 'Athens GA golf cart ordinance' on 2026-12-16 (batch 2: result titles and snippets screened, town codes not read in full). No town golf cart ordinance was found."
+  },
+  "dallasga": {
+   "text": "state law, no local ordinance found",
+   "law": "O.C.G.A. 40-6-362 (LSVs on roads posted 35 mph or less) and 40-6-331 (PTVs only by local ordinance).",
+   "law_url": "https://law.justia.com/codes/georgia/title-40/chapter-6/article-13/part-1/section-40-6-362/",
+   "searched": "Web search 'Dallas GA golf cart ordinance' on 2026-12-16 (batch 2: result titles and snippets screened, town codes not read in full). No town golf cart ordinance was found."
+  },
+  "savannah": {
+   "text": "state law, no local ordinance found",
+   "law": "O.C.G.A. 40-6-362 (LSVs on roads posted 35 mph or less) and 40-6-331 (PTVs only by local ordinance).",
+   "law_url": "https://law.justia.com/codes/georgia/title-40/chapter-6/article-13/part-1/section-40-6-362/",
+   "searched": "Web search 'Savannah GA golf cart ordinance' on 2026-12-16 (batch 2: result titles and snippets screened, town codes not read in full). No town golf cart ordinance was found."
+  },
+  "macon": {
+   "text": "state law, no local ordinance found",
+   "law": "O.C.G.A. 40-6-362 (LSVs on roads posted 35 mph or less) and 40-6-331 (PTVs only by local ordinance).",
+   "law_url": "https://law.justia.com/codes/georgia/title-40/chapter-6/article-13/part-1/section-40-6-362/",
+   "searched": "Web search 'Macon GA golf cart ordinance' on 2026-12-16 (batch 2: result titles and snippets screened, town codes not read in full). No town golf cart ordinance was found."
+  },
+  "waynesboroga": {
+   "text": "state law, no local ordinance found",
+   "law": "O.C.G.A. 40-6-362 (LSVs on roads posted 35 mph or less) and 40-6-331 (PTVs only by local ordinance).",
+   "law_url": "https://law.justia.com/codes/georgia/title-40/chapter-6/article-13/part-1/section-40-6-362/",
+   "searched": "Web search 'Waynesboro GA golf cart ordinance' on 2026-12-16 (batch 2: result titles and snippets screened, town codes not read in full). No town golf cart ordinance was found."
+  },
+  "dawsonville": {
+   "text": "state law, no local ordinance found",
+   "law": "O.C.G.A. 40-6-362 (LSVs on roads posted 35 mph or less) and 40-6-331 (PTVs only by local ordinance).",
+   "law_url": "https://law.justia.com/codes/georgia/title-40/chapter-6/article-13/part-1/section-40-6-362/",
+   "searched": "Web search 'Dawsonville GA golf cart ordinance' on 2026-12-16 (batch 2: result titles and snippets screened, town codes not read in full). No town golf cart ordinance was found."
+  },
+  "alpharetta": {
+   "text": "state law, no local ordinance found",
+   "law": "O.C.G.A. 40-6-362 (LSVs on roads posted 35 mph or less) and 40-6-331 (PTVs only by local ordinance).",
+   "law_url": "https://law.justia.com/codes/georgia/title-40/chapter-6/article-13/part-1/section-40-6-362/",
+   "searched": "Web search 'Alpharetta GA golf cart ordinance' on 2026-12-16 (batch 2: result titles and snippets screened, town codes not read in full). No town golf cart ordinance was found."
+  },
+  "bloomingdalega": {
+   "text": "state law, no local ordinance found",
+   "law": "O.C.G.A. 40-6-362 (LSVs on roads posted 35 mph or less) and 40-6-331 (PTVs only by local ordinance).",
+   "law_url": "https://law.justia.com/codes/georgia/title-40/chapter-6/article-13/part-1/section-40-6-362/",
+   "searched": "Web search 'Bloomingdale GA golf cart ordinance' on 2026-12-16 (batch 2: result titles and snippets screened, town codes not read in full). No town golf cart ordinance was found."
+  },
+  "lakehavasucity": {
+   "text": "state law, no local ordinance found",
+   "law": "A.R.S. 28-966 (a neighborhood electric vehicle may not use a highway posted over 35 mph, except to cross).",
+   "law_url": "https://www.azleg.gov/ars/28/00966.htm",
+   "searched": "Web search 'Lake Havasu City AZ golf cart ordinance' on 2026-12-16 (batch 2: result titles and snippets screened, town codes not read in full). No town golf cart ordinance was found."
+  },
+  "prescott": {
+   "text": "state law, no local ordinance found",
+   "law": "A.R.S. 28-966 (a neighborhood electric vehicle may not use a highway posted over 35 mph, except to cross).",
+   "law_url": "https://www.azleg.gov/ars/28/00966.htm",
+   "searched": "Web search 'Prescott AZ golf cart ordinance' on 2026-12-16 (batch 2: result titles and snippets screened, town codes not read in full). No town golf cart ordinance was found."
+  },
+  "tucson": {
+   "text": "state law, no local ordinance found",
+   "law": "A.R.S. 28-966 (a neighborhood electric vehicle may not use a highway posted over 35 mph, except to cross).",
+   "law_url": "https://www.azleg.gov/ars/28/00966.htm",
+   "searched": "Web search 'Tucson AZ golf cart ordinance' on 2026-12-16 (batch 2: result titles and snippets screened, town codes not read in full). No town golf cart ordinance was found."
+  },
+  "yuma": {
+   "text": "state law, no local ordinance found",
+   "law": "A.R.S. 28-966 (a neighborhood electric vehicle may not use a highway posted over 35 mph, except to cross).",
+   "law_url": "https://www.azleg.gov/ars/28/00966.htm",
+   "searched": "Web search 'Yuma AZ golf cart ordinance' on 2026-12-16 (batch 2: result titles and snippets screened, town codes not read in full). No town golf cart ordinance was found."
+  },
+  "showlow": {
+   "text": "state law, no local ordinance found",
+   "law": "A.R.S. 28-966 (a neighborhood electric vehicle may not use a highway posted over 35 mph, except to cross).",
+   "law_url": "https://www.azleg.gov/ars/28/00966.htm",
+   "searched": "Web search 'Show Low AZ golf cart ordinance' on 2026-12-16 (batch 2: result titles and snippets screened, town codes not read in full). No town golf cart ordinance was found."
+  },
+  "tucsonnw": {
+   "text": "state law, no local ordinance found",
+   "law": "A.R.S. 28-966 (a neighborhood electric vehicle may not use a highway posted over 35 mph, except to cross).",
+   "law_url": "https://www.azleg.gov/ars/28/00966.htm",
+   "searched": "Web search 'Northwest Tucson AZ golf cart ordinance' on 2026-12-16 (batch 2: result titles and snippets screened, town codes not read in full). No town golf cart ordinance was found."
+  },
+  "youngsville": {
+   "text": "state law, no local ordinance found",
+   "law": "N.C.G.S. 20-121.1 (LSVs on roads posted 35 mph or less) and 160A-300.6 / 153A-245 (golf carts only by town or county ordinance).",
+   "law_url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_20/GS_20-121.1.html",
+   "searched": "Web search 'Youngsville NC golf cart ordinance' on 2026-12-16 (batch 2: result titles and snippets screened, town codes not read in full). No town golf cart ordinance was found."
+  },
+  "winstonsalem": {
+   "text": "state law, no local ordinance found",
+   "law": "N.C.G.S. 20-121.1 (LSVs on roads posted 35 mph or less) and 160A-300.6 / 153A-245 (golf carts only by town or county ordinance).",
+   "law_url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_20/GS_20-121.1.html",
+   "searched": "Web search 'Winston-Salem NC golf cart ordinance' on 2026-12-16 (batch 2: result titles and snippets screened, town codes not read in full). No town golf cart ordinance was found."
+  },
+  "norwoodnc": {
+   "text": "state law, no local ordinance found",
+   "law": "N.C.G.S. 20-121.1 (LSVs on roads posted 35 mph or less) and 160A-300.6 / 153A-245 (golf carts only by town or county ordinance).",
+   "law_url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_20/GS_20-121.1.html",
+   "searched": "Web search 'Norwood NC golf cart ordinance' on 2026-12-16 (batch 2: result titles and snippets screened, town codes not read in full). No town golf cart ordinance was found."
+  },
+  "doverde": {
+   "text": "state law, no local ordinance found",
+   "law": "21 Del. C. 2113A (LSVs on roads posted 35 mph or less; not on dual highways outside towns except to cross). Delaware DMV: golf carts are not allowed on Delaware highways.",
+   "law_url": "https://delcode.delaware.gov/title21/c021/sc01/index.html",
+   "searched": "Web search 'Dover DE golf cart ordinance' on 2026-12-16 (batch 2: result titles and snippets screened, town codes not read in full). No town golf cart ordinance was found."
   }
  },
  "_note_v3": "v3 is the OFFICIAL bar (Max, Oct 22 2026, 2:47 PM ET): access check = a local-rules search is recorded: 'regions' (local source) or 'state_law' (no local ordinance found, with what was searched)."
