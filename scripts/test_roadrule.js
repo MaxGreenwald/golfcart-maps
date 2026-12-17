@@ -41,10 +41,18 @@ t('vehicle names and popup reasons',()=>{a.equal(R.vname(cart),'golf carts');a.e
   a.equal(R.why(seg(30),cart,lsv),'Avoid: 26+ mph or major road (OK for LSVs)');a.equal(R.why(seg(40),lsv,cart),'Avoid: 40+ mph or major road');a.equal(R.why(seg(25),cart),'');
   a.match(R.noRoute(cart),/26\+ mph/);a.match(R.noRoute(R.ruleFor(rules,reg('oob'),'golf_cart')),/street-legal/)});
 t('unknown vehicle falls back to golf cart; default is a known vehicle',()=>{a.equal(R.ruleFor(rules,CA,'bogus').veh,'golf_cart');a.ok(R.VEHICLES.includes(R.DEFAULT_VEH))});
-t('LSV rule unchanged from master (<=35 everywhere except region caps, NJ 25, CT 25, PA 25, IL 30)',()=>{const CAP={NJ:25,CT:25,PA:25,IL:30};for(const r of regs){const l=R.ruleFor(rules,r,'lsv');a.equal(l.max_posted,(r.rule&&r.rule.max_posted)||CAP[r.state]||35,r.id);a.ok(!l.designated_only,r.id)}});  // NJ: N.J.S.A. 39:4-31.1. CT: Conn. Gen. Stat. Sec. 14-289m (P.A. 24-20), LSVs on roads posted 25 mph or less. PA: 75 Pa.C.S. 3593 (25 mph). IL: 625 ILCS 5/11-1426.2 (30 mph).
+t('LSV cap is the region rule, else the state cap, else 35; closed towns are 0',()=>{
+  // NJ: N.J.S.A. 39:4-31.1. CT: Conn. Gen. Stat. Sec. 14-289m (P.A. 24-20). PA: 75 Pa.C.S. 3593. IL: 625 ILCS 5/11-1426.2.
+  // MT: MCA 61-8-378 (25). TN: Tenn. Code Ann. 55-8-185 (45, numbered routes only). WY: W.S. 31-5-124 (no posted cap; map ceiling 75).
+  const CAP={NJ:25,CT:25,PA:25,IL:30,MT:25,TN:45,WY:75};
+  for(const r of regs){const l=R.ruleFor(rules,r,'lsv');
+    const veh=r.rule&&r.rule.lsv&&r.rule.lsv.max_posted,flat=r.rule&&r.rule.max_posted;
+    const expect=l.not_street_legal?0:(veh!=null?veh:(flat!=null?flat:(CAP[r.state]||35)));
+    a.equal(l.max_posted,expect,r.id);a.ok(!l.designated_only||r.state==='TN',r.id)}});
 t('LSV mode classifies every real segment exactly like master app.js did',()=>{
-  const old=(s,RULE,LEN)=>{const desig=s=>s[3]==='c'||s[3]==='d'||(RULE.assume&&RULE.assume.includes(s[1])&&s[2]!=null&&s[2]<=RULE.max_posted);if(s[3]==='c')return 0;if(s[9]===1&&/^(motorway|trunk|primary)/.test(s[1]))return 3;if(s[2]==null||(s[2]>RULE.max_posted&&!(LEN&&s[2]===99)))return 3;if(RULE.designated_only&&!desig(s))return 3;return s[3]==='t'||s[3]==='v'||s[3]==='m'||s[3]==='s'||s[3]==='d'||s[3]==='r'||s[3]==='k'||s[3]==='n'||s[3]==='q'?0:1};  // + same-road codes n/q (Oct 18 2026); 's' Street View posted sign, same class as 'm'
-  let k=0;for(const r of regs){const dir=path.join(PUB,'data',r.id,'tiles');if(!fs.existsSync(dir))continue;const st=rules[r.state]||rules.CA,M={...st.lsv,...(r.rule||{})},N=R.ruleFor(rules,r,'lsv');
+  const old=(s,RULE,LEN)=>{const desig=s=>s[3]==='c'||s[3]==='d'||(RULE.assume&&RULE.assume.includes(s[1])&&s[2]!=null&&s[2]<=RULE.max_posted);if(s[3]==='c')return 0;if(RULE.not_street_legal)return 3;if(s[9]===1&&/^(motorway|trunk|primary)/.test(s[1]))return 3;if(s[2]==null||(s[2]>RULE.max_posted&&!(LEN&&s[2]===99)))return 3;if(RULE.designated_only&&!desig(s))return 3;return s[3]==='t'||s[3]==='v'||s[3]==='m'||s[3]==='s'||s[3]==='d'||s[3]==='r'||s[3]==='k'||s[3]==='n'||s[3]==='q'?0:1};  // + same-road codes n/q (Oct 18 2026); 's' Street View posted sign, same class as 'm'
+  let k=0;for(const r of regs){const dir=path.join(PUB,'data',r.id,'tiles');if(!fs.existsSync(dir))continue;const st=rules[r.state]||rules.CA,rr=r.rule||{},flat={};for(const k2 in rr)if(k2!=='golf_cart'&&k2!=='lsv')flat[k2]=rr[k2];
+    const M={cross:true,...(st.lsv||{}),...flat,...(rr.lsv||{})};if(M.not_street_legal)M.max_posted=0;const N=R.ruleFor(rules,r,'lsv');
     for(const f of fs.readdirSync(dir))for(const s of JSON.parse(fs.readFileSync(path.join(dir,f)))){const s0=s[3]==='o'?[...s.slice(0,3),'t',...s.slice(4)]:s;  // trusted OSM 'o' must classify exactly like the OSM tag 't' it relabels
     for(const L of [false,true])a.equal(R.cls(s,N,L),old(s0,M,L),r.id+' '+JSON.stringify(s.slice(0,4)));k++}}
   a.ok(k>100000,'segments checked '+k)});
@@ -90,7 +98,8 @@ t('modeRule: Off is the LSV rule (35); On caps golf carts at 25 even where state
   const gal=reg('galveston');a.equal(R.ruleFor(rules,gal,'golf_cart').max_posted,35);
   // Galveston has no separate LSV rule (Sec. 34-202 counts NEVs as golf carts): On is the same rule as Off, no 25 mph cap (Mark Searcy via Max, Dec 8 2026).
   a.ok(R.sameRule(gal,rules));a.equal(R.modeRule(rules,gal,'golf_cart').max_posted,35);a.equal(R.modeRule(rules,gal,'lsv').max_posted,35);
-  for(const r of regs)if(r.state!=='TX'&&r.id!=='galveston')a.ok(!R.sameRule(r,rules),r.id+' keeps the separate cart rule');
+  for(const r of regs)if(r.state!=='TX'&&r.state!=='WY'&&r.id!=='galveston')a.ok(!R.sameRule(r,rules),r.id+' keeps the separate cart rule');
+  const wy=reg('casper');a.ok(R.sameRule(wy,rules));a.equal(R.modeRule(rules,wy,'golf_cart').max_posted,75);a.equal(R.modeRule(rules,wy,'lsv').max_posted,75);
   for(const sp of [20,25,30,35,40,45,99,null])for(const c of ['v','m','i','t','s','n']){const s=seg(sp,c);a.equal(R.cls(s,R.modeRule(rules,gal,'golf_cart')),R.cls(s,R.modeRule(rules,gal,'lsv')),'galveston '+sp+c)}
 });
 t('modeRule keeps stricter legal limits: cart paths only, designated roads, local bans, lower caps',()=>{
@@ -160,9 +169,11 @@ t('Texas labels: golf cart mode says the roads are the same, no 25 mph wording, 
     a.equal(R.modeTitle(r,rules),'Golf cart mode (same roads as LSVs here)');a.equal(R.modeSub(G,gl),'Golf cart: roads posted 35 mph or less');a.equal(R.modeSub(L,gl),'Golf carts and LSVs: roads posted 35 mph or less');
     a.match(R.lsvHint(L,gl,r,rules),/golf carts and LSVs follow the same rule: roads posted 35 mph or less/);
     for(const x of [R.modeTitle(r,rules),R.modeSub(G,gl),R.modeSub(L,gl),R.lsvHint(L,gl,r,rules)])a.equal(x.includes('\u2014')||/25 mph/.test(x),false,r.id+' '+x)}});
-t('non-Texas states are unchanged: no same-rule flag, golf cart mode still capped at 25, LSV mode is the LSV rule',()=>{
-  for(const st of Object.keys(rules).filter(k=>k!=='_note'&&k!=='TX'))a.ok(!rules[st].carts_same_as_lsv,st);
-  for(const r of nonTX){a.ok(!R.sameRule(r,rules),r.id);const on=R.modeRule(rules,r,'golf_cart'),off=R.modeRule(rules,r,'lsv'),base=R.ruleFor(rules,r,'golf_cart');
+t('non-Texas states keep a separate golf cart rule, except Wyoming where the statute has no separate LSV rule',()=>{
+  for(const st of Object.keys(rules).filter(k=>k!=='_note'&&k!=='TX'&&k!=='WY'))a.ok(!rules[st].carts_same_as_lsv,st);
+  a.equal(rules.WY.carts_same_as_lsv,true);
+  for(const r of nonTX){if(r.state==='WY'){a.ok(R.sameRule(r,rules),r.id);a.equal(R.modeTitle(r,rules),'Golf cart mode (same roads as LSVs here)');a.equal(R.modeRule(rules,r,'golf_cart').max_posted,R.ruleFor(rules,r,'lsv').max_posted,r.id);continue}
+    a.ok(!R.sameRule(r,rules),r.id);const on=R.modeRule(rules,r,'golf_cart'),off=R.modeRule(rules,r,'lsv'),base=R.ruleFor(rules,r,'golf_cart');
     a.deepEqual(off,R.ruleFor(rules,r,'lsv'),r.id+' off');
     if(!base.not_street_legal&&base.max_posted>25)a.equal(on.max_posted,25,r.id+' on capped at 25');else a.equal(on.max_posted,base.max_posted,r.id+' on keeps its lower cap');
     a.equal(R.modeTitle(r,rules),R.MODE_TITLE,r.id)}});
