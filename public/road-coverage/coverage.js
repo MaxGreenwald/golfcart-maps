@@ -19,16 +19,19 @@
     const dl = L.layerGroup();
     (RC.dealers || []).forEach(d => L.circleMarker([d[0], d[1]], { radius: 3.5, weight: 1, color: '#fff', fillColor: '#7456f1', fillOpacity: .9 })
       .bindTooltip(esc(d[2]) + '<br>' + esc(d[3]) + ', ' + esc(d[4])).addTo(dl));
-    dl.addTo(map);
+    // Circles first, dealers after: preferCanvas paints later paths on top.
+    // bringToFront keeps dealers on top after the checkbox removes and re-adds the layer.
     RC.regions.slice().sort((a, b) => b.mi - a.mi).forEach(r => {
       pts.push(r.c);
       L.circleMarker(r.c, { radius: Math.max(6, Math.min(18, Math.sqrt(r.mi) / 3.2)), weight: 2, color: '#fff', fillColor: COL[r.st] || COL.pass, fillOpacity: .88 })
         .bindPopup('<div class="rcpop"><b>' + esc(r.n) + '</b>' + r.mi.toLocaleString() + ' road mi, ' + r.ok.toLocaleString() + ' LSV-legal<br><a href="' + r.u + '">Open region</a></div>')
         .bindTooltip(esc(r.n)).addTo(map);
     });
+    const onTop = () => { dl.addTo(map); dl.eachLayer(l => l.bringToFront()); };
+    onTop();
     const fit = () => map.fitBounds(L.latLngBounds(pts.filter(p => p[1] > -130)).pad(0.08));
     fit();
-    const cb = $('showDealers'); if (cb) cb.addEventListener('change', () => cb.checked ? dl.addTo(map) : map.removeLayer(dl));
+    const cb = $('showDealers'); if (cb) cb.addEventListener('change', () => cb.checked ? onTop() : map.removeLayer(dl));
   }
 
   // ---- region table: sort + filter ----
