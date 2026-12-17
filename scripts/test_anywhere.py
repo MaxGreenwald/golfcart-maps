@@ -34,15 +34,15 @@ def routed(pg, ms=15000):
 
 T = lambda pg, sel: pg.inner_text(sel) if pg.locator(sel).count() else ""
 with sync_playwright() as p:
-    # 1. Boise: opens there (location already shared), GPS start, tap a destination -> route + warning
-    b, pg, calls, _ = page(p, 43.6150, -116.2023)
+    # 1. Fargo, ND (unmapped, 91 mi from Jamestown ND; Boise is now within 50 mi of Star, ID): opens there (location already shared), GPS start, tap a destination -> route + warning
+    b, pg, calls, _ = page(p, 46.8772, -96.7898)
     ck("boise: opens in the general area, not San Diego", pg.evaluate("REG.id") == "other", pg.evaluate("REG.id"))
     ck("boise: city chip says Other US area", T(pg, "#cityLbl") == "Other US area", T(pg, "#cityLbl"))
     ck("boise: banner says we have no speed data here", "speed data for this area yet" in T(pg, "#sub"), T(pg, "#sub"))
     ck("boise: Legal only / Risky chips hidden", not pg.is_visible("#cNorm") and not pg.is_visible("#cRisk"))
     pg.evaluate("setSnap('collapsed');0"); pg.click("#loc"); pg.wait_for_timeout(1500)
     ck("boise: GPS fills From", pg.evaluate("getState().from&&getState().from.me") is True)
-    pg.evaluate("map.fire('click',{latlng:L.latLng(43.6080,-116.1930)});0")
+    pg.evaluate("map.fire('click',{latlng:L.latLng(46.8702,-96.7805)});0")
     ck("boise: route returned", routed(pg))
     ck("boise: one general-router call", len(calls) == 1, len(calls))
     ck("boise: warning shown with the exact copy", T(pg, "#anyWarn") == "\u26a0\ufe0f " + WARN, T(pg, "#anyWarn"))
@@ -68,9 +68,9 @@ with sync_playwright() as p:
     b.close()
 
     # 3. General router unreachable -> clear message + Retry; Retry works once it is back
-    b, pg, calls, state = page(p, 43.6150, -116.2023, down=True)
+    b, pg, calls, state = page(p, 46.8772, -96.7898, down=True)
     pg.evaluate("setSnap('collapsed');0"); pg.click("#loc"); pg.wait_for_timeout(1500)
-    pg.evaluate("map.fire('click',{latlng:L.latLng(43.6080,-116.1930)});0"); pg.wait_for_timeout(2500)
+    pg.evaluate("map.fire('click',{latlng:L.latLng(46.8702,-96.7805)});0"); pg.wait_for_timeout(2500)
     ck("router down: says so, offers Retry", "Check your connection" in T(pg, "#sub") and pg.locator("#anyRetry").count() == 1, T(pg, "#sub"))
     state["down"] = False; pg.click("#anyRetry")
     ck("router down: Retry routes", routed(pg))
