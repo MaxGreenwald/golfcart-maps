@@ -101,7 +101,7 @@ def profile(rid, st, town):
         wy = {"not_street_legal": False, "max_posted": WY_CAP, "cross": True, "no_posted_cap": True,
               "note": "No posted-speed cap in the statute. Interstates are banned by name. This map's ceiling is 75 mph so a ban stored as 99 mph stays red.",
               "cite": WY_CITE, "url": WY124}
-        rule = {"carts_same_as_lsv": True, "golf_cart": dict(wy), "lsv": dict(wy, who="a golf cart used as a multipurpose vehicle, or an LSV mapped the same way")}
+        rule = {"golf_cart": dict(wy), "lsv": dict(wy, who="a golf cart used as a multipurpose vehicle, or an LSV mapped the same way")}
         enf = [src("W.S. 31-5-124", WY124), src("W.S. 31-5-102", WY102)]
         law, url = WY_CITE, WY124
         unv = [ASSUME, BOX, "Wyoming sets no posted-speed cap for a multipurpose vehicle. Interstates stay red. A public road posted 75 mph or less stays open."]

@@ -327,8 +327,12 @@ def build():
             _rule, _enf, _law, _url, _unv, extra = B4.profile(rid, st, town)
             if extra.get("designate_refs"): cfg["designate_refs"] = extra["designate_refs"]
             if extra.get("designate_max"): cfg["designate_max"] = extra["designate_max"]
-        if rid in BATCH4:
-            acc = {"text": "official statute or town rule", "law": law, "law_url": law_url,
+        if rid in BATCH4 and rid in B4.OPEN_IDS:
+            acc = {"kind": "ordinance road list", "url": law_url, "label": law,
+                   "applied": "research/regions/%s.json bans and the posted-speed cap" % rid}
+            acc_kind = "regions"
+        elif rid in BATCH4:
+            acc = {"text": "state law, no local ordinance found", "law": law, "law_url": law_url,
                    "searched": f"State statute and the town's golf cart pages checked on {B4.DAY}. A road is open only where that source says so."}
             acc_kind = "state_law"
         elif rid in LOCAL:

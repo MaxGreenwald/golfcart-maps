@@ -138,7 +138,9 @@ class EvolutionRegions(unittest.TestCase):
             if st in ("AL", "AR") or rid in B4.CLOSED_MS:
                 self.assertTrue(lsv.get("not_street_legal") and gc.get("not_street_legal"), rid)
             if st == "WY":
-                self.assertTrue(lsv.get("no_posted_cap") and self.R[rid]["rule"].get("carts_same_as_lsv"), rid)
+                # Same roads live on the Wyoming state rule. The region flag stays Galveston-only.
+                self.assertTrue(lsv.get("no_posted_cap") and self.rules["WY"].get("carts_same_as_lsv"), rid)
+                self.assertFalse((self.R[rid].get("rule") or {}).get("carts_same_as_lsv"), rid)
                 self.assertTrue(J(f"research/regions/{rid}.json")["bans"], rid)
             if st == "MT":
                 self.assertEqual(lsv.get("max_posted"), 25, rid)
