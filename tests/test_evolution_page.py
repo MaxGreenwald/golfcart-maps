@@ -65,6 +65,10 @@ class EvolutionPage(unittest.TestCase):
         self.assertNotIn("public dealer locator, checked", self.html)
         self.assertIn("Not allowed</span>", self.html)
         self.assertNotIn("Faster roads", self.html)
+        phrase = "Automated Road-Class Model verified, likely legal"
+        self.assertIn(">" + phrase + "<", self.html)
+        self.assertEqual(self.html.count(phrase), 1)
+        self.assertNotIn("Likely legal (check signs)", self.html)
         self.assertTrue(os.path.exists(os.path.join(self.out, "evolution", "evolution-logo.png")))
 
     def test_copy_rules(self):
@@ -74,6 +78,38 @@ class EvolutionPage(unittest.TestCase):
             self.assertNotRegex(txt, r"(?i)\bfree\b")
             self.assertNotRegex(txt, r"(?i)exclusiv")
             self.assertNotRegex(txt, r"\$\d")
+
+    def test_verified_guard_allows_only_exact_legend(self):
+        import check_verified_wording as V
+        phrase = "Automated Road-Class Model verified, likely legal"
+        self.assertEqual(V.EVOLUTION_LEGEND, phrase)
+        html = '<span><i class="la"></i>' + phrase + '</span>'
+        hits = list(V.WORD.finditer(html))
+        self.assertEqual(len(hits), 1)
+        self.assertTrue(V.hit_allowed(html, hits[0]))
+        kept = ">Unverified Neighborhood Road<"
+        kept_hit = next(V.WORD.finditer(kept))
+        self.assertTrue(V.hit_allowed(kept, kept_hit))
+        blocked = (
+            "verified",
+            "This road is verified.",
+            "unverified road",
+            "Automated Road-Class Model verified",
+            "Automated Road-Class Model Verified, likely legal",
+            "automated road-class model verified, likely legal",
+            "Automated Road-Class Model verified, likely legally",
+            "Automated Road-Class Model verified, likely legal-roads",
+        )
+        for sample in blocked:
+            found = list(V.WORD.finditer(sample))
+            self.assertTrue(found, sample)
+            for m in found:
+                self.assertFalse(V.hit_allowed(sample, m), sample)
+        both = phrase + " and verified again"
+        matches = list(V.WORD.finditer(both))
+        self.assertEqual(len(matches), 2)
+        self.assertTrue(V.hit_allowed(both, matches[0]))
+        self.assertFalse(V.hit_allowed(both, matches[1]))
 
     def test_manufacturers_page_unchanged_rule(self):
         mfg = open(os.path.join(self.out, "for-manufacturers.html"), encoding="utf-8").read()
