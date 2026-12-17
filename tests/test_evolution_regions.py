@@ -1,13 +1,15 @@
 """Regions added around Evolution dealers (Max, Dec 16 2026, t719u). research/evolution_regions_setup.py.
 Safety (Max t562u): LSVs follow the state LSV statute; plain golf carts are opened only where the statute itself allows them
-(CA CVC 21716, SC 56-2-90) and stay red where a town ordinance is needed and not drawn (TX, NC, AZ, AL, GA)."""
+(CA CVC 21716, SC 56-2-90) and stay red where a town ordinance is needed and not drawn (NC, AZ, AL, GA).
+Texas (Max t743u, Dec 16 2026, "texas yes"): plain golf carts use the same roads as LSVs in every Texas region.
+guard-change: the Texas checks below now require the statewide same-roads rule instead of plain carts red (Max t743u)."""
 import glob, json, os, subprocess, sys, unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "research"))
 import evolution_regions_setup as S
 def J(p): return json.load(open(os.path.join(ROOT, p), encoding="utf-8"))
 IDS = [r[0] for r in S.NEW]
-NEEDS_LOCAL_ACT = ("TX", "NC", "AZ", "AL", "GA")
+NEEDS_LOCAL_ACT = ("NC", "AZ", "AL", "GA")
 
 class EvolutionRegions(unittest.TestCase):
     @classmethod
@@ -47,9 +49,12 @@ class EvolutionRegions(unittest.TestCase):
                 self.assertTrue(gc.get("not_street_legal") or gc.get("designated_only"), rid)
             if st == "FL": self.assertTrue(gc.get("designated_only"), rid)
             if st == "DE": self.assertTrue(gc.get("not_street_legal"), rid)
-            if st == "TX": self.assertIs(self.R[rid]["rule"]["carts_same_as_lsv"], False, rid)
+            if st == "TX":   # Max t743u: no Texas opt-out, golf carts on the LSV roads (35 mph or less)
+                self.assertNotIn("rule", self.R[rid], rid)
+                self.assertFalse(gc.get("not_street_legal") or gc.get("designated_only"), rid)
+                self.assertEqual(gc.get("max_posted"), self.merged(rid, "lsv").get("max_posted"), rid)
 
-    def test_texas_golf_cart_mode_does_not_borrow_the_lsv_map(self):
+    def test_texas_golf_cart_mode_uses_the_lsv_map_and_other_states_do_not(self):
         node = ("const R=require(process.argv[1]);const rules=require(process.argv[2]);const regs=require(process.argv[3]);"
                 "const ids=JSON.parse(process.argv[4]);const out={};for(const r of regs)if(ids.includes(r.id)){const g=R.modeRule(rules,r,'golf_cart'),l=R.modeRule(rules,r,'lsv');out[r.id]=[R.sameRule(r,rules),!!g.not_street_legal||!!g.designated_only,l.max_posted]}console.log(JSON.stringify(out))")
         p = subprocess.run(["node", "-e", node, os.path.join(ROOT, "public/roadrule.js"), os.path.join(ROOT, "public/data/rules.json"),
@@ -58,9 +63,10 @@ class EvolutionRegions(unittest.TestCase):
         out = json.loads(p.stdout)
         for rid in IDS:
             same, red, lsv_cap = out[rid]
-            self.assertFalse(same, rid)
+            self.assertEqual(same, self.R[rid]["state"] == "TX", rid)   # Max t743u: Texas yes, other states unchanged
             self.assertEqual(lsv_cap, 35, rid)
             if self.R[rid]["state"] in NEEDS_LOCAL_ACT: self.assertTrue(red, rid)
+            if self.R[rid]["state"] == "TX": self.assertFalse(red, rid)
 
     def test_citations_enforcement_and_access(self):
         for rid in IDS:
@@ -78,6 +84,19 @@ class EvolutionRegions(unittest.TestCase):
     def test_town_ordinance_bans_applied(self):
         self.assertIn("Lohmans Spur", J("research/regions/lakeway.json")["bans"][0]["names"])
         self.assertIn("Katy Mills Circle", J("research/regions/katy.json")["bans"][0]["names"])
+
+    def test_texas_town_guides_say_golf_carts_use_the_lsv_roads(self):
+        """Max t743u (Dec 16 2026, "texas yes"): Texas guides must match the map, where plain golf carts use the LSV roads."""
+        stale = ("red here for now", "cart streets yet", "not on this map yet", "not drawn on this map yet")
+        checked = 0
+        for f in sorted(glob.glob(os.path.join(ROOT, "content/towns/*/*.json"))):
+            d = json.load(open(f, encoding="utf-8"))
+            if d.get("state") != "TX": continue
+            checked += 1
+            txt = json.dumps(d).lower()
+            for s in stale: self.assertNotIn(s, txt, f"{f}: {s}")
+            self.assertNotEqual(d["golf_cart"].get("allowed"), "limited", f)
+        self.assertGreaterEqual(checked, 52)
 
     def test_town_pages(self):
         for r in S.NEW:

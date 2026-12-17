@@ -4,12 +4,12 @@
  "name": "Katy",
  "state": "TX",
  "question_title": "Can you drive a golf cart in Katy?",
- "answer_short": "Street-legal LSVs yes, under Texas law. In Katy, a registered neighborhood electric vehicle may use roads posted 35 mph or less on this map. Katy's code allows golf carts on qualifying streets, but our map doesn't show its cart streets yet, so check posted signs.",
+ "answer_short": "Street-legal LSVs yes, under Texas law. In Katy, a registered neighborhood electric vehicle may use roads posted 35 mph or less on this map. Plain golf carts use the same roads as LSVs on this map: roads posted 35 mph or less. Streets the city bans for golf carts and NEVs stay red. Posted signs win.",
  "golf_cart": {
-  "allowed": "limited",
-  "roads": "Only where the city or county allows",
-  "speed_line": "n/a",
-  "notes": "Not drawn on this map yet"
+  "allowed": "yes",
+  "roads": "Same roads as LSVs: roads posted 35 mph or less",
+  "speed_line": "35 mph",
+  "notes": "Texas treats golf carts and LSVs the same on this map"
  },
  "lsv": {
   "allowed": "yes",
@@ -91,7 +91,7 @@
   },
   {
    "q": "Can I drive a regular golf cart in Katy?",
-   "a": "Katy's code allows golf carts on qualifying streets, but our map doesn't show its cart streets yet, so check posted signs. Cart paths tagged for golf carts still show."
+   "a": "Yes. Plain golf carts use the same roads as LSVs on this map: roads posted 35 mph or less. The streets the city bans for golf carts and NEVs, listed below, stay red for both. Posted signs win."
   },
   {
    "q": "Does this map cover all of Katy?",

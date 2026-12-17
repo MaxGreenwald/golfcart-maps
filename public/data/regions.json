@@ -2520,17 +2520,6 @@
   ],
   "cover": "Weatherford and Aledo and the streets around them only, not the whole metro area. Pick another city in the menu above.",
   "slug": "weatherford",
-  "rule": {
-   "carts_same_as_lsv": false,
-   "golf_cart": {
-    "not_street_legal": true,
-    "max_posted": 0,
-    "cross": false,
-    "note": "Texas lets a city or county open its streets to golf carts (Tex. Transp. Code 551.404). Weatherford's own golf cart rules and city limits are not drawn on this map yet, so plain golf carts stay red here. The narrow state allowance (daytime, within 5 miles of where the cart is parked, to or from a golf course) is not drawn.",
-    "cite": "Tex. Transp. Code 551.403 and 551.404: outside a master-planned community or a beach, a golf cart may use a road posted 35 mph or less only in daytime within 5 miles of where it is parked on a golf trip, or where a city or eligible county authorizes it.",
-    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
-   }
-  },
   "beta": true
  },
  {
@@ -2551,17 +2540,6 @@
   ],
   "cover": "Midlothian and the streets around them only, not the whole metro area. Pick another city in the menu above.",
   "slug": "midlothian",
-  "rule": {
-   "carts_same_as_lsv": false,
-   "golf_cart": {
-    "not_street_legal": true,
-    "max_posted": 0,
-    "cross": false,
-    "note": "Texas lets a city or county open its streets to golf carts (Tex. Transp. Code 551.404). Midlothian's own golf cart rules and city limits are not drawn on this map yet, so plain golf carts stay red here. The narrow state allowance (daytime, within 5 miles of where the cart is parked, to or from a golf course) is not drawn.",
-    "cite": "Tex. Transp. Code 551.403 and 551.404: outside a master-planned community or a beach, a golf cart may use a road posted 35 mph or less only in daytime within 5 miles of where it is parked on a golf trip, or where a city or eligible county authorizes it.",
-    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
-   }
-  },
   "beta": true
  },
  {
@@ -2582,17 +2560,6 @@
   ],
   "cover": "Roanoke and the streets around them only, not the whole metro area. Pick another city in the menu above.",
   "slug": "roanoke",
-  "rule": {
-   "carts_same_as_lsv": false,
-   "golf_cart": {
-    "not_street_legal": true,
-    "max_posted": 0,
-    "cross": false,
-    "note": "Texas lets a city or county open its streets to golf carts (Tex. Transp. Code 551.404). Roanoke's own golf cart rules and city limits are not drawn on this map yet, so plain golf carts stay red here. The narrow state allowance (daytime, within 5 miles of where the cart is parked, to or from a golf course) is not drawn.",
-    "cite": "Tex. Transp. Code 551.403 and 551.404: outside a master-planned community or a beach, a golf cart may use a road posted 35 mph or less only in daytime within 5 miles of where it is parked on a golf trip, or where a city or eligible county authorizes it.",
-    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
-   }
-  },
   "beta": true
  },
  {
@@ -2613,17 +2580,6 @@
   ],
   "cover": "Fort Worth and the streets around them only, not the whole metro area. Pick another city in the menu above.",
   "slug": "fortworth",
-  "rule": {
-   "carts_same_as_lsv": false,
-   "golf_cart": {
-    "not_street_legal": true,
-    "max_posted": 0,
-    "cross": false,
-    "note": "Texas lets a city or county open its streets to golf carts (Tex. Transp. Code 551.404). Fort Worth's own golf cart rules and city limits are not drawn on this map yet, so plain golf carts stay red here. The narrow state allowance (daytime, within 5 miles of where the cart is parked, to or from a golf course) is not drawn.",
-    "cite": "Tex. Transp. Code 551.403 and 551.404: outside a master-planned community or a beach, a golf cart may use a road posted 35 mph or less only in daytime within 5 miles of where it is parked on a golf trip, or where a city or eligible county authorizes it.",
-    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
-   }
-  },
   "beta": true
  },
  {
@@ -2644,17 +2600,6 @@
   ],
   "cover": "Haltom City and the streets around them only, not the whole metro area. Pick another city in the menu above.",
   "slug": "haltomcity",
-  "rule": {
-   "carts_same_as_lsv": false,
-   "golf_cart": {
-    "not_street_legal": true,
-    "max_posted": 0,
-    "cross": false,
-    "note": "Texas lets a city or county open its streets to golf carts (Tex. Transp. Code 551.404). Haltom City's own golf cart rules and city limits are not drawn on this map yet, so plain golf carts stay red here. The narrow state allowance (daytime, within 5 miles of where the cart is parked, to or from a golf course) is not drawn.",
-    "cite": "Tex. Transp. Code 551.403 and 551.404: outside a master-planned community or a beach, a golf cart may use a road posted 35 mph or less only in daytime within 5 miles of where it is parked on a golf trip, or where a city or eligible county authorizes it.",
-    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
-   }
-  },
   "beta": true
  },
  {
@@ -2675,17 +2620,6 @@
   ],
   "cover": "Celina and the streets around them only, not the whole metro area. Pick another city in the menu above.",
   "slug": "celinatx",
-  "rule": {
-   "carts_same_as_lsv": false,
-   "golf_cart": {
-    "not_street_legal": true,
-    "max_posted": 0,
-    "cross": false,
-    "note": "Texas lets a city or county open its streets to golf carts (Tex. Transp. Code 551.404). Celina's own golf cart rules and city limits are not drawn on this map yet, so plain golf carts stay red here. The narrow state allowance (daytime, within 5 miles of where the cart is parked, to or from a golf course) is not drawn.",
-    "cite": "Tex. Transp. Code 551.403 and 551.404: outside a master-planned community or a beach, a golf cart may use a road posted 35 mph or less only in daytime within 5 miles of where it is parked on a golf trip, or where a city or eligible county authorizes it.",
-    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
-   }
-  },
   "beta": true
  },
  {
@@ -2706,17 +2640,6 @@
   ],
   "cover": "Little Elm and the streets around them only, not the whole metro area. Pick another city in the menu above.",
   "slug": "littleelm",
-  "rule": {
-   "carts_same_as_lsv": false,
-   "golf_cart": {
-    "not_street_legal": true,
-    "max_posted": 0,
-    "cross": false,
-    "note": "Texas lets a city or county open its streets to golf carts (Tex. Transp. Code 551.404). Little Elm's own golf cart rules and city limits are not drawn on this map yet, so plain golf carts stay red here. The narrow state allowance (daytime, within 5 miles of where the cart is parked, to or from a golf course) is not drawn.",
-    "cite": "Tex. Transp. Code 551.403 and 551.404: outside a master-planned community or a beach, a golf cart may use a road posted 35 mph or less only in daytime within 5 miles of where it is parked on a golf trip, or where a city or eligible county authorizes it.",
-    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
-   }
-  },
   "beta": true
  },
  {
@@ -2737,17 +2660,6 @@
   ],
   "cover": "Plano and the streets around them only, not the whole metro area. Pick another city in the menu above.",
   "slug": "plano",
-  "rule": {
-   "carts_same_as_lsv": false,
-   "golf_cart": {
-    "not_street_legal": true,
-    "max_posted": 0,
-    "cross": false,
-    "note": "Texas lets a city or county open its streets to golf carts (Tex. Transp. Code 551.404). Plano's own golf cart rules and city limits are not drawn on this map yet, so plain golf carts stay red here. The narrow state allowance (daytime, within 5 miles of where the cart is parked, to or from a golf course) is not drawn.",
-    "cite": "Tex. Transp. Code 551.403 and 551.404: outside a master-planned community or a beach, a golf cart may use a road posted 35 mph or less only in daytime within 5 miles of where it is parked on a golf trip, or where a city or eligible county authorizes it.",
-    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
-   }
-  },
   "beta": true
  },
  {
@@ -2768,17 +2680,6 @@
   ],
   "cover": "Irving and the streets around them only, not the whole metro area. Pick another city in the menu above.",
   "slug": "irving",
-  "rule": {
-   "carts_same_as_lsv": false,
-   "golf_cart": {
-    "not_street_legal": true,
-    "max_posted": 0,
-    "cross": false,
-    "note": "Texas lets a city or county open its streets to golf carts (Tex. Transp. Code 551.404). Irving's own golf cart rules and city limits are not drawn on this map yet, so plain golf carts stay red here. The narrow state allowance (daytime, within 5 miles of where the cart is parked, to or from a golf course) is not drawn.",
-    "cite": "Tex. Transp. Code 551.403 and 551.404: outside a master-planned community or a beach, a golf cart may use a road posted 35 mph or less only in daytime within 5 miles of where it is parked on a golf trip, or where a city or eligible county authorizes it.",
-    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
-   }
-  },
   "beta": true
  },
  {
@@ -2799,17 +2700,6 @@
   ],
   "cover": "Collinsville and the streets around them only, not the whole metro area. Pick another city in the menu above.",
   "slug": "collinsville",
-  "rule": {
-   "carts_same_as_lsv": false,
-   "golf_cart": {
-    "not_street_legal": true,
-    "max_posted": 0,
-    "cross": false,
-    "note": "Texas lets a city or county open its streets to golf carts (Tex. Transp. Code 551.404). Collinsville's own golf cart rules and city limits are not drawn on this map yet, so plain golf carts stay red here. The narrow state allowance (daytime, within 5 miles of where the cart is parked, to or from a golf course) is not drawn.",
-    "cite": "Tex. Transp. Code 551.403 and 551.404: outside a master-planned community or a beach, a golf cart may use a road posted 35 mph or less only in daytime within 5 miles of where it is parked on a golf trip, or where a city or eligible county authorizes it.",
-    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
-   }
-  },
   "beta": true
  },
  {
@@ -2829,18 +2719,7 @@
    -97.207
   ],
   "cover": "Ponder and the streets around them only, not the whole metro area. Pick another city in the menu above.",
-  "slug": "ponder",
-  "rule": {
-   "carts_same_as_lsv": false,
-   "golf_cart": {
-    "not_street_legal": true,
-    "max_posted": 0,
-    "cross": false,
-    "note": "Texas lets a city or county open its streets to golf carts (Tex. Transp. Code 551.404). Ponder's own golf cart rules and city limits are not drawn on this map yet, so plain golf carts stay red here. The narrow state allowance (daytime, within 5 miles of where the cart is parked, to or from a golf course) is not drawn.",
-    "cite": "Tex. Transp. Code 551.403 and 551.404: outside a master-planned community or a beach, a golf cart may use a road posted 35 mph or less only in daytime within 5 miles of where it is parked on a golf trip, or where a city or eligible county authorizes it.",
-    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
-   }
-  }
+  "slug": "ponder"
  },
  {
   "id": "krum",
@@ -2859,18 +2738,7 @@
    -97.175
   ],
   "cover": "Krum and the streets around them only, not the whole metro area. Pick another city in the menu above.",
-  "slug": "krum",
-  "rule": {
-   "carts_same_as_lsv": false,
-   "golf_cart": {
-    "not_street_legal": true,
-    "max_posted": 0,
-    "cross": false,
-    "note": "Texas lets a city or county open its streets to golf carts (Tex. Transp. Code 551.404). Krum's own golf cart rules and city limits are not drawn on this map yet, so plain golf carts stay red here. The narrow state allowance (daytime, within 5 miles of where the cart is parked, to or from a golf course) is not drawn.",
-    "cite": "Tex. Transp. Code 551.403 and 551.404: outside a master-planned community or a beach, a golf cart may use a road posted 35 mph or less only in daytime within 5 miles of where it is parked on a golf trip, or where a city or eligible county authorizes it.",
-    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
-   }
-  }
+  "slug": "krum"
  },
  {
   "id": "sanantonion",
@@ -2890,17 +2758,6 @@
   ],
   "cover": "North Central San Antonio and the streets around them only, not the whole metro area. Pick another city in the menu above.",
   "slug": "sanantonio",
-  "rule": {
-   "carts_same_as_lsv": false,
-   "golf_cart": {
-    "not_street_legal": true,
-    "max_posted": 0,
-    "cross": false,
-    "note": "Texas lets a city or county open its streets to golf carts (Tex. Transp. Code 551.404). North Central San Antonio's own golf cart rules and city limits are not drawn on this map yet, so plain golf carts stay red here. The narrow state allowance (daytime, within 5 miles of where the cart is parked, to or from a golf course) is not drawn.",
-    "cite": "Tex. Transp. Code 551.403 and 551.404: outside a master-planned community or a beach, a golf cart may use a road posted 35 mph or less only in daytime within 5 miles of where it is parked on a golf trip, or where a city or eligible county authorizes it.",
-    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
-   }
-  },
   "beta": true
  },
  {
@@ -2921,17 +2778,6 @@
   ],
   "cover": "South San Antonio and the streets around them only, not the whole metro area. Pick another city in the menu above.",
   "slug": "southsanantonio",
-  "rule": {
-   "carts_same_as_lsv": false,
-   "golf_cart": {
-    "not_street_legal": true,
-    "max_posted": 0,
-    "cross": false,
-    "note": "Texas lets a city or county open its streets to golf carts (Tex. Transp. Code 551.404). South San Antonio's own golf cart rules and city limits are not drawn on this map yet, so plain golf carts stay red here. The narrow state allowance (daytime, within 5 miles of where the cart is parked, to or from a golf course) is not drawn.",
-    "cite": "Tex. Transp. Code 551.403 and 551.404: outside a master-planned community or a beach, a golf cart may use a road posted 35 mph or less only in daytime within 5 miles of where it is parked on a golf trip, or where a city or eligible county authorizes it.",
-    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
-   }
-  },
   "beta": true
  },
  {
@@ -2952,17 +2798,6 @@
   ],
   "cover": "West San Antonio and the streets around them only, not the whole metro area. Pick another city in the menu above.",
   "slug": "westsanantonio",
-  "rule": {
-   "carts_same_as_lsv": false,
-   "golf_cart": {
-    "not_street_legal": true,
-    "max_posted": 0,
-    "cross": false,
-    "note": "Texas lets a city or county open its streets to golf carts (Tex. Transp. Code 551.404). West San Antonio's own golf cart rules and city limits are not drawn on this map yet, so plain golf carts stay red here. The narrow state allowance (daytime, within 5 miles of where the cart is parked, to or from a golf course) is not drawn.",
-    "cite": "Tex. Transp. Code 551.403 and 551.404: outside a master-planned community or a beach, a golf cart may use a road posted 35 mph or less only in daytime within 5 miles of where it is parked on a golf trip, or where a city or eligible county authorizes it.",
-    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
-   }
-  },
   "beta": true
  },
  {
@@ -2983,17 +2818,6 @@
   ],
   "cover": "Liberty Hill and the streets around them only, not the whole metro area. Pick another city in the menu above.",
   "slug": "libertyhill",
-  "rule": {
-   "carts_same_as_lsv": false,
-   "golf_cart": {
-    "not_street_legal": true,
-    "max_posted": 0,
-    "cross": false,
-    "note": "Texas lets a city or county open its streets to golf carts (Tex. Transp. Code 551.404). Liberty Hill's own golf cart rules and city limits are not drawn on this map yet, so plain golf carts stay red here. The narrow state allowance (daytime, within 5 miles of where the cart is parked, to or from a golf course) is not drawn.",
-    "cite": "Tex. Transp. Code 551.403 and 551.404: outside a master-planned community or a beach, a golf cart may use a road posted 35 mph or less only in daytime within 5 miles of where it is parked on a golf trip, or where a city or eligible county authorizes it.",
-    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
-   }
-  },
   "beta": true
  },
  {
@@ -3014,17 +2838,6 @@
   ],
   "cover": "Northwest Austin and the streets around them only, not the whole metro area. Pick another city in the menu above.",
   "slug": "austin",
-  "rule": {
-   "carts_same_as_lsv": false,
-   "golf_cart": {
-    "not_street_legal": true,
-    "max_posted": 0,
-    "cross": false,
-    "note": "Texas lets a city or county open its streets to golf carts (Tex. Transp. Code 551.404). Northwest Austin's own golf cart rules and city limits are not drawn on this map yet, so plain golf carts stay red here. The narrow state allowance (daytime, within 5 miles of where the cart is parked, to or from a golf course) is not drawn.",
-    "cite": "Tex. Transp. Code 551.403 and 551.404: outside a master-planned community or a beach, a golf cart may use a road posted 35 mph or less only in daytime within 5 miles of where it is parked on a golf trip, or where a city or eligible county authorizes it.",
-    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
-   }
-  },
   "beta": true
  },
  {
@@ -3045,17 +2858,6 @@
   ],
   "cover": "Lakeway and the streets around them only, not the whole metro area. Pick another city in the menu above.",
   "slug": "lakeway",
-  "rule": {
-   "carts_same_as_lsv": false,
-   "golf_cart": {
-    "not_street_legal": true,
-    "max_posted": 0,
-    "cross": false,
-    "note": "Texas lets a city or county open its streets to golf carts (Tex. Transp. Code 551.404). Lakeway's own golf cart rules and city limits are not drawn on this map yet, so plain golf carts stay red here. The narrow state allowance (daytime, within 5 miles of where the cart is parked, to or from a golf course) is not drawn.",
-    "cite": "Tex. Transp. Code 551.403 and 551.404: outside a master-planned community or a beach, a golf cart may use a road posted 35 mph or less only in daytime within 5 miles of where it is parked on a golf trip, or where a city or eligible county authorizes it.",
-    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
-   }
-  },
   "beta": true
  },
  {
@@ -3076,17 +2878,6 @@
   ],
   "cover": "Georgetown and the streets around them only, not the whole metro area. Pick another city in the menu above.",
   "slug": "georgetowntx",
-  "rule": {
-   "carts_same_as_lsv": false,
-   "golf_cart": {
-    "not_street_legal": true,
-    "max_posted": 0,
-    "cross": false,
-    "note": "Texas lets a city or county open its streets to golf carts (Tex. Transp. Code 551.404). Georgetown's own golf cart rules and city limits are not drawn on this map yet, so plain golf carts stay red here. The narrow state allowance (daytime, within 5 miles of where the cart is parked, to or from a golf course) is not drawn.",
-    "cite": "Tex. Transp. Code 551.403 and 551.404: outside a master-planned community or a beach, a golf cart may use a road posted 35 mph or less only in daytime within 5 miles of where it is parked on a golf trip, or where a city or eligible county authorizes it.",
-    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
-   }
-  },
   "beta": true
  },
  {
@@ -3107,17 +2898,6 @@
   ],
   "cover": "Kyle and the streets around them only, not the whole metro area. Pick another city in the menu above.",
   "slug": "kyle",
-  "rule": {
-   "carts_same_as_lsv": false,
-   "golf_cart": {
-    "not_street_legal": true,
-    "max_posted": 0,
-    "cross": false,
-    "note": "Texas lets a city or county open its streets to golf carts (Tex. Transp. Code 551.404). Kyle's own golf cart rules and city limits are not drawn on this map yet, so plain golf carts stay red here. The narrow state allowance (daytime, within 5 miles of where the cart is parked, to or from a golf course) is not drawn.",
-    "cite": "Tex. Transp. Code 551.403 and 551.404: outside a master-planned community or a beach, a golf cart may use a road posted 35 mph or less only in daytime within 5 miles of where it is parked on a golf trip, or where a city or eligible county authorizes it.",
-    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
-   }
-  },
   "beta": true
  },
  {
@@ -3138,17 +2918,6 @@
   ],
   "cover": "New Braunfels and the streets around them only, not the whole metro area. Pick another city in the menu above.",
   "slug": "newbraunfels",
-  "rule": {
-   "carts_same_as_lsv": false,
-   "golf_cart": {
-    "not_street_legal": true,
-    "max_posted": 0,
-    "cross": false,
-    "note": "Texas lets a city or county open its streets to golf carts (Tex. Transp. Code 551.404). New Braunfels's own golf cart rules and city limits are not drawn on this map yet, so plain golf carts stay red here. The narrow state allowance (daytime, within 5 miles of where the cart is parked, to or from a golf course) is not drawn.",
-    "cite": "Tex. Transp. Code 551.403 and 551.404: outside a master-planned community or a beach, a golf cart may use a road posted 35 mph or less only in daytime within 5 miles of where it is parked on a golf trip, or where a city or eligible county authorizes it.",
-    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
-   }
-  },
   "beta": true
  },
  {
@@ -3169,17 +2938,6 @@
   ],
   "cover": "Conroe and the streets around them only, not the whole metro area. Pick another city in the menu above.",
   "slug": "conroe",
-  "rule": {
-   "carts_same_as_lsv": false,
-   "golf_cart": {
-    "not_street_legal": true,
-    "max_posted": 0,
-    "cross": false,
-    "note": "Texas lets a city or county open its streets to golf carts (Tex. Transp. Code 551.404). Conroe's own golf cart rules and city limits are not drawn on this map yet, so plain golf carts stay red here. The narrow state allowance (daytime, within 5 miles of where the cart is parked, to or from a golf course) is not drawn.",
-    "cite": "Tex. Transp. Code 551.403 and 551.404: outside a master-planned community or a beach, a golf cart may use a road posted 35 mph or less only in daytime within 5 miles of where it is parked on a golf trip, or where a city or eligible county authorizes it.",
-    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
-   }
-  },
   "beta": true
  },
  {
@@ -3200,17 +2958,6 @@
   ],
   "cover": "Montgomery and the streets around them only, not the whole metro area. Pick another city in the menu above.",
   "slug": "montgomerytx",
-  "rule": {
-   "carts_same_as_lsv": false,
-   "golf_cart": {
-    "not_street_legal": true,
-    "max_posted": 0,
-    "cross": false,
-    "note": "Texas lets a city or county open its streets to golf carts (Tex. Transp. Code 551.404). Montgomery's own golf cart rules and city limits are not drawn on this map yet, so plain golf carts stay red here. The narrow state allowance (daytime, within 5 miles of where the cart is parked, to or from a golf course) is not drawn.",
-    "cite": "Tex. Transp. Code 551.403 and 551.404: outside a master-planned community or a beach, a golf cart may use a road posted 35 mph or less only in daytime within 5 miles of where it is parked on a golf trip, or where a city or eligible county authorizes it.",
-    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
-   }
-  },
   "beta": true
  },
  {
@@ -3231,17 +2978,6 @@
   ],
   "cover": "Magnolia and the streets around them only, not the whole metro area. Pick another city in the menu above.",
   "slug": "magnolia",
-  "rule": {
-   "carts_same_as_lsv": false,
-   "golf_cart": {
-    "not_street_legal": true,
-    "max_posted": 0,
-    "cross": false,
-    "note": "Texas lets a city or county open its streets to golf carts (Tex. Transp. Code 551.404). Magnolia's own golf cart rules and city limits are not drawn on this map yet, so plain golf carts stay red here. The narrow state allowance (daytime, within 5 miles of where the cart is parked, to or from a golf course) is not drawn.",
-    "cite": "Tex. Transp. Code 551.403 and 551.404: outside a master-planned community or a beach, a golf cart may use a road posted 35 mph or less only in daytime within 5 miles of where it is parked on a golf trip, or where a city or eligible county authorizes it.",
-    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
-   }
-  },
   "beta": true
  },
  {
@@ -3262,17 +2998,6 @@
   ],
   "cover": "Tomball and the streets around them only, not the whole metro area. Pick another city in the menu above.",
   "slug": "tomball",
-  "rule": {
-   "carts_same_as_lsv": false,
-   "golf_cart": {
-    "not_street_legal": true,
-    "max_posted": 0,
-    "cross": false,
-    "note": "Texas lets a city or county open its streets to golf carts (Tex. Transp. Code 551.404). Tomball's own golf cart rules and city limits are not drawn on this map yet, so plain golf carts stay red here. The narrow state allowance (daytime, within 5 miles of where the cart is parked, to or from a golf course) is not drawn.",
-    "cite": "Tex. Transp. Code 551.403 and 551.404: outside a master-planned community or a beach, a golf cart may use a road posted 35 mph or less only in daytime within 5 miles of where it is parked on a golf trip, or where a city or eligible county authorizes it.",
-    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
-   }
-  },
   "beta": true
  },
  {
@@ -3293,17 +3018,6 @@
   ],
   "cover": "Katy and the streets around them only, not the whole metro area. Pick another city in the menu above.",
   "slug": "katy",
-  "rule": {
-   "carts_same_as_lsv": false,
-   "golf_cart": {
-    "not_street_legal": true,
-    "max_posted": 0,
-    "cross": false,
-    "note": "Texas lets a city or county open its streets to golf carts (Tex. Transp. Code 551.404). Katy's own golf cart rules and city limits are not drawn on this map yet, so plain golf carts stay red here. The narrow state allowance (daytime, within 5 miles of where the cart is parked, to or from a golf course) is not drawn.",
-    "cite": "Tex. Transp. Code 551.403 and 551.404: outside a master-planned community or a beach, a golf cart may use a road posted 35 mph or less only in daytime within 5 miles of where it is parked on a golf trip, or where a city or eligible county authorizes it.",
-    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
-   }
-  },
   "beta": true
  },
  {
@@ -3324,17 +3038,6 @@
   ],
   "cover": "Chappell Hill and the streets around them only, not the whole metro area. Pick another city in the menu above.",
   "slug": "chappellhill",
-  "rule": {
-   "carts_same_as_lsv": false,
-   "golf_cart": {
-    "not_street_legal": true,
-    "max_posted": 0,
-    "cross": false,
-    "note": "Texas lets a city or county open its streets to golf carts (Tex. Transp. Code 551.404). Chappell Hill's own golf cart rules and city limits are not drawn on this map yet, so plain golf carts stay red here. The narrow state allowance (daytime, within 5 miles of where the cart is parked, to or from a golf course) is not drawn.",
-    "cite": "Tex. Transp. Code 551.403 and 551.404: outside a master-planned community or a beach, a golf cart may use a road posted 35 mph or less only in daytime within 5 miles of where it is parked on a golf trip, or where a city or eligible county authorizes it.",
-    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
-   }
-  },
   "beta": true
  },
  {
@@ -3354,18 +3057,7 @@
    -96.041
   ],
   "cover": "Hempstead and the streets around them only, not the whole metro area. Pick another city in the menu above.",
-  "slug": "hempstead",
-  "rule": {
-   "carts_same_as_lsv": false,
-   "golf_cart": {
-    "not_street_legal": true,
-    "max_posted": 0,
-    "cross": false,
-    "note": "Texas lets a city or county open its streets to golf carts (Tex. Transp. Code 551.404). Hempstead's own golf cart rules and city limits are not drawn on this map yet, so plain golf carts stay red here. The narrow state allowance (daytime, within 5 miles of where the cart is parked, to or from a golf course) is not drawn.",
-    "cite": "Tex. Transp. Code 551.403 and 551.404: outside a master-planned community or a beach, a golf cart may use a road posted 35 mph or less only in daytime within 5 miles of where it is parked on a golf trip, or where a city or eligible county authorizes it.",
-    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
-   }
-  }
+  "slug": "hempstead"
  },
  {
   "id": "boyntonbeach",
@@ -4340,17 +4032,6 @@
   ],
   "cover": "Beaumont and the streets around them only, not the whole metro area. Pick another city in the menu above.",
   "slug": "beaumont",
-  "rule": {
-   "carts_same_as_lsv": false,
-   "golf_cart": {
-    "not_street_legal": true,
-    "max_posted": 0,
-    "cross": false,
-    "note": "Texas lets a city or county open its streets to golf carts (Tex. Transp. Code 551.404). Beaumont's own golf cart rules and city limits are not drawn on this map yet, so plain golf carts stay red here. The narrow state allowance (daytime, within 5 miles of where the cart is parked, to or from a golf course) is not drawn.",
-    "cite": "Tex. Transp. Code 551.403 and 551.404: outside a master-planned community or a beach, a golf cart may use a road posted 35 mph or less only in daytime within 5 miles of where it is parked on a golf trip, or where a city or eligible county authorizes it.",
-    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
-   }
-  },
   "beta": true
  },
  {
@@ -4371,17 +4052,6 @@
   ],
   "cover": "Harlingen and the streets around them only, not the whole metro area. Pick another city in the menu above.",
   "slug": "harlingen",
-  "rule": {
-   "carts_same_as_lsv": false,
-   "golf_cart": {
-    "not_street_legal": true,
-    "max_posted": 0,
-    "cross": false,
-    "note": "Texas lets a city or county open its streets to golf carts (Tex. Transp. Code 551.404). Harlingen's own golf cart rules and city limits are not drawn on this map yet, so plain golf carts stay red here. The narrow state allowance (daytime, within 5 miles of where the cart is parked, to or from a golf course) is not drawn.",
-    "cite": "Tex. Transp. Code 551.403 and 551.404: outside a master-planned community or a beach, a golf cart may use a road posted 35 mph or less only in daytime within 5 miles of where it is parked on a golf trip, or where a city or eligible county authorizes it.",
-    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
-   }
-  },
   "beta": true
  },
  {
@@ -4402,17 +4072,6 @@
   ],
   "cover": "Saint Jo and the streets around them only, not the whole metro area. Pick another city in the menu above.",
   "slug": "saintjo",
-  "rule": {
-   "carts_same_as_lsv": false,
-   "golf_cart": {
-    "not_street_legal": true,
-    "max_posted": 0,
-    "cross": false,
-    "note": "Texas lets a city or county open its streets to golf carts (Tex. Transp. Code 551.404). Saint Jo's own golf cart rules and city limits are not drawn on this map yet, so plain golf carts stay red here. The narrow state allowance (daytime, within 5 miles of where the cart is parked, to or from a golf course) is not drawn.",
-    "cite": "Tex. Transp. Code 551.403 and 551.404: outside a master-planned community or a beach, a golf cart may use a road posted 35 mph or less only in daytime within 5 miles of where it is parked on a golf trip, or where a city or eligible county authorizes it.",
-    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
-   }
-  },
   "beta": true
  },
  {
@@ -4433,17 +4092,6 @@
   ],
   "cover": "Bridge City and the streets around them only, not the whole metro area. Pick another city in the menu above.",
   "slug": "bridgecity",
-  "rule": {
-   "carts_same_as_lsv": false,
-   "golf_cart": {
-    "not_street_legal": true,
-    "max_posted": 0,
-    "cross": false,
-    "note": "Texas lets a city or county open its streets to golf carts (Tex. Transp. Code 551.404). Bridge City's own golf cart rules and city limits are not drawn on this map yet, so plain golf carts stay red here. The narrow state allowance (daytime, within 5 miles of where the cart is parked, to or from a golf course) is not drawn.",
-    "cite": "Tex. Transp. Code 551.403 and 551.404: outside a master-planned community or a beach, a golf cart may use a road posted 35 mph or less only in daytime within 5 miles of where it is parked on a golf trip, or where a city or eligible county authorizes it.",
-    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
-   }
-  },
   "beta": true
  },
  {
@@ -4464,17 +4112,6 @@
   ],
   "cover": "League City and the streets around them only, not the whole metro area. Pick another city in the menu above.",
   "slug": "leaguecity",
-  "rule": {
-   "carts_same_as_lsv": false,
-   "golf_cart": {
-    "not_street_legal": true,
-    "max_posted": 0,
-    "cross": false,
-    "note": "Texas lets a city or county open its streets to golf carts (Tex. Transp. Code 551.404). League City's own golf cart rules and city limits are not drawn on this map yet, so plain golf carts stay red here. The narrow state allowance (daytime, within 5 miles of where the cart is parked, to or from a golf course) is not drawn.",
-    "cite": "Tex. Transp. Code 551.403 and 551.404: outside a master-planned community or a beach, a golf cart may use a road posted 35 mph or less only in daytime within 5 miles of where it is parked on a golf trip, or where a city or eligible county authorizes it.",
-    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
-   }
-  },
   "beta": true
  },
  {
@@ -4495,17 +4132,6 @@
   ],
   "cover": "Greenville and the streets around them only, not the whole metro area. Pick another city in the menu above.",
   "slug": "greenvilletx",
-  "rule": {
-   "carts_same_as_lsv": false,
-   "golf_cart": {
-    "not_street_legal": true,
-    "max_posted": 0,
-    "cross": false,
-    "note": "Texas lets a city or county open its streets to golf carts (Tex. Transp. Code 551.404). Greenville's own golf cart rules and city limits are not drawn on this map yet, so plain golf carts stay red here. The narrow state allowance (daytime, within 5 miles of where the cart is parked, to or from a golf course) is not drawn.",
-    "cite": "Tex. Transp. Code 551.403 and 551.404: outside a master-planned community or a beach, a golf cart may use a road posted 35 mph or less only in daytime within 5 miles of where it is parked on a golf trip, or where a city or eligible county authorizes it.",
-    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
-   }
-  },
   "beta": true
  },
  {
@@ -4526,17 +4152,6 @@
   ],
   "cover": "Canyon and the streets around them only, not the whole metro area. Pick another city in the menu above.",
   "slug": "canyontx",
-  "rule": {
-   "carts_same_as_lsv": false,
-   "golf_cart": {
-    "not_street_legal": true,
-    "max_posted": 0,
-    "cross": false,
-    "note": "Texas lets a city or county open its streets to golf carts (Tex. Transp. Code 551.404). Canyon's own golf cart rules and city limits are not drawn on this map yet, so plain golf carts stay red here. The narrow state allowance (daytime, within 5 miles of where the cart is parked, to or from a golf course) is not drawn.",
-    "cite": "Tex. Transp. Code 551.403 and 551.404: outside a master-planned community or a beach, a golf cart may use a road posted 35 mph or less only in daytime within 5 miles of where it is parked on a golf trip, or where a city or eligible county authorizes it.",
-    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
-   }
-  },
   "beta": true
  },
  {
@@ -4557,17 +4172,6 @@
   ],
   "cover": "Longview and the streets around them only, not the whole metro area. Pick another city in the menu above.",
   "slug": "longview",
-  "rule": {
-   "carts_same_as_lsv": false,
-   "golf_cart": {
-    "not_street_legal": true,
-    "max_posted": 0,
-    "cross": false,
-    "note": "Texas lets a city or county open its streets to golf carts (Tex. Transp. Code 551.404). Longview's own golf cart rules and city limits are not drawn on this map yet, so plain golf carts stay red here. The narrow state allowance (daytime, within 5 miles of where the cart is parked, to or from a golf course) is not drawn.",
-    "cite": "Tex. Transp. Code 551.403 and 551.404: outside a master-planned community or a beach, a golf cart may use a road posted 35 mph or less only in daytime within 5 miles of where it is parked on a golf trip, or where a city or eligible county authorizes it.",
-    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
-   }
-  },
   "beta": true
  },
  {
@@ -4588,17 +4192,6 @@
   ],
   "cover": "Lubbock and the streets around them only, not the whole metro area. Pick another city in the menu above.",
   "slug": "lubbock",
-  "rule": {
-   "carts_same_as_lsv": false,
-   "golf_cart": {
-    "not_street_legal": true,
-    "max_posted": 0,
-    "cross": false,
-    "note": "Texas lets a city or county open its streets to golf carts (Tex. Transp. Code 551.404). Lubbock's own golf cart rules and city limits are not drawn on this map yet, so plain golf carts stay red here. The narrow state allowance (daytime, within 5 miles of where the cart is parked, to or from a golf course) is not drawn.",
-    "cite": "Tex. Transp. Code 551.403 and 551.404: outside a master-planned community or a beach, a golf cart may use a road posted 35 mph or less only in daytime within 5 miles of where it is parked on a golf trip, or where a city or eligible county authorizes it.",
-    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
-   }
-  },
   "beta": true
  },
  {
@@ -4619,17 +4212,6 @@
   ],
   "cover": "Midland and the streets around them only, not the whole metro area. Pick another city in the menu above.",
   "slug": "midlandtx",
-  "rule": {
-   "carts_same_as_lsv": false,
-   "golf_cart": {
-    "not_street_legal": true,
-    "max_posted": 0,
-    "cross": false,
-    "note": "Texas lets a city or county open its streets to golf carts (Tex. Transp. Code 551.404). Midland's own golf cart rules and city limits are not drawn on this map yet, so plain golf carts stay red here. The narrow state allowance (daytime, within 5 miles of where the cart is parked, to or from a golf course) is not drawn.",
-    "cite": "Tex. Transp. Code 551.403 and 551.404: outside a master-planned community or a beach, a golf cart may use a road posted 35 mph or less only in daytime within 5 miles of where it is parked on a golf trip, or where a city or eligible county authorizes it.",
-    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
-   }
-  },
   "beta": true
  },
  {
@@ -4650,17 +4232,6 @@
   ],
   "cover": "Bastrop and the streets around them only, not the whole metro area. Pick another city in the menu above.",
   "slug": "bastrop",
-  "rule": {
-   "carts_same_as_lsv": false,
-   "golf_cart": {
-    "not_street_legal": true,
-    "max_posted": 0,
-    "cross": false,
-    "note": "Texas lets a city or county open its streets to golf carts (Tex. Transp. Code 551.404). Bastrop's own golf cart rules and city limits are not drawn on this map yet, so plain golf carts stay red here. The narrow state allowance (daytime, within 5 miles of where the cart is parked, to or from a golf course) is not drawn.",
-    "cite": "Tex. Transp. Code 551.403 and 551.404: outside a master-planned community or a beach, a golf cart may use a road posted 35 mph or less only in daytime within 5 miles of where it is parked on a golf trip, or where a city or eligible county authorizes it.",
-    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
-   }
-  },
   "beta": true
  },
  {
@@ -4681,17 +4252,6 @@
   ],
   "cover": "Corpus Christi and the streets around them only, not the whole metro area. Pick another city in the menu above.",
   "slug": "corpuschristi",
-  "rule": {
-   "carts_same_as_lsv": false,
-   "golf_cart": {
-    "not_street_legal": true,
-    "max_posted": 0,
-    "cross": false,
-    "note": "Texas lets a city or county open its streets to golf carts (Tex. Transp. Code 551.404). Corpus Christi's own golf cart rules and city limits are not drawn on this map yet, so plain golf carts stay red here. The narrow state allowance (daytime, within 5 miles of where the cart is parked, to or from a golf course) is not drawn.",
-    "cite": "Tex. Transp. Code 551.403 and 551.404: outside a master-planned community or a beach, a golf cart may use a road posted 35 mph or less only in daytime within 5 miles of where it is parked on a golf trip, or where a city or eligible county authorizes it.",
-    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
-   }
-  },
   "beta": true
  },
  {
@@ -4712,17 +4272,6 @@
   ],
   "cover": "Victoria and the streets around them only, not the whole metro area. Pick another city in the menu above.",
   "slug": "victoriatx",
-  "rule": {
-   "carts_same_as_lsv": false,
-   "golf_cart": {
-    "not_street_legal": true,
-    "max_posted": 0,
-    "cross": false,
-    "note": "Texas lets a city or county open its streets to golf carts (Tex. Transp. Code 551.404). Victoria's own golf cart rules and city limits are not drawn on this map yet, so plain golf carts stay red here. The narrow state allowance (daytime, within 5 miles of where the cart is parked, to or from a golf course) is not drawn.",
-    "cite": "Tex. Transp. Code 551.403 and 551.404: outside a master-planned community or a beach, a golf cart may use a road posted 35 mph or less only in daytime within 5 miles of where it is parked on a golf trip, or where a city or eligible county authorizes it.",
-    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
-   }
-  },
   "beta": true
  },
  {
@@ -4743,17 +4292,6 @@
   ],
   "cover": "San Angelo and the streets around them only, not the whole metro area. Pick another city in the menu above.",
   "slug": "sanangelo",
-  "rule": {
-   "carts_same_as_lsv": false,
-   "golf_cart": {
-    "not_street_legal": true,
-    "max_posted": 0,
-    "cross": false,
-    "note": "Texas lets a city or county open its streets to golf carts (Tex. Transp. Code 551.404). San Angelo's own golf cart rules and city limits are not drawn on this map yet, so plain golf carts stay red here. The narrow state allowance (daytime, within 5 miles of where the cart is parked, to or from a golf course) is not drawn.",
-    "cite": "Tex. Transp. Code 551.403 and 551.404: outside a master-planned community or a beach, a golf cart may use a road posted 35 mph or less only in daytime within 5 miles of where it is parked on a golf trip, or where a city or eligible county authorizes it.",
-    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
-   }
-  },
   "beta": true
  },
  {
@@ -4774,17 +4312,6 @@
   ],
   "cover": "Tool and the streets around them only, not the whole metro area. Pick another city in the menu above.",
   "slug": "tooltx",
-  "rule": {
-   "carts_same_as_lsv": false,
-   "golf_cart": {
-    "not_street_legal": true,
-    "max_posted": 0,
-    "cross": false,
-    "note": "Texas lets a city or county open its streets to golf carts (Tex. Transp. Code 551.404). Tool's own golf cart rules and city limits are not drawn on this map yet, so plain golf carts stay red here. The narrow state allowance (daytime, within 5 miles of where the cart is parked, to or from a golf course) is not drawn.",
-    "cite": "Tex. Transp. Code 551.403 and 551.404: outside a master-planned community or a beach, a golf cart may use a road posted 35 mph or less only in daytime within 5 miles of where it is parked on a golf trip, or where a city or eligible county authorizes it.",
-    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
-   }
-  },
   "beta": true
  },
  {
@@ -4805,17 +4332,6 @@
   ],
   "cover": "Tyler and the streets around them only, not the whole metro area. Pick another city in the menu above.",
   "slug": "tyler",
-  "rule": {
-   "carts_same_as_lsv": false,
-   "golf_cart": {
-    "not_street_legal": true,
-    "max_posted": 0,
-    "cross": false,
-    "note": "Texas lets a city or county open its streets to golf carts (Tex. Transp. Code 551.404). Tyler's own golf cart rules and city limits are not drawn on this map yet, so plain golf carts stay red here. The narrow state allowance (daytime, within 5 miles of where the cart is parked, to or from a golf course) is not drawn.",
-    "cite": "Tex. Transp. Code 551.403 and 551.404: outside a master-planned community or a beach, a golf cart may use a road posted 35 mph or less only in daytime within 5 miles of where it is parked on a golf trip, or where a city or eligible county authorizes it.",
-    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
-   }
-  },
   "beta": true
  },
  {
