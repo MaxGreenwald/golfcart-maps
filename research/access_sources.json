@@ -1382,6 +1382,468 @@
    "law": "21 Del. C. 2113A (LSVs on roads posted 35 mph or less; not on dual highways outside towns except to cross). Delaware DMV: golf carts are not allowed on Delaware highways.",
    "law_url": "https://delcode.delaware.gov/title21/c021/sc01/index.html",
    "searched": "Web search 'Dover DE golf cart ordinance' on 2026-12-16 (batch 2: result titles and snippets screened, town codes not read in full). No town golf cart ordinance was found."
+  },
+  "commercecity": {
+   "text": "state law, no local ordinance found",
+   "law": "C.R.S. 42-4-109.5 (LSVs on roads posted 35 mph or less; they may cross faster roads) and C.R.S. 42-4-111(1)(bb) (golf cars only where a local authority allows them, not on state highways except to cross).",
+   "law_url": "https://leg.colorado.gov/sites/default/files/images/olls/crs2024-title-42.pdf",
+   "searched": "Web search 'Commerce City Colorado golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "haydenid": {
+   "text": "state law, no local ordinance found",
+   "law": "Idaho Code 49-663 (neighborhood electric vehicles not on highways posted over 35 mph, and they may not cross a highway posted over 45 mph).",
+   "law_url": "https://legislature.idaho.gov/statutesrules/idstat/title49/t49ch6/sect49-663/",
+   "searched": "Web search 'Hayden Idaho golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "starid": {
+   "text": "state law, no local ordinance found",
+   "law": "Idaho Code 49-663 (neighborhood electric vehicles not on highways posted over 35 mph, and they may not cross a highway posted over 45 mph).",
+   "law_url": "https://legislature.idaho.gov/statutesrules/idstat/title49/t49ch6/sect49-663/",
+   "searched": "Web search 'Star Idaho golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "twinfalls": {
+   "text": "state law, no local ordinance found",
+   "law": "Idaho Code 49-663 (neighborhood electric vehicles not on highways posted over 35 mph, and they may not cross a highway posted over 45 mph).",
+   "law_url": "https://legislature.idaho.gov/statutesrules/idstat/title49/t49ch6/sect49-663/",
+   "searched": "Web search 'Twin Falls Idaho golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "amboyil": {
+   "text": "state law, no local ordinance found",
+   "law": "625 ILCS 5/11-1426.2 (LSVs on streets posted 30 mph or less; a town may open streets posted 31 to 35 mph by ordinance with signs) and 625 ILCS 5/11-1426.1 (golf carts only where a local ordinance or resolution allows them, on streets posted 35 mph or less).",
+   "law_url": "https://www.ilga.gov/documents/legislation/ilcs/documents/062500050K11-1426.2.htm",
+   "searched": "Web search 'Amboy Illinois golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "fairburyil": {
+   "text": "state law, no local ordinance found",
+   "law": "625 ILCS 5/11-1426.2 (LSVs on streets posted 30 mph or less; a town may open streets posted 31 to 35 mph by ordinance with signs) and 625 ILCS 5/11-1426.1 (golf carts only where a local ordinance or resolution allows them, on streets posted 35 mph or less).",
+   "law_url": "https://www.ilga.gov/documents/legislation/ilcs/documents/062500050K11-1426.2.htm",
+   "searched": "Web search 'Fairbury Illinois golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "forsythil": {
+   "text": "state law, no local ordinance found",
+   "law": "625 ILCS 5/11-1426.2 (LSVs on streets posted 30 mph or less; a town may open streets posted 31 to 35 mph by ordinance with signs) and 625 ILCS 5/11-1426.1 (golf carts only where a local ordinance or resolution allows them, on streets posted 35 mph or less).",
+   "law_url": "https://www.ilga.gov/documents/legislation/ilcs/documents/062500050K11-1426.2.htm",
+   "searched": "Web search 'Forsyth Illinois golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "fultonil": {
+   "text": "state law, no local ordinance found",
+   "law": "625 ILCS 5/11-1426.2 (LSVs on streets posted 30 mph or less; a town may open streets posted 31 to 35 mph by ordinance with signs) and 625 ILCS 5/11-1426.1 (golf carts only where a local ordinance or resolution allows them, on streets posted 35 mph or less).",
+   "law_url": "https://www.ilga.gov/documents/legislation/ilcs/documents/062500050K11-1426.2.htm",
+   "searched": "Web search 'Fulton Illinois golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "glencarbon": {
+   "text": "state law, no local ordinance found",
+   "law": "625 ILCS 5/11-1426.2 (LSVs on streets posted 30 mph or less; a town may open streets posted 31 to 35 mph by ordinance with signs) and 625 ILCS 5/11-1426.1 (golf carts only where a local ordinance or resolution allows them, on streets posted 35 mph or less).",
+   "law_url": "https://www.ilga.gov/documents/legislation/ilcs/documents/062500050K11-1426.2.htm",
+   "searched": "Web search 'Glen Carbon Illinois golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "mahomet": {
+   "text": "state law, no local ordinance found",
+   "law": "625 ILCS 5/11-1426.2 (LSVs on streets posted 30 mph or less; a town may open streets posted 31 to 35 mph by ordinance with signs) and 625 ILCS 5/11-1426.1 (golf carts only where a local ordinance or resolution allows them, on streets posted 35 mph or less).",
+   "law_url": "https://www.ilga.gov/documents/legislation/ilcs/documents/062500050K11-1426.2.htm",
+   "searched": "Web search 'Mahomet Illinois golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "charlestownin": {
+   "text": "state law, no local ordinance found",
+   "law": "IC 9-21-5-8.5 (LSVs not on highways with a speed limit over 35 mph) and IC 9-21-8-57 (golf carts not on highways unless a local ordinance allows them).",
+   "law_url": "https://iga.in.gov/ic/2026/Title_9/Article_21/Chapter_5.pdf",
+   "searched": "Web search 'Charlestown Indiana golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "edinburghin": {
+   "text": "state law, no local ordinance found",
+   "law": "IC 9-21-5-8.5 (LSVs not on highways with a speed limit over 35 mph) and IC 9-21-8-57 (golf carts not on highways unless a local ordinance allows them).",
+   "law_url": "https://iga.in.gov/ic/2026/Title_9/Article_21/Chapter_5.pdf",
+   "searched": "Web search 'Edinburgh Indiana golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "fremontin": {
+   "text": "state law, no local ordinance found",
+   "law": "IC 9-21-5-8.5 (LSVs not on highways with a speed limit over 35 mph) and IC 9-21-8-57 (golf carts not on highways unless a local ordinance allows them).",
+   "law_url": "https://iga.in.gov/ic/2026/Title_9/Article_21/Chapter_5.pdf",
+   "searched": "Web search 'Fremont Indiana golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "lintonin": {
+   "text": "state law, no local ordinance found",
+   "law": "IC 9-21-5-8.5 (LSVs not on highways with a speed limit over 35 mph) and IC 9-21-8-57 (golf carts not on highways unless a local ordinance allows them).",
+   "law_url": "https://iga.in.gov/ic/2026/Title_9/Article_21/Chapter_5.pdf",
+   "searched": "Web search 'Linton Indiana golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "greatbend": {
+   "text": "state law, no local ordinance found",
+   "law": "K.S.A. 8-15,101 (LSVs on roads posted 40 mph or less; this map plans on 35 mph or less) and K.S.A. 8-15,108 (golf carts not on state or federal highways, inside a city only where the city allows them, and never on roads posted over 30 mph).",
+   "law_url": "https://www.ksrevisor.gov/statutes/chapters/ch08/008_015_0101.html",
+   "searched": "Web search 'Great Bend Kansas golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "iolaks": {
+   "text": "state law, no local ordinance found",
+   "law": "K.S.A. 8-15,101 (LSVs on roads posted 40 mph or less; this map plans on 35 mph or less) and K.S.A. 8-15,108 (golf carts not on state or federal highways, inside a city only where the city allows them, and never on roads posted over 30 mph).",
+   "law_url": "https://www.ksrevisor.gov/statutes/chapters/ch08/008_015_0101.html",
+   "searched": "Web search 'Iola Kansas golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "wichitae": {
+   "text": "state law, no local ordinance found",
+   "law": "K.S.A. 8-15,101 (LSVs on roads posted 40 mph or less; this map plans on 35 mph or less) and K.S.A. 8-15,108 (golf carts not on state or federal highways, inside a city only where the city allows them, and never on roads posted over 30 mph).",
+   "law_url": "https://www.ksrevisor.gov/statutes/chapters/ch08/008_015_0101.html",
+   "searched": "Web search 'East Wichita Kansas golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "wichitaw": {
+   "text": "state law, no local ordinance found",
+   "law": "K.S.A. 8-15,101 (LSVs on roads posted 40 mph or less; this map plans on 35 mph or less) and K.S.A. 8-15,108 (golf carts not on state or federal highways, inside a city only where the city allows them, and never on roads posted over 30 mph).",
+   "law_url": "https://www.ksrevisor.gov/statutes/chapters/ch08/008_015_0101.html",
+   "searched": "Web search 'West Wichita Kansas golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "smithsgrove": {
+   "text": "state law, no local ordinance found",
+   "law": "KRS 189.282 (LSVs on roads posted 35 mph or less; they cross faster roads only at a signalized intersection) and KRS 189.286 (golf carts only on roads a local ordinance names, with a permit and inspection).",
+   "law_url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=6359",
+   "searched": "Web search 'Smiths Grove Kentucky golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "batonrouge": {
+   "text": "state law, no local ordinance found",
+   "law": "La. R.S. 32:300.1 (LSVs on roads posted 35 mph or less; they may cross faster roads) and La. R.S. 32:299.4 (golf carts only on parish roads or town streets the parish or town designates and signs).",
+   "law_url": "https://legis.la.gov/Legis/Law.aspx?d=181445",
+   "searched": "Web search 'Baton Rouge Louisiana golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "hammondla": {
+   "text": "state law, no local ordinance found",
+   "law": "La. R.S. 32:300.1 (LSVs on roads posted 35 mph or less; they may cross faster roads) and La. R.S. 32:299.4 (golf carts only on parish roads or town streets the parish or town designates and signs).",
+   "law_url": "https://legis.la.gov/Legis/Law.aspx?d=181445",
+   "searched": "Web search 'Hammond Louisiana golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "mandeville": {
+   "text": "state law, no local ordinance found",
+   "law": "La. R.S. 32:300.1 (LSVs on roads posted 35 mph or less; they may cross faster roads) and La. R.S. 32:299.4 (golf carts only on parish roads or town streets the parish or town designates and signs).",
+   "law_url": "https://legis.la.gov/Legis/Law.aspx?d=181445",
+   "searched": "Web search 'Mandeville Louisiana golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "mindenla": {
+   "text": "state law, no local ordinance found",
+   "law": "La. R.S. 32:300.1 (LSVs on roads posted 35 mph or less; they may cross faster roads) and La. R.S. 32:299.4 (golf carts only on parish roads or town streets the parish or town designates and signs).",
+   "law_url": "https://legis.la.gov/Legis/Law.aspx?d=181445",
+   "searched": "Web search 'Minden Louisiana golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "newiberia": {
+   "text": "state law, no local ordinance found",
+   "law": "La. R.S. 32:300.1 (LSVs on roads posted 35 mph or less; they may cross faster roads) and La. R.S. 32:299.4 (golf carts only on parish roads or town streets the parish or town designates and signs).",
+   "law_url": "https://legis.la.gov/Legis/Law.aspx?d=181445",
+   "searched": "Web search 'New Iberia Louisiana golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "pearlriverla": {
+   "text": "state law, no local ordinance found",
+   "law": "La. R.S. 32:300.1 (LSVs on roads posted 35 mph or less; they may cross faster roads) and La. R.S. 32:299.4 (golf carts only on parish roads or town streets the parish or town designates and signs).",
+   "law_url": "https://legis.la.gov/Legis/Law.aspx?d=181445",
+   "searched": "Web search 'Pearl River Louisiana golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "thibodaux": {
+   "text": "state law, no local ordinance found",
+   "law": "La. R.S. 32:300.1 (LSVs on roads posted 35 mph or less; they may cross faster roads) and La. R.S. 32:299.4 (golf carts only on parish roads or town streets the parish or town designates and signs).",
+   "law_url": "https://legis.la.gov/Legis/Law.aspx?d=181445",
+   "searched": "Web search 'Thibodaux Louisiana golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "woodworth": {
+   "text": "state law, no local ordinance found",
+   "law": "La. R.S. 32:300.1 (LSVs on roads posted 35 mph or less; they may cross faster roads) and La. R.S. 32:299.4 (golf carts only on parish roads or town streets the parish or town designates and signs).",
+   "law_url": "https://legis.la.gov/Legis/Law.aspx?d=181445",
+   "searched": "Web search 'Woodworth Louisiana golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "jacksonmi": {
+   "text": "state law, no local ordinance found",
+   "law": "MCL 257.660(8) (LSVs not on streets with a speed limit over 35 mph, except to cross) and MCL 257.657a (golf carts only where a city, village or township allows them by resolution, not on state trunk lines except to cross).",
+   "law_url": "https://www.legislature.mi.gov/Laws/MCL?objectName=MCL-257-660",
+   "searched": "Web search 'Jackson Michigan golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "metamorami": {
+   "text": "state law, no local ordinance found",
+   "law": "MCL 257.660(8) (LSVs not on streets with a speed limit over 35 mph, except to cross) and MCL 257.657a (golf carts only where a city, village or township allows them by resolution, not on state trunk lines except to cross).",
+   "law_url": "https://www.legislature.mi.gov/Laws/MCL?objectName=MCL-257-660",
+   "searched": "Web search 'Metamora Michigan golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "chisagocity": {
+   "text": "state law, no local ordinance found",
+   "law": "Minn. Stat. 169.224 (neighborhood electric vehicles not on streets posted over 35 mph, except to cross) and Minn. Stat. 169.045 (motorized golf carts only on roads a county, city or town designates by ordinance, with a permit).",
+   "law_url": "https://www.revisor.mn.gov/statutes/cite/169.224",
+   "searched": "Web search 'Chisago City Minnesota golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "cokato": {
+   "text": "state law, no local ordinance found",
+   "law": "Minn. Stat. 169.224 (neighborhood electric vehicles not on streets posted over 35 mph, except to cross) and Minn. Stat. 169.045 (motorized golf carts only on roads a county, city or town designates by ordinance, with a permit).",
+   "law_url": "https://www.revisor.mn.gov/statutes/cite/169.224",
+   "searched": "Web search 'Cokato Minnesota golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "elginmn": {
+   "text": "state law, no local ordinance found",
+   "law": "Minn. Stat. 169.224 (neighborhood electric vehicles not on streets posted over 35 mph, except to cross) and Minn. Stat. 169.045 (motorized golf carts only on roads a county, city or town designates by ordinance, with a permit).",
+   "law_url": "https://www.revisor.mn.gov/statutes/cite/169.224",
+   "searched": "Web search 'Elgin Minnesota golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "lacrescent": {
+   "text": "state law, no local ordinance found",
+   "law": "Minn. Stat. 169.224 (neighborhood electric vehicles not on streets posted over 35 mph, except to cross) and Minn. Stat. 169.045 (motorized golf carts only on roads a county, city or town designates by ordinance, with a permit).",
+   "law_url": "https://www.revisor.mn.gov/statutes/cite/169.224",
+   "searched": "Web search 'La Crescent Minnesota golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "saukcentre": {
+   "text": "state law, no local ordinance found",
+   "law": "Minn. Stat. 169.224 (neighborhood electric vehicles not on streets posted over 35 mph, except to cross) and Minn. Stat. 169.045 (motorized golf carts only on roads a county, city or town designates by ordinance, with a permit).",
+   "law_url": "https://www.revisor.mn.gov/statutes/cite/169.224",
+   "searched": "Web search 'Sauk Centre Minnesota golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "branson": {
+   "text": "state law, no local ordinance found",
+   "law": "RSMo 304.029 (LSVs on roads posted 35 mph or less; they may cross faster roads) and RSMo 304.034 (golf carts only where a city allows them by ordinance or resolution, never on state or federal highways except to cross).",
+   "law_url": "https://revisor.mo.gov/main/OneSection.aspx?section=304.029",
+   "searched": "Web search 'Branson Missouri golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "camdenton": {
+   "text": "state law, no local ordinance found",
+   "law": "RSMo 304.029 (LSVs on roads posted 35 mph or less; they may cross faster roads) and RSMo 304.034 (golf carts only where a city allows them by ordinance or resolution, never on state or federal highways except to cross).",
+   "law_url": "https://revisor.mo.gov/main/OneSection.aspx?section=304.029",
+   "searched": "Web search 'Camdenton Missouri golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "grainvalley": {
+   "text": "state law, no local ordinance found",
+   "law": "RSMo 304.029 (LSVs on roads posted 35 mph or less; they may cross faster roads) and RSMo 304.034 (golf carts only where a city allows them by ordinance or resolution, never on state or federal highways except to cross).",
+   "law_url": "https://revisor.mo.gov/main/OneSection.aspx?section=304.029",
+   "searched": "Web search 'Grain Valley Missouri golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "harrisonville": {
+   "text": "state law, no local ordinance found",
+   "law": "RSMo 304.029 (LSVs on roads posted 35 mph or less; they may cross faster roads) and RSMo 304.034 (golf carts only where a city allows them by ordinance or resolution, never on state or federal highways except to cross).",
+   "law_url": "https://revisor.mo.gov/main/OneSection.aspx?section=304.029",
+   "searched": "Web search 'Harrisonville Missouri golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "nixa": {
+   "text": "state law, no local ordinance found",
+   "law": "RSMo 304.029 (LSVs on roads posted 35 mph or less; they may cross faster roads) and RSMo 304.034 (golf carts only where a city allows them by ordinance or resolution, never on state or federal highways except to cross).",
+   "law_url": "https://revisor.mo.gov/main/OneSection.aspx?section=304.029",
+   "searched": "Web search 'Nixa Missouri golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "reedsspring": {
+   "text": "state law, no local ordinance found",
+   "law": "RSMo 304.029 (LSVs on roads posted 35 mph or less; they may cross faster roads) and RSMo 304.034 (golf carts only where a city allows them by ordinance or resolution, never on state or federal highways except to cross).",
+   "law_url": "https://revisor.mo.gov/main/OneSection.aspx?section=304.029",
+   "searched": "Web search 'Reeds Spring Missouri golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "stcharlesmo": {
+   "text": "state law, no local ordinance found",
+   "law": "RSMo 304.029 (LSVs on roads posted 35 mph or less; they may cross faster roads) and RSMo 304.034 (golf carts only where a city allows them by ordinance or resolution, never on state or federal highways except to cross).",
+   "law_url": "https://revisor.mo.gov/main/OneSection.aspx?section=304.029",
+   "searched": "Web search 'St. Charles Missouri golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "jamestownnd": {
+   "text": "state law, no local ordinance found",
+   "law": "N.D.C.C. 39-29.1-07 (LSVs not on highways posted over 35 mph; they may cross to reach a road posted 35 mph or less) and N.D.C.C. 40-05-22 (golf carts only on city streets a city ordinance allows, not at night).",
+   "law_url": "https://ndlegis.gov/cencode/t39c29-1.pdf",
+   "searched": "Web search 'Jamestown North Dakota golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "gering": {
+   "text": "state law, no local ordinance found",
+   "law": "Neb. Rev. Stat. 60-6,380 (LSVs on roads posted 35 mph or less; they may cross faster roads) and Neb. Rev. Stat. 60-6,381 (golf car vehicles only where a city, village or county ordinance allows them, in daylight, on streets posted 35 mph or less).",
+   "law_url": "https://nebraskalegislature.gov/laws/statutes.php?statute=60-6,380",
+   "searched": "Web search 'Gering Nebraska golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "lincolnne": {
+   "text": "state law, no local ordinance found",
+   "law": "Neb. Rev. Stat. 60-6,380 (LSVs on roads posted 35 mph or less; they may cross faster roads) and Neb. Rev. Stat. 60-6,381 (golf car vehicles only where a city, village or county ordinance allows them, in daylight, on streets posted 35 mph or less).",
+   "law_url": "https://nebraskalegislature.gov/laws/statutes.php?statute=60-6,380",
+   "searched": "Web search 'Lincoln Nebraska golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "plainviewne": {
+   "text": "state law, no local ordinance found",
+   "law": "Neb. Rev. Stat. 60-6,380 (LSVs on roads posted 35 mph or less; they may cross faster roads) and Neb. Rev. Stat. 60-6,381 (golf car vehicles only where a city, village or county ordinance allows them, in daylight, on streets posted 35 mph or less).",
+   "law_url": "https://nebraskalegislature.gov/laws/statutes.php?statute=60-6,380",
+   "searched": "Web search 'Plainview Nebraska golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "eppingnh": {
+   "text": "state law, no local ordinance found",
+   "law": "RSA 265:158 (neighborhood electric vehicles only on ways posted 35 mph or less; they may cross faster ways).",
+   "law_url": "https://www.gc.nh.gov/rsa/html/XXI/265/265-158.htm",
+   "searched": "Web search 'Epping New Hampshire golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "bayvillenj": {
+   "text": "state law, no local ordinance found",
+   "law": "N.J.S.A. 39:4-31.1 (LSVs on roads posted 25 mph or less; 26 to 35 mph only by local ordinance or NJDOT order) and NJ MVC low-speed vehicles (only titled, registered LSVs; plain golf carts are not street-legal).",
+   "law_url": "https://www.nj.gov/mvc/vehicletopics/lowspeed.htm",
+   "searched": "Web search 'Bayville New Jersey golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "albuquerquew": {
+   "text": "state law, no local ordinance found",
+   "law": "NMSA 66-3-1103 (registered neighborhood electric cars on roads posted 35 mph or less; they may cross faster roads).",
+   "law_url": "https://law.justia.com/codes/new-mexico/chapter-66/article-3/part-12/section-66-3-1103/",
+   "searched": "Web search 'West Albuquerque New Mexico golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "albuquerquen": {
+   "text": "state law, no local ordinance found",
+   "law": "NMSA 66-3-1103 (registered neighborhood electric cars on roads posted 35 mph or less; they may cross faster roads).",
+   "law_url": "https://law.justia.com/codes/new-mexico/chapter-66/article-3/part-12/section-66-3-1103/",
+   "searched": "Web search 'North Albuquerque New Mexico golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "lasvegas": {
+   "text": "state law, no local ordinance found",
+   "law": "NRS 484B.637 (registered LSVs on highways posted 35 mph or less; faster highways only to cross) and NRS 482.210 (golf carts only on highways a city or county designates, with a permit).",
+   "law_url": "https://www.leg.state.nv.us/nrs/NRS-484B.html",
+   "searched": "Web search 'Las Vegas Nevada golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "pahrump": {
+   "text": "state law, no local ordinance found",
+   "law": "NRS 484B.637 (registered LSVs on highways posted 35 mph or less; faster highways only to cross) and NRS 482.210 (golf carts only on highways a city or county designates, with a permit).",
+   "law_url": "https://www.leg.state.nv.us/nrs/NRS-484B.html",
+   "searched": "Web search 'Pahrump Nevada golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "canandaigua": {
+   "text": "state law, no local ordinance found",
+   "law": "N.Y. VTL 2262 (LSVs not on highways with a speed limit over 35 mph; they may cross where the road meets one posted 35 mph or less) and NY DMV unregistered vehicles (a golf cart cannot be registered or driven on New York streets).",
+   "law_url": "https://www.nysenate.gov/legislation/laws/VAT/2262",
+   "searched": "Web search 'Canandaigua New York golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "commack": {
+   "text": "state law, no local ordinance found",
+   "law": "N.Y. VTL 2262 (LSVs not on highways with a speed limit over 35 mph; they may cross where the road meets one posted 35 mph or less) and NY DMV unregistered vehicles (a golf cart cannot be registered or driven on New York streets).",
+   "law_url": "https://www.nysenate.gov/legislation/laws/VAT/2262",
+   "searched": "Web search 'Commack New York golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "fortann": {
+   "text": "state law, no local ordinance found",
+   "law": "N.Y. VTL 2262 (LSVs not on highways with a speed limit over 35 mph; they may cross where the road meets one posted 35 mph or less) and NY DMV unregistered vehicles (a golf cart cannot be registered or driven on New York streets).",
+   "law_url": "https://www.nysenate.gov/legislation/laws/VAT/2262",
+   "searched": "Web search 'Fort Ann New York golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "allianceoh": {
+   "text": "state law, no local ordinance found",
+   "law": "ORC 4511.214 (LSVs not on streets posted over 35 mph; they may cross faster streets) and ORC 4511.215 (under-speed vehicles such as golf carts only where the local authority allows them, on streets posted 35 mph or less).",
+   "law_url": "https://codes.ohio.gov/ohio-revised-code/section-4511.214",
+   "searched": "Web search 'Alliance Ohio golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "archbold": {
+   "text": "state law, no local ordinance found",
+   "law": "ORC 4511.214 (LSVs not on streets posted over 35 mph; they may cross faster streets) and ORC 4511.215 (under-speed vehicles such as golf carts only where the local authority allows them, on streets posted 35 mph or less).",
+   "law_url": "https://codes.ohio.gov/ohio-revised-code/section-4511.214",
+   "searched": "Web search 'Archbold Ohio golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "youngstownoh": {
+   "text": "state law, no local ordinance found",
+   "law": "ORC 4511.214 (LSVs not on streets posted over 35 mph; they may cross faster streets) and ORC 4511.215 (under-speed vehicles such as golf carts only where the local authority allows them, on streets posted 35 mph or less).",
+   "law_url": "https://codes.ohio.gov/ohio-revised-code/section-4511.214",
+   "searched": "Web search 'Youngstown Ohio golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "bixby": {
+   "text": "state law, no local ordinance found",
+   "law": "47 O.S. 11-805.1 (LSVs not on streets posted over 35 mph; they may cross faster streets) and 47 O.S. 11-1116 (golf carts only where a city ordinance allows them, or on county roads posted 25 mph or less that the county approves and signs).",
+   "law_url": "https://law.justia.com/codes/oklahoma/title-47/section-47-11-805-1/",
+   "searched": "Web search 'Bixby Oklahoma golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "edmond": {
+   "text": "state law, no local ordinance found",
+   "law": "47 O.S. 11-805.1 (LSVs not on streets posted over 35 mph; they may cross faster streets) and 47 O.S. 11-1116 (golf carts only where a city ordinance allows them, or on county roads posted 25 mph or less that the county approves and signs).",
+   "law_url": "https://law.justia.com/codes/oklahoma/title-47/section-47-11-805-1/",
+   "searched": "Web search 'Edmond Oklahoma golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "poteau": {
+   "text": "state law, no local ordinance found",
+   "law": "47 O.S. 11-805.1 (LSVs not on streets posted over 35 mph; they may cross faster streets) and 47 O.S. 11-1116 (golf carts only where a city ordinance allows them, or on county roads posted 25 mph or less that the county approves and signs).",
+   "law_url": "https://law.justia.com/codes/oklahoma/title-47/section-47-11-805-1/",
+   "searched": "Web search 'Poteau Oklahoma golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "sapulpa": {
+   "text": "state law, no local ordinance found",
+   "law": "47 O.S. 11-805.1 (LSVs not on streets posted over 35 mph; they may cross faster streets) and 47 O.S. 11-1116 (golf carts only where a city ordinance allows them, or on county roads posted 25 mph or less that the county approves and signs).",
+   "law_url": "https://law.justia.com/codes/oklahoma/title-47/section-47-11-805-1/",
+   "searched": "Web search 'Sapulpa Oklahoma golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "bendor": {
+   "text": "state law, no local ordinance found",
+   "law": "ORS 811.512 (LSVs not on highways posted over 35 mph unless a city or county ordinance allows it) and ORS 810.070 (golf carts only on highways a road authority designates by ordinance, next to a golf course in a qualifying development).",
+   "law_url": "https://www.oregonlegislature.gov/bills_laws/ors/ors811.html",
+   "searched": "Web search 'Bend Oregon golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "portlande": {
+   "text": "state law, no local ordinance found",
+   "law": "ORS 811.512 (LSVs not on highways posted over 35 mph unless a city or county ordinance allows it) and ORS 810.070 (golf carts only on highways a road authority designates by ordinance, next to a golf course in a qualifying development).",
+   "law_url": "https://www.oregonlegislature.gov/bills_laws/ors/ors811.html",
+   "searched": "Web search 'East Portland Oregon golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "hatfieldpa": {
+   "text": "state law, no local ordinance found",
+   "law": "75 Pa.C.S. 3593 (LSVs on roads posted 25 mph or less; 26 to 35 mph only where PennDOT or a local ordinance allows it) and 75 Pa.C.S. 77A01 (golf carts not on highways except golf course crossings and direct crossings).",
+   "law_url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.035.093.000..HTM",
+   "searched": "Web search 'Hatfield Pennsylvania golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "leola": {
+   "text": "state law, no local ordinance found",
+   "law": "75 Pa.C.S. 3593 (LSVs on roads posted 25 mph or less; 26 to 35 mph only where PennDOT or a local ordinance allows it) and 75 Pa.C.S. 77A01 (golf carts not on highways except golf course crossings and direct crossings).",
+   "law_url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.035.093.000..HTM",
+   "searched": "Web search 'Leola Pennsylvania golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "longpond": {
+   "text": "state law, no local ordinance found",
+   "law": "75 Pa.C.S. 3593 (LSVs on roads posted 25 mph or less; 26 to 35 mph only where PennDOT or a local ordinance allows it) and 75 Pa.C.S. 77A01 (golf carts not on highways except golf course crossings and direct crossings).",
+   "law_url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.035.093.000..HTM",
+   "searched": "Web search 'Long Pond Pennsylvania golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "siouxfalls": {
+   "text": "state law, no local ordinance found",
+   "law": "SDCL 32-25-27 (LSVs not on highways posted over 35 mph) and SDCL 32-14-15.1 (golf carts on town streets where a town or township ordinance allows them; on a state or county highway only where it is posted 25 mph or less).",
+   "law_url": "https://sdlegislature.gov/Statutes/32-25-27",
+   "searched": "Web search 'Sioux Falls South Dakota golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "summerset": {
+   "text": "state law, no local ordinance found",
+   "law": "SDCL 32-25-27 (LSVs not on highways posted over 35 mph) and SDCL 32-14-15.1 (golf carts on town streets where a town or township ordinance allows them; on a state or county highway only where it is posted 25 mph or less).",
+   "law_url": "https://sdlegislature.gov/Statutes/32-25-27",
+   "searched": "Web search 'Summerset South Dakota golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "stgeorgeut": {
+   "text": "state law, no local ordinance found",
+   "law": "Utah Code 41-6a-1508 (LSVs not on highways posted over 35 mph, except to cross) and Utah Code 41-6a-1510 (golf carts not on highways unless the city allows them by ordinance on named highways).",
+   "law_url": "https://le.utah.gov/xcode/Title41/Chapter6a/41-6a-S1508.html",
+   "searched": "Web search 'St. George Utah golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "bracey": {
+   "text": "state law, no local ordinance found",
+   "law": "Va. Code 46.2-908.3 (LSVs on highways posted 35 mph or less; they may cross faster highways) and Va. Code 46.2-916.2 (golf carts only on highways a county, city or town designates by ordinance).",
+   "law_url": "https://law.lis.virginia.gov/vacode/title46.2/chapter8/section46.2-908.3/",
+   "searched": "Web search 'Bracey Virginia golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "fredericksburgva": {
+   "text": "state law, no local ordinance found",
+   "law": "Va. Code 46.2-908.3 (LSVs on highways posted 35 mph or less; they may cross faster highways) and Va. Code 46.2-916.2 (golf carts only on highways a county, city or town designates by ordinance).",
+   "law_url": "https://law.lis.virginia.gov/vacode/title46.2/chapter8/section46.2-908.3/",
+   "searched": "Web search 'Fredericksburg Virginia golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "gloucesterva": {
+   "text": "state law, no local ordinance found",
+   "law": "Va. Code 46.2-908.3 (LSVs on highways posted 35 mph or less; they may cross faster highways) and Va. Code 46.2-916.2 (golf carts only on highways a county, city or town designates by ordinance).",
+   "law_url": "https://law.lis.virginia.gov/vacode/title46.2/chapter8/section46.2-908.3/",
+   "searched": "Web search 'Gloucester Virginia golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "northdinwiddie": {
+   "text": "state law, no local ordinance found",
+   "law": "Va. Code 46.2-908.3 (LSVs on highways posted 35 mph or less; they may cross faster highways) and Va. Code 46.2-916.2 (golf carts only on highways a county, city or town designates by ordinance).",
+   "law_url": "https://law.lis.virginia.gov/vacode/title46.2/chapter8/section46.2-908.3/",
+   "searched": "Web search 'North Dinwiddie Virginia golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "kennewick": {
+   "text": "state law, no local ordinance found",
+   "law": "RCW 46.61.725 (neighborhood electric vehicles on roads posted 35 mph or less, but not on state highways where they are posted over 30 mph) and RCW 46.08.175 (golf carts only inside a golf cart zone a city or county creates, on streets posted 25 mph or less).",
+   "law_url": "https://app.leg.wa.gov/RCW/default.aspx?cite=46.61.725",
+   "searched": "Web search 'Kennewick Washington golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "seattles": {
+   "text": "state law, no local ordinance found",
+   "law": "RCW 46.61.725 (neighborhood electric vehicles on roads posted 35 mph or less, but not on state highways where they are posted over 30 mph) and RCW 46.08.175 (golf carts only inside a golf cart zone a city or county creates, on streets posted 25 mph or less).",
+   "law_url": "https://app.leg.wa.gov/RCW/default.aspx?cite=46.61.725",
+   "searched": "Web search 'South Seattle Washington golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "spokanevalley": {
+   "text": "state law, no local ordinance found",
+   "law": "RCW 46.61.725 (neighborhood electric vehicles on roads posted 35 mph or less, but not on state highways where they are posted over 30 mph) and RCW 46.08.175 (golf carts only inside a golf cart zone a city or county creates, on streets posted 25 mph or less).",
+   "law_url": "https://app.leg.wa.gov/RCW/default.aspx?cite=46.61.725",
+   "searched": "Web search 'Spokane Valley Washington golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "sumas": {
+   "text": "state law, no local ordinance found",
+   "law": "RCW 46.61.725 (neighborhood electric vehicles on roads posted 35 mph or less, but not on state highways where they are posted over 30 mph) and RCW 46.08.175 (golf carts only inside a golf cart zone a city or county creates, on streets posted 25 mph or less).",
+   "law_url": "https://app.leg.wa.gov/RCW/default.aspx?cite=46.61.725",
+   "searched": "Web search 'Sumas Washington golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
   }
  },
  "_note_v3": "v3 is the OFFICIAL bar (Max, Oct 22 2026, 2:47 PM ET): access check = a local-rules search is recorded: 'regions' (local source) or 'state_law' (no local ordinance found, with what was searched)."

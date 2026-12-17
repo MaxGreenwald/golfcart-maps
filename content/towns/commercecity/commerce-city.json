@@ -1,0 +1,68 @@
+{
+ "slug": "commerce-city",
+ "region": "commercecity",
+ "name": "Commerce City",
+ "state": "CO",
+ "question_title": "Can you drive a golf cart in Commerce City?",
+ "answer_short": "Street-legal LSVs yes. Plain golf carts are red here until town rules are drawn. In Commerce City, LSVs may use roads posted 35 mph or less. Colorado allows plain golf carts on streets only where a local authority allows them.",
+ "golf_cart": {
+  "allowed": "limited",
+  "roads": "Only where the town or county allows",
+  "speed_line": "n/a",
+  "notes": "Not drawn on this map yet"
+ },
+ "lsv": {
+  "allowed": "yes",
+  "roads": "Roads posted 35 mph or less",
+  "speed_line": "35 mph",
+  "notes": "Registered and insured"
+ },
+ "rules": [
+  {
+   "topic": "LSV roads",
+   "rule": "LSVs on roads posted 35 mph or less; they may cross faster roads",
+   "citation": "C.R.S. 42-4-109.5",
+   "source_url": "https://leg.colorado.gov/sites/default/files/images/olls/crs2024-title-42.pdf"
+  },
+  {
+   "topic": "Golf carts",
+   "rule": "Golf cars only where a local authority allows them, not on state highways except to cross",
+   "citation": "C.R.S. 42-4-111(1)(bb)",
+   "source_url": "https://leg.colorado.gov/sites/default/files/images/olls/crs2024-title-42.pdf"
+  }
+ ],
+ "banned_roads": [
+  {
+   "name": "Roads posted over 35 mph",
+   "rule": "LSVs cross only, at an intersection",
+   "crossings_ok": true
+  }
+ ],
+ "faq": [
+  {
+   "q": "Where can I drive my LSV in Commerce City?",
+   "a": "Roads posted 35 mph or less. Registered and insured. A town or county can still ban LSVs from a specific road, and posted signs win."
+  },
+  {
+   "q": "Can I drive a regular golf cart in Commerce City?",
+   "a": "No, not on this map yet. Colorado allows plain golf carts on streets only where a local authority allows them. The town's own rules are not drawn here. Cart paths tagged for golf carts still show."
+  },
+  {
+   "q": "Does this map cover all of Commerce City?",
+   "a": "No. It covers a box around Commerce City and the nearby streets. Roads outside the box are not drawn."
+  }
+ ],
+ "rental_shops": [],
+ "nearby": [],
+ "map_center": [
+  39.7929,
+  -104.9103
+ ],
+ "zoom": 15,
+ "published": "2026-12-16",
+ "last_checked": "2026-12-16",
+ "checked_by": "Golf Cart Maps",
+ "sources": [
+  "https://leg.colorado.gov/sites/default/files/images/olls/crs2024-title-42.pdf"
+ ]
+}

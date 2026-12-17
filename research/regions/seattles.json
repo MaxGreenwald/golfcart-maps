@@ -1,0 +1,58 @@
+{
+ "poly": [
+  [
+   -122.376,
+   47.486
+  ],
+  [
+   -122.286,
+   47.486
+  ],
+  [
+   -122.286,
+   47.566
+  ],
+  [
+   -122.376,
+   47.566
+  ],
+  [
+   -122.376,
+   47.486
+  ]
+ ],
+ "bans": [
+  {
+   "names": "(^|;) ?(SR|WA|US|I) ?-?[0-9]+[A-Z]?($|;| )",
+   "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=46.61.725",
+   "label": "RCW 46.61.725: no neighborhood electric vehicles on state highways (RCW 47.17) where posted over 30 mph; this map bans the whole numbered route"
+  }
+ ],
+ "unverified": [
+  "Untagged residential, service and unclassified roads are assumed 25 mph. A road posted above the cap would show as legal until a sign or a DOT speed is added. A posted sign still wins.",
+  "This box is drawn around the town, not its city limits, so it can include unincorporated county roads. A county or town can still ban LSVs from a specific road.",
+  "RCW 46.61.725 keeps neighborhood electric vehicles off state highways where they are posted over 30 mph. This map bans every numbered state, US and interstate route in the box end to end, which is stricter than the statute."
+ ],
+ "sources": [
+  "RCW 46.61.725 https://app.leg.wa.gov/RCW/default.aspx?cite=46.61.725",
+  "RCW 46.08.175 https://app.leg.wa.gov/RCW/default.aspx?cite=46.08.175",
+  "OpenStreetMap",
+  "FHWA HPMS speed limits"
+ ],
+ "enforcement": {
+  "checked": "2026-12-16",
+  "result": "bans_applied",
+  "sources": [
+   {
+    "label": "RCW 46.61.725",
+    "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=46.61.725"
+   },
+   {
+    "label": "RCW 46.08.175",
+    "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=46.08.175"
+   }
+  ],
+  "note": "Batch 3 (Dec 16 2026): web search results (titles and snippets) were screened for a town LSV road ban, and none showed; town codes were not read in full. A town golf cart ordinance may exist; plain golf carts stay red here until its street list is drawn. The state LSV statute's state highway rule is applied as a ban on numbered routes. No town road ban for LSVs was found. Posted signs do not lift a ban. A golf cart street list that is not digitized stays red for plain golf carts."
+ },
+ "status": "Added (evolution dealers, 2026-12-16)"
+}

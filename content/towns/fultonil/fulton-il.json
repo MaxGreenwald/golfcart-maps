@@ -1,0 +1,69 @@
+{
+ "slug": "fulton-il",
+ "region": "fultonil",
+ "name": "Fulton",
+ "state": "IL",
+ "question_title": "Can you drive a golf cart in Fulton?",
+ "answer_short": "Street-legal LSVs yes. Plain golf carts are red here until town rules are drawn. In Fulton, LSVs may use roads posted 30 mph or less. A town can open streets posted up to 35 mph by ordinance; none is drawn here. Illinois allows plain golf carts on streets only where a town ordinance or resolution allows them.",
+ "golf_cart": {
+  "allowed": "limited",
+  "roads": "Only where the town or county allows",
+  "speed_line": "n/a",
+  "notes": "Not drawn on this map yet"
+ },
+ "lsv": {
+  "allowed": "yes",
+  "roads": "Roads posted 30 mph or less",
+  "speed_line": "30 mph",
+  "notes": "Registered and insured"
+ },
+ "rules": [
+  {
+   "topic": "LSV roads",
+   "rule": "LSVs on streets posted 30 mph or less; a town may open streets posted 31 to 35 mph by ordinance with signs",
+   "citation": "625 ILCS 5/11-1426.2",
+   "source_url": "https://www.ilga.gov/documents/legislation/ilcs/documents/062500050K11-1426.2.htm"
+  },
+  {
+   "topic": "Golf carts",
+   "rule": "Golf carts only where a local ordinance or resolution allows them, on streets posted 35 mph or less",
+   "citation": "625 ILCS 5/11-1426.1",
+   "source_url": "https://www.ilga.gov/documents/legislation/ilcs/documents/062500050K11-1426.1.htm"
+  }
+ ],
+ "banned_roads": [
+  {
+   "name": "Roads posted over 35 mph",
+   "rule": "LSVs cross only, at an intersection",
+   "crossings_ok": true
+  }
+ ],
+ "faq": [
+  {
+   "q": "Where can I drive my LSV in Fulton?",
+   "a": "Roads posted 30 mph or less. Registered and insured. A town or county can still ban LSVs from a specific road, and posted signs win."
+  },
+  {
+   "q": "Can I drive a regular golf cart in Fulton?",
+   "a": "No, not on this map yet. Illinois allows plain golf carts on streets only where a town ordinance or resolution allows them. The town's own rules are not drawn here. Cart paths tagged for golf carts still show."
+  },
+  {
+   "q": "Does this map cover all of Fulton?",
+   "a": "No. It covers a box around Fulton and the nearby streets. Roads outside the box are not drawn."
+  }
+ ],
+ "rental_shops": [],
+ "nearby": [],
+ "map_center": [
+  41.842,
+  -90.1636
+ ],
+ "zoom": 15,
+ "published": "2026-12-16",
+ "last_checked": "2026-12-16",
+ "checked_by": "Golf Cart Maps",
+ "sources": [
+  "https://www.ilga.gov/documents/legislation/ilcs/documents/062500050K11-1426.1.htm",
+  "https://www.ilga.gov/documents/legislation/ilcs/documents/062500050K11-1426.2.htm"
+ ]
+}

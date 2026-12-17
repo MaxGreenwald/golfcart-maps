@@ -10,6 +10,8 @@ import evolution_regions_setup as S
 def J(p): return json.load(open(os.path.join(ROOT, p), encoding="utf-8"))
 IDS = [r[0] for r in S.NEW]
 NEEDS_LOCAL_ACT = ("NC", "AZ", "AL", "GA")
+# Batch 3 (t730u): every region keeps plain golf carts red; LSVs at the state statute cap (IL 30, PA and NJ 25, Kansas planned at 35).
+LSV_CAP = {"IL": 30, "PA": 25, "NJ": 25}
 
 class EvolutionRegions(unittest.TestCase):
     @classmethod
@@ -45,7 +47,7 @@ class EvolutionRegions(unittest.TestCase):
         for rid in IDS:
             st = self.R[rid]["state"]
             gc = self.merged(rid, "golf_cart")
-            if st in NEEDS_LOCAL_ACT or rid == "yorksc":
+            if st in NEEDS_LOCAL_ACT or rid == "yorksc" or rid in S.BATCH3:
                 self.assertTrue(gc.get("not_street_legal") or gc.get("designated_only"), rid)
             if st == "FL": self.assertTrue(gc.get("designated_only"), rid)
             if st == "DE": self.assertTrue(gc.get("not_street_legal"), rid)
@@ -64,8 +66,8 @@ class EvolutionRegions(unittest.TestCase):
         for rid in IDS:
             same, red, lsv_cap = out[rid]
             self.assertEqual(same, self.R[rid]["state"] == "TX", rid)   # Max t743u: Texas yes, other states unchanged
-            self.assertEqual(lsv_cap, 35, rid)
-            if self.R[rid]["state"] in NEEDS_LOCAL_ACT: self.assertTrue(red, rid)
+            self.assertEqual(lsv_cap, LSV_CAP.get(self.R[rid]["state"], 35) if rid in S.BATCH3 else 35, rid)
+            if self.R[rid]["state"] in NEEDS_LOCAL_ACT or rid in S.BATCH3: self.assertTrue(red, rid)
             if self.R[rid]["state"] == "TX": self.assertFalse(red, rid)
 
     def test_citations_enforcement_and_access(self):
@@ -84,6 +86,18 @@ class EvolutionRegions(unittest.TestCase):
     def test_town_ordinance_bans_applied(self):
         self.assertIn("Lohmans Spur", J("research/regions/lakeway.json")["bans"][0]["names"])
         self.assertIn("Katy Mills Circle", J("research/regions/katy.json")["bans"][0]["names"])
+
+    def test_batch3_states_have_their_own_rules(self):
+        # roadrule.js falls back to California when a state has no entry; California opens 25 mph streets to plain golf carts.
+        for rid in S.BATCH3:
+            st = self.R[rid]["state"]
+            self.assertIn(st, self.rules, rid)
+            if st != "OH":   # Ohio's state entry predates batch 3 (local cart ordinances in Put-in-Bay, Kelleys, Celina); new Ohio regions set red below
+                self.assertTrue(self.rules[st]["golf_cart"].get("not_street_legal") or self.rules[st]["golf_cart"].get("designated_only"), st)
+            self.assertTrue(self.R[rid]["rule"]["golf_cart"]["not_street_legal"], rid)
+        for st in ("WA",):
+            for rid in [r for r in S.BATCH3 if self.R[r]["state"] == st]:
+                self.assertTrue(J(f"research/regions/{rid}.json")["bans"], rid)
 
     def test_texas_town_guides_say_golf_carts_use_the_lsv_roads(self):
         """Max t743u (Dec 16 2026, "texas yes"): Texas guides must match the map, where plain golf carts use the LSV roads."""

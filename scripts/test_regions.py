@@ -5,9 +5,9 @@ from _check import ck, finish
 URL=os.environ.get("URL","http://localhost:8766/");OUT=os.environ.get("SHOTS","/workspace/gcm-multi/shots")
 os.makedirs(OUT, exist_ok=True)
 # regionAt in public/app.js: nearest non-hidden region within 50 miles, else the loader uses San Diego.
-# 40.7,-74 is ~30 miles from Greenwich, so it is inside that window. Far-away is central Kansas.
+# 40.7,-74 is ~30 miles from Greenwich, so it is inside that window. Far-away is western Kansas (central Kansas is now inside Great Bend's 50 miles).
 NYC_LAT, NYC_LNG = 40.7, -74.0
-FAR_LAT, FAR_LNG = 38.5, -98.5
+FAR_LAT, FAR_LNG = 38.5, -100.5
 with sync_playwright() as p:
     b=p.chromium.launch()
     ctx=b.new_context(**p.devices["iPhone 13"]);pg=ctx.new_page();pg.goto(URL);pg.wait_for_function("window.ready===true",timeout=120000)

@@ -15,7 +15,7 @@ APPSTORE = "https://apps.apple.com/us/app/golf-cart-maps/id6823958385"  # live l
 APP_ID = "6823958385"  # Apple Smart App Banner + App Store id
 LINKEDIN = "https://www.linkedin.com/company/golf-cart-maps"  # company page (Max, Nov 6 2026)
 GOLF_CAR_OPTIONS = "https://www.golfcaroptions.com"  # magazine linkback (Jodi at Golf Car Options, Dec 4 2026)
-STATES = {"CA":"California","FL":"Florida","GA":"Georgia","SC":"South Carolina","TX":"Texas","AL":"Alabama","AZ":"Arizona","OH":"Ohio","NC":"North Carolina","HI":"Hawaii","ME":"Maine","NJ":"New Jersey","DE":"Delaware","VA":"Virginia","CT":"Connecticut","MI":"Michigan","WI":"Wisconsin","RI":"Rhode Island"}
+STATES = {"CA":"California","FL":"Florida","GA":"Georgia","SC":"South Carolina","TX":"Texas","AL":"Alabama","AZ":"Arizona","OH":"Ohio","NC":"North Carolina","HI":"Hawaii","ME":"Maine","NJ":"New Jersey","DE":"Delaware","VA":"Virginia","CT":"Connecticut","MI":"Michigan","WI":"Wisconsin","RI":"Rhode Island","CO":"Colorado","ID":"Idaho","IL":"Illinois","IN":"Indiana","KS":"Kansas","KY":"Kentucky","LA":"Louisiana","MN":"Minnesota","MO":"Missouri","ND":"North Dakota","NE":"Nebraska","NH":"New Hampshire","NM":"New Mexico","NV":"Nevada","NY":"New York","OK":"Oklahoma","OR":"Oregon","PA":"Pennsylvania","SD":"South Dakota","UT":"Utah","WA":"Washington"}
 BANNED = re.compile(r"(?i)\bbeta\b|verified|android")  # guard-change: free allowed (Max Oct 22), beta banned
 e = lambda s: html.escape(str(s), quote=True)
 

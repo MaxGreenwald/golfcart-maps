@@ -1,0 +1,68 @@
+{
+ "slug": "west-albuquerque",
+ "region": "westalbuquerque",
+ "name": "West Albuquerque",
+ "state": "NM",
+ "question_title": "Can you drive a golf cart in West Albuquerque?",
+ "answer_short": "Street-legal LSVs yes. Plain golf carts are red here until town rules are drawn. In West Albuquerque, LSVs may use roads posted 35 mph or less. New Mexico has no state law that opens streets to plain golf carts, so only local rules could.",
+ "golf_cart": {
+  "allowed": "limited",
+  "roads": "Only where the town or county allows",
+  "speed_line": "n/a",
+  "notes": "Not drawn on this map yet"
+ },
+ "lsv": {
+  "allowed": "yes",
+  "roads": "Roads posted 35 mph or less",
+  "speed_line": "35 mph",
+  "notes": "Registered and insured"
+ },
+ "rules": [
+  {
+   "topic": "LSV roads",
+   "rule": "Registered neighborhood electric cars on roads posted 35 mph or less; they may cross faster roads",
+   "citation": "NMSA 66-3-1103",
+   "source_url": "https://law.justia.com/codes/new-mexico/chapter-66/article-3/part-12/section-66-3-1103/"
+  },
+  {
+   "topic": "Golf carts",
+   "rule": "Covers neighborhood electric cars only; no state law opens streets to plain golf carts",
+   "citation": "NMSA 66-3-1103",
+   "source_url": "https://law.justia.com/codes/new-mexico/chapter-66/article-3/part-12/section-66-3-1103/"
+  }
+ ],
+ "banned_roads": [
+  {
+   "name": "Roads posted over 35 mph",
+   "rule": "LSVs cross only, at an intersection",
+   "crossings_ok": true
+  }
+ ],
+ "faq": [
+  {
+   "q": "Where can I drive my LSV in West Albuquerque?",
+   "a": "Roads posted 35 mph or less. Registered and insured. A town or county can still ban LSVs from a specific road, and posted signs win."
+  },
+  {
+   "q": "Can I drive a regular golf cart in West Albuquerque?",
+   "a": "No, not on this map yet. New Mexico has no state law that opens streets to plain golf carts, so only local rules could. The town's own rules are not drawn here. Cart paths tagged for golf carts still show."
+  },
+  {
+   "q": "Does this map cover all of West Albuquerque?",
+   "a": "No. It covers a box around West Albuquerque and the nearby streets. Roads outside the box are not drawn."
+  }
+ ],
+ "rental_shops": [],
+ "nearby": [],
+ "map_center": [
+  35.0853,
+  -106.7287
+ ],
+ "zoom": 15,
+ "published": "2026-12-16",
+ "last_checked": "2026-12-16",
+ "checked_by": "Golf Cart Maps",
+ "sources": [
+  "https://law.justia.com/codes/new-mexico/chapter-66/article-3/part-12/section-66-3-1103/"
+ ]
+}

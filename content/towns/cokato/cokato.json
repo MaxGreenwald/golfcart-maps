@@ -1,0 +1,69 @@
+{
+ "slug": "cokato",
+ "region": "cokato",
+ "name": "Cokato",
+ "state": "MN",
+ "question_title": "Can you drive a golf cart in Cokato?",
+ "answer_short": "Street-legal LSVs yes. Plain golf carts are red here until town rules are drawn. In Cokato, LSVs may use roads posted 35 mph or less. Minnesota allows plain golf carts only on roads a county, city or town has designated by ordinance, with a permit.",
+ "golf_cart": {
+  "allowed": "limited",
+  "roads": "Only where the town or county allows",
+  "speed_line": "n/a",
+  "notes": "Not drawn on this map yet"
+ },
+ "lsv": {
+  "allowed": "yes",
+  "roads": "Roads posted 35 mph or less",
+  "speed_line": "35 mph",
+  "notes": "Registered and insured"
+ },
+ "rules": [
+  {
+   "topic": "LSV roads",
+   "rule": "Neighborhood electric vehicles not on streets posted over 35 mph, except to cross",
+   "citation": "Minn. Stat. 169.224",
+   "source_url": "https://www.revisor.mn.gov/statutes/cite/169.224"
+  },
+  {
+   "topic": "Golf carts",
+   "rule": "Motorized golf carts only on roads a county, city or town designates by ordinance, with a permit",
+   "citation": "Minn. Stat. 169.045",
+   "source_url": "https://www.revisor.mn.gov/statutes/cite/169.045"
+  }
+ ],
+ "banned_roads": [
+  {
+   "name": "Roads posted over 35 mph",
+   "rule": "LSVs cross only, at an intersection",
+   "crossings_ok": true
+  }
+ ],
+ "faq": [
+  {
+   "q": "Where can I drive my LSV in Cokato?",
+   "a": "Roads posted 35 mph or less. Registered and insured. A town or county can still ban LSVs from a specific road, and posted signs win."
+  },
+  {
+   "q": "Can I drive a regular golf cart in Cokato?",
+   "a": "No, not on this map yet. Minnesota allows plain golf carts only on roads a county, city or town has designated by ordinance, with a permit. The town's own rules are not drawn here. Cart paths tagged for golf carts still show."
+  },
+  {
+   "q": "Does this map cover all of Cokato?",
+   "a": "No. It covers a box around Cokato and the nearby streets. Roads outside the box are not drawn."
+  }
+ ],
+ "rental_shops": [],
+ "nearby": [],
+ "map_center": [
+  45.0796,
+  -94.1854
+ ],
+ "zoom": 15,
+ "published": "2026-12-16",
+ "last_checked": "2026-12-16",
+ "checked_by": "Golf Cart Maps",
+ "sources": [
+  "https://www.revisor.mn.gov/statutes/cite/169.045",
+  "https://www.revisor.mn.gov/statutes/cite/169.224"
+ ]
+}

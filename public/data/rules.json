@@ -292,5 +292,385 @@
    "cite": "R.I. Gen. Laws 31-19.6-1 and the RI DMV: a golf cart is not manufactured to the low-speed vehicle standard and may not be registered as one",
    "url": "https://webserver.rilegislature.gov/Statutes/TITLE31/31-19.6/31-19.6-1.htm"
   }
+ },
+ "LA": {
+  "name": "Louisiana",
+  "lsv": {
+   "max_posted": 35,
+   "cross": true,
+   "who": "street-legal LSVs",
+   "cite": "La. R.S. 32:300.1: LSVs on roads posted 35 mph or less; they may cross faster roads",
+   "url": "https://legis.la.gov/Legis/Law.aspx?d=181445"
+  },
+  "golf_cart": {
+   "not_street_legal": true,
+   "max_posted": 0,
+   "cross": false,
+   "note": "Louisiana allows plain golf carts only on parish roads or town streets the parish or town has designated and signed. Those street lists are not drawn on this map, so plain golf carts show red. Switch to LSV if yours is titled and registered.",
+   "cite": "La. R.S. 32:299.4: golf carts only on parish roads or town streets the parish or town designates and signs",
+   "url": "https://legis.la.gov/Legis/Law.aspx?d=962468"
+  }
+ },
+ "MO": {
+  "name": "Missouri",
+  "lsv": {
+   "max_posted": 35,
+   "cross": true,
+   "who": "street-legal LSVs",
+   "cite": "RSMo 304.029: LSVs on roads posted 35 mph or less; they may cross faster roads",
+   "url": "https://revisor.mo.gov/main/OneSection.aspx?section=304.029"
+  },
+  "golf_cart": {
+   "not_street_legal": true,
+   "max_posted": 0,
+   "cross": false,
+   "note": "Missouri allows plain golf carts on streets only where a city allows them by ordinance or resolution. Those street lists are not drawn on this map, so plain golf carts show red. Switch to LSV if yours is titled and registered.",
+   "cite": "RSMo 304.034: golf carts only where a city allows them by ordinance or resolution, never on state or federal highways except to cross",
+   "url": "https://revisor.mo.gov/main/OneSection.aspx?section=304.034"
+  }
+ },
+ "MN": {
+  "name": "Minnesota",
+  "lsv": {
+   "max_posted": 35,
+   "cross": true,
+   "who": "street-legal LSVs",
+   "cite": "Minn. Stat. 169.224: neighborhood electric vehicles not on streets posted over 35 mph, except to cross",
+   "url": "https://www.revisor.mn.gov/statutes/cite/169.224"
+  },
+  "golf_cart": {
+   "not_street_legal": true,
+   "max_posted": 0,
+   "cross": false,
+   "note": "Minnesota allows plain golf carts only on roads a county, city or town has designated by ordinance, with a permit. Those street lists are not drawn on this map, so plain golf carts show red. Switch to LSV if yours is titled and registered.",
+   "cite": "Minn. Stat. 169.045: motorized golf carts only on roads a county, city or town designates by ordinance, with a permit",
+   "url": "https://www.revisor.mn.gov/statutes/cite/169.045"
+  }
+ },
+ "IN": {
+  "name": "Indiana",
+  "lsv": {
+   "max_posted": 35,
+   "cross": true,
+   "who": "street-legal LSVs",
+   "cite": "IC 9-21-5-8.5: LSVs not on highways with a speed limit over 35 mph",
+   "url": "https://iga.in.gov/ic/2026/Title_9/Article_21/Chapter_5.pdf"
+  },
+  "golf_cart": {
+   "not_street_legal": true,
+   "max_posted": 0,
+   "cross": false,
+   "note": "Indiana allows plain golf carts on streets only where a local ordinance allows them. Those street lists are not drawn on this map, so plain golf carts show red. Switch to LSV if yours is titled and registered.",
+   "cite": "IC 9-21-8-57: golf carts not on highways unless a local ordinance allows them",
+   "url": "https://law.justia.com/codes/indiana/title-9/article-21/chapter-8/section-9-21-8-57/"
+  }
+ },
+ "OK": {
+  "name": "Oklahoma",
+  "lsv": {
+   "max_posted": 35,
+   "cross": true,
+   "who": "street-legal LSVs",
+   "cite": "47 O.S. 11-805.1: LSVs not on streets posted over 35 mph; they may cross faster streets",
+   "url": "https://law.justia.com/codes/oklahoma/title-47/section-47-11-805-1/"
+  },
+  "golf_cart": {
+   "not_street_legal": true,
+   "max_posted": 0,
+   "cross": false,
+   "note": "Oklahoma allows plain golf carts on streets only where a city ordinance allows them, or on county roads the county has approved and signed. Those street lists are not drawn on this map, so plain golf carts show red. Switch to LSV if yours is titled and registered.",
+   "cite": "47 O.S. 11-1116: golf carts only where a city ordinance allows them, or on county roads posted 25 mph or less that the county approves and signs",
+   "url": "https://law.justia.com/codes/oklahoma/title-47/section-47-11-1116/"
+  }
+ },
+ "WA": {
+  "name": "Washington",
+  "lsv": {
+   "max_posted": 35,
+   "cross": true,
+   "who": "street-legal LSVs",
+   "cite": "RCW 46.61.725: neighborhood electric vehicles on roads posted 35 mph or less, but not on state highways where they are posted over 30 mph",
+   "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=46.61.725",
+   "note": "Not on state highways where they are posted over 30 mph; Washington regions on this map ban numbered state and US routes."
+  },
+  "golf_cart": {
+   "not_street_legal": true,
+   "max_posted": 0,
+   "cross": false,
+   "note": "Washington allows plain golf carts only inside a golf cart zone a city or county has created. Those street lists are not drawn on this map, so plain golf carts show red. Switch to LSV if yours is titled and registered.",
+   "cite": "RCW 46.08.175: golf carts only inside a golf cart zone a city or county creates, on streets posted 25 mph or less",
+   "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=46.08.175"
+  }
+ },
+ "NE": {
+  "name": "Nebraska",
+  "lsv": {
+   "max_posted": 35,
+   "cross": true,
+   "who": "street-legal LSVs",
+   "cite": "Neb. Rev. Stat. 60-6,380: LSVs on roads posted 35 mph or less; they may cross faster roads",
+   "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=60-6,380"
+  },
+  "golf_cart": {
+   "not_street_legal": true,
+   "max_posted": 0,
+   "cross": false,
+   "note": "Nebraska allows plain golf carts on streets only where a city, village or county ordinance allows them. Those street lists are not drawn on this map, so plain golf carts show red. Switch to LSV if yours is titled and registered.",
+   "cite": "Neb. Rev. Stat. 60-6,381: golf car vehicles only where a city, village or county ordinance allows them, in daylight, on streets posted 35 mph or less",
+   "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=60-6,381"
+  }
+ },
+ "NY": {
+  "name": "New York",
+  "lsv": {
+   "max_posted": 35,
+   "cross": true,
+   "who": "street-legal LSVs",
+   "cite": "N.Y. VTL 2262: LSVs not on highways with a speed limit over 35 mph; they may cross where the road meets one posted 35 mph or less",
+   "url": "https://www.nysenate.gov/legislation/laws/VAT/2262"
+  },
+  "golf_cart": {
+   "not_street_legal": true,
+   "max_posted": 0,
+   "cross": false,
+   "note": "The New York DMV says a golf cart cannot be registered or driven on public streets. Those street lists are not drawn on this map, so plain golf carts show red. Switch to LSV if yours is titled and registered.",
+   "cite": "NY DMV unregistered vehicles: a golf cart cannot be registered or driven on New York streets",
+   "url": "https://dmv.ny.gov/registration/electric-scooters-and-bicycles-and-other-unregistered-vehicles"
+  }
+ },
+ "NM": {
+  "name": "New Mexico",
+  "lsv": {
+   "max_posted": 35,
+   "cross": true,
+   "who": "street-legal LSVs",
+   "cite": "NMSA 66-3-1103: registered neighborhood electric cars on roads posted 35 mph or less; they may cross faster roads",
+   "url": "https://law.justia.com/codes/new-mexico/chapter-66/article-3/part-12/section-66-3-1103/"
+  },
+  "golf_cart": {
+   "not_street_legal": true,
+   "max_posted": 0,
+   "cross": false,
+   "note": "New Mexico has no state law that opens streets to plain golf carts, so only local rules could. Those street lists are not drawn on this map, so plain golf carts show red. Switch to LSV if yours is titled and registered.",
+   "cite": "NMSA 66-3-1103: covers neighborhood electric cars only; no state law opens streets to plain golf carts",
+   "url": "https://law.justia.com/codes/new-mexico/chapter-66/article-3/part-12/section-66-3-1103/"
+  }
+ },
+ "NV": {
+  "name": "Nevada",
+  "lsv": {
+   "max_posted": 35,
+   "cross": true,
+   "who": "street-legal LSVs",
+   "cite": "NRS 484B.637: registered LSVs on highways posted 35 mph or less; faster highways only to cross",
+   "url": "https://www.leg.state.nv.us/nrs/NRS-484B.html"
+  },
+  "golf_cart": {
+   "not_street_legal": true,
+   "max_posted": 0,
+   "cross": false,
+   "note": "Nevada allows plain golf carts only on highways a city or county has designated, with a permit. Those street lists are not drawn on this map, so plain golf carts show red. Switch to LSV if yours is titled and registered.",
+   "cite": "NRS 482.210: golf carts only on highways a city or county designates, with a permit",
+   "url": "https://www.leg.state.nv.us/Division/Legal/LaWLibrary/NRS/NRS-482.html"
+  }
+ },
+ "OR": {
+  "name": "Oregon",
+  "lsv": {
+   "max_posted": 35,
+   "cross": true,
+   "who": "street-legal LSVs",
+   "cite": "ORS 811.512: LSVs not on highways posted over 35 mph unless a city or county ordinance allows it",
+   "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors811.html"
+  },
+  "golf_cart": {
+   "not_street_legal": true,
+   "max_posted": 0,
+   "cross": false,
+   "note": "Oregon allows plain golf carts only on highways a road authority has designated by ordinance. Those street lists are not drawn on this map, so plain golf carts show red. Switch to LSV if yours is titled and registered.",
+   "cite": "ORS 810.070: golf carts only on highways a road authority designates by ordinance, next to a golf course in a qualifying development",
+   "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors810.html"
+  }
+ },
+ "SD": {
+  "name": "South Dakota",
+  "lsv": {
+   "max_posted": 35,
+   "cross": true,
+   "who": "street-legal LSVs",
+   "cite": "SDCL 32-25-27: LSVs not on highways posted over 35 mph",
+   "url": "https://sdlegislature.gov/Statutes/32-25-27"
+  },
+  "golf_cart": {
+   "not_street_legal": true,
+   "max_posted": 0,
+   "cross": false,
+   "note": "South Dakota leaves town streets to town and township ordinances. Those street lists are not drawn on this map, so plain golf carts show red. Switch to LSV if yours is titled and registered.",
+   "cite": "SDCL 32-14-15.1: golf carts on town streets where a town or township ordinance allows them; on a state or county highway only where it is posted 25 mph or less",
+   "url": "https://sdlegislature.gov/Statutes/32-14-15.1"
+  }
+ },
+ "CO": {
+  "name": "Colorado",
+  "lsv": {
+   "max_posted": 35,
+   "cross": true,
+   "who": "street-legal LSVs",
+   "cite": "C.R.S. 42-4-109.5: LSVs on roads posted 35 mph or less; they may cross faster roads",
+   "url": "https://leg.colorado.gov/sites/default/files/images/olls/crs2024-title-42.pdf"
+  },
+  "golf_cart": {
+   "not_street_legal": true,
+   "max_posted": 0,
+   "cross": false,
+   "note": "Colorado allows plain golf carts on streets only where a local authority allows them. Those street lists are not drawn on this map, so plain golf carts show red. Switch to LSV if yours is titled and registered.",
+   "cite": "C.R.S. 42-4-111(1)(bb): golf cars only where a local authority allows them, not on state highways except to cross",
+   "url": "https://leg.colorado.gov/sites/default/files/images/olls/crs2024-title-42.pdf"
+  }
+ },
+ "KY": {
+  "name": "Kentucky",
+  "lsv": {
+   "max_posted": 35,
+   "cross": true,
+   "who": "street-legal LSVs",
+   "cite": "KRS 189.282: LSVs on roads posted 35 mph or less; they cross faster roads only at a signalized intersection",
+   "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=6359"
+  },
+  "golf_cart": {
+   "not_street_legal": true,
+   "max_posted": 0,
+   "cross": false,
+   "note": "Kentucky allows plain golf carts only on roads a local ordinance names, with a permit. Those street lists are not drawn on this map, so plain golf carts show red. Switch to LSV if yours is titled and registered.",
+   "cite": "KRS 189.286: golf carts only on roads a local ordinance names, with a permit and inspection",
+   "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=50004"
+  }
+ },
+ "ND": {
+  "name": "North Dakota",
+  "lsv": {
+   "max_posted": 35,
+   "cross": true,
+   "who": "street-legal LSVs",
+   "cite": "N.D.C.C. 39-29.1-07: LSVs not on highways posted over 35 mph; they may cross to reach a road posted 35 mph or less",
+   "url": "https://ndlegis.gov/cencode/t39c29-1.pdf"
+  },
+  "golf_cart": {
+   "not_street_legal": true,
+   "max_posted": 0,
+   "cross": false,
+   "note": "North Dakota allows plain golf carts only on city streets a city ordinance allows. Those street lists are not drawn on this map, so plain golf carts show red. Switch to LSV if yours is titled and registered.",
+   "cite": "N.D.C.C. 40-05-22: golf carts only on city streets a city ordinance allows, not at night",
+   "url": "https://ndlegis.gov/cencode/t40c05.pdf"
+  }
+ },
+ "NH": {
+  "name": "New Hampshire",
+  "lsv": {
+   "max_posted": 35,
+   "cross": true,
+   "who": "street-legal LSVs",
+   "cite": "RSA 265:158: neighborhood electric vehicles only on ways posted 35 mph or less; they may cross faster ways",
+   "url": "https://www.gc.nh.gov/rsa/html/XXI/265/265-158.htm"
+  },
+  "golf_cart": {
+   "not_street_legal": true,
+   "max_posted": 0,
+   "cross": false,
+   "note": "New Hampshire has no state law that opens streets to plain golf carts. Those street lists are not drawn on this map, so plain golf carts show red. Switch to LSV if yours is titled and registered.",
+   "cite": "RSA 265:158: covers neighborhood electric vehicles only; no state law opens streets to plain golf carts",
+   "url": "https://www.gc.nh.gov/rsa/html/XXI/265/265-158.htm"
+  }
+ },
+ "UT": {
+  "name": "Utah",
+  "lsv": {
+   "max_posted": 35,
+   "cross": true,
+   "who": "street-legal LSVs",
+   "cite": "Utah Code 41-6a-1508: LSVs not on highways posted over 35 mph, except to cross",
+   "url": "https://le.utah.gov/xcode/Title41/Chapter6a/41-6a-S1508.html"
+  },
+  "golf_cart": {
+   "not_street_legal": true,
+   "max_posted": 0,
+   "cross": false,
+   "note": "Utah allows plain golf carts only on highways a city has named by ordinance. Those street lists are not drawn on this map, so plain golf carts show red. Switch to LSV if yours is titled and registered.",
+   "cite": "Utah Code 41-6a-1510: golf carts not on highways unless the city allows them by ordinance on named highways",
+   "url": "https://le.utah.gov/xcode/Title41/Chapter6a/41-6a-S1510.html"
+  }
+ },
+ "ID": {
+  "name": "Idaho",
+  "lsv": {
+   "max_posted": 35,
+   "cross": true,
+   "who": "street-legal LSVs",
+   "cite": "Idaho Code 49-663: neighborhood electric vehicles not on highways posted over 35 mph, and they may not cross a highway posted over 45 mph",
+   "url": "https://legislature.idaho.gov/statutesrules/idstat/title49/t49ch6/sect49-663/"
+  },
+  "golf_cart": {
+   "not_street_legal": true,
+   "max_posted": 0,
+   "cross": false,
+   "note": "Idaho has no state law that opens streets to plain golf carts, so only local rules could. Those street lists are not drawn on this map, so plain golf carts show red. Switch to LSV if yours is titled and registered.",
+   "cite": "Idaho Code 49-663: covers neighborhood electric vehicles only; no state law opens streets to plain golf carts",
+   "url": "https://legislature.idaho.gov/statutesrules/idstat/title49/t49ch6/sect49-663/"
+  }
+ },
+ "IL": {
+  "name": "Illinois",
+  "lsv": {
+   "max_posted": 30,
+   "cross": true,
+   "who": "street-legal LSVs",
+   "cite": "625 ILCS 5/11-1426.2: LSVs on streets posted 30 mph or less; a town may open streets posted 31 to 35 mph by ordinance with signs",
+   "url": "https://www.ilga.gov/documents/legislation/ilcs/documents/062500050K11-1426.2.htm"
+  },
+  "golf_cart": {
+   "not_street_legal": true,
+   "max_posted": 0,
+   "cross": false,
+   "note": "Illinois allows plain golf carts on streets only where a town ordinance or resolution allows them. Those street lists are not drawn on this map, so plain golf carts show red. Switch to LSV if yours is titled and registered.",
+   "cite": "625 ILCS 5/11-1426.1: golf carts only where a local ordinance or resolution allows them, on streets posted 35 mph or less",
+   "url": "https://www.ilga.gov/documents/legislation/ilcs/documents/062500050K11-1426.1.htm"
+  }
+ },
+ "PA": {
+  "name": "Pennsylvania",
+  "lsv": {
+   "max_posted": 25,
+   "cross": true,
+   "who": "street-legal LSVs",
+   "cite": "75 Pa.C.S. 3593: LSVs on roads posted 25 mph or less; 26 to 35 mph only where PennDOT or a local ordinance allows it",
+   "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.035.093.000..HTM"
+  },
+  "golf_cart": {
+   "not_street_legal": true,
+   "max_posted": 0,
+   "cross": false,
+   "note": "Pennsylvania does not allow plain golf carts on highways except to cross. Those street lists are not drawn on this map, so plain golf carts show red. Switch to LSV if yours is titled and registered.",
+   "cite": "75 Pa.C.S. 77A01: golf carts not on highways except golf course crossings and direct crossings",
+   "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.077A001.000..HTM"
+  }
+ },
+ "KS": {
+  "name": "Kansas",
+  "lsv": {
+   "max_posted": 35,
+   "cross": true,
+   "who": "street-legal LSVs",
+   "cite": "K.S.A. 8-15,101: LSVs on roads posted 40 mph or less; this map plans on 35 mph or less",
+   "url": "https://www.ksrevisor.gov/statutes/chapters/ch08/008_015_0101.html",
+   "note": "Kansas allows LSVs on roads posted 40 mph or less; this map plans on 35 mph or less to stay conservative."
+  },
+  "golf_cart": {
+   "not_street_legal": true,
+   "max_posted": 0,
+   "cross": false,
+   "note": "Kansas allows plain golf carts inside a city only where the city allows them. Those street lists are not drawn on this map, so plain golf carts show red. Switch to LSV if yours is titled and registered.",
+   "cite": "K.S.A. 8-15,108: golf carts not on state or federal highways, inside a city only where the city allows them, and never on roads posted over 30 mph",
+   "url": "https://www.ksrevisor.gov/statutes/chapters/ch08/008_015_0108.html"
+  }
  }
 }

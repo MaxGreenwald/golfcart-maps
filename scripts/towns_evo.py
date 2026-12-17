@@ -42,7 +42,33 @@ LSV_ROW = ("yes", "Roads posted 35 mph or less", "35 mph", "Registered and insur
 RED_FAQ = "No, not on this map yet. {why} Cart paths tagged for golf carts still show."
 COVER_FAQ = ("Does this map cover all of {n}?", "No. It covers a box around {n} and the nearby streets. Roads outside the box are not drawn.")
 
+def text3(st, rid, town):
+    """Batch 3 (t730u): LSVs follow the state statute; plain golf carts red (no town street list drawn)."""
+    name, (lc, lu, ld), (gc, gu, gd), why = S.B3[st]
+    cap = S.B3_CAP.get(st, 35)
+    cap1 = lambda s: s[0].upper() + s[1:]
+    lsv_row = ("yes", f"Roads posted {cap} mph or less", f"{cap} mph", "Registered and insured" + ("; Kansas law allows 40 mph, this map plans on 35" if st == "KS" else ""))
+    rules = [("LSV roads", cap1(ld), lc, lu), ("Golf carts", cap1(gd), gc, gu)]
+    extra = {"KS": " Kansas law allows LSVs on roads posted up to 40 mph; this map plans on 35.",
+             "WA": " Washington keeps them off state highways posted over 30 mph, so numbered routes stay red.",
+             "IL": " A town can open streets posted up to 35 mph by ordinance; none is drawn here.",
+             "PA": " PennDOT or a town can open roads posted up to 35 mph; none is drawn here.",
+             "NJ": " A town, county or NJDOT can open roads posted up to 35 mph; none is drawn here."}.get(st, "")
+    if st in ("NY", "PA", "NJ", "NH"):
+        a = f"Street-legal LSVs yes, plain golf carts no. In {{n}}, LSVs may use roads posted {cap} mph or less.{extra} {why}"
+        gcr = ("no", "Not on public roads", "n/a", gc)
+        faq = [("Can I drive a regular golf cart in {n}?", f"No. {why} Cart paths tagged for golf carts still show.")]
+    else:
+        a = f"Street-legal LSVs yes. Plain golf carts are red here until town rules are drawn. In {{n}}, LSVs may use roads posted {cap} mph or less.{extra} {why}"
+        gcr = ("limited", "Only where the town or county allows", "n/a", "Not drawn on this map yet")
+        faq = [("Can I drive a regular golf cart in {n}?", RED_FAQ.format(why=why + " The town's own rules are not drawn here."))]
+    return a, gcr, lsv_row, rules, faq
+
+WA_BANNED = [("Numbered state and US routes", "No LSVs where posted over 30 mph; this map keeps the whole route red", True),
+             ("Roads posted over 35 mph", "LSVs cross only, at an intersection", True)]
+
 def text(st, rid, town):
+    if rid in S.BATCH3: return text3(st, rid, town)
     loc = S.LOCAL.get(rid)
     if st == "TX":
         # Max t743u (Dec 16 2026, "texas yes"): plain golf carts use the same roads as LSVs in every Texas region.
@@ -107,7 +133,7 @@ for o in S.build():
     rules = list(rules)
     if o["loc"] and not any(x[3] == o["loc"][0] for x in rules):
         rules.append(("Local rules", o["loc"][1], f"{town} golf cart rules", o["loc"][0]))
-    banned = list(BAN_ROADS[rid]) if rid in BAN_ROADS else [(b["label"].split(": ", 1)[-1], "No golf carts or LSVs", True) for b in o["bans"]]
+    banned = list(BAN_ROADS[rid]) if rid in BAN_ROADS else list(WA_BANNED) if (rid in S.BATCH3 and st == "WA") else [(b["label"].split(": ", 1)[-1], "No golf carts or LSVs", True) for b in o["bans"]]
     banned = banned or NAMED_BANS.get(rid, []) + [("Roads posted over 35 mph", "LSVs cross only, at an intersection", True)]
     P[rid] = dict(q="Can you drive a golf cart in {n}?", a=a, gc=dict(zip(("allowed", "roads", "speed_line", "notes"), gc)),
                   lsv=dict(zip(("allowed", "roads", "speed_line", "notes"), lsv)), rules=rules, banned=banned,
