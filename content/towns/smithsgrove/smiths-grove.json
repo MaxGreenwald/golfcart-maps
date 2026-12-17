@@ -34,8 +34,8 @@
  "banned_roads": [
   {
    "name": "Roads posted over 35 mph",
-   "rule": "LSVs cross only, at an intersection",
-   "crossings_ok": true
+   "rule": "LSVs cross faster roads only at a signalized intersection",
+   "crossings_ok": false
   }
  ],
  "faq": [
