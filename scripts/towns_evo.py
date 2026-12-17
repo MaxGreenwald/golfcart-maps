@@ -65,6 +65,11 @@ def text3(st, rid, town):
         faq = [("Can I drive a regular golf cart in {n}?", RED_FAQ.format(why=why + " The town's own rules are not drawn here."))]
     return a, gcr, lsv_row, rules, faq
 
+# Batch 3 "Roads to avoid" crossing text where the cited statute is narrower than "crossing at intersections OK".
+# crossings_ok is False so the page does not append "(crossing at intersections OK)".
+B3_CROSS = {"ID": "LSVs may not cross a highway posted over 45 mph",
+            "KY": "LSVs cross faster roads only at a signalized intersection"}
+
 WA_BANNED = [("Numbered state and US routes", "No LSVs where posted over 30 mph; this map keeps the whole route red", True),
              ("Roads posted over 35 mph", "LSVs cross only, at an intersection", True)]
 
@@ -140,6 +145,10 @@ for o in S.build():
     else:
         banned = list(BAN_ROADS[rid]) if rid in BAN_ROADS else list(WA_BANNED) if (rid in S.BATCH3 and st == "WA") else [(b["label"].split(": ", 1)[-1], "No golf carts or LSVs", True) for b in o["bans"]]
         banned = banned or NAMED_BANS.get(rid, []) + [("Roads posted over 35 mph", "LSVs cross only, at an intersection", True)]
+        if rid in S.BATCH3:   # Gary GTM review, Dec 17 2026: "Roads to avoid" follows the state's own LSV cap and crossing rule (guide copy only)
+            banned = [(n.replace("Roads posted over 35 mph", f"Roads posted over {S.B3_CAP[st]} mph") if st in S.B3_CAP else n, r_, c) for n, r_, c in banned]
+            if st in B3_CROSS:
+                banned = [(n, B3_CROSS[st], False) if n == "Roads posted over 35 mph" else (n, r_, c) for n, r_, c in banned]
     P[rid] = dict(q="Can you drive a golf cart in {n}?", a=a, gc=dict(zip(("allowed", "roads", "speed_line", "notes"), gc)),
                   lsv=dict(zip(("allowed", "roads", "speed_line", "notes"), lsv)), rules=rules, banned=banned,
                   faq=list(faq) + [COVER_FAQ], sources=sorted({x[3] for x in rules}), day=B4.DAY if rid in S.BATCH4 else DAY)
@@ -151,15 +160,17 @@ for o in S.build():
 def fix_town(t):
     slug = t["slug"]
     loc = [r for r in t["rules"] if r["topic"] == "Local rules"]
-    if slug == "weatherford" and loc:   # the Aledo sentence belongs to Aledo, not Weatherford
-        loc[0]["rule"] = "No Weatherford golf cart article was found in its code."
+    if slug == "weatherford" and loc:   # the Aledo Ledger article is Aledo's source, and no Weatherford golf cart source is on file
+        t["rules"] = [r for r in t["rules"] if r["topic"] != "Local rules"]
+        t["sources"] = sorted({r["source_url"] for r in t["rules"]})
     elif slug == "aledo" and loc:
         loc[0]["citation"] = "Aledo golf cart rules"
+        loc[0]["rule"] = loc[0]["rule"].replace(" No Weatherford golf cart article was found in its code.", "")
     elif slug == "ellenton" and loc:    # the source is Manatee County Ordinance 16-027
         loc[0]["citation"] = "Manatee County golf cart rules"
-    elif slug == "largo" and loc:       # drop Pinellas Park's rule and label from Largo's guide
-        loc[0]["rule"] = "Largo has not designated streets."
-        loc[0]["citation"] = "Largo golf cart rules"
+    elif slug == "largo" and loc:       # Pinellas Park's page is not Largo's source, and no Largo source is on file
+        t["rules"] = [r for r in t["rules"] if r["topic"] != "Local rules"]
+        t["sources"] = sorted({r["source_url"] for r in t["rules"]})
     elif slug == "mesa":                # Queen Creek police guidance is not Mesa's; no Mesa source is on file
         t["rules"] = [r for r in t["rules"] if r["topic"] != "Local rules"]
         t["sources"] = sorted({r["source_url"] for r in t["rules"]})

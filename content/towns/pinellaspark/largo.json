@@ -29,12 +29,6 @@
    "rule": "Registered, insured LSVs on roads posted 35 mph or less; cross faster roads only at intersections",
    "citation": "F.S. 316.2122",
    "source_url": "https://www.flsenate.gov/Laws/Statutes/2025/316.2122"
-  },
-  {
-   "topic": "Local rules",
-   "rule": "Largo has not designated streets.",
-   "citation": "Largo golf cart rules",
-   "source_url": "https://www.pinellaspark.gov/847/Golf-Cart-Community"
   }
  ],
  "banned_roads": [
@@ -72,7 +66,6 @@
  "checked_by": "Golf Cart Maps",
  "sources": [
   "https://www.flsenate.gov/Laws/Statutes/2025/316.212",
-  "https://www.flsenate.gov/Laws/Statutes/2025/316.2122",
-  "https://www.pinellaspark.gov/847/Golf-Cart-Community"
+  "https://www.flsenate.gov/Laws/Statutes/2025/316.2122"
  ]
 }
