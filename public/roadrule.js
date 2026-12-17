@@ -35,7 +35,9 @@ const GOLF_CART_MODE_MAX=25;
 // LSV rule for both switch positions, so the switch changes no road colour there and golf cart mode has no 25 mph cap.
 // Texas has it for the whole state (rules.json TX.carts_same_as_lsv: Tex. Transp. Code 551.303 NEV, 551.403 and 551.404 golf carts, one 35 mph map),
 // so every Texas region gets it, including ones added later. A region's own rule.carts_same_as_lsv does the same for one town.
-const sameRule=(reg,rules)=>!!(reg&&((reg.rule&&reg.rule.carts_same_as_lsv)||(rules&&rules[reg.state]&&rules[reg.state].carts_same_as_lsv)));
+// rule.carts_same_as_lsv === false opts one region out of the state flag: a Texas town whose own golf cart ordinance and city limits
+// are not drawn yet keeps its golf cart rule (red), so golf cart mode never borrows the LSV map there (Max t562u; Evolution dealer towns).
+const sameRule=(reg,rules)=>!!(reg&&!(reg.rule&&reg.rule.carts_same_as_lsv===false)&&((reg.rule&&reg.rule.carts_same_as_lsv)||(rules&&rules[reg.state]&&rules[reg.state].carts_same_as_lsv)));
 function modeRule(rules,reg,mode){
   if(sameRule(reg,rules)){const r=ruleFor(rules,reg,'lsv');r.veh=mode==='golf_cart'?'golf_cart':'lsv';return r}
   const r=ruleFor(rules,reg,mode);

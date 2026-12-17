@@ -1,0 +1,68 @@
+{
+ "slug": "lancaster-sc",
+ "region": "lancastersc",
+ "name": "Lancaster",
+ "state": "SC",
+ "question_title": "Can you drive a golf cart in Lancaster?",
+ "answer_short": "Yes, under South Carolina law. In Lancaster, a permitted golf cart may use secondary roads posted 35 mph or less in daylight within 4 miles of its registration address, and an LSV may use roads posted 35 mph or less.",
+ "golf_cart": {
+  "allowed": "yes",
+  "roads": "Secondary roads posted 35 mph or less",
+  "speed_line": "35 mph",
+  "notes": "Daylight, within 4 miles of the registration address"
+ },
+ "lsv": {
+  "allowed": "yes",
+  "roads": "Roads posted 35 mph or less",
+  "speed_line": "35 mph",
+  "notes": "Registered and insured"
+ },
+ "rules": [
+  {
+   "topic": "Golf carts",
+   "rule": "Permitted golf carts on secondary roads posted 35 mph or less, in daylight, within 4 miles of the registration address, unless a town ordinance sets other hours or roads",
+   "citation": "S.C. Code 56-2-90",
+   "source_url": "https://www.scstatehouse.gov/code/t56c002.php"
+  },
+  {
+   "topic": "LSV roads",
+   "rule": "A low-speed vehicle may use a highway posted 35 mph or less and may cross a faster highway at an intersection",
+   "citation": "S.C. Code 56-2-100",
+   "source_url": "https://www.scstatehouse.gov/code/t56c002.php"
+  }
+ ],
+ "banned_roads": [
+  {
+   "name": "Roads posted over 35 mph",
+   "rule": "LSVs cross only, at an intersection",
+   "crossings_ok": true
+  }
+ ],
+ "faq": [
+  {
+   "q": "Where can I drive my LSV in Lancaster?",
+   "a": "Roads posted 35 mph or less. Registered and insured. A town or county can still ban LSVs from a specific road, and posted signs win."
+  },
+  {
+   "q": "Do I need a permit for a golf cart in Lancaster?",
+   "a": "Yes. South Carolina requires a golf cart permit and decal from the DMV, and the 4 mile limit applies."
+  },
+  {
+   "q": "Does this map cover all of Lancaster?",
+   "a": "No. It covers a box around Lancaster and the nearby streets. Roads outside the box are not drawn."
+  }
+ ],
+ "rental_shops": [],
+ "nearby": [],
+ "map_center": [
+  34.7204,
+  -80.7709
+ ],
+ "zoom": 15,
+ "published": "2026-12-16",
+ "last_checked": "2026-12-16",
+ "checked_by": "Golf Cart Maps",
+ "sources": [
+  "https://www.scstatehouse.gov/code/t56c002.php"
+ ]
+}

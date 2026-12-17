@@ -1,0 +1,101 @@
+{
+ "slug": "beaufort-nc",
+ "region": "beaufortnc",
+ "name": "Beaufort",
+ "state": "NC",
+ "question_title": "Can you drive a golf cart in Beaufort?",
+ "answer_short": "Street-legal LSVs yes. In Beaufort, LSVs may use roads posted 35 mph or less. Beaufort's code allows golf carts on qualifying streets, but our map doesn't show its cart streets yet, so check posted signs.",
+ "golf_cart": {
+  "allowed": "limited",
+  "roads": "Only where a town ordinance allows",
+  "speed_line": "n/a",
+  "notes": "Not drawn on this map yet"
+ },
+ "lsv": {
+  "allowed": "yes",
+  "roads": "Roads posted 35 mph or less",
+  "speed_line": "35 mph",
+  "notes": "Registered and insured"
+ },
+ "rules": [
+  {
+   "topic": "LSV roads",
+   "rule": "Registered, insured LSVs on roads posted 35 mph or less; may cross faster roads at intersections",
+   "citation": "N.C.G.S. 20-121.1",
+   "source_url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_20/GS_20-121.1.html"
+  },
+  {
+   "topic": "Golf carts",
+   "rule": "Golf carts on public streets only where a town or county ordinance allows them",
+   "citation": "N.C.G.S. 160A-300.6",
+   "source_url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_160A/GS_160A-300.6.html"
+  },
+  {
+   "topic": "Local rules",
+   "rule": "Beaufort registers golf carts (Code Secs. 73.04 and 73.05) and keeps them off Highway 70, Highway 101, Live Oak Street north of Cedar Street, Carraway Drive and Turner Street north of Pine Street.",
+   "citation": "Beaufort golf cart rules",
+   "source_url": "https://beaufortnc.civicpluswebopen.com/media/13296"
+  }
+ ],
+ "banned_roads": [
+  {
+   "name": "Highway 70",
+   "rule": "No golf carts",
+   "crossings_ok": false
+  },
+  {
+   "name": "Highway 101",
+   "rule": "No golf carts",
+   "crossings_ok": false
+  },
+  {
+   "name": "Live Oak Street north of Cedar Street",
+   "rule": "No golf carts",
+   "crossings_ok": false
+  },
+  {
+   "name": "Carraway Drive",
+   "rule": "No golf carts",
+   "crossings_ok": false
+  },
+  {
+   "name": "Turner Street north of Pine Street",
+   "rule": "No golf carts",
+   "crossings_ok": false
+  },
+  {
+   "name": "Roads posted over 35 mph",
+   "rule": "LSVs cross only, at an intersection",
+   "crossings_ok": true
+  }
+ ],
+ "faq": [
+  {
+   "q": "Where can I drive my LSV in Beaufort?",
+   "a": "Roads posted 35 mph or less. Registered and insured. A town or county can still ban LSVs from a specific road, and posted signs win."
+  },
+  {
+   "q": "Can I drive a regular golf cart in Beaufort?",
+   "a": "Beaufort's code allows golf carts on qualifying streets, but our map doesn't show its cart streets yet, so check posted signs. Cart paths tagged for golf carts still show."
+  },
+  {
+   "q": "Does this map cover all of Beaufort?",
+   "a": "No. It covers a box around Beaufort and the nearby streets. Roads outside the box are not drawn."
+  }
+ ],
+ "rental_shops": [],
+ "nearby": [],
+ "map_center": [
+  34.7182,
+  -76.6638
+ ],
+ "zoom": 15,
+ "published": "2026-12-16",
+ "last_checked": "2026-12-16",
+ "checked_by": "Golf Cart Maps",
+ "sources": [
+  "https://beaufortnc.civicpluswebopen.com/media/13296",
+  "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_160A/GS_160A-300.6.html",
+  "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_20/GS_20-121.1.html"
+ ]
+}

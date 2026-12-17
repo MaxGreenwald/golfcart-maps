@@ -1,0 +1,94 @@
+"""Regions added around Evolution dealers (Max, Dec 16 2026, t719u). research/evolution_regions_setup.py.
+Safety (Max t562u): LSVs follow the state LSV statute; plain golf carts are opened only where the statute itself allows them
+(CA CVC 21716, SC 56-2-90) and stay red where a town ordinance is needed and not drawn (TX, NC, AZ, AL, GA)."""
+import glob, json, os, subprocess, sys, unittest
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "research"))
+import evolution_regions_setup as S
+def J(p): return json.load(open(os.path.join(ROOT, p), encoding="utf-8"))
+IDS = [r[0] for r in S.NEW]
+NEEDS_LOCAL_ACT = ("TX", "NC", "AZ", "AL", "GA")
+
+class EvolutionRegions(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.R = {r["id"]: r for r in J("public/data/regions.json")}
+        cls.rules = J("public/data/rules.json")
+        a = J("research/access_sources.json"); cls.ACC = {**a.get("state_law", {}), **a["regions"]}
+
+    def test_all_present_with_data(self):
+        for rid in IDS:
+            self.assertIn(rid, self.R, rid)
+            self.assertTrue(os.path.exists(os.path.join(ROOT, f"public/data/{rid}/index.json")), rid)
+            self.assertTrue(glob.glob(os.path.join(ROOT, f"public/data/{rid}/tiles/*.json")), rid)
+
+    def test_dealer_pins_inside_their_box(self):
+        for r in S.NEW:
+            b = self.R[r[0]]["bbox"]
+            for la, lo in r[5]:
+                self.assertTrue(b[0] <= la <= b[2] and b[1] <= lo <= b[3], r[0])
+
+    def test_no_box_overlaps_another_region(self):
+        regs = list(self.R.values())
+        for rid in IDS:
+            b = self.R[rid]["bbox"]
+            for o in regs:
+                if o["id"] != rid: self.assertFalse(S.overlap(b, o["bbox"]), (rid, o["id"]))
+
+    def merged(self, rid, veh):
+        r = self.R[rid]
+        return {**self.rules[r["state"]][veh], **{k: v for k, v in (r.get("rule") or {}).items() if k not in ("golf_cart", "lsv")}, **(r.get("rule") or {}).get(veh, {})}
+
+    def test_plain_golf_carts_red_where_a_local_act_is_needed(self):
+        for rid in IDS:
+            st = self.R[rid]["state"]
+            gc = self.merged(rid, "golf_cart")
+            if st in NEEDS_LOCAL_ACT or rid == "yorksc":
+                self.assertTrue(gc.get("not_street_legal") or gc.get("designated_only"), rid)
+            if st == "FL": self.assertTrue(gc.get("designated_only"), rid)
+            if st == "DE": self.assertTrue(gc.get("not_street_legal"), rid)
+            if st == "TX": self.assertIs(self.R[rid]["rule"]["carts_same_as_lsv"], False, rid)
+
+    def test_texas_golf_cart_mode_does_not_borrow_the_lsv_map(self):
+        node = ("const R=require(process.argv[1]);const rules=require(process.argv[2]);const regs=require(process.argv[3]);"
+                "const ids=JSON.parse(process.argv[4]);const out={};for(const r of regs)if(ids.includes(r.id)){const g=R.modeRule(rules,r,'golf_cart'),l=R.modeRule(rules,r,'lsv');out[r.id]=[R.sameRule(r,rules),!!g.not_street_legal||!!g.designated_only,l.max_posted]}console.log(JSON.stringify(out))")
+        p = subprocess.run(["node", "-e", node, os.path.join(ROOT, "public/roadrule.js"), os.path.join(ROOT, "public/data/rules.json"),
+                            os.path.join(ROOT, "public/data/regions.json"), json.dumps(IDS)], capture_output=True, text=True)
+        self.assertEqual(p.returncode, 0, p.stderr)
+        out = json.loads(p.stdout)
+        for rid in IDS:
+            same, red, lsv_cap = out[rid]
+            self.assertFalse(same, rid)
+            self.assertEqual(lsv_cap, 35, rid)
+            if self.R[rid]["state"] in NEEDS_LOCAL_ACT: self.assertTrue(red, rid)
+
+    def test_citations_enforcement_and_access(self):
+        for rid in IDS:
+            cfg = J(f"research/regions/{rid}.json")
+            for o in cfg.get("bans", []):
+                self.assertTrue(o["url"].startswith("https://") and o["label"], rid)
+            enf = cfg["enforcement"]
+            self.assertIn(enf["result"], ("bans_applied", "none_found"), rid)
+            self.assertTrue(enf["sources"] and all(s["url"].startswith("https://") for s in enf["sources"]), rid)
+            self.assertIn(rid, self.ACC, rid)
+            rule = self.R[rid].get("rule") or {}
+            for v in ("golf_cart", "lsv"):
+                if v in rule: self.assertTrue(rule[v]["url"].startswith("https://") and rule[v]["cite"], (rid, v))
+
+    def test_town_ordinance_bans_applied(self):
+        self.assertIn("Lohmans Spur", J("research/regions/lakeway.json")["bans"][0]["names"])
+        self.assertIn("Katy Mills Circle", J("research/regions/katy.json")["bans"][0]["names"])
+
+    def test_town_pages(self):
+        for r in S.NEW:
+            slug = self.R[r[0]]["slug"]
+            files = glob.glob(os.path.join(ROOT, f"content/towns/{slug}/*.json"))
+            self.assertEqual(len(files), len(r[4]), r[0])
+            for f in files:
+                d = json.load(open(f, encoding="utf-8"))
+                self.assertTrue(all(x["source_url"].startswith("https://") for x in d["rules"]), f)
+                txt = json.dumps(d)
+                self.assertNotIn("\u2014", txt, f); self.assertNotIn("verified", txt.lower(), f); self.assertNotIn("beta", txt.lower(), f)
+
+if __name__ == "__main__":
+    unittest.main()

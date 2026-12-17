@@ -1,0 +1,62 @@
+{
+ "slug": "casa-grande",
+ "region": "casagrande",
+ "name": "Casa Grande",
+ "state": "AZ",
+ "question_title": "Can you drive a golf cart in Casa Grande?",
+ "answer_short": "Street-legal LSVs yes. Plain golf carts are red on this map for now. In Casa Grande, a neighborhood electric vehicle may use roads posted 35 mph or less. Town golf cart rules are not drawn here yet.",
+ "golf_cart": {
+  "allowed": "limited",
+  "roads": "Registered and insured, where the town allows",
+  "speed_line": "n/a",
+  "notes": "Not drawn on this map yet"
+ },
+ "lsv": {
+  "allowed": "yes",
+  "roads": "Roads posted 35 mph or less",
+  "speed_line": "35 mph",
+  "notes": "Registered and insured"
+ },
+ "rules": [
+  {
+   "topic": "LSV roads",
+   "rule": "A neighborhood electric vehicle may not use a highway posted over 35 mph, except to cross at an intersection",
+   "citation": "A.R.S. 28-966",
+   "source_url": "https://www.azleg.gov/ars/28/00966.htm"
+  }
+ ],
+ "banned_roads": [
+  {
+   "name": "Roads posted over 35 mph",
+   "rule": "LSVs cross only, at an intersection",
+   "crossings_ok": true
+  }
+ ],
+ "faq": [
+  {
+   "q": "Where can I drive my LSV in Casa Grande?",
+   "a": "Roads posted 35 mph or less. Registered and insured. A town or county can still ban LSVs from a specific road, and posted signs win."
+  },
+  {
+   "q": "Can I drive a regular golf cart in Casa Grande?",
+   "a": "No, not on this map yet. Arizona treats a golf cart on a public road as a motor vehicle that must be registered and insured, and the town's own rules are not drawn here. Cart paths tagged for golf carts still show."
+  },
+  {
+   "q": "Does this map cover all of Casa Grande?",
+   "a": "No. It covers a box around Casa Grande and the nearby streets. Roads outside the box are not drawn."
+  }
+ ],
+ "rental_shops": [],
+ "nearby": [],
+ "map_center": [
+  32.8795,
+  -111.7574
+ ],
+ "zoom": 15,
+ "published": "2026-12-16",
+ "last_checked": "2026-12-16",
+ "checked_by": "Golf Cart Maps",
+ "sources": [
+  "https://www.azleg.gov/ars/28/00966.htm"
+ ]
+}

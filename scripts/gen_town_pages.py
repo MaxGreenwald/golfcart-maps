@@ -247,10 +247,12 @@ import towns_r25 as R25   # regions-25-batch (Oct 22 2026): profiles, towns and 
 import towns_r11 as R11   # Greenwich + next 10 (Oct 28 2026)
 import towns_r100 as R100  # 24 towns added so the region count reaches at least 100
 import towns_new as RNEW  # legal-town candidates added 2026-11-13
+import towns_evo as REVO  # regions around Evolution dealers (Dec 16 2026)
 P.update(R25.P); T += R25.T; RID.update(R25.RID)
 P.update(R11.P); T += R11.T; RID.update(R11.RID)
 P.update(R100.P); T += R100.T; RID.update(R100.RID)
 P.update(RNEW.P); T += RNEW.T; RID.update(RNEW.RID)
+P.update(REVO.P); T += REVO.T; RID.update(REVO.RID)
 def nearby(i):
     reg = T[i][0]; same = [j for j in range(len(T)) if T[j][0] == reg and j != i]
     same.sort(key=lambda j: abs(j - i)); return [T[j][1] for j in same[:3]]
@@ -269,6 +271,7 @@ def main():
              "faq": faq, "rental_shops": [], "nearby": nearby(i), "map_center": [lat, lng], "zoom": 15,
              "published": p.get("day", DAY), "last_checked": p.get("day", DAY), "checked_by": "Golf Cart Maps", "sources": p["sources"]}
         d = os.path.join(out, reg); os.makedirs(d, exist_ok=True)
+        if RID[reg] in REVO.RID.values() and hasattr(REVO, "fix_town"): t = REVO.fix_town(t)   # per-town fixes for the Dec 16 dealer regions
         fp = os.path.join(d, slug + ".json")   # keep hand-added local_resources (followed links) on regenerate
         if os.path.exists(fp) and json.load(open(fp)).get("local_resources"):
             ks = list(t); cut = ks.index("rental_shops") + 1
