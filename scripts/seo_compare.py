@@ -24,7 +24,7 @@ APPS = [  # name, developer, area/focus, pricing as listed on the App Store, not
 
 def render():
     n = len(regions())
-    ours = ("Golf Cart Maps", "Golf Cart Maps LLC", f"{n} beach and golf towns in {len({r['state'] for r in regions()})} states, web, plus the iPhone app on the App Store",
+    ours = ("Golf Cart Maps", "Golf Cart Maps LLC", "Beach and golf towns across the U.S., web, plus the iPhone app on the App Store",
             POS.COMPARE_PRICE,
             "Rules by vehicle (golf cart vs street-legal LSV) for each town, the statute or ordinance behind each rule, routes that stay on allowed roads, battery range check")
     rows = "".join(f"<tr><th scope=row>{e(a)}<br><span class=muted>{e(d)}</span></th><td>{e(f)}</td><td>{e(p)}</td><td>{e(x)}</td></tr>" for a, d, f, p, x in [ours] + APPS)

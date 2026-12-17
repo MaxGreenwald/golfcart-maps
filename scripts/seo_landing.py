@@ -6,12 +6,12 @@ from seo_common import *
 from site_videos import video_tag, video_ld
 
 FAQ = [
-    ("Which towns does Golf Cart Maps cover?", "%(n)d beach and golf towns in %(s)d states, from San Diego to The Villages, 30A and Key West."),
+    ("Which towns does Golf Cart Maps cover?", "Beach and golf towns across the U.S., from San Diego to The Villages, 30A and Key West."),
     ("What is the difference between a golf cart and an LSV?", "An LSV is street-legal: VIN, plate, insurance, 20 to 25 mph top speed. Most states allow LSVs on roads posted 35 mph or less. Plain golf carts usually get fewer roads."),
     ("Where do the rules come from?", "State vehicle codes, local ordinances and posted speed limits. Each town page cites the law behind each rule."),
     ("Is there an LSV map app?", "Yes. Golf Cart Maps is an LSV map app as well as a golf cart map. Pick LSV and it shows the roads a street-legal low speed vehicle may use: roads %(lsv)s, minus roads a town or county bans. It plans routes on them and works in any web browser."),
     ("Where can I drive my LSV?", "Usually on public roads posted 35 mph or less, if the LSV is registered, plated and insured. A few places set a lower limit, and towns or counties can ban an LSV from specific roads. Pick your town on the map or open its page for the local rule and the law behind it."),
-    ("Is it Golf Cart Map or Golf Cart Maps?", "Both. Golf Cart Maps (https://golfcartmap.com/golf-cart-maps) is the golf cart map for %(n)d beach and golf towns, including the LSV map for street-legal low speed vehicles. People search golf cart map and golf cart maps; both are this site."),
+    ("Is it Golf Cart Map or Golf Cart Maps?", "Both. Golf Cart Maps (https://golfcartmap.com/golf-cart-maps) is the golf cart map for beach and golf towns across the U.S., including the LSV map for street-legal low speed vehicles. People search golf cart map and golf cart maps; both are this site."),
     ("Is it legal advice?", "No. Posted signs and local law always win."),
     ("Is there an iPhone app with CarPlay?", "Yes. The iPhone app shows legal cart roads and routes on your phone and on your CarPlay dashboard screen. Download it on the App Store; the web map works in any browser."),
 ]
@@ -31,7 +31,7 @@ LCSS = (".appstore{display:inline-block;vertical-align:middle;line-height:0}.app
         ".hero-visual{margin:0}.hero-visual img{width:100%;height:auto;border-radius:18px;box-shadow:0 12px 32px rgba(23,56,74,.18);border:1px solid #cfe5ea}"
         ".map-legend{display:flex;gap:14px;justify-content:center;margin-top:8px;font-size:13px;color:#5a7684}"
         ".map-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}"
-        ".stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0;padding:18px;background:#0b6e86;color:#fff;border-radius:16px;text-align:center}"
+        ".stats{display:grid;grid-template-columns:1fr;gap:10px;margin:22px 0;padding:18px;background:#0b6e86;color:#fff;border-radius:16px;text-align:center}"
         ".stats b{display:block;font-size:30px;line-height:1.1}.stats span{font-size:13px;opacity:.9}"
         ".how{margin:28px 0}.how h2{margin-top:0}.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:0;list-style:none;margin:14px 0 0}"
         ".how-grid li{background:#fff;border:1px solid #cfe5ea;border-radius:16px;padding:18px}"
@@ -66,8 +66,8 @@ def render():
     st, towns = stats()
     L = lsv_limits()
     faq = [(q, a % {"n": n, "s": ns, "lsv": lsv_line(L)} if "%(" in a else a) for q, a in FAQ]
-    title = f"Golf Cart Maps: golf cart map for {n} towns | LSV Map"
-    desc = f"Golf Cart Maps: golf cart map and LSV map app for {n} beach and golf towns, with the law behind each rule."
+    title = "Golf Cart Maps: golf cart map for beach and golf towns | LSV Map"
+    desc = "Golf Cart Maps: golf cart map and LSV map app for beach and golf towns, with the law behind each rule."
     cta = lambda pos: f'<a class="cta" href="/map" target="_blank" rel="noopener" data-ev="cta_try_map_click" data-p=\'{{"position":"{pos}"}}\'>Open the map</a>'
     k = lambda x: f"{x:,}"
     grid = "".join(f'<li><a href="/{r["slug"]}" data-ev="region_link_click" data-p=\'{{"region":"{e(r["id"])}"}}\'>{e(r["name"])}<small>{e(STATES.get(r["state"], r["state"]))}</small></a></li>' for r in sorted(regs, key=lambda r: (STATES.get(r["state"], r["state"]), r["name"])))
@@ -75,9 +75,9 @@ def render():
     towns_json = json.dumps([{"name": r["name"], "slug": r["slug"], "id": r["id"], "state": STATES.get(r["state"], r["state"])} for r in sorted(regs, key=lambda r: r["name"])], ensure_ascii=False)
     body = f"""<section class="hero">
 <div class="hero-copy">
-<span class="pill">Golf cart &amp; LSV map · {n} beach &amp; golf towns · iPhone + CarPlay</span>
+<span class="pill">Golf cart &amp; LSV map · beach &amp; golf towns · iPhone + CarPlay</span>
 <h1>Know which roads your golf cart can legally ride.</h1>
-<p class="sub">The golf cart map for {n} beach and golf towns. Green means go, red means skip. Pick your town, hop in the cart, and cruise the roads your city actually allows.</p>
+<p class="sub">The golf cart map for beach and golf towns. Green means go, red means skip. Pick your town, hop in the cart, and cruise the roads your city actually allows.</p>
 <form class="find" id="townFind" action="/map" method="get" role="search">
 <input type="search" id="townQ" name="q" placeholder="Find your town (Port Aransas, 30A, The Villages…)" autocomplete="off" aria-label="Find your town" aria-autocomplete="list" aria-controls="townList">
 <button type="submit">Find map</button>
@@ -94,11 +94,11 @@ def render():
 <figcaption class="map-legend"><span><i style="background:#12a150"></i>Legal cart roads</span><span><i style="background:#e5484d"></i>Avoid</span></figcaption>
 </figure>
 </section>
-<div class="stats" role="list"><div role="listitem"><b>{k(st["road_mi"])}</b><span>road miles mapped</span></div><div role="listitem"><b>{n}</b><span>regions live</span></div><div role="listitem"><b>{ns}</b><span>states</span></div><div role="listitem"><b>{len(towns)}</b><span>town guides</span></div></div>
+<div class="stats" role="list"><div role="listitem"><b>{k(st["road_mi"])}</b><span>road miles mapped</span></div></div>
 <section class="how" id="how">
 <h2>How it works</h2>
 <ol class="how-grid">
-<li><span class="n">1</span><b>Pick your town</b>Search any of {n} beach and golf towns, from San Diego to The Villages.</li>
+<li><span class="n">1</span><b>Pick your town</b>Search for your beach or golf town, from San Diego to The Villages.</li>
 <li><span class="n">2</span><b>See green vs red</b>Legal golf cart and LSV roads light up green. Faster roads stay red.</li>
 <li><span class="n">3</span><b>Ride with CarPlay</b>Take the same map on your iPhone and on your cart's dashboard screen.</li>
 </ol>
@@ -118,7 +118,7 @@ def render():
 <p>A street-legal golf cart is usually registered as an LSV (low speed vehicle): it has a VIN, plate and insurance and tops out at 25 mph. Pick LSV on the map and Golf Cart Maps becomes a low speed vehicle map, showing the roads an LSV may use in green: roads {e(lsv_line(L))}, unless a town or county bans LSVs from a road. Plain golf carts get their own, usually shorter, list.</p>
 <p><a href="/lsv">LSV map app: low speed vehicle map</a></p></section>
 <h2 id="regions">Where can I drive a golf cart?</h2>
-<p>Live in {n} regions, from San Diego to The Villages, 30A, Hilton Head and Hawaii.</p>
+<p>Live maps from San Diego to The Villages, 30A, Hilton Head and Hawaii.</p>
 <ul class="grid">{grid}</ul>
 <h3>Town guides</h3><p class="towns">{tl}</p>
 <section class="band app" id="iphone"><h2>iPhone app + CarPlay</h2>

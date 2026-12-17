@@ -18,7 +18,7 @@ class T(unittest.TestCase):
         self.assertTrue(has_both(title), title)
         h1 = re.search(r"<h1>(.*?)</h1>", h).group(1)
         self.assertEqual(h1, "Know which roads your golf cart can legally ride.")
-        self.assertRegex(title, r"Golf Cart Maps: golf cart map for \d+ towns")
+        self.assertEqual(title, "Golf Cart Maps: golf cart map for beach and golf towns | LSV Map")
         desc = re.search(r'<meta name="description" content="([^"]*)"', h).group(1)
         self.assertTrue(has_both(desc), desc)
         self.assertRegex(desc, SING); self.assertNotRegex(desc, r"(?i)free")   # Max t826u
@@ -54,7 +54,7 @@ class T(unittest.TestCase):
     def test_lsv_limit_not_overclaimed(self):
         """Regions whose LSV limit isn't 35 mph are named wherever the home page and llms.txt give the 35 mph number."""
         L = seo_common.lsv_limits(); h = seo_landing.render(); t = open(os.path.join(PUB, "llms.txt")).read()
-        self.assertIn("35 mph or less in %d of our %d regions" % (L["n35"], L["n"]), t)
+        self.assertIn("35 mph or less in most regions", t)
         for mp, gs in L["other"].items():
             for g in gs: self.assertIn(g["name"], t); self.assertIn(seo_common.e(g["name"]), h)
 

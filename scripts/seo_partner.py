@@ -15,7 +15,7 @@ MFG_MAIL = "mailto:max@golfcartmap.com?subject=Manufacturer%20%2F%20dealer%20pil
 PCSS = (".steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0;padding:0;list-style:none}"
         ".steps li{background:#fff;border:1px solid #cfe5ea;border-radius:14px;padding:16px}"
         ".steps b{display:block;color:#0b6e86;font-size:13px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px}"
-        ".proof{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}"
+        ".proof{display:grid;grid-template-columns:1fr;gap:10px;margin:18px 0}"
         ".proof div{background:#0b6e86;color:#fff;border-radius:14px;padding:14px;text-align:center}"
         ".proof b{display:block;font-size:26px;line-height:1.1}"
         ".cta-row{margin:22px 0}"
@@ -71,8 +71,6 @@ def shops_page():
 <h2>Coverage</h2>
 <div class="proof" role="list">
 <div role="listitem"><b>{st["road_mi"]:,}</b><span>road miles mapped</span></div>
-<div role="listitem"><b>{n}</b><span>regions live</span></div>
-<div role="listitem"><b>{ns}</b><span>states</span></div>
 </div>
 <div class="cta-row"><a class="cta" href="{SHOP_MAIL}" data-ev="sales_click" data-p='{{"section":"rental_shops_footer"}}'>Get your shop on the map</a>
 <p class="muted">Or email <a href="mailto:{CONTACT}">{CONTACT}</a>. No prices on this page. Drivers keep using the map free.</p></div>"""
@@ -115,7 +113,7 @@ header,main,footer{max-width:1080px}
 .shots figcaption{font-size:13px;line-height:1.35;margin-top:8px;color:#d5e8ee}
 .offer,.sources,.steps,.m-stats{display:grid;gap:10px;padding:0;margin:14px 0;list-style:none}
 .offer,.sources,.steps{grid-template-columns:repeat(3,1fr)}
-.m-stats{grid-template-columns:repeat(4,1fr)}
+.m-stats{grid-template-columns:1fr}
 .offer li,.sources li,.steps li{background:#fff;border:1px solid #cfe5ea;border-radius:16px;padding:14px 16px}
 .offer b,.sources strong,.steps b{display:block;margin-bottom:4px}
 .steps b{color:#0b7d91;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
@@ -231,7 +229,7 @@ def manufacturers_page():
     guides = len(_town_guides())
     ranked = sorted(by.items(), key=lambda kv: (-len(kv[1]), STATES.get(kv[0], kv[0])))
     chips = "".join(
-        f"<li><b>{e(STATES.get(code, code))}</b> {len(names)}</li>" for code, names in ranked
+        f"<li><b>{e(STATES.get(code, code))}</b></li>" for code, names in ranked
     )
     title = "For manufacturers and dealers | Golf Cart Maps"
     desc = ("Put legal-road maps on every cart. Apple CarPlay is live. Touchscreen and Android Auto "
@@ -324,19 +322,16 @@ def manufacturers_page():
 <h2>Where the map is live</h2>
 <div class="m-stats" role="list">
 <div role="listitem"><b>{miles}</b><span>road miles mapped</span></div>
-<div role="listitem"><b>{n}</b><span>regions live</span></div>
-<div role="listitem"><b>{ns}</b><span>states</span></div>
-<div role="listitem"><b>{guides}</b><span>town guides</span></div>
 </div>
-<p>The live map covers {n} beach and golf towns. That is {n} regions live in {ns} states, with {guides} town guides and {miles} road miles mapped.</p>
-<p>Coverage started with a handful of towns in October 2026. San Diego and The Villages were the first two maps on the site. The figures above are today's, from the same region list the homepage uses.</p>
+<p>The live map covers beach and golf towns across the U.S., with town guides and {miles} road miles mapped.</p>
+<p>Coverage started with a handful of towns in October 2026. San Diego and The Villages were the first two maps on the site. The road miles figure above is today's, from the same region list the homepage uses.</p>
 <div class="cover">
 <div>
 {_us_map(set(by))}
 <p class="mapkey"><span><i style="background:#0b7d91"></i>Live map</span><span><i style="background:#e3eef1"></i>Not on the map yet</span></p>
 </div>
 <div>
-<p>States with at least one live region, and how many regions each has.</p>
+<p>States with at least one live region.</p>
 <ul class="states">{chips}</ul>
 </div>
 </div>

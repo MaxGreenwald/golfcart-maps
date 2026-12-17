@@ -14,7 +14,7 @@ def render():
     by = {}
     for r in regs: by.setdefault(r["state"], []).append(r)
     o = ["# Golf Cart Maps", "",
-         "> Golf Cart Maps (golfcartmap.com) is a golf cart map, LSV map and route planner for golf carts and street-legal LSVs (low speed vehicles), %s. It shows which roads are legal for golf carts and street-legal LSVs in %d beach and golf towns across the U.S., plans routes that stay on them, and cites the state law behind each rule." % (POS.STATUS_PHRASE, len(regs)), "",
+         "> Golf Cart Maps (golfcartmap.com) is a golf cart map, LSV map and route planner for golf carts and street-legal LSVs (low speed vehicles), %s. It shows which roads are legal for golf carts and street-legal LSVs in beach and golf towns across the U.S., plans routes that stay on them, and cites the state law behind each rule." % POS.STATUS_PHRASE, "",
          "URL: https://golfcartmap.com/",
          "Also written: Golf Cart Map, GolfCartMap (same site).", "",
          "## What it does",

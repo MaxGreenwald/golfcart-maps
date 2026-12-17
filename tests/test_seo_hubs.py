@@ -25,7 +25,7 @@ class Hubs(unittest.TestCase):
         title = re.search(r"<title>(.*?)</title>", h).group(1)
         h1 = re.search(r"<h1>(.*?)</h1>", h).group(1)
         desc = re.search(r'<meta name="description" content="([^"]*)"', h).group(1)
-        self.assertEqual(title, f"Golf Cart Maps: golf cart map for {self.n} towns | LSV Map")
+        self.assertEqual(title, "Golf Cart Maps: golf cart map for beach and golf towns | LSV Map")
         self.assertEqual(h1, "Know which roads your golf cart can legally ride.")
         self.assertIn("Golf Cart Maps", desc)
         self.assertIn("golf cart map", desc)
@@ -40,7 +40,7 @@ class Hubs(unittest.TestCase):
         h = self.maps
         self.assertIn('<link rel="canonical" href="https://golfcartmap.com/golf-cart-maps">', h)
         self.assertNotIn('href="https://golfcartmap.com/"', re.search(r'<link rel="canonical"[^>]*>', h).group(0))
-        self.assertIn(f"<h1>Golf cart maps for {self.n} towns</h1>", h)
+        self.assertIn("<h1>Golf cart maps by town</h1>", h)
         self.assertIn("golf cart map", h.lower())
         for slug in ("hiltonhead", "villages", "gulfshores", "naples"):
             self.assertIn(f'href="/{slug}"', h)
@@ -62,7 +62,7 @@ class Hubs(unittest.TestCase):
         self.assertIn('<link rel="canonical" href="https://golfcartmap.com/lsv">', h)
         self.assertIn("35 mph or less in", h)
         Lims = C.lsv_limits()
-        self.assertIn("35 mph or less in %d of our %d regions" % (Lims["n35"], Lims["n"]), re.sub(r"<[^>]+>", " ", h))
+        self.assertIn("35 mph or less in most regions", re.sub(r"<[^>]+>", " ", h))
         for mp, gs in Lims["other"].items():
             for g in gs:
                 self.assertIn(C.e(g["name"]), h)

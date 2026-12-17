@@ -48,7 +48,6 @@ def _region_list(regs):
 def _item_list(regs):
     ordered = sorted(regs, key=lambda r: (STATES.get(r["state"], r["state"]), r["name"]))
     return {"@context": "https://schema.org", "@type": "ItemList", "name": "Golf cart maps by town",
-            "numberOfItems": len(ordered),
             "itemListElement": [{"@type": "ListItem", "position": i + 1,
                                  "name": r["name"] + " golf cart map", "url": SITE + "/" + r["slug"]}
                                 for i, r in enumerate(ordered)]}
@@ -58,13 +57,13 @@ def maps_page():
     regs = regions()
     n, ns = len(regs), len({r["state"] for r in regs})
     L = lsv_limits()
-    title = f"Golf cart maps for {n} towns: the golf cart map | {BRAND}"
-    desc = f"Golf cart maps for {n} beach and golf towns. Open a town golf cart map, or the LSV map, on {BRAND}." + POS.LANDING_DESC_TAIL
+    title = f"Golf cart maps by town: the golf cart map | {BRAND}"
+    desc = f"Golf cart maps for beach and golf towns. Open a town golf cart map, or the LSV map, on {BRAND}." + POS.LANDING_DESC_TAIL
     faq = [
         ("Is it golf cart map or golf cart maps?",
-         f"Both. {BRAND} (golfcartmap.com) is the golf cart map for {n} beach and golf towns. This page lists those golf cart maps."),
+         f"Both. {BRAND} (golfcartmap.com) is the golf cart map for beach and golf towns across the U.S. This page lists those golf cart maps."),
         ("Which towns have a golf cart map?",
-         f"{n} beach and golf towns in {ns} states, from San Diego to The Villages, 30A, Hilton Head, Gulf Shores and Naples. Each link opens that town's page and its live map."),
+         "Beach and golf towns across the U.S., from San Diego to The Villages, 30A, Hilton Head, Gulf Shores and Naples. Each link opens that town's page and its live map."),
         ("Is there an LSV map too?",
          "Yes. The LSV map app shows roads a street-legal low speed vehicle may use: roads " + lsv_line(L) + ", minus roads a town or county bans. A plain golf cart usually gets fewer roads."),
     ]
@@ -72,8 +71,8 @@ def maps_page():
         f'<li><a href="/{slug}">{e(anchor)}</a></li>' for _place, slug, anchor in MARKETS)
     towns = "".join(f'<li><a href="{e(url)}">{e(name)} golf cart map</a></li>' for name, url in TOWNS)
     body = f"""<nav aria-label="Breadcrumb" class="muted"><a href="/">Home</a> › Golf cart maps</nav>
-<h1>Golf cart maps for {n} towns</h1>
-<p>{BRAND} is the golf cart map for {n} beach and golf towns in {ns} states. This page lists the golf cart maps, one link per town. Free to use.</p>
+<h1>Golf cart maps by town</h1>
+<p>{BRAND} is the golf cart map for beach and golf towns across the U.S. This page lists the golf cart maps, one link per town. Free to use.</p>
 <p><a class="cta" href="/" data-ev="cta_try_map_click" data-p='{{"position":"hub"}}'>Open Golf Cart Maps</a> <a href="/map">Open the map</a> · <a href="/lsv">LSV map app</a></p>
 <h2>Golf cart map for a town</h2>
 <p>These four are on the live map. Each link opens that town's golf cart map.</p>
@@ -97,9 +96,9 @@ def lsv_page():
     L = lsv_limits()
     line = lsv_line(L)
     title = f"LSV Map App: low speed vehicle map | {BRAND}"
-    desc = f"LSV map app and low speed vehicle map for {n} beach and golf towns. Roads {line}. Free to use."
+    desc = f"LSV map app and low speed vehicle map for beach and golf towns. Roads {line}. Free to use."
     if len(desc) > 180:
-        desc = f"LSV map app and low speed vehicle map for {n} towns. Street-legal LSVs, with the local speed cap, on {BRAND}. Free to use."
+        desc = f"LSV map app and low speed vehicle map for beach and golf towns. Street-legal LSVs, with the local speed cap, on {BRAND}. Free to use."
     faq = [
         ("Is there an LSV map app?",
          f"Yes. {BRAND} is an LSV map app and a golf cart map. Pick LSV and it shows the roads a street-legal low speed vehicle may use: roads {line}, minus roads a town or county bans. It plans routes on them and works in any web browser."),
@@ -124,7 +123,7 @@ def lsv_page():
 <p>Open a town and pick LSV. The town page cites the statute or ordinance. These markets are on the live map:</p>
 <ul>{markets}</ul>
 <h2>Golf cart vs LSV</h2>
-<p>The golf cart map and the LSV map are separate layers. An LSV is the street-legal vehicle. A plain golf cart is not, so most towns give it fewer roads. <a href="/">Golf Cart Maps</a> shows both, for {n} beach and golf towns.</p>
+<p>The golf cart map and the LSV map are separate layers. An LSV is the street-legal vehicle. A plain golf cart is not, so most towns give it fewer roads. <a href="/">Golf Cart Maps</a> shows both, for beach and golf towns across the U.S.</p>
 <p><a class="appstore" href="{APPSTORE}"><img src="/download-on-the-app-store.svg" width="143" height="48" alt="Download on the App Store"></a> <small>iPhone app. The web map works in any browser.</small></p>
 <h2>FAQ</h2>
 {''.join(f'<h3>{e(q)}</h3><p>{e(a)}</p>' for q, a in faq)}"""
@@ -151,7 +150,7 @@ def app_page():
         ("Does the app work with a weak signal?",
          "Yes. Road data is built into the app, so the legal-street map and routing keep working with a weak signal."),
         ("Do I need the app?",
-         f"No. The web map at golfcartmap.com works in any browser and covers {n} beach and golf towns. The iPhone app puts the map on your phone, with road data built in."),
+         f"No. The web map at golfcartmap.com works in any browser and covers beach and golf towns across the U.S. The iPhone app puts the map on your phone, with road data built in."),
         ("Is it legal advice?", "No. Posted signs and local law always win."),
     ]
     body = f"""<nav aria-label="Breadcrumb" class="muted"><a href="/">Home</a> › App</nav>
@@ -171,7 +170,7 @@ def app_page():
 <h2>Golf cart or LSV</h2>
 <p>Pick your vehicle. A street-legal LSV usually gets roads posted 35 mph or less; a plain golf cart usually gets fewer roads, and some towns allow it only on designated streets. Each town shows the rule it follows and the law behind it. See the <a href="/lsv">LSV map</a> and the <a href="/golf-cart-maps">golf cart maps by town</a>.</p>
 <h2>Where it works</h2>
-<p>The web map covers {n} beach and golf towns in {ns} states, from San Diego to The Villages, 30A, Key West and Hilton Head. Open the town picker in the app for its current list.</p>
+<p>The web map covers beach and golf towns across the U.S., from San Diego to The Villages, 30A, Key West and Hilton Head. Open the town picker in the app for its current list.</p>
 <h2>FAQ</h2>
 {''.join(f'<h3>{e(q)}</h3><p>{e(a)}</p>' for q, a in faq)}"""
     webpage = {"@context": "https://schema.org", "@type": "WebPage", "name": title,
