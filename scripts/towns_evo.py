@@ -3,6 +3,7 @@ Every rule line carries its official source; the same sources are in research/re
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "research"))
 import evolution_regions_setup as S
+import evolution_regions_batch4 as B4
 P, T, RID = {}, [], {}
 
 # Roads to avoid, one entry per road the town ordinance names (Gary GTM review, Dec 16 2026).
@@ -68,6 +69,7 @@ WA_BANNED = [("Numbered state and US routes", "No LSVs where posted over 30 mph;
              ("Roads posted over 35 mph", "LSVs cross only, at an intersection", True)]
 
 def text(st, rid, town):
+    if rid in S.BATCH4: return B4.guide(st, rid, town)
     if rid in S.BATCH3: return text3(st, rid, town)
     loc = S.LOCAL.get(rid)
     if st == "TX":
@@ -133,11 +135,14 @@ for o in S.build():
     rules = list(rules)
     if o["loc"] and not any(x[3] == o["loc"][0] for x in rules):
         rules.append(("Local rules", o["loc"][1], f"{town} golf cart rules", o["loc"][0]))
-    banned = list(BAN_ROADS[rid]) if rid in BAN_ROADS else list(WA_BANNED) if (rid in S.BATCH3 and st == "WA") else [(b["label"].split(": ", 1)[-1], "No golf carts or LSVs", True) for b in o["bans"]]
-    banned = banned or NAMED_BANS.get(rid, []) + [("Roads posted over 35 mph", "LSVs cross only, at an intersection", True)]
+    if rid in S.BATCH4:
+        banned = B4.guide_bans(st, rid)
+    else:
+        banned = list(BAN_ROADS[rid]) if rid in BAN_ROADS else list(WA_BANNED) if (rid in S.BATCH3 and st == "WA") else [(b["label"].split(": ", 1)[-1], "No golf carts or LSVs", True) for b in o["bans"]]
+        banned = banned or NAMED_BANS.get(rid, []) + [("Roads posted over 35 mph", "LSVs cross only, at an intersection", True)]
     P[rid] = dict(q="Can you drive a golf cart in {n}?", a=a, gc=dict(zip(("allowed", "roads", "speed_line", "notes"), gc)),
                   lsv=dict(zip(("allowed", "roads", "speed_line", "notes"), lsv)), rules=rules, banned=banned,
-                  faq=list(faq) + [COVER_FAQ], sources=sorted({x[3] for x in rules}), day=DAY)
+                  faq=list(faq) + [COVER_FAQ], sources=sorted({x[3] for x in rules}), day=B4.DAY if rid in S.BATCH4 else DAY)
     RID[slug] = rid
     for tslug, name, lat, lng in o["towns"]: T.append((slug, tslug, name, st, lat, lng))
 

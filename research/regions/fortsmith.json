@@ -1,0 +1,51 @@
+{
+ "poly": [
+  [
+   -94.471,
+   35.333
+  ],
+  [
+   -94.381,
+   35.333
+  ],
+  [
+   -94.381,
+   35.413
+  ],
+  [
+   -94.471,
+   35.413
+  ],
+  [
+   -94.471,
+   35.333
+  ]
+ ],
+ "bans": [],
+ "unverified": [
+  "This box is drawn around the dealer, not the city limits, so it can include roads outside the town. A county or town can still ban a specific road.",
+  "Ark. Code 27-14-614 defines a low-speed vehicle and does not grant a road right. No operating statute was found."
+ ],
+ "sources": [
+  "Ark. Code 14-54-1410 https://law.justia.com/codes/arkansas/title-14/subtitle-3/chapter-54/subchapter-14/section-14-54-1410/",
+  "Ark. Code 27-14-614 https://law.justia.com/codes/arkansas/title-27/subtitle-2/chapter-14/subchapter-6/section-27-14-614/",
+  "OpenStreetMap",
+  "FHWA HPMS speed limits"
+ ],
+ "enforcement": {
+  "checked": "2026-12-17",
+  "result": "none_found",
+  "sources": [
+   {
+    "label": "Ark. Code 14-54-1410",
+    "url": "https://law.justia.com/codes/arkansas/title-14/subtitle-3/chapter-54/subchapter-14/section-14-54-1410/"
+   },
+   {
+    "label": "Ark. Code 27-14-614",
+    "url": "https://law.justia.com/codes/arkansas/title-27/subtitle-2/chapter-14/subchapter-6/section-27-14-614/"
+   }
+  ],
+  "note": "No Arkansas statute was found that lets an LSV use public roads. Ark. Code 14-54-1410 lets a city authorize golf carts by ordinance, and no street list is drawn, so roads stay closed. No street list is drawn, so roads stay closed. Posted signs do not lift a ban."
+ },
+ "status": "Added (evolution dealers, 2026-12-17)"
+}

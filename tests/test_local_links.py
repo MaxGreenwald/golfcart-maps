@@ -11,7 +11,7 @@ def all_resources():
 class LocalLinks(unittest.TestCase):
     def test_counts_and_shape(self):
         items = [(p, r) for p, L in all_resources() for r in L]
-        self.assertEqual(len(items), 60 + 23 + 4 + 11 + 24 + 4 + 4 + 68 + 70 + 77)   # prior batches, plus 24 region pages added to reach 100 towns, plus 4 on the Nov 16 town guides (t151s713), plus 4 Orange Beach Canal Road trail sources, plus 68 Evolution dealer region pages (Dec 16 2026), plus 70 more in Evolution dealer region batch 2 (Dec 16 2026), plus 77 in batch 3 (Dec 16 2026)
+        self.assertEqual(len(items), 60 + 23 + 4 + 11 + 24 + 4 + 4 + 68 + 70 + 77 + 30)   # prior batches, plus 24 region pages added to reach 100 towns, plus 4 on the Nov 16 town guides (t151s713), plus 4 Orange Beach Canal Road trail sources, plus 68 Evolution dealer region pages (Dec 16 2026), plus 70 more in Evolution dealer region batch 2 (Dec 16 2026), plus 77 in batch 3 (Dec 16 2026), plus 30 held-back dealer towns (Dec 17 2026)
         urls = [r["url"] for _, r in items]
         by_page = collections.defaultdict(list)
         for p, r in items: by_page[p].append(r["url"])
@@ -47,6 +47,11 @@ class LocalLinks(unittest.TestCase):
             "https://sdlegislature.gov/Statutes/32-25-27",  # South Dakota LSV law, every new South Dakota Evolution dealer town (batch 3)
             "https://law.lis.virginia.gov/vacode/title46.2/chapter8/section46.2-908.3/",  # Virginia LSV law, every new Virginia Evolution dealer town (batch 3)
             "https://app.leg.wa.gov/RCW/default.aspx?cite=46.61.725",  # Washington LSV law, every new Washington Evolution dealer town (batch 3)
+            "https://mca.legmt.gov/bills/mca/title_0610/chapter_0080/part_0030/section_0780/0610-0080-0030-0780.html",  # Montana LSV law, every new Montana dealer town
+            "https://law.justia.com/codes/mississippi/title-63/chapter-32/section-63-32-3/",  # Mississippi statute, dealer towns with no street list
+            "https://law.justia.com/codes/alabama/title-11/title-2/chapter-73/section-11-73-2/",  # Alabama Class 2 LSV statute, dealer towns with no street list
+            "https://law.justia.com/codes/tennessee/title-55/chapter-8/part-1/section-55-8-185/",  # Tennessee LSV law, every new Tennessee dealer town
+            "https://law.justia.com/codes/arkansas/title-14/subtitle-3/chapter-54/subchapter-14/section-14-54-1410/",  # Arkansas golf cart statute, every new Arkansas dealer town
         }
         dups = {u for u, n in collections.Counter(urls).items() if n > 1}
         self.assertEqual(dups, shared)

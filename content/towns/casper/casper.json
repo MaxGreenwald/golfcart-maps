@@ -1,0 +1,69 @@
+{
+ "slug": "casper",
+ "region": "casper",
+ "name": "Casper",
+ "state": "WY",
+ "question_title": "Can you drive a golf cart in Casper?",
+ "answer_short": "Yes. In Casper, a golf cart used away from a golf course is a multipurpose vehicle. It may use public roads except interstates. The statute sets no posted-speed cap. An LSV is mapped the same way because Wyoming has no separate LSV road statute.",
+ "golf_cart": {
+  "allowed": "yes",
+  "roads": "Public roads except interstates",
+  "speed_line": "No posted cap",
+  "notes": "Multipurpose vehicle, licensed driver"
+ },
+ "lsv": {
+  "allowed": "yes",
+  "roads": "Public roads except interstates",
+  "speed_line": "No posted cap",
+  "notes": "No separate LSV statute, mapped as a multipurpose vehicle"
+ },
+ "rules": [
+  {
+   "topic": "Multipurpose vehicle",
+   "rule": "W.S. 31-5-124 and 31-5-102: a golf cart used away from a golf course is a multipurpose vehicle. It may use public streets and highways except interstates. The statute sets no posted-speed cap.",
+   "citation": "W.S. 31-5-124",
+   "source_url": "https://law.justia.com/codes/wyoming/title-31/chapter-5/article-1/section-31-5-124/"
+  },
+  {
+   "topic": "Golf cart definition",
+   "rule": "A golf cart on the way to, from, or on a golf course is not a multipurpose vehicle. This map shows the away-from-the-course case.",
+   "citation": "W.S. 31-5-102",
+   "source_url": "https://law.justia.com/codes/wyoming/title-31/chapter-5/article-1/section-31-5-102/"
+  }
+ ],
+ "banned_roads": [
+  {
+   "name": "Interstate highways",
+   "rule": "No multipurpose vehicles",
+   "crossings_ok": false
+  }
+ ],
+ "faq": [
+  {
+   "q": "Where can I drive my LSV in Casper?",
+   "a": "Public roads except interstates. No separate LSV statute, mapped as a multipurpose vehicle. A town or county can still ban LSVs from a specific road, and posted signs win."
+  },
+  {
+   "q": "Can I take a golf cart on the interstate in Casper?",
+   "a": "No. Wyoming bars a multipurpose vehicle from interstate highways."
+  },
+  {
+   "q": "Does this map cover all of Casper?",
+   "a": "No. It covers a box around Casper and the nearby streets. Roads outside the box are not drawn."
+  }
+ ],
+ "rental_shops": [],
+ "nearby": [],
+ "map_center": [
+  42.8871,
+  -106.4394
+ ],
+ "zoom": 15,
+ "published": "2026-12-17",
+ "last_checked": "2026-12-17",
+ "checked_by": "Golf Cart Maps",
+ "sources": [
+  "https://law.justia.com/codes/wyoming/title-31/chapter-5/article-1/section-31-5-102/",
+  "https://law.justia.com/codes/wyoming/title-31/chapter-5/article-1/section-31-5-124/"
+ ]
+}

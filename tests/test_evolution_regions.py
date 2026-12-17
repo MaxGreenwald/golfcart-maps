@@ -7,6 +7,7 @@ import glob, json, os, subprocess, sys, unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "research"))
 import evolution_regions_setup as S
+import evolution_regions_batch4 as B4
 def J(p): return json.load(open(os.path.join(ROOT, p), encoding="utf-8"))
 IDS = [r[0] for r in S.NEW]
 NEEDS_LOCAL_ACT = ("NC", "AZ", "AL", "GA")
@@ -55,6 +56,16 @@ class EvolutionRegions(unittest.TestCase):
                 self.assertNotIn("rule", self.R[rid], rid)
                 self.assertFalse(gc.get("not_street_legal") or gc.get("designated_only"), rid)
                 self.assertEqual(gc.get("max_posted"), self.merged(rid, "lsv").get("max_posted"), rid)
+            if rid in S.BATCH4 and (st == "WY" or rid in B4.OPEN_IDS):
+                self.assertFalse(gc.get("not_street_legal") or gc.get("designated_only"), rid)
+            elif rid in S.BATCH4:
+                self.assertTrue(gc.get("not_street_legal"), rid)
+
+    def expected_lsv_cap(self, rid):
+        if rid in S.BATCH3: return LSV_CAP.get(self.R[rid]["state"], 35)
+        if rid not in S.BATCH4: return 35
+        if rid in B4.OPEN_IDS: return B4.OPEN_MS[rid][0]
+        return {"MT": 25, "WY": B4.WY_CAP, "TN": 45}.get(self.R[rid]["state"], 0)
 
     def test_texas_golf_cart_mode_uses_the_lsv_map_and_other_states_do_not(self):
         node = ("const R=require(process.argv[1]);const rules=require(process.argv[2]);const regs=require(process.argv[3]);"
@@ -65,10 +76,12 @@ class EvolutionRegions(unittest.TestCase):
         out = json.loads(p.stdout)
         for rid in IDS:
             same, red, lsv_cap = out[rid]
-            self.assertEqual(same, self.R[rid]["state"] == "TX", rid)   # Max t743u: Texas yes, other states unchanged
-            self.assertEqual(lsv_cap, LSV_CAP.get(self.R[rid]["state"], 35) if rid in S.BATCH3 else 35, rid)
-            if self.R[rid]["state"] in NEEDS_LOCAL_ACT or rid in S.BATCH3: self.assertTrue(red, rid)
-            if self.R[rid]["state"] == "TX": self.assertFalse(red, rid)
+            st = self.R[rid]["state"]
+            self.assertEqual(same, st == "TX" or st == "WY", rid)   # Max t743u: Texas yes. Wyoming has no separate LSV rule.
+            self.assertEqual(lsv_cap, self.expected_lsv_cap(rid), rid)
+            if rid in S.BATCH4 and (st == "WY" or rid in B4.OPEN_IDS): self.assertFalse(red, rid)
+            elif st in NEEDS_LOCAL_ACT or rid in S.BATCH3 or rid in S.BATCH4: self.assertTrue(red, rid)
+            if st == "TX": self.assertFalse(red, rid)
 
     def test_citations_enforcement_and_access(self):
         for rid in IDS:
@@ -111,6 +124,33 @@ class EvolutionRegions(unittest.TestCase):
             for s in stale: self.assertNotIn(s, txt, f"{f}: {s}")
             self.assertNotEqual(d["golf_cart"].get("allowed"), "limited", f)
         self.assertGreaterEqual(checked, 52)
+
+    def test_batch4_opens_only_sourced_roads(self):
+        """Dec 17 2026: a road is open only from the statute or a town rule that was read. The rest stay closed."""
+        for rid in S.BATCH4:
+            st = self.R[rid]["state"]
+            lsv, gc = self.merged(rid, "lsv"), self.merged(rid, "golf_cart")
+            self.assertEqual(lsv.get("max_posted") or 0, self.expected_lsv_cap(rid), rid)
+            if st == "TN":
+                self.assertTrue(lsv.get("designated_only"), rid)
+                self.assertEqual(lsv.get("public_band"), B4.TN_BAND, rid)
+                self.assertTrue(J(f"research/regions/{rid}.json").get("designate_refs"), rid)
+            if st in ("AL", "AR") or rid in B4.CLOSED_MS:
+                self.assertTrue(lsv.get("not_street_legal") and gc.get("not_street_legal"), rid)
+            if st == "WY":
+                self.assertTrue(lsv.get("no_posted_cap") and self.R[rid]["rule"].get("carts_same_as_lsv"), rid)
+                self.assertTrue(J(f"research/regions/{rid}.json")["bans"], rid)
+            if st == "MT":
+                self.assertEqual(lsv.get("max_posted"), 25, rid)
+                self.assertIn("restricted", lsv.get("note", "").lower(), rid)
+                self.assertTrue(gc.get("not_street_legal"), rid)
+
+    def test_fairhope_north_dealer_is_inside_the_box(self):
+        b = self.R["fairhope"]["bbox"]
+        la, lo = S.FAIRHOPE_DEALER
+        self.assertTrue(b[0] <= la <= b[2] and b[1] <= lo <= b[3])
+        self.assertGreater(b[2], 30.56)
+        self.assertTrue(self.R["fairhope"]["rule"]["golf_cart"]["not_street_legal"])
 
     def test_town_pages(self):
         for r in S.NEW:

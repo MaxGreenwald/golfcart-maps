@@ -214,6 +214,19 @@ for dsg in CFG.get("designated_names", []):
         if not (bb[0] <= q["lat"] <= bb[2] and bb[1] <= q["lon"] <= bb[3]): continue
         n0 = _norm(nm_)
         if n0 in nl or (dsg.get("fuzzy") and difflib.get_close_matches(n0, nl, 1, dsg["fuzzy"])): DES[wi] = (dsg["url"], dsg["label"])
+# Route-number designation (research/regions/<id>.json "designate_refs"): open only ways whose name or ref
+# matches an official route class. A way with no route number is not designated. designate_max is the
+# highest posted speed that can be marked (default 35, the golf-cart street cap).
+DR = CFG.get("designate_refs")
+if DR:
+    rx = re.compile(DR["refs"]); skip = re.compile(DR["skip"]) if DR.get("skip") else None
+    for wi, w in enumerate(wl):
+        t = w["tags"]
+        if t.get("highway") not in ROADS or str(t.get("highway", "")).startswith("motorway"): continue
+        if t.get("expressway") == "yes": continue   # controlled-access; a statute that excludes those stays closed
+        blob = ";".join(t.get(k, "") for k in ("name", "ref"))
+        if skip and skip.search(blob): continue
+        if rx.search(blob): DES[wi] = (DR["url"], DR["label"])
 print("designated (ordinance list) ways", len(DES))
 # Hand-entered posted limits by road name (research/regions/<id>.json "speed_names"), for main roads OSM doesn't tag:
 # {"names": regex on name/ref, "mph": n, "url": source, "label": text, optional "highway": regex, "bbox": [S,W,N,E],
@@ -333,7 +346,7 @@ for wi, w in enumerate(wl):
     elif wi in mly and not ((s >= 40) != (mly[wi][0] >= 40) and mly[wi][2] < 2):
         s, src = mly[wi][0], "mapillary"; si = src_i(mly[wi][1], f"Mapillary: {mly[wi][2]} posted {s} mph sign(s) detected")
     if src not in ("verified", "cartpath") and t.get("golf_cart") in ("yes", "designated") and s <= 35: src = "designated"
-    if wi in DES and src not in ("cartpath",) and s <= 35 and not lban: src = "designated"; si = src_i(*DES[wi])
+    if wi in DES and src not in ("cartpath",) and s <= CFG.get("designate_max", 35) and not lban: src = "designated"; si = src_i(*DES[wi])
     if hw in ROADS and not lban and src not in ("designated", "cartpath") and w["id"] not in OV:
         mq = w["geometry"][len(w["geometry"])//2]
         for z in CFG.get("designated_only_zones", []):

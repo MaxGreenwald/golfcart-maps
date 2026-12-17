@@ -9046,6 +9046,300 @@
    "kind": "single",
    "status": "unreviewed",
    "cite": []
+  },
+  {
+   "region": "decatural",
+   "road": "Austinville Road Southwest",
+   "at": [
+    34.57737,
+    -86.9901
+   ],
+   "m": 498,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "huntsville",
+   "road": "Oakwood Avenue Northwest",
+   "at": [
+    34.74951,
+    -86.62946
+   ],
+   "m": 405,
+   "mph": [
+    40
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "single",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "murfreesboro",
+   "road": "West Main Street",
+   "at": [
+    35.84649,
+    -86.39645
+   ],
+   "m": 15,
+   "mph": [
+    40
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "FHWA 2022 speed limit study (HPMS 2020, NHS roads): 75SR001001 posted 40 mph"
+   ]
+  },
+  {
+   "region": "murfreesboro",
+   "road": "West College Street",
+   "at": [
+    35.87243,
+    -86.42624
+   ],
+   "m": 283,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "murfreesboro",
+   "road": "Mall Circle Drive",
+   "at": [
+    35.84615,
+    -86.42031
+   ],
+   "m": 159,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "nashville",
+   "road": "Stix Roundabout",
+   "at": [
+    36.15472,
+    -86.77984
+   ],
+   "m": 181,
+   "mph": [
+    45
+   ],
+   "sides": [
+    30
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "Tenn. Code Ann. 55-8-185: state highways posted 45 mph or less and numbered county roads"
+   ]
+  },
+  {
+   "region": "nashville",
+   "road": "South 4th Street",
+   "at": [
+    36.16599,
+    -86.76315
+   ],
+   "m": 170,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "nashville",
+   "road": "Armory Drive",
+   "at": [
+    36.10232,
+    -86.76009
+   ],
+   "m": 211,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "nashville",
+   "road": "Fairfield Avenue",
+   "at": [
+    36.1535,
+    -86.75617
+   ],
+   "m": 129,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "nashville",
+   "road": "Green Street",
+   "at": [
+    36.15265,
+    -86.75577
+   ],
+   "m": 54,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "nashville",
+   "road": "3rd Avenue North",
+   "at": [
+    36.16592,
+    -86.77879
+   ],
+   "m": 199,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "nashville",
+   "road": "6th Avenue South",
+   "at": [
+    36.15327,
+    -86.7756
+   ],
+   "m": 29,
+   "mph": [
+    45
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "FHWA 2022 speed limit study (HPMS 2020, NHS roads): 19SR001001 posted 45 mph"
+   ]
+  },
+  {
+   "region": "fortsmith",
+   "road": "CR N4810",
+   "at": [
+    35.40512,
+    -94.46011
+   ],
+   "m": 20,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "springdale",
+   "road": "Gene George Boulevard",
+   "at": [
+    36.19201,
+    -94.19233
+   ],
+   "m": 590,
+   "mph": [
+    40
+   ],
+   "sides": [
+    20
+   ],
+   "kind": "single",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "texarkana",
+   "road": "East 50th Street",
+   "at": [
+    33.47061,
+    -94.00745
+   ],
+   "m": 23,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "greatfalls",
+   "road": "37th Street North",
+   "at": [
+    47.50708,
+    -111.24338
+   ],
+   "m": 244,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
   }
  ]
 }
