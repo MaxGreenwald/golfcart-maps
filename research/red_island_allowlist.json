@@ -8160,6 +8160,892 @@
    "cite": [
     "Mapillary: 2 posted 40 mph sign(s) detected"
    ]
+  },
+  {
+   "region": "commercecity",
+   "road": "East Smith Road",
+   "at": [
+    39.77164,
+    -104.90257
+   ],
+   "m": 60,
+   "mph": [
+    40
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "single",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "commercecity",
+   "road": "East 44th Avenue",
+   "at": [
+    39.778,
+    -104.91091
+   ],
+   "m": 631,
+   "mph": [
+    55,
+    99
+   ],
+   "sides": [
+    25,
+    35
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "Mapillary: 2 posted 55 mph sign(s) detected"
+   ]
+  },
+  {
+   "region": "commercecity",
+   "road": "East 46th South Avenue",
+   "at": [
+    39.77996,
+    -104.94642
+   ],
+   "m": 134,
+   "mph": [
+    55
+   ],
+   "sides": [
+    25,
+    35
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "Mapillary: 2 posted 55 mph sign(s) detected"
+   ]
+  },
+  {
+   "region": "commercecity",
+   "road": "East 69th Avenue",
+   "at": [
+    39.82181,
+    -104.9315
+   ],
+   "m": 51,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "commercecity",
+   "road": "East 72nd Avenue",
+   "at": [
+    39.82728,
+    -104.90342
+   ],
+   "m": 461,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25,
+    35
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "commercecity",
+   "road": "East 72nd Avenue",
+   "at": [
+    39.82723,
+    -104.92719
+   ],
+   "m": 68,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "commercecity",
+   "road": "East 63rd Avenue",
+   "at": [
+    39.81007,
+    -104.93135
+   ],
+   "m": 224,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "starid",
+   "road": "West Floating Feather Road",
+   "at": [
+    43.70667,
+    -116.50167
+   ],
+   "m": 173,
+   "mph": [
+    40
+   ],
+   "sides": [
+    25,
+    35
+   ],
+   "kind": "single",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "fremontin",
+   "road": "West 400 North",
+   "at": [
+    41.70094,
+    -85.00224
+   ],
+   "m": 189,
+   "mph": [
+    40
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "single",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "batonrouge",
+   "road": "South Mall Drive",
+   "at": [
+    30.37731,
+    -91.06806
+   ],
+   "m": 297,
+   "mph": [
+    45,
+    99
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "Mapillary: 2 posted 45 mph sign(s) detected"
+   ]
+  },
+  {
+   "region": "batonrouge",
+   "road": "South Mall Drive",
+   "at": [
+    30.37693,
+    -91.06911
+   ],
+   "m": 374,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "batonrouge",
+   "road": "North Mall Drive",
+   "at": [
+    30.37944,
+    -91.06747
+   ],
+   "m": 83,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25,
+    35
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "batonrouge",
+   "road": "Stumberg Lane",
+   "at": [
+    30.39759,
+    -91.03856
+   ],
+   "m": 690,
+   "mph": [
+    45
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "Mapillary: 2 posted 45 mph sign(s) detected"
+   ]
+  },
+  {
+   "region": "batonrouge",
+   "road": "Kinglet Drive",
+   "at": [
+    30.37974,
+    -91.06771
+   ],
+   "m": 52,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "batonrouge",
+   "road": "Sherwood Common Boulevard",
+   "at": [
+    30.40438,
+    -91.05868
+   ],
+   "m": 770,
+   "mph": [
+    45
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "Mapillary: 2 posted 45 mph sign(s) detected"
+   ]
+  },
+  {
+   "region": "batonrouge",
+   "road": "Stumberg Lane",
+   "at": [
+    30.408,
+    -91.03653
+   ],
+   "m": 775,
+   "mph": [
+    45
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "Mapillary: 4 posted 45 mph sign(s) detected"
+   ]
+  },
+  {
+   "region": "hammondla",
+   "road": "Old Baton Rouge Highway",
+   "at": [
+    30.48906,
+    -90.50473
+   ],
+   "m": 400,
+   "mph": [
+    55
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "Mapillary: 2 posted 55 mph sign(s) detected"
+   ]
+  },
+  {
+   "region": "hammondla",
+   "road": "Old Baton Rouge Highway",
+   "at": [
+    30.49005,
+    -90.50082
+   ],
+   "m": 345,
+   "mph": [
+    45
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "Mapillary: 2 posted 45 mph sign(s) detected"
+   ]
+  },
+  {
+   "region": "mandeville",
+   "road": "Monroe Street",
+   "at": [
+    30.37198,
+    -90.09262
+   ],
+   "m": 42,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "cokato",
+   "road": "25th Street Southwest",
+   "at": [
+    45.11576,
+    -94.1529
+   ],
+   "m": 326,
+   "mph": [
+    55
+   ],
+   "sides": [
+    25,
+    30
+   ],
+   "kind": "single",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "saukcentre",
+   "road": "County Road 186",
+   "at": [
+    45.67071,
+    -94.88184
+   ],
+   "m": 49,
+   "mph": [
+    55
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "single",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "branson",
+   "road": "West Main Street",
+   "at": [
+    36.6443,
+    -93.22801
+   ],
+   "m": 112,
+   "mph": [
+    65
+   ],
+   "sides": [
+    35
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "Mapillary: 2 posted 65 mph sign(s) detected"
+   ]
+  },
+  {
+   "region": "grainvalley",
+   "road": "Northeast McQuerry Road",
+   "at": [
+    39.02373,
+    -94.19775
+   ],
+   "m": 752,
+   "mph": [
+    45
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "single",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "albuquerquen",
+   "road": "Alameda Boulevard Northeast",
+   "at": [
+    35.18436,
+    -106.55983
+   ],
+   "m": 13,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25,
+    35
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "lasvegas",
+   "road": "South Sandhill Road",
+   "at": [
+    36.07137,
+    -115.09173
+   ],
+   "m": 528,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25,
+    35
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "lasvegas",
+   "road": "South Lamb Boulevard",
+   "at": [
+    36.10687,
+    -115.08285
+   ],
+   "m": 527,
+   "mph": [
+    65
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "Mapillary: 2 posted 65 mph sign(s) detected"
+   ]
+  },
+  {
+   "region": "edmond",
+   "road": "Whispering Creek Drive",
+   "at": [
+    35.63837,
+    -97.50747
+   ],
+   "m": 12,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "sapulpa",
+   "road": "East Teel Road",
+   "at": [
+    35.97339,
+    -96.09946
+   ],
+   "m": 420,
+   "mph": [
+    45
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "single",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "sapulpa",
+   "road": "West 81st Street South",
+   "at": [
+    36.04493,
+    -96.14437
+   ],
+   "m": 516,
+   "mph": [
+    45
+   ],
+   "sides": [
+    30
+   ],
+   "kind": "single",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "bendor",
+   "road": "Northeast 3rd Street",
+   "at": [
+    44.07489,
+    -121.30281
+   ],
+   "m": 553,
+   "mph": [
+    45
+   ],
+   "sides": [
+    35
+   ],
+   "kind": "single",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "portlande",
+   "road": "West Powell Boulevard",
+   "at": [
+    45.49703,
+    -122.45586
+   ],
+   "m": 72,
+   "mph": [
+    40
+   ],
+   "sides": [
+    35
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "Mapillary: 2 posted 40 mph sign(s) detected"
+   ]
+  },
+  {
+   "region": "portlande",
+   "road": "Northeast 181st Avenue",
+   "at": [
+    45.54032,
+    -122.47735
+   ],
+   "m": 275,
+   "mph": [
+    40
+   ],
+   "sides": [
+    35
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "Mapillary: 2 posted 40 mph sign(s) detected"
+   ]
+  },
+  {
+   "region": "portlande",
+   "road": "Southeast Stark Street",
+   "at": [
+    45.51915,
+    -122.49792
+   ],
+   "m": 339,
+   "mph": [
+    40
+   ],
+   "sides": [
+    30
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "Mapillary: 2 posted 40 mph sign(s) detected"
+   ]
+  },
+  {
+   "region": "portlande",
+   "road": "Northeast Glisan Street",
+   "at": [
+    45.52784,
+    -122.43648
+   ],
+   "m": 223,
+   "mph": [
+    40
+   ],
+   "sides": [
+    20,
+    35
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "Mapillary: 2 posted 40 mph sign(s) detected"
+   ]
+  },
+  {
+   "region": "portlande",
+   "road": "Northeast Glisan Street",
+   "at": [
+    45.52783,
+    -122.44086
+   ],
+   "m": 132,
+   "mph": [
+    40
+   ],
+   "sides": [
+    20
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "Mapillary: 2 posted 40 mph sign(s) detected"
+   ]
+  },
+  {
+   "region": "portlande",
+   "road": "Southeast 162nd Avenue",
+   "at": [
+    45.50652,
+    -122.49663
+   ],
+   "m": 156,
+   "mph": [
+    40
+   ],
+   "sides": [
+    30
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "Mapillary: 2 posted 40 mph sign(s) detected"
+   ]
+  },
+  {
+   "region": "portlande",
+   "road": "Southeast Foster Road",
+   "at": [
+    45.47731,
+    -122.51348
+   ],
+   "m": 95,
+   "mph": [
+    40
+   ],
+   "sides": [
+    35
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "Mapillary: 2 posted 40 mph sign(s) detected"
+   ]
+  },
+  {
+   "region": "fredericksburgva",
+   "road": "Tidewater Trail",
+   "at": [
+    38.27679,
+    -77.45188
+   ],
+   "m": 413,
+   "mph": [
+    45
+   ],
+   "sides": [
+    35
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "Mapillary: 2 posted 45 mph sign(s) detected"
+   ]
+  },
+  {
+   "region": "fredericksburgva",
+   "road": "Cambridge Street",
+   "at": [
+    38.32249,
+    -77.46938
+   ],
+   "m": 731,
+   "mph": [
+    60,
+    99
+   ],
+   "sides": [
+    35
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "Mapillary: 2 posted 60 mph sign(s) detected"
+   ]
+  },
+  {
+   "region": "fredericksburgva",
+   "road": "Fall Hill Avenue",
+   "at": [
+    38.31428,
+    -77.47483
+   ],
+   "m": 11,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25,
+    35
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "gloucesterva",
+   "road": "Main Street",
+   "at": [
+    37.41119,
+    -76.5187
+   ],
+   "m": 112,
+   "mph": [
+    60
+   ],
+   "sides": [
+    25,
+    35
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "Mapillary: 2 posted 60 mph sign(s) detected"
+   ]
+  },
+  {
+   "region": "northdinwiddie",
+   "road": "Vaughan Road",
+   "at": [
+    37.18339,
+    -77.42178
+   ],
+   "m": 621,
+   "mph": [
+    45
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "confirmed",
+   "status": "source-confirmed",
+   "cite": [
+    "Mapillary: 2 posted 45 mph sign(s) detected"
+   ]
+  },
+  {
+   "region": "kennewick",
+   "road": "South Ely Street",
+   "at": [
+    46.17474,
+    -119.15896
+   ],
+   "m": 784,
+   "mph": [
+    40
+   ],
+   "sides": [
+    25,
+    35
+   ],
+   "kind": "single",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "kennewick",
+   "road": "20th Avenue",
+   "at": [
+    46.22887,
+    -119.11768
+   ],
+   "m": 284,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25,
+    30
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "seattles",
+   "road": "4th Avenue Southwest",
+   "at": [
+    47.48888,
+    -122.33918
+   ],
+   "m": 97,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "gap",
+   "status": "unreviewed",
+   "cite": []
+  },
+  {
+   "region": "sumas",
+   "road": "4th Avenue",
+   "at": [
+    49.00603,
+    -122.26523
+   ],
+   "m": 242,
+   "mph": [
+    50
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "single",
+   "status": "unreviewed",
+   "cite": []
   }
  ]
 }

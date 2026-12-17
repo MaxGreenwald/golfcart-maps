@@ -1,0 +1,69 @@
+{
+ "slug": "st-charles-mo",
+ "region": "stcharlesmo",
+ "name": "St. Charles",
+ "state": "MO",
+ "question_title": "Can you drive a golf cart in St. Charles?",
+ "answer_short": "Street-legal LSVs yes. Plain golf carts are red here until town rules are drawn. In St. Charles, LSVs may use roads posted 35 mph or less. Missouri allows plain golf carts on streets only where a city allows them by ordinance or resolution.",
+ "golf_cart": {
+  "allowed": "limited",
+  "roads": "Only where the town or county allows",
+  "speed_line": "n/a",
+  "notes": "Not drawn on this map yet"
+ },
+ "lsv": {
+  "allowed": "yes",
+  "roads": "Roads posted 35 mph or less",
+  "speed_line": "35 mph",
+  "notes": "Registered and insured"
+ },
+ "rules": [
+  {
+   "topic": "LSV roads",
+   "rule": "LSVs on roads posted 35 mph or less; they may cross faster roads",
+   "citation": "RSMo 304.029",
+   "source_url": "https://revisor.mo.gov/main/OneSection.aspx?section=304.029"
+  },
+  {
+   "topic": "Golf carts",
+   "rule": "Golf carts only where a city allows them by ordinance or resolution, never on state or federal highways except to cross",
+   "citation": "RSMo 304.034",
+   "source_url": "https://revisor.mo.gov/main/OneSection.aspx?section=304.034"
+  }
+ ],
+ "banned_roads": [
+  {
+   "name": "Roads posted over 35 mph",
+   "rule": "LSVs cross only, at an intersection",
+   "crossings_ok": true
+  }
+ ],
+ "faq": [
+  {
+   "q": "Where can I drive my LSV in St. Charles?",
+   "a": "Roads posted 35 mph or less. Registered and insured. A town or county can still ban LSVs from a specific road, and posted signs win."
+  },
+  {
+   "q": "Can I drive a regular golf cart in St. Charles?",
+   "a": "No, not on this map yet. Missouri allows plain golf carts on streets only where a city allows them by ordinance or resolution. The town's own rules are not drawn here. Cart paths tagged for golf carts still show."
+  },
+  {
+   "q": "Does this map cover all of St. Charles?",
+   "a": "No. It covers a box around St. Charles and the nearby streets. Roads outside the box are not drawn."
+  }
+ ],
+ "rental_shops": [],
+ "nearby": [],
+ "map_center": [
+  38.7467,
+  -90.6123
+ ],
+ "zoom": 15,
+ "published": "2026-12-16",
+ "last_checked": "2026-12-16",
+ "checked_by": "Golf Cart Maps",
+ "sources": [
+  "https://revisor.mo.gov/main/OneSection.aspx?section=304.029",
+  "https://revisor.mo.gov/main/OneSection.aspx?section=304.034"
+ ]
+}

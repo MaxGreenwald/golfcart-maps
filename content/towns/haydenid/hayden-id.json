@@ -1,0 +1,68 @@
+{
+ "slug": "hayden-id",
+ "region": "haydenid",
+ "name": "Hayden",
+ "state": "ID",
+ "question_title": "Can you drive a golf cart in Hayden?",
+ "answer_short": "Street-legal LSVs yes. Plain golf carts are red here until town rules are drawn. In Hayden, LSVs may use roads posted 35 mph or less. Idaho has no state law that opens streets to plain golf carts, so only local rules could.",
+ "golf_cart": {
+  "allowed": "limited",
+  "roads": "Only where the town or county allows",
+  "speed_line": "n/a",
+  "notes": "Not drawn on this map yet"
+ },
+ "lsv": {
+  "allowed": "yes",
+  "roads": "Roads posted 35 mph or less",
+  "speed_line": "35 mph",
+  "notes": "Registered and insured"
+ },
+ "rules": [
+  {
+   "topic": "LSV roads",
+   "rule": "Neighborhood electric vehicles not on highways posted over 35 mph, and they may not cross a highway posted over 45 mph",
+   "citation": "Idaho Code 49-663",
+   "source_url": "https://legislature.idaho.gov/statutesrules/idstat/title49/t49ch6/sect49-663/"
+  },
+  {
+   "topic": "Golf carts",
+   "rule": "Covers neighborhood electric vehicles only; no state law opens streets to plain golf carts",
+   "citation": "Idaho Code 49-663",
+   "source_url": "https://legislature.idaho.gov/statutesrules/idstat/title49/t49ch6/sect49-663/"
+  }
+ ],
+ "banned_roads": [
+  {
+   "name": "Roads posted over 35 mph",
+   "rule": "LSVs cross only, at an intersection",
+   "crossings_ok": true
+  }
+ ],
+ "faq": [
+  {
+   "q": "Where can I drive my LSV in Hayden?",
+   "a": "Roads posted 35 mph or less. Registered and insured. A town or county can still ban LSVs from a specific road, and posted signs win."
+  },
+  {
+   "q": "Can I drive a regular golf cart in Hayden?",
+   "a": "No, not on this map yet. Idaho has no state law that opens streets to plain golf carts, so only local rules could. The town's own rules are not drawn here. Cart paths tagged for golf carts still show."
+  },
+  {
+   "q": "Does this map cover all of Hayden?",
+   "a": "No. It covers a box around Hayden and the nearby streets. Roads outside the box are not drawn."
+  }
+ ],
+ "rental_shops": [],
+ "nearby": [],
+ "map_center": [
+  47.7579,
+  -116.7918
+ ],
+ "zoom": 15,
+ "published": "2026-12-16",
+ "last_checked": "2026-12-16",
+ "checked_by": "Golf Cart Maps",
+ "sources": [
+  "https://legislature.idaho.gov/statutesrules/idstat/title49/t49ch6/sect49-663/"
+ ]
+}

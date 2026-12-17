@@ -1,0 +1,69 @@
+{
+ "slug": "new-iberia",
+ "region": "newiberia",
+ "name": "New Iberia",
+ "state": "LA",
+ "question_title": "Can you drive a golf cart in New Iberia?",
+ "answer_short": "Street-legal LSVs yes. Plain golf carts are red here until town rules are drawn. In New Iberia, LSVs may use roads posted 35 mph or less. Louisiana allows plain golf carts only on parish roads or town streets the parish or town has designated and signed.",
+ "golf_cart": {
+  "allowed": "limited",
+  "roads": "Only where the town or county allows",
+  "speed_line": "n/a",
+  "notes": "Not drawn on this map yet"
+ },
+ "lsv": {
+  "allowed": "yes",
+  "roads": "Roads posted 35 mph or less",
+  "speed_line": "35 mph",
+  "notes": "Registered and insured"
+ },
+ "rules": [
+  {
+   "topic": "LSV roads",
+   "rule": "LSVs on roads posted 35 mph or less; they may cross faster roads",
+   "citation": "La. R.S. 32:300.1",
+   "source_url": "https://legis.la.gov/Legis/Law.aspx?d=181445"
+  },
+  {
+   "topic": "Golf carts",
+   "rule": "Golf carts only on parish roads or town streets the parish or town designates and signs",
+   "citation": "La. R.S. 32:299.4",
+   "source_url": "https://legis.la.gov/Legis/Law.aspx?d=962468"
+  }
+ ],
+ "banned_roads": [
+  {
+   "name": "Roads posted over 35 mph",
+   "rule": "LSVs cross only, at an intersection",
+   "crossings_ok": true
+  }
+ ],
+ "faq": [
+  {
+   "q": "Where can I drive my LSV in New Iberia?",
+   "a": "Roads posted 35 mph or less. Registered and insured. A town or county can still ban LSVs from a specific road, and posted signs win."
+  },
+  {
+   "q": "Can I drive a regular golf cart in New Iberia?",
+   "a": "No, not on this map yet. Louisiana allows plain golf carts only on parish roads or town streets the parish or town has designated and signed. The town's own rules are not drawn here. Cart paths tagged for golf carts still show."
+  },
+  {
+   "q": "Does this map cover all of New Iberia?",
+   "a": "No. It covers a box around New Iberia and the nearby streets. Roads outside the box are not drawn."
+  }
+ ],
+ "rental_shops": [],
+ "nearby": [],
+ "map_center": [
+  30.0244,
+  -91.9725
+ ],
+ "zoom": 15,
+ "published": "2026-12-16",
+ "last_checked": "2026-12-16",
+ "checked_by": "Golf Cart Maps",
+ "sources": [
+  "https://legis.la.gov/Legis/Law.aspx?d=181445",
+  "https://legis.la.gov/Legis/Law.aspx?d=962468"
+ ]
+}

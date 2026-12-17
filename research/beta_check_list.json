@@ -42027,5 +42027,10753 @@
     "conflict": false
    }
   ]
+ },
+ "albuquerquen": {
+  "reports": [],
+  "conflicts": [
+   {
+    "name": "Osuna Road Northeast",
+    "mi": 2.17,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Academy Road Northeast",
+    "mi": 1.76,
+    "mph": 40,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Ventura Street Northeast",
+    "mi": 1.34,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Barstow Street Northeast",
+    "mi": 0.85,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "(unnamed)",
+    "mi": 0.14,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "4th Street Northwest",
+    "mi": 0.12,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "(unnamed)",
+    "mi": 0.06,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   }
+  ],
+  "gap": [
+   {
+    "name": "Osuna Road Northeast",
+    "mi": 2.17,
+    "mph": 35,
+    "conflict": true
+   },
+   {
+    "name": "Academy Road Northeast",
+    "mi": 1.76,
+    "mph": 40,
+    "conflict": true
+   },
+   {
+    "name": "Ventura Street Northeast",
+    "mi": 1.34,
+    "mph": 25,
+    "conflict": true
+   },
+   {
+    "name": "Barstow Street Northeast",
+    "mi": 0.85,
+    "mph": 35,
+    "conflict": true
+   },
+   {
+    "name": "Edith Boulevard Northeast",
+    "mi": 3.94,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Tramway Road Northeast",
+    "mi": 3.23,
+    "mph": 50,
+    "conflict": false
+   },
+   {
+    "name": "Elena Drive Northeast",
+    "mi": 3.03,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Jefferson Street Northeast",
+    "mi": 2.95,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Montgomery Boulevard Northeast",
+    "mi": 2.76,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Tramway Road Northeast",
+    "mi": 2.62,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Wyoming Boulevard Northeast",
+    "mi": 2.52,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "Osuna Road Northeast",
+    "mi": 2.36,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Jefferson Street Northeast",
+    "mi": 2.34,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Montgomery Boulevard Northeast",
+    "mi": 2.19,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "Montgomery Boulevard Northeast",
+    "mi": 2.18,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "Academy Road Northeast",
+    "mi": 2.12,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "Alameda Boulevard Northeast",
+    "mi": 2.0,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "San Mateo Boulevard Northeast",
+    "mi": 1.88,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "San Pedro Drive Northeast",
+    "mi": 1.84,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Osuna Road Northeast",
+    "mi": 1.78,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Alexander Boulevard Northeast",
+    "mi": 1.66,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Alameda Boulevard Northeast",
+    "mi": 1.66,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "San Mateo Boulevard Northeast",
+    "mi": 1.65,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "San Pedro Drive Northeast",
+    "mi": 1.63,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "San Antonio Drive Northeast",
+    "mi": 1.61,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "2nd Street Northwest",
+    "mi": 1.59,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Ortega Road Northwest",
+    "mi": 1.59,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Academy Road Northeast",
+    "mi": 1.56,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Ranchitos Road Northwest",
+    "mi": 1.54,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "2nd Street Northwest",
+    "mi": 1.51,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Holly Avenue Northeast",
+    "mi": 1.51,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Alameda Boulevard Northeast",
+    "mi": 1.37,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Alameda Boulevard Northeast",
+    "mi": 1.37,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Monta\u00f1o Road Northeast",
+    "mi": 1.26,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Edith Boulevard Northeast",
+    "mi": 1.25,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "Wilshire Avenue Northeast",
+    "mi": 1.24,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Louisiana Boulevard Northeast",
+    "mi": 1.23,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Louisiana Boulevard Northeast",
+    "mi": 1.2,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Carmel Avenue Northeast",
+    "mi": 1.2,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "McKinney Drive Northeast",
+    "mi": 1.19,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "Alameda Boulevard Northwest",
+    "mi": 1.18,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "Alameda Boulevard Northwest",
+    "mi": 1.18,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "Harper Drive Northeast",
+    "mi": 1.18,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Mission Avenue Northeast",
+    "mi": 1.15,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Harper Road Northeast",
+    "mi": 1.09,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Harper Road Northeast",
+    "mi": 1.09,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Burlison Drive Northeast",
+    "mi": 1.08,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "El Pueblo Road Northwest",
+    "mi": 1.08,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Louisiana Boulevard Northeast",
+    "mi": 1.07,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Monta\u00f1o Road Northeast",
+    "mi": 1.07,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "San Francisco Road Northeast",
+    "mi": 1.05,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "El Pueblo Road Northeast",
+    "mi": 1.04,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Roy Avenue",
+    "mi": 1.01,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "Corona Avenue Northeast",
+    "mi": 1.0,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Florence Avenue Northeast",
+    "mi": 0.99,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "San Mateo Boulevard Northeast",
+    "mi": 0.98,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "Ventura Street Northeast",
+    "mi": 0.96,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "Vista Del Norte Drive Northeast",
+    "mi": 0.95,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "North Renaissance Boulevard Northeast",
+    "mi": 0.92,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Edith Boulevard Northeast",
+    "mi": 0.91,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Pennsylvania Street Northeast",
+    "mi": 0.88,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "North Renaissance Boulevard Northeast",
+    "mi": 0.88,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Forest Hills Drive Northeast",
+    "mi": 0.86,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "Hawkins Street Northeast",
+    "mi": 0.83,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Wyoming Boulevard Northeast",
+    "mi": 0.8,
+    "mph": 25,
+    "conflict": false
+   }
+  ]
+ },
+ "albuquerquew": {
+  "reports": [],
+  "conflicts": [
+   {
+    "name": "Coors Boulevard Southwest",
+    "mi": 1.74,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Central Avenue Southwest",
+    "mi": 1.67,
+    "mph": 55,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Coors Boulevard Southwest",
+    "mi": 0.55,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Central Avenue Southwest",
+    "mi": 0.41,
+    "mph": 55,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Coors Boulevard Northwest",
+    "mi": 0.33,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Central Avenue Northwest",
+    "mi": 0.23,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Central Avenue Northwest",
+    "mi": 0.21,
+    "mph": 55,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Central Avenue Northwest",
+    "mi": 0.13,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Central Avenue Southwest",
+    "mi": 0.1,
+    "mph": 55,
+    "kind": "neighbour_disagrees"
+   }
+  ],
+  "gap": [
+   {
+    "name": "Coors Boulevard Southwest",
+    "mi": 1.74,
+    "mph": 99,
+    "conflict": true
+   },
+   {
+    "name": "Central Avenue Southwest",
+    "mi": 1.67,
+    "mph": 55,
+    "conflict": true
+   },
+   {
+    "name": "Arenal Road Southwest",
+    "mi": 3.52,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Sage Road Southwest",
+    "mi": 3.22,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Tierra Pintada Boulevard Northwest",
+    "mi": 2.82,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Unser Boulevard Southwest",
+    "mi": 2.37,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "Unser Boulevard Northwest",
+    "mi": 2.35,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "86th Street Southwest",
+    "mi": 2.2,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Unser Boulevard Southwest",
+    "mi": 2.06,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "Unser Boulevard Northwest",
+    "mi": 2.03,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Gonzales Road Southwest",
+    "mi": 1.89,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "Old Coors Drive Southwest",
+    "mi": 1.88,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Tapia Boulevard Southwest",
+    "mi": 1.79,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Arroyo Vista Boulevard Northwest",
+    "mi": 1.73,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Tower Road Southwest",
+    "mi": 1.67,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Los Volcanes Road Northwest",
+    "mi": 1.61,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Foothill Drive Southwest",
+    "mi": 1.6,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Coors Boulevard Southwest",
+    "mi": 1.58,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Unser Boulevard Northwest",
+    "mi": 1.52,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Atrisco Drive Northwest",
+    "mi": 1.48,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Bridge Boulevard Southwest",
+    "mi": 1.44,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Ladera Drive Northwest",
+    "mi": 1.43,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Sunset Gardens Road Southwest",
+    "mi": 1.42,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Ladera Drive Northwest",
+    "mi": 1.42,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Fortuna Road Northwest",
+    "mi": 1.4,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Ladera Drive Northwest",
+    "mi": 1.38,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Ladera Drive Northwest",
+    "mi": 1.37,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Benavides Road Southwest",
+    "mi": 1.35,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Tower Road Southwest",
+    "mi": 1.35,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Churchhill Road Southwest",
+    "mi": 1.3,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "Unser Boulevard Northwest",
+    "mi": 1.28,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Atrisco Drive Southwest",
+    "mi": 1.18,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Coors Boulevard Northwest",
+    "mi": 1.17,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "98th Street Southwest",
+    "mi": 1.16,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "98th Street Southwest",
+    "mi": 1.16,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "San Ygnacio Road Southwest",
+    "mi": 1.15,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Bob McCannon Parkway Northwest",
+    "mi": 1.07,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Bob McCannon Parkway Northwest",
+    "mi": 1.06,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Ladera Drive Northwest",
+    "mi": 1.06,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "San Ygnacio Road Southwest",
+    "mi": 1.06,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Ladera Drive Northwest",
+    "mi": 1.05,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "Bridge Boulevard Southwest",
+    "mi": 1.04,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "Bridge Boulevard Southwest",
+    "mi": 1.04,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "Eucariz Avenue Southwest",
+    "mi": 1.01,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Hanover Road Northwest",
+    "mi": 0.99,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Coors Boulevard Northwest",
+    "mi": 0.97,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "98th Street Northwest",
+    "mi": 0.95,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Foothill Drive Southwest",
+    "mi": 0.94,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Gabaldon Drive Northwest",
+    "mi": 0.92,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Arroyo Vista Boulevard Northwest",
+    "mi": 0.92,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "114th Street Southwest",
+    "mi": 0.91,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Volcano Road Northwest",
+    "mi": 0.91,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Central Avenue Southwest",
+    "mi": 0.91,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Arroyo Vista Boulevard Northwest",
+    "mi": 0.9,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Laurelwood Parkway Northwest",
+    "mi": 0.89,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Central Avenue Northwest",
+    "mi": 0.84,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Mirehaven Parkway Northwest",
+    "mi": 0.84,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Miami Road Northwest",
+    "mi": 0.84,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Bataan Drive Southwest",
+    "mi": 0.83,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Storm Cloud Avenue Northwest",
+    "mi": 0.83,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Tierra Pintada Boulevard Northwest",
+    "mi": 0.82,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Mirehaven Parkway Northwest",
+    "mi": 0.82,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "De Vargas Road Southwest",
+    "mi": 0.8,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Bluewater Road Northwest",
+    "mi": 0.8,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "Bluewater Road Northwest",
+    "mi": 0.79,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Camino San Martin Southwest",
+    "mi": 0.79,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Glenrio Road Northwest",
+    "mi": 0.78,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Sunset Gardens Road Southwest",
+    "mi": 0.76,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Alamogordo Drive Northwest",
+    "mi": 0.76,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "San Ygnacio Road Southwest",
+    "mi": 0.73,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Atrisco Drive Southwest",
+    "mi": 0.73,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "Sequoia Road Northwest",
+    "mi": 0.71,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Corona Drive Northwest",
+    "mi": 0.69,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Delgado Drive Southwest",
+    "mi": 0.69,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Eucariz Avenue Southwest",
+    "mi": 0.68,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Coors Boulevard Northwest",
+    "mi": 0.67,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Unser Boulevard Southwest",
+    "mi": 0.66,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "98th Street Northwest",
+    "mi": 0.66,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Snow Vista Boulevard Southwest",
+    "mi": 0.66,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Snow Vista Boulevard Southwest",
+    "mi": 0.66,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Vista Alegre Street Northwest",
+    "mi": 0.65,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Coors Boulevard Northwest",
+    "mi": 0.64,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Juniper Road Northwest",
+    "mi": 0.63,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Bridge Boulevard Southwest",
+    "mi": 0.63,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "Yucca Drive Northwest",
+    "mi": 0.62,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "Palisades Drive Northwest",
+    "mi": 0.61,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "90th Street Northwest",
+    "mi": 0.61,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Bluewater Road Northwest",
+    "mi": 0.59,
+    "mph": 25,
+    "conflict": false
+   }
+  ]
+ },
+ "allianceoh": {
+  "reports": [],
+  "conflicts": [],
+  "gap": [
+   {
+    "name": "Bandy Road",
+    "mi": 5.99,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Knox School Road",
+    "mi": 5.97,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Courtney Road",
+    "mi": 5.85,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Union Avenue Northeast",
+    "mi": 5.17,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "Johnson Road",
+    "mi": 3.64,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Union Avenue Northeast",
+    "mi": 3.05,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "Mahoning Avenue Northeast",
+    "mi": 2.92,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "Lake Park Boulevard",
+    "mi": 2.87,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "Alliance Sebring Road",
+    "mi": 2.87,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "South Union Avenue",
+    "mi": 2.38,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Knox School Road",
+    "mi": 2.01,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Homeworth Road",
+    "mi": 1.61,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Oyster Road",
+    "mi": 1.58,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Oyster Road",
+    "mi": 1.51,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "West Beech Street",
+    "mi": 1.46,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "Homeworth Road",
+    "mi": 1.4,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "South Rockhill Avenue",
+    "mi": 1.38,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "South Mahoning Avenue",
+    "mi": 1.3,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Iowa Avenue Northeast",
+    "mi": 1.23,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "South Arch Avenue",
+    "mi": 1.2,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Glamorgan Street",
+    "mi": 1.15,
+    "mph": 25,
+    "conflict": false
+   }
+  ]
+ },
+ "amboyil": {
+  "reports": [],
+  "conflicts": [],
+  "gap": [
+   {
+    "name": "S Mason Avenue",
+    "mi": 6.03,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Shaw Road",
+    "mi": 5.47,
+    "mph": 25,
+    "conflict": false
+   }
+  ]
+ },
+ "archbold": {
+  "reports": [],
+  "conflicts": [],
+  "gap": [
+   {
+    "name": "County Road 24",
+    "mi": 10.32,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "County Road D",
+    "mi": 6.92,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "County Road A; County Road W",
+    "mi": 5.88,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Township Road U",
+    "mi": 5.79,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "County Road 21",
+    "mi": 5.07,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "County Road C",
+    "mi": 4.92,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Township Road 22",
+    "mi": 3.99,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "County Road 21",
+    "mi": 3.99,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Henry Williams Road",
+    "mi": 3.96,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "SR 34",
+    "mi": 3.82,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "SR 66",
+    "mi": 3.59,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "County Road B",
+    "mi": 3.37,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "County Road D",
+    "mi": 3.27,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "SR 2",
+    "mi": 3.1,
+    "mph": 99,
+    "conflict": false
+   }
+  ]
+ },
+ "batonrouge": {
+  "reports": [],
+  "conflicts": [
+   {
+    "name": "Perkins Road",
+    "mi": 3.25,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Pecue Lane",
+    "mi": 1.54,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Essen Lane",
+    "mi": 1.3,
+    "mph": 45,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "West Access Road",
+    "mi": 0.55,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Perkins Road",
+    "mi": 0.53,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Pecue Lane",
+    "mi": 0.48,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Jones Creek Road",
+    "mi": 0.47,
+    "mph": 40,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Tiger Bend Road",
+    "mi": 0.3,
+    "mph": 40,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "East Access Road",
+    "mi": 0.29,
+    "mph": 45,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Highland Road",
+    "mi": 0.28,
+    "mph": 45,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Perkins Road",
+    "mi": 0.28,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "West Access Road",
+    "mi": 0.25,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Coursey Boulevard",
+    "mi": 0.21,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "South Mall Drive",
+    "mi": 0.19,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Lakeland Park Boulevard",
+    "mi": 0.16,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "South Mall Drive",
+    "mi": 0.16,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Stumberg Lane",
+    "mi": 0.14,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Essen Lane",
+    "mi": 0.14,
+    "mph": 45,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Essen Lane",
+    "mi": 0.13,
+    "mph": 45,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Stumberg Lane",
+    "mi": 0.12,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Essen Lane",
+    "mi": 0.11,
+    "mph": 45,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Jones Creek Road",
+    "mi": 0.09,
+    "mph": 40,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "East Access Road",
+    "mi": 0.09,
+    "mph": 45,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Pecue Lane",
+    "mi": 0.09,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Sherwood Common Boulevard",
+    "mi": 0.08,
+    "mph": 45,
+    "kind": "sourced_red"
+   },
+   {
+    "name": "North Mall Drive",
+    "mi": 0.08,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Old Perkins Road East",
+    "mi": 0.08,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Perkins Road",
+    "mi": 0.07,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Jones Creek Road",
+    "mi": 0.06,
+    "mph": 40,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Barringer Foreman Road",
+    "mi": 0.06,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "North Mall Drive",
+    "mi": 0.05,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   }
+  ],
+  "gap": [
+   {
+    "name": "Perkins Road",
+    "mi": 3.25,
+    "mph": 99,
+    "conflict": true
+   },
+   {
+    "name": "Highland Road",
+    "mi": 2.25,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Jefferson Highway",
+    "mi": 1.72,
+    "mph": 50,
+    "conflict": false
+   },
+   {
+    "name": "Bluebonnet Boulevard",
+    "mi": 1.67,
+    "mph": 40,
+    "conflict": false
+   }
+  ]
+ },
+ "bayvillenj": {
+  "reports": [],
+  "conflicts": [
+   {
+    "name": "Butler Boulevard",
+    "mi": 0.43,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Beachwood Boulevard",
+    "mi": 0.43,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Lakewood Road",
+    "mi": 0.42,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Surf Avenue",
+    "mi": 0.37,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Fischer Boulevard",
+    "mi": 0.37,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Lakehurst Road",
+    "mi": 0.36,
+    "mph": 40,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Hooper Avenue",
+    "mi": 0.28,
+    "mph": 45,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "East Water Street",
+    "mi": 0.26,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "North Main Street",
+    "mi": 0.25,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "North Main Street",
+    "mi": 0.19,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Ocean Gate Drive",
+    "mi": 0.17,
+    "mph": 30,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Forest Hills Parkway",
+    "mi": 0.16,
+    "mph": 45,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Beachwood Boulevard",
+    "mi": 0.15,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "West Water Street",
+    "mi": 0.15,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Double Trouble Road",
+    "mi": 0.14,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Herflicker Boulevard",
+    "mi": 0.13,
+    "mph": 30,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "West Chelsea Avenue",
+    "mi": 0.12,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Hooper Avenue",
+    "mi": 0.12,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "East Bayview Avenue",
+    "mi": 0.11,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Lakewood Road",
+    "mi": 0.08,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "NJ 166",
+    "mi": 0.06,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Cedar Grove Road",
+    "mi": 0.06,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "East Bayview Avenue",
+    "mi": 0.05,
+    "mph": 30,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Hooper Avenue",
+    "mi": 0.03,
+    "mph": 40,
+    "kind": "sourced_red"
+   }
+  ],
+  "gap": []
+ },
+ "bendor": {
+  "reports": [],
+  "conflicts": [
+   {
+    "name": "Southeast Reed Market Road",
+    "mi": 1.81,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Northeast Boyd Acres Road",
+    "mi": 0.92,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Northeast Highway 20",
+    "mi": 0.91,
+    "mph": 45,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Southwest Century Drive",
+    "mi": 0.68,
+    "mph": 55,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Northeast 27th Street",
+    "mi": 0.56,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "O.B. Riley Road",
+    "mi": 0.56,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Bear Creek Road",
+    "mi": 0.55,
+    "mph": 45,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Southeast 27th Street",
+    "mi": 0.46,
+    "mph": 45,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Northeast Neff Road",
+    "mi": 0.45,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Southeast 3rd Street",
+    "mi": 0.44,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Northeast Neff Road",
+    "mi": 0.37,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Northeast Neff Road",
+    "mi": 0.36,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Northeast 18th Street",
+    "mi": 0.36,
+    "mph": 45,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Northeast 3rd Street",
+    "mi": 0.34,
+    "mph": 45,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Powers Road",
+    "mi": 0.34,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Southwest Colorado Avenue",
+    "mi": 0.28,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Highway 97",
+    "mi": 0.26,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Northeast 18th Street",
+    "mi": 0.25,
+    "mph": 45,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Southwest Century Drive",
+    "mi": 0.24,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Empire Avenue",
+    "mi": 0.24,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Northeast Purcell Boulevard",
+    "mi": 0.23,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Northwest Newport Avenue",
+    "mi": 0.2,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Northeast Greenwood Avenue",
+    "mi": 0.18,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Northwest Franklin Avenue",
+    "mi": 0.18,
+    "mph": 20,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Highway 97",
+    "mi": 0.18,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Northwest Wall Street",
+    "mi": 0.17,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Southeast Scott Street",
+    "mi": 0.17,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Northeast Butler Market Road",
+    "mi": 0.16,
+    "mph": 45,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Northwest Arizona Avenue",
+    "mi": 0.16,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Southwest Century Drive",
+    "mi": 0.15,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Southeast 3rd Street",
+    "mi": 0.14,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Northwest Hawthorne Avenue",
+    "mi": 0.14,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Northeast Greenwood Avenue",
+    "mi": 0.13,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Northeast Butler Market Road",
+    "mi": 0.12,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Northwest Colorado Avenue",
+    "mi": 0.11,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Northwest Colorado Avenue",
+    "mi": 0.1,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Southwest Century Drive",
+    "mi": 0.1,
+    "mph": 40,
+    "kind": "sourced_red"
+   },
+   {
+    "name": "Northwest Franklin Avenue",
+    "mi": 0.1,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Northeast Highway 20",
+    "mi": 0.08,
+    "mph": 45,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Southeast Reed Market Road",
+    "mi": 0.07,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   }
+  ],
+  "gap": [
+   {
+    "name": "Southeast Reed Market Road",
+    "mi": 1.81,
+    "mph": 35,
+    "conflict": true
+   },
+   {
+    "name": "Northeast Boyd Acres Road",
+    "mi": 0.92,
+    "mph": 25,
+    "conflict": true
+   },
+   {
+    "name": "Northeast Highway 20",
+    "mi": 0.91,
+    "mph": 45,
+    "conflict": true
+   },
+   {
+    "name": "Southwest Century Drive",
+    "mi": 0.68,
+    "mph": 55,
+    "conflict": true
+   },
+   {
+    "name": "Northeast 27th Street",
+    "mi": 0.56,
+    "mph": 35,
+    "conflict": true
+   },
+   {
+    "name": "O.B. Riley Road",
+    "mi": 0.56,
+    "mph": 25,
+    "conflict": true
+   },
+   {
+    "name": "Northwest Summit Drive",
+    "mi": 2.11,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "Stevens Road",
+    "mi": 1.04,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Brosterhous Road",
+    "mi": 0.81,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "Yeoman Road",
+    "mi": 0.77,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Southeast 15th Street",
+    "mi": 0.69,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "Southeast Parrell Road",
+    "mi": 0.65,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Parrell Road",
+    "mi": 0.58,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "American Lane",
+    "mi": 0.56,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Southwest Simpson Avenue",
+    "mi": 0.56,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "Northeast 27th Street",
+    "mi": 0.56,
+    "mph": 35,
+    "conflict": false
+   }
+  ]
+ },
+ "bixby": {
+  "reports": [],
+  "conflicts": [
+   {
+    "name": "East 111th Street South",
+    "mi": 1.17,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "South Garnett Road East",
+    "mi": 1.02,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "South Yale Avenue East",
+    "mi": 0.72,
+    "mph": 40,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "East 111th Street South",
+    "mi": 0.6,
+    "mph": 45,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "South Memorial Drive East",
+    "mi": 0.53,
+    "mph": 45,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "South Yale Avenue East",
+    "mi": 0.5,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "South Memorial Drive East",
+    "mi": 0.3,
+    "mph": 45,
+    "kind": "neighbour_disagrees"
+   }
+  ],
+  "gap": [
+   {
+    "name": "East 111th Street South",
+    "mi": 1.17,
+    "mph": 25,
+    "conflict": true
+   },
+   {
+    "name": "South Garnett Road East",
+    "mi": 1.02,
+    "mph": 25,
+    "conflict": true
+   },
+   {
+    "name": "South Memorial Drive East",
+    "mi": 3.2,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "South Sheridan Road East",
+    "mi": 2.0,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "South Mingo Road East",
+    "mi": 2.0,
+    "mph": 50,
+    "conflict": false
+   },
+   {
+    "name": "East 121st Street South",
+    "mi": 1.99,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "East 121st Street South",
+    "mi": 1.99,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "South Sheridan Road East",
+    "mi": 1.9,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "East 131st Street",
+    "mi": 1.59,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "Kimberly Clark Place",
+    "mi": 1.03,
+    "mph": 50,
+    "conflict": false
+   },
+   {
+    "name": "East 131st Street South",
+    "mi": 1.01,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "South Mingo Road East",
+    "mi": 1.0,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "West Tucson Street",
+    "mi": 1.0,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "South Garnett Road",
+    "mi": 1.0,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "West Jasper Street South",
+    "mi": 1.0,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "South Mingo Road East",
+    "mi": 1.0,
+    "mph": 50,
+    "conflict": false
+   },
+   {
+    "name": "East 131st Street South",
+    "mi": 0.99,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "East 101st Street South",
+    "mi": 0.89,
+    "mph": 40,
+    "conflict": false
+   }
+  ]
+ },
+ "bracey": {
+  "reports": [],
+  "conflicts": [],
+  "gap": [
+   {
+    "name": "Blackridge Road",
+    "mi": 7.01,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "SR 903",
+    "mi": 6.87,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Hall Road",
+    "mi": 6.59,
+    "mph": 25,
+    "conflict": false
+   }
+  ]
+ },
+ "branson": {
+  "reports": [],
+  "conflicts": [
+   {
+    "name": "West Main Street",
+    "mi": 0.94,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Gretna Road",
+    "mi": 0.16,
+    "mph": 40,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "West Main Street",
+    "mi": 0.07,
+    "mph": 65,
+    "kind": "sourced_red"
+   },
+   {
+    "name": "West Main Street",
+    "mi": 0.07,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   }
+  ],
+  "gap": [
+   {
+    "name": "MO 76",
+    "mi": 11.33,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Shepherd of the Hills Expressway",
+    "mi": 4.08,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "MO 248",
+    "mi": 3.88,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "Branson Hills Parkway",
+    "mi": 3.1,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Fall Creek Road",
+    "mi": 2.69,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Roark Valley Road",
+    "mi": 2.12,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Bird Road",
+    "mi": 2.07,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Sycamore Church Road",
+    "mi": 1.99,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Expressway Lane",
+    "mi": 1.86,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Buchanan Road",
+    "mi": 1.81,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Bee Creek Road",
+    "mi": 1.75,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Southeast Outer Road",
+    "mi": 1.71,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Falls Parkway",
+    "mi": 1.66,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "MO BB",
+    "mi": 1.58,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "Animal Safari Road",
+    "mi": 1.39,
+    "mph": 25,
+    "conflict": false
+   }
+  ]
+ },
+ "camdenton": {
+  "reports": [],
+  "conflicts": [],
+  "gap": [
+   {
+    "name": "MO A",
+    "mi": 9.67,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "MO V",
+    "mi": 5.61,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "Old Route 5",
+    "mi": 4.64,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "MO 7",
+    "mi": 2.69,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "MO D",
+    "mi": 2.64,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "Pier Thirty One Road",
+    "mi": 2.56,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "US 54",
+    "mi": 1.16,
+    "mph": 60,
+    "conflict": false
+   }
+  ]
+ },
+ "canandaigua": {
+  "reports": [],
+  "conflicts": [
+   {
+    "name": "East Lake Road",
+    "mi": 0.1,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "South Main Street",
+    "mi": 0.08,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   }
+  ],
+  "gap": [
+   {
+    "name": "State Highway 488",
+    "mi": 6.75,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Freshour Road",
+    "mi": 6.4,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "State Route 247",
+    "mi": 6.0,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "State Route 21",
+    "mi": 4.55,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "West Lake Road",
+    "mi": 3.56,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "County Road 28",
+    "mi": 3.28,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "County Road 4",
+    "mi": 2.9,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "County Road 46",
+    "mi": 2.13,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Lincoln Hill Road",
+    "mi": 2.08,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Smith Road",
+    "mi": 2.04,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "East Street",
+    "mi": 1.35,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Smith Road",
+    "mi": 1.31,
+    "mph": 25,
+    "conflict": false
+   }
+  ]
+ },
+ "charlestownin": {
+  "reports": [],
+  "conflicts": [
+   {
+    "name": "State Road 62",
+    "mi": 5.07,
+    "mph": 55,
+    "kind": "neighbour_disagrees"
+   }
+  ],
+  "gap": [
+   {
+    "name": "State Road 62",
+    "mi": 5.07,
+    "mph": 55,
+    "conflict": true
+   },
+   {
+    "name": "County Road 160",
+    "mi": 8.4,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Charlestown Pike",
+    "mi": 3.97,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Salem Noble Road",
+    "mi": 3.72,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "County Road 403",
+    "mi": 3.32,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Market Street",
+    "mi": 2.96,
+    "mph": 99,
+    "conflict": false
+   }
+  ]
+ },
+ "chisagocity": {
+  "reports": [],
+  "conflicts": [],
+  "gap": [
+   {
+    "name": "Olinda Trail",
+    "mi": 7.1,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Lincoln Road",
+    "mi": 4.09,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "North Lakes Trail",
+    "mi": 3.45,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Lofton Avenue",
+    "mi": 3.32,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Chisago Boulevard",
+    "mi": 3.15,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Wyoming Trail",
+    "mi": 3.14,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Stacy Trail",
+    "mi": 3.05,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "Morgan Avenue",
+    "mi": 2.13,
+    "mph": 25,
+    "conflict": false
+   }
+  ]
+ },
+ "cokato": {
+  "reports": [],
+  "conflicts": [],
+  "gap": [
+   {
+    "name": "60th Street Southwest",
+    "mi": 4.56,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "County Road 4 Southwest",
+    "mi": 2.86,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "County Road 3 Southwest",
+    "mi": 2.77,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "County Road 3 Southwest",
+    "mi": 2.29,
+    "mph": 99,
+    "conflict": false
+   }
+  ]
+ },
+ "commack": {
+  "reports": [],
+  "conflicts": [
+   {
+    "name": "Jericho Turnpike",
+    "mi": 1.8,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "South Service Road",
+    "mi": 1.29,
+    "mph": 55,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Deer Park Avenue",
+    "mi": 0.61,
+    "mph": 40,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Jericho Turnpike",
+    "mi": 0.49,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Veterans Memorial Highway",
+    "mi": 0.37,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Veterans Memorial Highway",
+    "mi": 0.28,
+    "mph": 55,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Veterans Memorial Highway",
+    "mi": 0.09,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "East Jericho Turnpike",
+    "mi": 0.06,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   }
+  ],
+  "gap": [
+   {
+    "name": "Jericho Turnpike",
+    "mi": 1.8,
+    "mph": 99,
+    "conflict": true
+   },
+   {
+    "name": "South Service Road",
+    "mi": 1.29,
+    "mph": 55,
+    "conflict": true
+   },
+   {
+    "name": "Vanderbilt Parkway",
+    "mi": 3.63,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "Pulaski Road",
+    "mi": 3.6,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Carlls Straight Path",
+    "mi": 2.75,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Townline Road",
+    "mi": 2.73,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Clay Pitts Road",
+    "mi": 2.53,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Indian Head Road",
+    "mi": 2.21,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Old Commack Road",
+    "mi": 2.18,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "5th Avenue",
+    "mi": 2.11,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Caledonia Road",
+    "mi": 1.84,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "North Service Road",
+    "mi": 1.8,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "Old Northport Road",
+    "mi": 1.79,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Commack Road",
+    "mi": 1.77,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Village Hill Drive",
+    "mi": 1.63,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "New Highway",
+    "mi": 1.62,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Deer Park Avenue",
+    "mi": 1.58,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "Wolf Hill Road",
+    "mi": 1.46,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Cedar Road",
+    "mi": 1.38,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Daly Road",
+    "mi": 1.32,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Larkfield Road",
+    "mi": 1.3,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "Kings Park Road",
+    "mi": 1.3,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Stony Hollow Road",
+    "mi": 1.19,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "Harned Road",
+    "mi": 1.12,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "Warner Road",
+    "mi": 1.11,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "Deforest Road",
+    "mi": 1.08,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Kenneth Avenue",
+    "mi": 0.98,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Daly Road",
+    "mi": 0.96,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "Parkway Drive South",
+    "mi": 0.88,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "Cedar Road",
+    "mi": 0.87,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "Larkfield Road",
+    "mi": 0.85,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "Harned Road",
+    "mi": 0.85,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Elwood Road",
+    "mi": 0.84,
+    "mph": 99,
+    "conflict": false
+   }
+  ]
+ },
+ "commercecity": {
+  "reports": [],
+  "conflicts": [
+   {
+    "name": "North Havana Street",
+    "mi": 4.18,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "East 26th Avenue",
+    "mi": 1.91,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "East 72nd Avenue",
+    "mi": 1.23,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "East Smith Road",
+    "mi": 1.21,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "East 48th Avenue",
+    "mi": 1.13,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "East Prairie Meadow Drive",
+    "mi": 0.85,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "North Holly Street",
+    "mi": 0.83,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "North Quebec Street",
+    "mi": 0.76,
+    "mph": 45,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "North Quebec Street",
+    "mi": 0.72,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "North Central Park Boulevard",
+    "mi": 0.67,
+    "mph": 30,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "North Havana Street",
+    "mi": 0.62,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "East 56th Avenue",
+    "mi": 0.6,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Monaco Street",
+    "mi": 0.52,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "North Colorado Boulevard",
+    "mi": 0.49,
+    "mph": 40,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "East 60th Avenue",
+    "mi": 0.46,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "East Smith Road",
+    "mi": 0.44,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "East 74th Avenue",
+    "mi": 0.43,
+    "mph": 45,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "North Central Park Boulevard",
+    "mi": 0.43,
+    "mph": 30,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "East Martin Luther King Junior Boulevard",
+    "mi": 0.41,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "East 48th Avenue",
+    "mi": 0.41,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "East 56th Avenue",
+    "mi": 0.39,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "East 45th South Drive",
+    "mi": 0.38,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "East 56th Avenue",
+    "mi": 0.36,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "North Holly Street",
+    "mi": 0.33,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "East Martin Luther King Junior Boulevard",
+    "mi": 0.3,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "East 72nd Avenue",
+    "mi": 0.29,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "North Uinta Street",
+    "mi": 0.28,
+    "mph": 20,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "East 44th Avenue",
+    "mi": 0.25,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "North Dahlia Street",
+    "mi": 0.25,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "East Prairie Meadow Drive",
+    "mi": 0.24,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "North Ivy Street",
+    "mi": 0.24,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "East 26th Avenue",
+    "mi": 0.24,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Gateway Road",
+    "mi": 0.23,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "East 60th Avenue",
+    "mi": 0.2,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "East 72nd Avenue",
+    "mi": 0.2,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "North Uinta Street",
+    "mi": 0.2,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "North Colorado Boulevard",
+    "mi": 0.2,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Holly Street",
+    "mi": 0.19,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "East 46th South Avenue",
+    "mi": 0.19,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "North Quebec Street",
+    "mi": 0.16,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   }
+  ],
+  "gap": [
+   {
+    "name": "North Havana Street",
+    "mi": 4.18,
+    "mph": 99,
+    "conflict": true
+   },
+   {
+    "name": "East 26th Avenue",
+    "mi": 1.91,
+    "mph": 25,
+    "conflict": true
+   },
+   {
+    "name": "East 72nd Avenue",
+    "mi": 1.23,
+    "mph": 99,
+    "conflict": true
+   },
+   {
+    "name": "East Smith Road",
+    "mi": 1.21,
+    "mph": 25,
+    "conflict": true
+   },
+   {
+    "name": "East 48th Avenue",
+    "mi": 1.13,
+    "mph": 25,
+    "conflict": true
+   },
+   {
+    "name": "East Prairie Meadow Drive",
+    "mi": 0.85,
+    "mph": 25,
+    "conflict": true
+   },
+   {
+    "name": "North Holly Street",
+    "mi": 0.83,
+    "mph": 25,
+    "conflict": true
+   },
+   {
+    "name": "North Quebec Street",
+    "mi": 0.76,
+    "mph": 45,
+    "conflict": true
+   },
+   {
+    "name": "North Quebec Street",
+    "mi": 0.72,
+    "mph": 99,
+    "conflict": true
+   },
+   {
+    "name": "North Central Park Boulevard",
+    "mi": 0.67,
+    "mph": 30,
+    "conflict": true
+   },
+   {
+    "name": "North Havana Street",
+    "mi": 0.62,
+    "mph": 99,
+    "conflict": true
+   },
+   {
+    "name": "North Central Park Boulevard",
+    "mi": 3.02,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "East Northfield Boulevard",
+    "mi": 2.74,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "North Quebec Parkway",
+    "mi": 2.21,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "East 56th Avenue",
+    "mi": 2.12,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "Brighton Boulevard",
+    "mi": 2.09,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "East 56th Avenue",
+    "mi": 1.99,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "North Quebec Parkway",
+    "mi": 1.76,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "North Oneida Street",
+    "mi": 1.58,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "East 64th Avenue",
+    "mi": 1.54,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "East 38th Avenue",
+    "mi": 1.5,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Highway 2",
+    "mi": 1.41,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "East 29th Avenue",
+    "mi": 1.27,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "North Dallas Street",
+    "mi": 1.1,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "East 52nd Avenue",
+    "mi": 1.06,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "East 35th Avenue",
+    "mi": 1.05,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Highway 2",
+    "mi": 1.05,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "East 29th Avenue",
+    "mi": 1.0,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Prairie Parkway",
+    "mi": 0.99,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "North Colorado Boulevard",
+    "mi": 0.97,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "East 26th Avenue",
+    "mi": 0.95,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "East 47th Avenue",
+    "mi": 0.92,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "East 51st Avenue",
+    "mi": 0.9,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "I-76 Frontage Road",
+    "mi": 0.89,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "East 45th Avenue",
+    "mi": 0.88,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "East 35th Avenue",
+    "mi": 0.85,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "North Northfield Quebec Street",
+    "mi": 0.85,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "North Uinta Street",
+    "mi": 0.84,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "East 35th Avenue",
+    "mi": 0.83,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "East 56th Avenue",
+    "mi": 0.81,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "East Martin Luther King Junior Boulevard",
+    "mi": 0.73,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "North Northfield Quebec Street",
+    "mi": 0.69,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "North Quebec Street",
+    "mi": 0.65,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "East Martin Luther King Junior Boulevard",
+    "mi": 0.65,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Brighton Road",
+    "mi": 0.64,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "East 49th Avenue",
+    "mi": 0.63,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Kearney Street",
+    "mi": 0.62,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Dahlia Street",
+    "mi": 0.61,
+    "mph": 30,
+    "conflict": false
+   }
+  ]
+ },
+ "edinburghin": {
+  "reports": [],
+  "conflicts": [
+   {
+    "name": "National Road",
+    "mi": 6.64,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   }
+  ],
+  "gap": [
+   {
+    "name": "National Road",
+    "mi": 6.64,
+    "mph": 99,
+    "conflict": true
+   },
+   {
+    "name": "National Road",
+    "mi": 7.21,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Old State Road 252",
+    "mi": 4.15,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "County Road 800 North",
+    "mi": 2.46,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Old Hospital Road",
+    "mi": 2.37,
+    "mph": 99,
+    "conflict": false
+   }
+  ]
+ },
+ "edmond": {
+  "reports": [],
+  "conflicts": [
+   {
+    "name": "South Broadway",
+    "mi": 1.58,
+    "mph": 45,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "North Santa Fe Avenue",
+    "mi": 1.34,
+    "mph": 50,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "West Danforth Road",
+    "mi": 1.25,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "North Bryant Avenue",
+    "mi": 1.0,
+    "mph": 40,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "East 15th Street",
+    "mi": 0.65,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "South Bryant Avenue",
+    "mi": 0.5,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "South Bryant Avenue",
+    "mi": 0.49,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "South Broadway",
+    "mi": 0.48,
+    "mph": 45,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "North Santa Fe Avenue",
+    "mi": 0.42,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "East 2nd Street",
+    "mi": 0.38,
+    "mph": 40,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "North Santa Fe Avenue",
+    "mi": 0.31,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "East 15th Street",
+    "mi": 0.3,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "South Broadway",
+    "mi": 0.28,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "South Boulevard Street",
+    "mi": 0.27,
+    "mph": 30,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "North Broadway",
+    "mi": 0.25,
+    "mph": 50,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "East 15th Street",
+    "mi": 0.15,
+    "mph": 45,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "South Broadway",
+    "mi": 0.15,
+    "mph": 45,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "South Boulevard Street",
+    "mi": 0.15,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "South Broadway",
+    "mi": 0.14,
+    "mph": 45,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "East 2nd Street",
+    "mi": 0.09,
+    "mph": 30,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "West Danforth Road",
+    "mi": 0.08,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   }
+  ],
+  "gap": [
+   {
+    "name": "South Broadway",
+    "mi": 1.58,
+    "mph": 45,
+    "conflict": true
+   },
+   {
+    "name": "North Santa Fe Avenue",
+    "mi": 1.34,
+    "mph": 50,
+    "conflict": true
+   },
+   {
+    "name": "West Danforth Road",
+    "mi": 1.25,
+    "mph": 99,
+    "conflict": true
+   },
+   {
+    "name": "North Bryant Avenue",
+    "mi": 1.0,
+    "mph": 40,
+    "conflict": true
+   },
+   {
+    "name": "North Kelly Avenue",
+    "mi": 3.51,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "West 15th Street",
+    "mi": 3.17,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "East Covell Road",
+    "mi": 2.42,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "East Memorial Road",
+    "mi": 2.37,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "South Fretz Avenue",
+    "mi": 2.11,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "West Covell Road",
+    "mi": 1.97,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "South Kelly Avenue",
+    "mi": 1.85,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "South Boulevard Street",
+    "mi": 1.71,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "North Boulevard Street",
+    "mi": 1.69,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "West Edmond Road",
+    "mi": 1.5,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "East Memorial Road",
+    "mi": 1.49,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "West Covell Road",
+    "mi": 1.48,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "East 33rd Street",
+    "mi": 1.35,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "North Santa Fe Avenue",
+    "mi": 1.32,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "North Kelly Avenue",
+    "mi": 1.3,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "West 33rd Street",
+    "mi": 1.27,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "North Chowning Avenue",
+    "mi": 1.17,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "West Edmond Road",
+    "mi": 1.13,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Thomas Drive",
+    "mi": 1.08,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "South Coltrane Road",
+    "mi": 1.08,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "North Lincoln Boulevard",
+    "mi": 1.0,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "East 33rd Street",
+    "mi": 1.0,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "South Kelly Avenue",
+    "mi": 0.99,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "East 9th Street",
+    "mi": 0.99,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Northwest 150th Street",
+    "mi": 0.93,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "East Memorial Road",
+    "mi": 0.92,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Northeast 150th Street",
+    "mi": 0.9,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "North Coltrane Road",
+    "mi": 0.85,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "North Bryant Avenue",
+    "mi": 0.83,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "West Memorial Road",
+    "mi": 0.83,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "North Fretz Avenue",
+    "mi": 0.8,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "South Broadway",
+    "mi": 0.79,
+    "mph": 35,
+    "conflict": false
+   }
+  ]
+ },
+ "elginmn": {
+  "reports": [],
+  "conflicts": [],
+  "gap": [
+   {
+    "name": "County Road 2",
+    "mi": 8.26,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "County Road 25",
+    "mi": 3.91,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "County Road 2 Northeast",
+    "mi": 3.85,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "State Highway 42",
+    "mi": 3.69,
+    "mph": 60,
+    "conflict": false
+   },
+   {
+    "name": "MN 42",
+    "mi": 3.17,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "County Road 25",
+    "mi": 2.95,
+    "mph": 60,
+    "conflict": false
+   },
+   {
+    "name": "County Road 67",
+    "mi": 2.42,
+    "mph": 25,
+    "conflict": false
+   }
+  ]
+ },
+ "eppingnh": {
+  "reports": [],
+  "conflicts": [
+   {
+    "name": "North Road",
+    "mi": 1.96,
+    "mph": 30,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "North Road",
+    "mi": 0.96,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Exeter Road",
+    "mi": 0.29,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Main Street",
+    "mi": 0.1,
+    "mph": 30,
+    "kind": "neighbour_disagrees"
+   }
+  ],
+  "gap": [
+   {
+    "name": "North Road",
+    "mi": 1.96,
+    "mph": 30,
+    "conflict": true
+   },
+   {
+    "name": "North River Road",
+    "mi": 2.77,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "Pleasant Street",
+    "mi": 2.67,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "Hedding Road",
+    "mi": 2.42,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Mast Road",
+    "mi": 2.07,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Deer Hill Road",
+    "mi": 1.65,
+    "mph": 25,
+    "conflict": false
+   }
+  ]
+ },
+ "fairburyil": {
+  "reports": [],
+  "conflicts": [
+   {
+    "name": "North 2200 East Road",
+    "mi": 4.1,
+    "mph": 55,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "South 7th Street",
+    "mi": 0.17,
+    "mph": 40,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "North 1st Street",
+    "mi": 0.13,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   }
+  ],
+  "gap": [
+   {
+    "name": "North 2150 East Road",
+    "mi": 4.66,
+    "mph": 55,
+    "conflict": false
+   }
+  ]
+ },
+ "forsythil": {
+  "reports": [],
+  "conflicts": [
+   {
+    "name": "West Forsyth Road",
+    "mi": 0.26,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   }
+  ],
+  "gap": [
+   {
+    "name": "Greenswitch Road",
+    "mi": 3.01,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "East Illiniwick Road",
+    "mi": 2.42,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "East Hickory Point Road",
+    "mi": 1.61,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "IL 48",
+    "mi": 1.49,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "West Weaver Road",
+    "mi": 1.18,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "North Martin Luther King Jr Drive",
+    "mi": 1.11,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "East Boyd Road",
+    "mi": 1.11,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Oakland Avenue",
+    "mi": 1.08,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "North Macarthur Road",
+    "mi": 0.99,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "North Taylor Avenue",
+    "mi": 0.99,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Arbor Drive",
+    "mi": 0.98,
+    "mph": 25,
+    "conflict": false
+   }
+  ]
+ },
+ "fortann": {
+  "reports": [],
+  "conflicts": [
+   {
+    "name": "Bay Road",
+    "mi": 3.82,
+    "mph": 55,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Sunnyside Road East",
+    "mi": 0.19,
+    "mph": 50,
+    "kind": "neighbour_disagrees"
+   }
+  ],
+  "gap": [
+   {
+    "name": "Bay Road",
+    "mi": 3.82,
+    "mph": 55,
+    "conflict": true
+   },
+   {
+    "name": "Vaughn Road",
+    "mi": 6.6,
+    "mph": 50,
+    "conflict": false
+   },
+   {
+    "name": "State Highway 9L",
+    "mi": 4.6,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Ridge Road",
+    "mi": 2.8,
+    "mph": 55,
+    "conflict": false
+   }
+  ]
+ },
+ "fredericksburgva": {
+  "reports": [],
+  "conflicts": [
+   {
+    "name": "Butler Road",
+    "mi": 1.01,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Dixon Street",
+    "mi": 0.58,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Tidewater Trail",
+    "mi": 0.43,
+    "mph": 45,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Tidewater Trail",
+    "mi": 0.28,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Dixon Street",
+    "mi": 0.25,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Cambridge Street",
+    "mi": 0.24,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Tidewater Trail",
+    "mi": 0.23,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Cambridge Street",
+    "mi": 0.22,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Lafayette Boulevard",
+    "mi": 0.15,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Cambridge Street",
+    "mi": 0.13,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Emancipation Highway",
+    "mi": 0.06,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   }
+  ],
+  "gap": [
+   {
+    "name": "Butler Road",
+    "mi": 1.01,
+    "mph": 99,
+    "conflict": true
+   },
+   {
+    "name": "White Oak Road",
+    "mi": 5.09,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Belle Plains Road",
+    "mi": 3.42,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Mine Road",
+    "mi": 3.13,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "McCarty Road",
+    "mi": 2.71,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Ferry Road",
+    "mi": 2.7,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Forest Lane Road",
+    "mi": 2.46,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Forbes Street",
+    "mi": 1.99,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Emancipation Highway",
+    "mi": 1.94,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Lansdowne Road",
+    "mi": 1.89,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Colebrook Road",
+    "mi": 1.68,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Deacon Road",
+    "mi": 1.33,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Washington Avenue",
+    "mi": 1.2,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Little Whim Road",
+    "mi": 1.18,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Deacon Road",
+    "mi": 1.14,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Lafayette Boulevard",
+    "mi": 1.1,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Town and Country Drive",
+    "mi": 1.09,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Kings Highway",
+    "mi": 0.94,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Hanover Street",
+    "mi": 0.88,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Chatham Heights Road",
+    "mi": 0.87,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Cool Springs Road",
+    "mi": 0.86,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Sam Perry Boulevard",
+    "mi": 0.77,
+    "mph": 25,
+    "conflict": false
+   }
+  ]
+ },
+ "fremontin": {
+  "reports": [],
+  "conflicts": [],
+  "gap": [
+   {
+    "name": "South Angola Road",
+    "mi": 7.42,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "SR 127",
+    "mi": 3.31,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "SR 120",
+    "mi": 3.26,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "North Bay View Road",
+    "mi": 1.79,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "North 50 West",
+    "mi": 1.63,
+    "mph": 25,
+    "conflict": false
+   }
+  ]
+ },
+ "fultonil": {
+  "reports": [],
+  "conflicts": [
+   {
+    "name": "Waller Road",
+    "mi": 5.8,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   }
+  ],
+  "gap": [
+   {
+    "name": "Waller Road",
+    "mi": 5.8,
+    "mph": 99,
+    "conflict": true
+   },
+   {
+    "name": "Garden Plain Road",
+    "mi": 5.45,
+    "mph": 99,
+    "conflict": false
+   }
+  ]
+ },
+ "gering": {
+  "reports": [],
+  "conflicts": [
+   {
+    "name": "21st Avenue",
+    "mi": 0.76,
+    "mph": 45,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Old Oregon Trail",
+    "mi": 0.53,
+    "mph": 45,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "10th Street",
+    "mi": 0.33,
+    "mph": 30,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "21st Avenue",
+    "mi": 0.06,
+    "mph": 45,
+    "kind": "neighbour_disagrees"
+   }
+  ],
+  "gap": [
+   {
+    "name": "County Road S",
+    "mi": 5.42,
+    "mph": 50,
+    "conflict": false
+   },
+   {
+    "name": "Five Rocks Road",
+    "mi": 2.48,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Sandberg Road",
+    "mi": 2.01,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "South Beltline Highway West",
+    "mi": 1.72,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "5th Avenue",
+    "mi": 1.7,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "Highland Road",
+    "mi": 1.69,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "Carter Canyon Road",
+    "mi": 1.46,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "East Overland Drive",
+    "mi": 1.32,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "Old Oregon Trail",
+    "mi": 1.25,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "10th Street",
+    "mi": 1.23,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "Five Rocks Road",
+    "mi": 1.07,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "D Street",
+    "mi": 1.03,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "West Overland Drive",
+    "mi": 1.02,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "2nd Avenue",
+    "mi": 1.0,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Lockwood Road",
+    "mi": 1.0,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "U Street",
+    "mi": 1.0,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "South Beltline Highway East",
+    "mi": 0.93,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "U Street",
+    "mi": 0.86,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "Stable Club Road",
+    "mi": 0.85,
+    "mph": 25,
+    "conflict": false
+   }
+  ]
+ },
+ "glencarbon": {
+  "reports": [],
+  "conflicts": [
+   {
+    "name": "Goshen Road",
+    "mi": 0.84,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "South State Route 157",
+    "mi": 0.65,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "South State Route 157",
+    "mi": 0.14,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "South State Route 157",
+    "mi": 0.05,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   }
+  ],
+  "gap": [
+   {
+    "name": "Governors Parkway",
+    "mi": 4.3,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "South State Route 159",
+    "mi": 3.34,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "New Poag Road",
+    "mi": 2.63,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "South University Drive",
+    "mi": 2.39,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "South University Drive",
+    "mi": 2.36,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "North University Drive",
+    "mi": 2.14,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Old Troy Road",
+    "mi": 1.95,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Marine Road",
+    "mi": 1.69,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Center Grove Road",
+    "mi": 1.67,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "University Park Drive",
+    "mi": 1.65,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Glen Crossing Road",
+    "mi": 1.58,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Circle Drive",
+    "mi": 1.47,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Meridian Road",
+    "mi": 1.44,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "Gerber Road",
+    "mi": 1.4,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Plum Street",
+    "mi": 1.32,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Troy Road",
+    "mi": 1.25,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Franklin Avenue",
+    "mi": 1.24,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "South State Route 157",
+    "mi": 1.19,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "East Schwarz Street",
+    "mi": 1.14,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Glen Crossing Road",
+    "mi": 1.1,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "Glen Carbon Road",
+    "mi": 1.03,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Saint Louis Street",
+    "mi": 1.0,
+    "mph": 99,
+    "conflict": false
+   }
+  ]
+ },
+ "gloucesterva": {
+  "reports": [],
+  "conflicts": [
+   {
+    "name": "Main Street",
+    "mi": 0.26,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Main Street",
+    "mi": 0.19,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Main Street",
+    "mi": 0.12,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Main Street",
+    "mi": 0.07,
+    "mph": 60,
+    "kind": "sourced_red"
+   }
+  ],
+  "gap": [
+   {
+    "name": "John Clayton Memorial Highway",
+    "mi": 6.11,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "Ware Neck Road",
+    "mi": 4.44,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "T C Walker Road",
+    "mi": 4.24,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Belroi Road",
+    "mi": 3.81,
+    "mph": 25,
+    "conflict": false
+   }
+  ]
+ },
+ "grainvalley": {
+  "reports": [],
+  "conflicts": [],
+  "gap": [
+   {
+    "name": "South Buckner Tarsney Road",
+    "mi": 3.82,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Northeast Jefferson Street",
+    "mi": 2.27,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "East Duncan Road",
+    "mi": 2.24,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "East R.D. Mize Road",
+    "mi": 2.23,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "US 40",
+    "mi": 2.18,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "Northeast Coronado Drive",
+    "mi": 2.01,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "East Pink Hill Road",
+    "mi": 1.99,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "South Hardsaw Road",
+    "mi": 1.95,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "South Buckner Tarsney Road",
+    "mi": 1.92,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "East Old US Highway 40",
+    "mi": 1.82,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Southeast Moreland School Road",
+    "mi": 1.73,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Northeast Adams Dairy Parkway",
+    "mi": 1.56,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "Northeast Adams Dairy Parkway",
+    "mi": 1.55,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "South Cook Road",
+    "mi": 1.5,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "MO AA",
+    "mi": 1.47,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Southwest Eagles Parkway",
+    "mi": 1.29,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "South Minter Road",
+    "mi": 1.05,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "US 40",
+    "mi": 1.03,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "West Ryan Road",
+    "mi": 1.0,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "East Ryan Road",
+    "mi": 0.99,
+    "mph": 25,
+    "conflict": false
+   }
+  ]
+ },
+ "greatbend": {
+  "reports": [],
+  "conflicts": [
+   {
+    "name": "10th Street",
+    "mi": 1.81,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   }
+  ],
+  "gap": [
+   {
+    "name": "10th Street",
+    "mi": 1.81,
+    "mph": 35,
+    "conflict": true
+   },
+   {
+    "name": "Southeast 20 Road",
+    "mi": 10.33,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "US 281",
+    "mi": 5.25,
+    "mph": 65,
+    "conflict": false
+   },
+   {
+    "name": "Broadway Avenue",
+    "mi": 3.81,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Main Street",
+    "mi": 2.17,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "US 281",
+    "mi": 2.08,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Southwest 20 Avenue",
+    "mi": 1.95,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Southwest 30 Road",
+    "mi": 1.81,
+    "mph": 25,
+    "conflict": false
+   }
+  ]
+ },
+ "hammondla": {
+  "reports": [],
+  "conflicts": [
+   {
+    "name": "Old Baton Rouge Highway",
+    "mi": 3.06,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "US 190",
+    "mi": 2.17,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "South Range Road",
+    "mi": 1.6,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Wardline Road",
+    "mi": 1.06,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "North Morrison Boulevard",
+    "mi": 0.7,
+    "mph": 55,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "West Thomas Street",
+    "mi": 0.35,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Wardline Road",
+    "mi": 0.27,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "West Thomas Street",
+    "mi": 0.24,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Southwest Railroad Avenue",
+    "mi": 0.2,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "West University Avenue",
+    "mi": 0.18,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "East Thomas Street",
+    "mi": 0.15,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "East Morris Avenue",
+    "mi": 0.15,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Northwest Railroad Avenue",
+    "mi": 0.14,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "North Cherry Street",
+    "mi": 0.13,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "West Minnesota Park Road",
+    "mi": 0.12,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "East Morris Avenue",
+    "mi": 0.11,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "West Morris Avenue",
+    "mi": 0.08,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "West Club Deluxe Road",
+    "mi": 0.06,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "South Range Road",
+    "mi": 0.06,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "South Morrison Boulevard",
+    "mi": 0.06,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "West Club Deluxe Road",
+    "mi": 0.05,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "West Club Deluxe Road",
+    "mi": 0.03,
+    "mph": 45,
+    "kind": "sourced_red"
+   }
+  ],
+  "gap": []
+ },
+ "harrisonville": {
+  "reports": [],
+  "conflicts": [],
+  "gap": [
+   {
+    "name": "MO 2",
+    "mi": 6.57,
+    "mph": 60,
+    "conflict": false
+   },
+   {
+    "name": "MO DD",
+    "mi": 6.37,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "South Jefferson Parkway",
+    "mi": 5.52,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "South Brookhart Drive",
+    "mi": 1.67,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "South Brickplant Road",
+    "mi": 1.5,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "MO 291",
+    "mi": 1.46,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "South Commercial Street",
+    "mi": 1.39,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "East Mechanic Street",
+    "mi": 1.17,
+    "mph": 35,
+    "conflict": false
+   }
+  ]
+ },
+ "hatfieldpa": {
+  "reports": [],
+  "conflicts": [
+   {
+    "name": "East Broad Street",
+    "mi": 0.64,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   }
+  ],
+  "gap": [
+   {
+    "name": "Township Line Road",
+    "mi": 2.4,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "North Limekiln Pike",
+    "mi": 2.15,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Hilltown Pike",
+    "mi": 1.92,
+    "mph": 50,
+    "conflict": false
+   },
+   {
+    "name": "Cowpath Road",
+    "mi": 1.89,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Line Lexington Road",
+    "mi": 1.74,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Allentown Road",
+    "mi": 1.63,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "East Orvilla Road",
+    "mi": 1.61,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "Schoolhouse Road",
+    "mi": 1.59,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Souderton Road",
+    "mi": 1.58,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Cowpath Road",
+    "mi": 1.56,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Derstine Road",
+    "mi": 1.55,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "West Orvilla Road",
+    "mi": 1.54,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "Bergey Road",
+    "mi": 1.49,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "North Broad Street",
+    "mi": 1.46,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "Koffel Road",
+    "mi": 1.42,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Wambold Road",
+    "mi": 1.33,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "Fairgrounds Road",
+    "mi": 1.32,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Baringer Avenue",
+    "mi": 1.24,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "New Galena Road",
+    "mi": 1.21,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Trewigtown Road",
+    "mi": 1.13,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "New Galena Road",
+    "mi": 1.11,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "Hilltown Pike",
+    "mi": 1.11,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Forty Foot Road",
+    "mi": 1.01,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Lenhart Road",
+    "mi": 1.01,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Bethlehem Pike",
+    "mi": 1.01,
+    "mph": 50,
+    "conflict": false
+   },
+   {
+    "name": "State Road",
+    "mi": 1.0,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Bethlehem Pike",
+    "mi": 1.0,
+    "mph": 50,
+    "conflict": false
+   },
+   {
+    "name": "Souderton Pike",
+    "mi": 0.98,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "County Line Road",
+    "mi": 0.9,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "West Broad Street",
+    "mi": 0.89,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Schwab Road",
+    "mi": 0.85,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "East Township Line Road",
+    "mi": 0.77,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "East Vine Street",
+    "mi": 0.77,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "East Cherry Lane",
+    "mi": 0.76,
+    "mph": 25,
+    "conflict": false
+   }
+  ]
+ },
+ "haydenid": {
+  "reports": [],
+  "conflicts": [],
+  "gap": [
+   {
+    "name": "West Hayden Avenue",
+    "mi": 4.78,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "North Atlas Road",
+    "mi": 3.84,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "East Lancaster Road",
+    "mi": 3.74,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "North Ramsey Road",
+    "mi": 3.01,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "North Ramsey Road",
+    "mi": 2.9,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "North Strahorn Road",
+    "mi": 2.29,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "North Government Way",
+    "mi": 2.24,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "West Prairie Avenue",
+    "mi": 2.22,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "North Government Way",
+    "mi": 2.06,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "North Ramsey Road",
+    "mi": 2.01,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "North Government Way",
+    "mi": 1.83,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "West Lancaster Road",
+    "mi": 1.82,
+    "mph": 50,
+    "conflict": false
+   },
+   {
+    "name": "East Hayden Lake Road",
+    "mi": 1.65,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "North Lakeview Drive",
+    "mi": 1.53,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "East Dalton Avenue",
+    "mi": 1.51,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "East Hayden Avenue",
+    "mi": 1.14,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "West Kathleen Avenue",
+    "mi": 1.14,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "North 4th Street",
+    "mi": 1.04,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "East Hanley Avenue",
+    "mi": 1.04,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "West Honeysuckle Avenue",
+    "mi": 1.02,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "West Dalton Avenue",
+    "mi": 1.01,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "North Warren Street",
+    "mi": 1.01,
+    "mph": 25,
+    "conflict": false
+   }
+  ]
+ },
+ "iolaks": {
+  "reports": [],
+  "conflicts": [],
+  "gap": [
+   {
+    "name": "2200th Street",
+    "mi": 10.54,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "2600th Street",
+    "mi": 5.74,
+    "mph": 25,
+    "conflict": false
+   }
+  ]
+ },
+ "jacksonmi": {
+  "reports": [],
+  "conflicts": [
+   {
+    "name": "East South Street",
+    "mi": 2.2,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "West Michigan Avenue",
+    "mi": 0.85,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "East High Street",
+    "mi": 0.57,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "South Elm Avenue",
+    "mi": 0.33,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Brooklyn Road",
+    "mi": 0.21,
+    "mph": 55,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "South Cooper Street",
+    "mi": 0.15,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "East Michigan Avenue",
+    "mi": 0.09,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "4th Street",
+    "mi": 0.09,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "South Cooper Street",
+    "mi": 0.08,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   }
+  ],
+  "gap": [
+   {
+    "name": "East South Street",
+    "mi": 2.2,
+    "mph": 25,
+    "conflict": true
+   },
+   {
+    "name": "West Michigan Avenue",
+    "mi": 0.85,
+    "mph": 99,
+    "conflict": true
+   },
+   {
+    "name": "Kibby Road",
+    "mi": 3.06,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "South Jackson Road",
+    "mi": 2.92,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Francis Street",
+    "mi": 2.79,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Hague Avenue",
+    "mi": 2.58,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Spring Arbor Road",
+    "mi": 2.34,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "West Morrell Street",
+    "mi": 2.02,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Park Drive",
+    "mi": 1.59,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Kibby Road",
+    "mi": 1.24,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "South West Avenue",
+    "mi": 1.19,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Brooklyn Road",
+    "mi": 1.15,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Horton Road",
+    "mi": 1.08,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Horton Road",
+    "mi": 1.06,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Badgley Road",
+    "mi": 1.03,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "Martin Luther King Jr Dr",
+    "mi": 1.03,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "West High Street",
+    "mi": 1.0,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Page Avenue",
+    "mi": 1.0,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "Stonewall Road",
+    "mi": 0.95,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Greenwood Avenue",
+    "mi": 0.94,
+    "mph": 25,
+    "conflict": false
+   }
+  ]
+ },
+ "jamestownnd": {
+  "reports": [],
+  "conflicts": [
+   {
+    "name": "3rd Street Southeast",
+    "mi": 3.09,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "US 52;US 281",
+    "mi": 0.88,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "West Business Loop",
+    "mi": 0.33,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "1st Avenue South",
+    "mi": 0.13,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "US 52;US 281",
+    "mi": 0.1,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "West Business Loop",
+    "mi": 0.09,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "1st Avenue North",
+    "mi": 0.06,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   }
+  ],
+  "gap": [
+   {
+    "name": "3rd Street Southeast",
+    "mi": 3.09,
+    "mph": 25,
+    "conflict": true
+   },
+   {
+    "name": "US 52;US 281",
+    "mi": 0.88,
+    "mph": 35,
+    "conflict": true
+   },
+   {
+    "name": "85th Avenue Southeast",
+    "mi": 4.97,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "34th Street Southeast",
+    "mi": 3.16,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "84th Avenue Southeast",
+    "mi": 1.9,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "4th Avenue Northwest",
+    "mi": 1.44,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "US 52;US 281",
+    "mi": 1.35,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "State Hospital Road",
+    "mi": 1.24,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "85th Avenue Southeast",
+    "mi": 1.05,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "(unnamed)",
+    "mi": 0.88,
+    "mph": 25,
+    "conflict": false
+   }
+  ]
+ },
+ "kennewick": {
+  "reports": [],
+  "conflicts": [
+   {
+    "name": "West 10th Avenue",
+    "mi": 1.09,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "West Court Street",
+    "mi": 0.63,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "West Clearwater Avenue",
+    "mi": 0.61,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "West Court Street",
+    "mi": 0.48,
+    "mph": 40,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "West 4th Avenue",
+    "mi": 0.33,
+    "mph": 30,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "West Creekstone Drive",
+    "mi": 0.08,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   }
+  ],
+  "gap": [
+   {
+    "name": "West 10th Avenue",
+    "mi": 1.09,
+    "mph": 35,
+    "conflict": true
+   },
+   {
+    "name": "West Court Street",
+    "mi": 0.63,
+    "mph": 99,
+    "conflict": true
+   },
+   {
+    "name": "West Clearwater Avenue",
+    "mi": 0.61,
+    "mph": 99,
+    "conflict": true
+   },
+   {
+    "name": "West Sylvester Street",
+    "mi": 3.64,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Canyon Lakes Drive",
+    "mi": 3.12,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "West Canal Drive",
+    "mi": 2.77,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "West 27th Avenue",
+    "mi": 2.66,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Bowles Road",
+    "mi": 2.05,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Paul Parish Drive",
+    "mi": 1.97,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "West Kennewick Avenue",
+    "mi": 1.95,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "South Vancouver Street",
+    "mi": 1.77,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "South Ely Street",
+    "mi": 1.53,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Paul Parish Drive",
+    "mi": 1.26,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "South Olympia Street",
+    "mi": 1.24,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "South Garfield Street",
+    "mi": 1.19,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "North 14th Avenue",
+    "mi": 1.19,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "South Highland Drive",
+    "mi": 1.18,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "South Oak Street",
+    "mi": 1.13,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "West Court Street",
+    "mi": 1.11,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "West Hood Avenue",
+    "mi": 1.07,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "West 7th Avenue",
+    "mi": 1.01,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "West 36th Avenue",
+    "mi": 1.0,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "West 19th Avenue",
+    "mi": 1.0,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Road 36",
+    "mi": 1.0,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "West 4th Avenue",
+    "mi": 1.0,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "South Washington Street",
+    "mi": 0.99,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "West Court Street",
+    "mi": 0.99,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "East 27th Avenue",
+    "mi": 0.97,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "South Olympia Street",
+    "mi": 0.97,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Road 68",
+    "mi": 0.97,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "South Vancouver Street",
+    "mi": 0.97,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "West 45th Avenue",
+    "mi": 0.96,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "West 45th Avenue",
+    "mi": 0.95,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "West Columbia Drive",
+    "mi": 0.95,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "South Union Street",
+    "mi": 0.91,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "South Oak Street",
+    "mi": 0.88,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "South Cascade Street",
+    "mi": 0.83,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "West A Street",
+    "mi": 0.8,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Clover Island Drive",
+    "mi": 0.74,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "South Rainier Street",
+    "mi": 0.74,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "South Washington Street",
+    "mi": 0.72,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "East 3rd Avenue",
+    "mi": 0.7,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "East 10th Avenue",
+    "mi": 0.69,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "North Volland Street",
+    "mi": 0.67,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "West 19th Avenue",
+    "mi": 0.66,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "North 20th Avenue",
+    "mi": 0.65,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "West Clark Street",
+    "mi": 0.65,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "South Auburn Street",
+    "mi": 0.59,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Fairway Drive",
+    "mi": 0.59,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "West Lewis Street",
+    "mi": 0.58,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "West Canal Drive",
+    "mi": 0.58,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "South Dayton Street",
+    "mi": 0.56,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "North Fruitland Street",
+    "mi": 0.56,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "West 15th Avenue",
+    "mi": 0.55,
+    "mph": 25,
+    "conflict": false
+   }
+  ]
+ },
+ "lacrescent": {
+  "reports": [],
+  "conflicts": [
+   {
+    "name": "US 14;US 61",
+    "mi": 0.08,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "(unnamed)",
+    "mi": 0.06,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   }
+  ],
+  "gap": [
+   {
+    "name": "County Road 25",
+    "mi": 7.9,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Hiawatha-Appleblossom Scenic Drive",
+    "mi": 7.45,
+    "mph": 50,
+    "conflict": false
+   },
+   {
+    "name": "County Road 21",
+    "mi": 6.7,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "County Road 6",
+    "mi": 5.97,
+    "mph": 25,
+    "conflict": false
+   }
+  ]
+ },
+ "lasvegas": {
+  "reports": [],
+  "conflicts": [
+   {
+    "name": "South Pecos Road",
+    "mi": 5.08,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "East Harmon Avenue",
+    "mi": 3.06,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "East Windmill Lane",
+    "mi": 2.04,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "East Robindale Road",
+    "mi": 1.92,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "East Warm Springs Road",
+    "mi": 1.74,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Robindale Road",
+    "mi": 1.15,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Windmill Parkway",
+    "mi": 1.05,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Windmill Parkway",
+    "mi": 1.05,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Windmill Parkway",
+    "mi": 0.92,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Mountain Vista Street",
+    "mi": 0.9,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "East Windmill Lane",
+    "mi": 0.77,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Pecos Road",
+    "mi": 0.68,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "South Eastern Avenue",
+    "mi": 0.62,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "South Eastern Avenue",
+    "mi": 0.61,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "East Harmon Avenue",
+    "mi": 0.52,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Annie Oakley Drive",
+    "mi": 0.51,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Spencer Street",
+    "mi": 0.51,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Terminal 3 Departures",
+    "mi": 0.49,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "South Eastern Avenue",
+    "mi": 0.47,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Spencer Street",
+    "mi": 0.46,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "University Center Drive",
+    "mi": 0.46,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "South Eastern Avenue",
+    "mi": 0.42,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Terminal 1 Arrivals",
+    "mi": 0.35,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "West Sunset Road",
+    "mi": 0.34,
+    "mph": 45,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "East Warm Springs Road",
+    "mi": 0.33,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "South Eastern Avenue",
+    "mi": 0.32,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "East Warm Springs Road",
+    "mi": 0.27,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "East Warm Springs Road",
+    "mi": 0.26,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Terminal 3 Arrivals",
+    "mi": 0.25,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Annie Oakley Drive",
+    "mi": 0.25,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "West Sunset Road",
+    "mi": 0.24,
+    "mph": 45,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "East Flamingo Road",
+    "mi": 0.23,
+    "mph": 45,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "East Robindale Road",
+    "mi": 0.22,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Wayne Newton Boulevard",
+    "mi": 0.22,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Wayne Newton Boulevard",
+    "mi": 0.21,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "West Sunset Road",
+    "mi": 0.2,
+    "mph": 45,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Terminal 1 Departures",
+    "mi": 0.18,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Terminal 3 Exit",
+    "mi": 0.18,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Wayne Newton Boulevard",
+    "mi": 0.16,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "East Windmill Lane",
+    "mi": 0.16,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   }
+  ],
+  "gap": [
+   {
+    "name": "South Pecos Road",
+    "mi": 5.08,
+    "mph": 99,
+    "conflict": true
+   },
+   {
+    "name": "East Harmon Avenue",
+    "mi": 3.06,
+    "mph": 99,
+    "conflict": true
+   },
+   {
+    "name": "East Windmill Lane",
+    "mi": 2.04,
+    "mph": 99,
+    "conflict": true
+   },
+   {
+    "name": "East Robindale Road",
+    "mi": 1.92,
+    "mph": 25,
+    "conflict": true
+   },
+   {
+    "name": "East Warm Springs Road",
+    "mi": 1.74,
+    "mph": 99,
+    "conflict": true
+   },
+   {
+    "name": "Robindale Road",
+    "mi": 1.15,
+    "mph": 25,
+    "conflict": true
+   },
+   {
+    "name": "Windmill Parkway",
+    "mi": 1.05,
+    "mph": 99,
+    "conflict": true
+   },
+   {
+    "name": "Windmill Parkway",
+    "mi": 1.05,
+    "mph": 99,
+    "conflict": true
+   },
+   {
+    "name": "Windmill Parkway",
+    "mi": 0.92,
+    "mph": 99,
+    "conflict": true
+   },
+   {
+    "name": "Mountain Vista Street",
+    "mi": 0.9,
+    "mph": 99,
+    "conflict": true
+   },
+   {
+    "name": "East Tropicana Avenue",
+    "mi": 6.67,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "East Russell Road",
+    "mi": 4.64,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "East Flamingo Road",
+    "mi": 3.03,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "North Green Valley Parkway",
+    "mi": 2.57,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "East Hacienda Avenue",
+    "mi": 2.54,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Bermuda Road",
+    "mi": 2.49,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Paradise Road",
+    "mi": 2.43,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "East Patrick Lane",
+    "mi": 2.3,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "South Sandhill Road",
+    "mi": 2.21,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "North Green Valley Parkway",
+    "mi": 2.19,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "East Sunset Road",
+    "mi": 2.17,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Spencer Street",
+    "mi": 2.02,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Placid Street",
+    "mi": 1.92,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "East Tropicana Avenue",
+    "mi": 1.79,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "East Russell Road",
+    "mi": 1.64,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "West Warm Springs Road",
+    "mi": 1.64,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "West Warm Springs Road",
+    "mi": 1.62,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "South Maryland Parkway",
+    "mi": 1.57,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Rawhide Street",
+    "mi": 1.56,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "South Maryland Parkway",
+    "mi": 1.54,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "East Rochelle Avenue",
+    "mi": 1.54,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "East Viking Road",
+    "mi": 1.51,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "East Flamingo Road",
+    "mi": 1.47,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "University Center Drive",
+    "mi": 1.09,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "East Mesa Verde Lane",
+    "mi": 1.07,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "South Pearl Street",
+    "mi": 1.03,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "North Jessup Road",
+    "mi": 1.03,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Paradise Road",
+    "mi": 1.03,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "East Tompkins Avenue",
+    "mi": 1.02,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "East Reno Avenue",
+    "mi": 1.01,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Amigo Street",
+    "mi": 1.0,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Hidden Palms Parkway",
+    "mi": 1.0,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Mountain Vista Street",
+    "mi": 0.97,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "East Flamingo Road",
+    "mi": 0.96,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "South Sandhill Road",
+    "mi": 0.95,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Paradise Road",
+    "mi": 0.94,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "East Flamingo Road",
+    "mi": 0.9,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Pilot Road",
+    "mi": 0.89,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Silver Springs Parkway",
+    "mi": 0.84,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "South Mojave Road",
+    "mi": 0.82,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "East Harmon Avenue",
+    "mi": 0.81,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Windmill Parkway",
+    "mi": 0.8,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Tamarus Street",
+    "mi": 0.79,
+    "mph": 25,
+    "conflict": false
+   }
+  ]
+ },
+ "leola": {
+  "reports": [],
+  "conflicts": [
+   {
+    "name": "Stumptown Road",
+    "mi": 2.31,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Horseshoe Road",
+    "mi": 0.92,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Newport Road",
+    "mi": 0.52,
+    "mph": 40,
+    "kind": "neighbour_disagrees"
+   }
+  ],
+  "gap": [
+   {
+    "name": "Stumptown Road",
+    "mi": 2.31,
+    "mph": 25,
+    "conflict": true
+   },
+   {
+    "name": "North Hershey Avenue",
+    "mi": 2.44,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "East Farmersville Road",
+    "mi": 2.26,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "West Farmersville Road",
+    "mi": 2.17,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Forest Hill Road",
+    "mi": 2.1,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "North Maple Avenue",
+    "mi": 2.0,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "Hartman Station Road",
+    "mi": 1.72,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "South Farmersville Road",
+    "mi": 1.7,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Monterey Road",
+    "mi": 1.68,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Peace Road",
+    "mi": 1.65,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "South Fairmount Road",
+    "mi": 1.61,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "North Weavertown Road",
+    "mi": 1.48,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Brethren Church Road",
+    "mi": 1.46,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "North Harvest Road",
+    "mi": 1.36,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Center Square Road",
+    "mi": 1.31,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Willow Road",
+    "mi": 1.29,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "Locust Street",
+    "mi": 1.28,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Beechdale Road",
+    "mi": 1.24,
+    "mph": 25,
+    "conflict": false
+   }
+  ]
+ },
+ "lincolnne": {
+  "reports": [],
+  "conflicts": [
+   {
+    "name": "North 84th Street",
+    "mi": 1.02,
+    "mph": 50,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Leighton Avenue",
+    "mi": 0.75,
+    "mph": 40,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "North 27th Street",
+    "mi": 0.65,
+    "mph": 45,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "North 70th Street",
+    "mi": 0.49,
+    "mph": 45,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Cornhusker Highway",
+    "mi": 0.32,
+    "mph": 45,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Arbor Road",
+    "mi": 0.31,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "North 84th Street",
+    "mi": 0.28,
+    "mph": 45,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "North 48th Street",
+    "mi": 0.25,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Holdrege Street",
+    "mi": 0.24,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Holdrege Street",
+    "mi": 0.21,
+    "mph": 40,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Superior Street",
+    "mi": 0.19,
+    "mph": 40,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Havelock Avenue",
+    "mi": 0.14,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Cornhusker Highway",
+    "mi": 0.14,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "North Cotner Boulevard",
+    "mi": 0.13,
+    "mph": 30,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "North 84th Street",
+    "mi": 0.09,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Cornhusker Highway",
+    "mi": 0.08,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "North 48th Street",
+    "mi": 0.07,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "North 48th Street",
+    "mi": 0.07,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "North Cotner Boulevard",
+    "mi": 0.07,
+    "mph": 30,
+    "kind": "neighbour_disagrees"
+   }
+  ],
+  "gap": [
+   {
+    "name": "Fletcher Avenue",
+    "mi": 7.41,
+    "mph": 50,
+    "conflict": false
+   },
+   {
+    "name": "US Highway 6",
+    "mi": 2.3,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "US Highway 6",
+    "mi": 2.3,
+    "mph": 55,
+    "conflict": false
+   }
+  ]
+ },
+ "lintonin": {
+  "reports": [],
+  "conflicts": [],
+  "gap": [
+   {
+    "name": "SR 59",
+    "mi": 6.7,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "SR 54",
+    "mi": 3.43,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "SR 59",
+    "mi": 2.46,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "50 North",
+    "mi": 2.24,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "SR 54;SR 59",
+    "mi": 1.25,
+    "mph": 50,
+    "conflict": false
+   }
+  ]
+ },
+ "longpond": {
+  "reports": [],
+  "conflicts": [
+   {
+    "name": "PA 940",
+    "mi": 1.88,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "PA 940",
+    "mi": 0.3,
+    "mph": 45,
+    "kind": "neighbour_disagrees"
+   }
+  ],
+  "gap": [
+   {
+    "name": "Sullivan Trail",
+    "mi": 8.43,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "Prospect Street",
+    "mi": 2.44,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "PA 423",
+    "mi": 2.38,
+    "mph": 35,
+    "conflict": false
+   }
+  ]
+ },
+ "mahomet": {
+  "reports": [],
+  "conflicts": [],
+  "gap": [
+   {
+    "name": "County Road 350 East",
+    "mi": 3.01,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "East Oak Street",
+    "mi": 1.69,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "County Road 150 East",
+    "mi": 1.61,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "County Road 350 East",
+    "mi": 1.43,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "County Road 300 E",
+    "mi": 1.34,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "US 150",
+    "mi": 1.2,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "North Prairieview Road",
+    "mi": 1.03,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "County Road 2300 North",
+    "mi": 0.84,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Turkey Farm Road",
+    "mi": 0.83,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "West Oak Street",
+    "mi": 0.8,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "South Prairieview Road",
+    "mi": 0.65,
+    "mph": 40,
+    "conflict": false
+   }
+  ]
+ },
+ "mandeville": {
+  "reports": [],
+  "conflicts": [
+   {
+    "name": "Florida Street",
+    "mi": 1.11,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Highway 22",
+    "mi": 0.51,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Highway 190",
+    "mi": 0.5,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Lonesome Road",
+    "mi": 0.44,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Highway 22",
+    "mi": 0.43,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Highway 190",
+    "mi": 0.38,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "West Causeway Approach",
+    "mi": 0.31,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Girod Street",
+    "mi": 0.29,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "West Causeway Approach",
+    "mi": 0.25,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "East Causeway Approach",
+    "mi": 0.24,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Florida Street",
+    "mi": 0.22,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Highway 190",
+    "mi": 0.21,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "East Causeway Approach",
+    "mi": 0.21,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "US 190",
+    "mi": 0.18,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Highway 190",
+    "mi": 0.17,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "East Causeway Approach",
+    "mi": 0.14,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "East Causeway Approach",
+    "mi": 0.13,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "North Causeway Approach",
+    "mi": 0.13,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "West Causeway Approach",
+    "mi": 0.12,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "West Causeway Approach",
+    "mi": 0.11,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Highway 22",
+    "mi": 0.1,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "State Highway 59",
+    "mi": 0.1,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "State Highway 59",
+    "mi": 0.09,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Highway 190",
+    "mi": 0.08,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Highway 59",
+    "mi": 0.06,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   }
+  ],
+  "gap": [
+   {
+    "name": "Three Rivers Road",
+    "mi": 2.82,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Dove Park Road",
+    "mi": 2.36,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Pinecrest Drive",
+    "mi": 2.04,
+    "mph": 25,
+    "conflict": false
+   }
+  ]
+ },
+ "metamorami": {
+  "reports": [],
+  "conflicts": [],
+  "gap": [
+   {
+    "name": "Pratt Road",
+    "mi": 7.46,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Baldwin Road",
+    "mi": 4.97,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Clark Road",
+    "mi": 3.5,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "South Lapeer Road",
+    "mi": 3.35,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "Dryden Road",
+    "mi": 2.92,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Metamora Road",
+    "mi": 2.58,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "West Sutton Road",
+    "mi": 2.55,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "East Hunters Creek Road",
+    "mi": 2.22,
+    "mph": 25,
+    "conflict": false
+   }
+  ]
+ },
+ "mindenla": {
+  "reports": [],
+  "conflicts": [
+   {
+    "name": "Sibley Road",
+    "mi": 0.35,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "State Route 531",
+    "mi": 0.29,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Highway 79",
+    "mi": 0.08,
+    "mph": 45,
+    "kind": "neighbour_disagrees"
+   }
+  ],
+  "gap": []
+ },
+ "newiberia": {
+  "reports": [],
+  "conflicts": [
+   {
+    "name": "Coteau Road",
+    "mi": 0.99,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Detente Road",
+    "mi": 0.9,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "(unnamed)",
+    "mi": 0.06,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   }
+  ],
+  "gap": [
+   {
+    "name": "Lake Peigneur Road",
+    "mi": 3.73,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "(unnamed)",
+    "mi": 2.93,
+    "mph": 25,
+    "conflict": false
+   }
+  ]
+ },
+ "nixa": {
+  "reports": [],
+  "conflicts": [
+   {
+    "name": "West Mount Vernon Street",
+    "mi": 3.71,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "North Massey Boulevard",
+    "mi": 1.96,
+    "mph": 45,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "North Massey Boulevard",
+    "mi": 0.78,
+    "mph": 55,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "West Mount Vernon Street",
+    "mi": 0.49,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "West Mount Vernon Street",
+    "mi": 0.02,
+    "mph": 45,
+    "kind": "sourced_red"
+   }
+  ],
+  "gap": [
+   {
+    "name": "West Mount Vernon Street",
+    "mi": 3.71,
+    "mph": 99,
+    "conflict": true
+   },
+   {
+    "name": "North Massey Boulevard",
+    "mi": 1.96,
+    "mph": 45,
+    "conflict": true
+   },
+   {
+    "name": "South Nicholas Road",
+    "mi": 3.85,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "MO CC",
+    "mi": 3.58,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "North Nicholas Road",
+    "mi": 3.5,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "MO 14",
+    "mi": 2.52,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "North Cheyenne Road",
+    "mi": 2.09,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "US 160;MO 13",
+    "mi": 1.9,
+    "mph": 60,
+    "conflict": false
+   },
+   {
+    "name": "East North Street",
+    "mi": 1.89,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "West Tracker Road",
+    "mi": 1.77,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Massey Boulevard",
+    "mi": 1.51,
+    "mph": 60,
+    "conflict": false
+   },
+   {
+    "name": "North Main Street",
+    "mi": 1.51,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "South Main Street",
+    "mi": 1.48,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "South Main Street",
+    "mi": 1.45,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "MO F",
+    "mi": 1.32,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Northview Road",
+    "mi": 1.28,
+    "mph": 25,
+    "conflict": false
+   }
+  ]
+ },
+ "northdinwiddie": {
+  "reports": [],
+  "conflicts": [
+   {
+    "name": "Halifax Road",
+    "mi": 1.28,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Vaughan Road",
+    "mi": 0.92,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Squirrel Level Road",
+    "mi": 0.72,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Youngs Road",
+    "mi": 0.54,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Simpson Road",
+    "mi": 0.51,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Vaughan Road",
+    "mi": 0.28,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Wells Road",
+    "mi": 0.16,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "West Washington Street",
+    "mi": 0.16,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "West Washington Street",
+    "mi": 0.11,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Defense Road",
+    "mi": 0.1,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Halifax Road",
+    "mi": 0.09,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "South South Street",
+    "mi": 0.08,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   }
+  ],
+  "gap": [
+   {
+    "name": "River Road",
+    "mi": 5.37,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Duncan Road",
+    "mi": 4.42,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Boydton Plank Road",
+    "mi": 3.77,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Cox Road",
+    "mi": 3.24,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Hickory Road",
+    "mi": 2.39,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "River Road",
+    "mi": 2.33,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Church Road",
+    "mi": 2.08,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Matoaca Road",
+    "mi": 2.05,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Halloway Avenue",
+    "mi": 1.72,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Little Road",
+    "mi": 1.57,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Ferndale Road",
+    "mi": 1.36,
+    "mph": 99,
+    "conflict": false
+   }
+  ]
+ },
+ "pahrump": {
+  "reports": [],
+  "conflicts": [],
+  "gap": [
+   {
+    "name": "East Gamebird Road",
+    "mi": 7.73,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Charles Brown Highway",
+    "mi": 5.39,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "North Blagg Road",
+    "mi": 3.48,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "South Blagg Road",
+    "mi": 3.23,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "South Pahrump Valley Boulevard",
+    "mi": 3.21,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "East Calvada Boulevard",
+    "mi": 3.12,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "South Vicki Ann Road",
+    "mi": 3.0,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "West Basin Avenue",
+    "mi": 2.95,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "East Dandelion Street",
+    "mi": 2.14,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "West Wilson Road",
+    "mi": 2.01,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Pahrump Valley Boulevard",
+    "mi": 2.0,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "South Dandelion Street",
+    "mi": 1.86,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "East Mount Charleston Drive South",
+    "mi": 1.83,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Homestead Road",
+    "mi": 1.8,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Red Rock Drive",
+    "mi": 1.7,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Homestead Road",
+    "mi": 1.68,
+    "mph": 99,
+    "conflict": false
+   }
+  ]
+ },
+ "pearlriverla": {
+  "reports": [],
+  "conflicts": [
+   {
+    "name": "Robert Boulevard",
+    "mi": 0.85,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Pump Slough Road",
+    "mi": 0.68,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Doctor T J Smith Senior Expressway",
+    "mi": 0.44,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "US 11",
+    "mi": 0.3,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Concord Boulevard",
+    "mi": 0.2,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "LA 41",
+    "mi": 0.07,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   }
+  ],
+  "gap": []
+ },
+ "plainviewne": {
+  "reports": [],
+  "conflicts": [],
+  "gap": [
+   {
+    "name": "Highway 13",
+    "mi": 17.47,
+    "mph": 65,
+    "conflict": false
+   },
+   {
+    "name": "536 Avenue",
+    "mi": 8.81,
+    "mph": 55,
+    "conflict": false
+   }
+  ]
+ },
+ "portlande": {
+  "reports": [],
+  "conflicts": [
+   {
+    "name": "Northeast Glisan Street",
+    "mi": 2.63,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Northeast 181st Avenue",
+    "mi": 1.48,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "West Powell Boulevard",
+    "mi": 1.38,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Northeast Glisan Street",
+    "mi": 1.06,
+    "mph": 30,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "East Burnside Street",
+    "mi": 0.94,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "East Burnside Street",
+    "mi": 0.92,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Southeast 174th Avenue",
+    "mi": 0.84,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Southeast 162nd Avenue",
+    "mi": 0.71,
+    "mph": 30,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Northwest Burnside Road",
+    "mi": 0.7,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Southeast Powell Boulevard",
+    "mi": 0.68,
+    "mph": 30,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Southeast Foster Road",
+    "mi": 0.59,
+    "mph": 45,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Southeast 174th Avenue",
+    "mi": 0.51,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Southeast Regner Road",
+    "mi": 0.47,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Northeast 162nd Avenue",
+    "mi": 0.46,
+    "mph": 45,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Southeast Regner Road",
+    "mi": 0.46,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Southeast Foster Road",
+    "mi": 0.4,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Southeast 174th Avenue",
+    "mi": 0.39,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Southeast 145th Avenue",
+    "mi": 0.3,
+    "mph": 20,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Northeast Glisan Street",
+    "mi": 0.29,
+    "mph": 30,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Northeast Glisan Street",
+    "mi": 0.25,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Northeast 223rd Avenue",
+    "mi": 0.23,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Southeast Powell Boulevard",
+    "mi": 0.21,
+    "mph": 30,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Southeast 202nd Avenue",
+    "mi": 0.2,
+    "mph": 30,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Southeast Powell Boulevard",
+    "mi": 0.19,
+    "mph": 30,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Southeast 148th Avenue",
+    "mi": 0.19,
+    "mph": 30,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Southeast 217th Avenue",
+    "mi": 0.17,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Southeast Main Street",
+    "mi": 0.16,
+    "mph": 20,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Northeast 148th Avenue",
+    "mi": 0.16,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Northeast Glisan Street",
+    "mi": 0.14,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Northeast Glisan Street",
+    "mi": 0.14,
+    "mph": 40,
+    "kind": "sourced_red"
+   },
+   {
+    "name": "Southeast Powell Boulevard",
+    "mi": 0.12,
+    "mph": 30,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Southeast 148th Avenue",
+    "mi": 0.11,
+    "mph": 30,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Northeast Glisan Street",
+    "mi": 0.1,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Northeast 148th Avenue",
+    "mi": 0.08,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Southeast Powell Boulevard",
+    "mi": 0.08,
+    "mph": 30,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Southeast 212th Avenue",
+    "mi": 0.06,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Southeast 217th Avenue",
+    "mi": 0.06,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Southeast Foster Road",
+    "mi": 0.06,
+    "mph": 40,
+    "kind": "sourced_red"
+   },
+   {
+    "name": "Southeast Foster Road",
+    "mi": 0.05,
+    "mph": 40,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "West Powell Boulevard",
+    "mi": 0.04,
+    "mph": 40,
+    "kind": "sourced_red"
+   }
+  ],
+  "gap": [
+   {
+    "name": "Northeast Glisan Street",
+    "mi": 2.63,
+    "mph": 35,
+    "conflict": true
+   },
+   {
+    "name": "Northeast 181st Avenue",
+    "mi": 1.48,
+    "mph": 35,
+    "conflict": true
+   },
+   {
+    "name": "West Powell Boulevard",
+    "mi": 1.38,
+    "mph": 35,
+    "conflict": true
+   },
+   {
+    "name": "Northeast Glisan Street",
+    "mi": 1.06,
+    "mph": 30,
+    "conflict": true
+   },
+   {
+    "name": "East Burnside Street",
+    "mi": 0.94,
+    "mph": 35,
+    "conflict": true
+   },
+   {
+    "name": "East Burnside Street",
+    "mi": 0.92,
+    "mph": 35,
+    "conflict": true
+   },
+   {
+    "name": "Southeast 174th Avenue",
+    "mi": 0.84,
+    "mph": 25,
+    "conflict": true
+   },
+   {
+    "name": "Southeast 182nd Avenue",
+    "mi": 1.92,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Southeast Stark Street",
+    "mi": 1.6,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "Northeast Halsey Street",
+    "mi": 1.6,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Southeast Division Street",
+    "mi": 1.37,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "Southeast Stark Street",
+    "mi": 1.36,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Northeast Halsey Street",
+    "mi": 1.24,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "Northeast 201st Avenue",
+    "mi": 1.22,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Southeast Division Street",
+    "mi": 1.2,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "Southeast Butler Road",
+    "mi": 1.02,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "Southeast 190th Avenue",
+    "mi": 1.01,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Northeast San Rafael Street",
+    "mi": 1.0,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "East Burnside Street",
+    "mi": 1.0,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Northeast Sandy Boulevard",
+    "mi": 0.96,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "Southwest Butler Road",
+    "mi": 0.95,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Southwest 14th Drive",
+    "mi": 0.93,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Northeast Halsey Street",
+    "mi": 0.9,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Southeast Richey Road",
+    "mi": 0.88,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Northeast 172nd Avenue",
+    "mi": 0.87,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Southeast McKinley Road",
+    "mi": 0.86,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Southwest Eastman Parkway",
+    "mi": 0.78,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Southwest Highland Drive",
+    "mi": 0.76,
+    "mph": 35,
+    "conflict": false
+   }
+  ]
+ },
+ "poteau": {
+  "reports": [],
+  "conflicts": [
+   {
+    "name": "US 271",
+    "mi": 2.86,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "US 271",
+    "mi": 1.03,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "US 59",
+    "mi": 0.83,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "US 59;US 271",
+    "mi": 0.27,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   }
+  ],
+  "gap": [
+   {
+    "name": "US 271",
+    "mi": 2.86,
+    "mph": 99,
+    "conflict": true
+   },
+   {
+    "name": "US 271",
+    "mi": 1.03,
+    "mph": 99,
+    "conflict": true
+   },
+   {
+    "name": "US 59",
+    "mi": 0.83,
+    "mph": 99,
+    "conflict": true
+   },
+   {
+    "name": "OK 83",
+    "mi": 4.87,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "North Broadway Street",
+    "mi": 2.64,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "US 59;US 271",
+    "mi": 2.62,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "US 59",
+    "mi": 1.92,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "US 59;US 271",
+    "mi": 0.96,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "Dewey Avenue",
+    "mi": 0.91,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "North Witte Street",
+    "mi": 0.8,
+    "mph": 45,
+    "conflict": false
+   }
+  ]
+ },
+ "reedsspring": {
+  "reports": [],
+  "conflicts": [],
+  "gap": [
+   {
+    "name": "MO 13",
+    "mi": 5.26,
+    "mph": 50,
+    "conflict": false
+   },
+   {
+    "name": "Ance Creek Road",
+    "mi": 4.91,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "MO DD",
+    "mi": 4.68,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "MO 76;MO 265",
+    "mi": 3.15,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "MO OO",
+    "mi": 2.96,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Indian Point Road",
+    "mi": 2.56,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "James River Road",
+    "mi": 1.67,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "MO 265;MO 413",
+    "mi": 1.56,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Main Street",
+    "mi": 1.54,
+    "mph": 99,
+    "conflict": false
+   }
+  ]
+ },
+ "sapulpa": {
+  "reports": [],
+  "conflicts": [
+   {
+    "name": "West 81st Street South",
+    "mi": 1.28,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "US Historic 66;OK 33;OK 66",
+    "mi": 0.92,
+    "mph": 65,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Frankoma Road",
+    "mi": 0.7,
+    "mph": 45,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Frankoma Road",
+    "mi": 0.4,
+    "mph": 45,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "North Mission Street",
+    "mi": 0.33,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "West Dewey Avenue",
+    "mi": 0.23,
+    "mph": 45,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "East Dewey Avenue",
+    "mi": 0.19,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Officer Larry W. Cantrell and Mister Charles L. Cantrell Memorial Highway",
+    "mi": 0.15,
+    "mph": 45,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "South Mission Street",
+    "mi": 0.13,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "New Sapulpa Road",
+    "mi": 0.08,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "North Mission Street",
+    "mi": 0.06,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "West Dewey Avenue",
+    "mi": 0.06,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Officer Larry W. Cantrell and Mister Charles L. Cantrell Memorial Highway",
+    "mi": 0.06,
+    "mph": 60,
+    "kind": "neighbour_disagrees"
+   }
+  ],
+  "gap": [
+   {
+    "name": "West 81st Street South",
+    "mi": 1.28,
+    "mph": 25,
+    "conflict": true
+   },
+   {
+    "name": "US Historic 66;OK 33;OK 66",
+    "mi": 0.92,
+    "mph": 65,
+    "conflict": true
+   },
+   {
+    "name": "Frankoma Road",
+    "mi": 0.7,
+    "mph": 45,
+    "conflict": true
+   },
+   {
+    "name": "West Ozark Trail",
+    "mi": 2.2,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Canyon Road",
+    "mi": 2.2,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Hickory Hill Road",
+    "mi": 1.99,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "OK 66;OK 117",
+    "mi": 1.6,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "West Teel Road",
+    "mi": 1.36,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "South Hickory Street",
+    "mi": 1.31,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "New Sapulpa Road",
+    "mi": 1.08,
+    "mph": 60,
+    "conflict": false
+   },
+   {
+    "name": "Wickham Road",
+    "mi": 1.01,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "East Taft Avenue",
+    "mi": 0.98,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "West Hilton Road",
+    "mi": 0.94,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "West 81st Street South",
+    "mi": 0.9,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "East Hobson Avenue",
+    "mi": 0.87,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "East Taft Avenue",
+    "mi": 0.85,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "East Bryan Avenue",
+    "mi": 0.85,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "West Taft Avenue",
+    "mi": 0.83,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "West Bryan Avenue",
+    "mi": 0.77,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "East Martin Luther King, Junior Boulevard",
+    "mi": 0.75,
+    "mph": 25,
+    "conflict": false
+   }
+  ]
+ },
+ "saukcentre": {
+  "reports": [],
+  "conflicts": [
+   {
+    "name": "Main Street South",
+    "mi": 0.07,
+    "mph": 40,
+    "kind": "neighbour_disagrees"
+   }
+  ],
+  "gap": [
+   {
+    "name": "County Road 17",
+    "mi": 10.57,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "US 71",
+    "mi": 10.31,
+    "mph": 60,
+    "conflict": false
+   },
+   {
+    "name": "MN 28",
+    "mi": 8.99,
+    "mph": 60,
+    "conflict": false
+   },
+   {
+    "name": "County Road 185",
+    "mi": 3.9,
+    "mph": 55,
+    "conflict": false
+   }
+  ]
+ },
+ "seattles": {
+  "reports": [],
+  "conflicts": [
+   {
+    "name": "8th Avenue South",
+    "mi": 2.85,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Delridge Way Southwest",
+    "mi": 2.64,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Des Moines Memorial Drive South",
+    "mi": 2.15,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Beacon Avenue South",
+    "mi": 1.47,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "16th Avenue Southwest",
+    "mi": 1.02,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "South 128th Street",
+    "mi": 0.75,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "South Orcas Street",
+    "mi": 0.68,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Tukwila International Boulevard",
+    "mi": 0.66,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "35th Avenue Southwest",
+    "mi": 0.61,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Delridge Way Southwest",
+    "mi": 0.57,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Des Moines Memorial Drive South",
+    "mi": 0.52,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Beacon Avenue South",
+    "mi": 0.49,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "16th Avenue Southwest",
+    "mi": 0.49,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Martin Luther King Junior Way South",
+    "mi": 0.43,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "12th Avenue Southwest",
+    "mi": 0.42,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Airport Way South",
+    "mi": 0.41,
+    "mph": 45,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "16th Avenue Southwest",
+    "mi": 0.38,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Martin Luther King Junior Way South",
+    "mi": 0.37,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "East Marginal Way South",
+    "mi": 0.33,
+    "mph": 30,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Olson Place Southwest",
+    "mi": 0.33,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "16th Avenue Southwest",
+    "mi": 0.28,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "8th Avenue South",
+    "mi": 0.28,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Airport Way South",
+    "mi": 0.26,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Martin Luther King Junior Way South",
+    "mi": 0.25,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "2nd Avenue Southwest",
+    "mi": 0.25,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "South 96th Street",
+    "mi": 0.25,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "South 120th Street",
+    "mi": 0.24,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Southwest Trenton Street",
+    "mi": 0.19,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Southwest Roxbury Street",
+    "mi": 0.19,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "South Cloverdale Street",
+    "mi": 0.19,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Sylvan Way Southwest",
+    "mi": 0.19,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Southwest Dawson Street",
+    "mi": 0.18,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "South Orcas Street",
+    "mi": 0.17,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "16th Avenue Southwest",
+    "mi": 0.17,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Southwest Roxbury Street",
+    "mi": 0.16,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "4th Avenue South",
+    "mi": 0.16,
+    "mph": 30,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "15th Avenue South",
+    "mi": 0.15,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "4th Avenue South",
+    "mi": 0.15,
+    "mph": 30,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Martin Luther King Junior Way South",
+    "mi": 0.15,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "14th Avenue South",
+    "mi": 0.15,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   }
+  ],
+  "gap": [
+   {
+    "name": "8th Avenue South",
+    "mi": 2.85,
+    "mph": 25,
+    "conflict": true
+   },
+   {
+    "name": "Delridge Way Southwest",
+    "mi": 2.64,
+    "mph": 25,
+    "conflict": true
+   },
+   {
+    "name": "Des Moines Memorial Drive South",
+    "mi": 2.15,
+    "mph": 99,
+    "conflict": true
+   },
+   {
+    "name": "Beacon Avenue South",
+    "mi": 1.47,
+    "mph": 25,
+    "conflict": true
+   },
+   {
+    "name": "16th Avenue Southwest",
+    "mi": 1.02,
+    "mph": 25,
+    "conflict": true
+   },
+   {
+    "name": "South 128th Street",
+    "mi": 0.75,
+    "mph": 99,
+    "conflict": true
+   },
+   {
+    "name": "South Orcas Street",
+    "mi": 0.68,
+    "mph": 25,
+    "conflict": true
+   },
+   {
+    "name": "Tukwila International Boulevard",
+    "mi": 0.66,
+    "mph": 99,
+    "conflict": true
+   },
+   {
+    "name": "35th Avenue Southwest",
+    "mi": 0.61,
+    "mph": 25,
+    "conflict": true
+   },
+   {
+    "name": "Delridge Way Southwest",
+    "mi": 0.57,
+    "mph": 25,
+    "conflict": true
+   },
+   {
+    "name": "Des Moines Memorial Drive South",
+    "mi": 0.52,
+    "mph": 99,
+    "conflict": true
+   },
+   {
+    "name": "Beacon Avenue South",
+    "mi": 0.49,
+    "mph": 25,
+    "conflict": true
+   },
+   {
+    "name": "16th Avenue Southwest",
+    "mi": 0.49,
+    "mph": 25,
+    "conflict": true
+   },
+   {
+    "name": "West Marginal Way Southwest",
+    "mi": 2.08,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "Military Road South",
+    "mi": 1.57,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "West Marginal Place South",
+    "mi": 1.11,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "26th Avenue Southwest",
+    "mi": 1.0,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "21st Avenue Southwest",
+    "mi": 0.98,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "24th Avenue South",
+    "mi": 0.96,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Southwest Roxbury Street",
+    "mi": 0.95,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Myers Way South",
+    "mi": 0.89,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Ambaum Boulevard Southwest",
+    "mi": 0.75,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Southwest 114th Street",
+    "mi": 0.75,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Southwest 98th Street",
+    "mi": 0.71,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Myers Way South",
+    "mi": 0.71,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Interurban Avenue South",
+    "mi": 0.7,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "South 128th Street",
+    "mi": 0.67,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Southwest 116th Street",
+    "mi": 0.65,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Southwest Henderson Street",
+    "mi": 0.64,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "East Marginal Way South",
+    "mi": 0.64,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "5th Avenue South",
+    "mi": 0.63,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "8th Avenue Southwest",
+    "mi": 0.63,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "26th Avenue Southwest",
+    "mi": 0.63,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "Tukwila International Boulevard",
+    "mi": 0.63,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "9th Avenue Southwest",
+    "mi": 0.63,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "4th Avenue South",
+    "mi": 0.61,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Southwest Barton Street",
+    "mi": 0.61,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "1st Avenue South",
+    "mi": 0.55,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Southwest 102nd Street",
+    "mi": 0.54,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Southwest 107th Street",
+    "mi": 0.54,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Southwest 120th Street",
+    "mi": 0.53,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "4th Avenue Southwest",
+    "mi": 0.53,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Glendale Way South",
+    "mi": 0.53,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "Swift Avenue South",
+    "mi": 0.52,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "South Myrtle Place",
+    "mi": 0.51,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Military Road South",
+    "mi": 0.5,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Southwest 112th Street",
+    "mi": 0.49,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "South 116th Street",
+    "mi": 0.49,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "16th Avenue Southwest",
+    "mi": 0.49,
+    "mph": 35,
+    "conflict": false
+   }
+  ]
+ },
+ "siouxfalls": {
+  "reports": [],
+  "conflicts": [
+   {
+    "name": "West 12th Street",
+    "mi": 2.53,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "North Marion Road",
+    "mi": 2.4,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "West Madison Street",
+    "mi": 1.55,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "West Madison Street",
+    "mi": 0.61,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "South Shirley Avenue",
+    "mi": 0.25,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "West 12th Street",
+    "mi": 0.25,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   }
+  ],
+  "gap": [
+   {
+    "name": "West 12th Street",
+    "mi": 2.53,
+    "mph": 99,
+    "conflict": true
+   },
+   {
+    "name": "North Marion Road",
+    "mi": 2.4,
+    "mph": 99,
+    "conflict": true
+   },
+   {
+    "name": "West Madison Street",
+    "mi": 1.55,
+    "mph": 99,
+    "conflict": true
+   },
+   {
+    "name": "North Ellis Road",
+    "mi": 3.81,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "North Career Avenue",
+    "mi": 2.91,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "West 41st Street",
+    "mi": 2.35,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "West 12th Street",
+    "mi": 2.34,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "West Benson Road",
+    "mi": 2.33,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "263rd Street",
+    "mi": 2.33,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "South Kiwanis Avenue",
+    "mi": 2.27,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "South Western Avenue",
+    "mi": 2.22,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "West Maple Street",
+    "mi": 2.21,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "South Ellis Road",
+    "mi": 2.17,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "South Marion Road",
+    "mi": 2.0,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "North West Avenue",
+    "mi": 1.94,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "West 37th Street",
+    "mi": 1.75,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "North La Mesa Drive",
+    "mi": 1.75,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "North Westport Avenue",
+    "mi": 1.57,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "North Marion Road",
+    "mi": 1.56,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "South Sertoma Avenue",
+    "mi": 1.53,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "West Madison Street",
+    "mi": 1.51,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "West 26th Street",
+    "mi": 1.38,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "North Western Avenue",
+    "mi": 1.25,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "West 32nd Street",
+    "mi": 1.22,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "North Kiwanis Avenue",
+    "mi": 1.14,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "West 41st Street",
+    "mi": 1.08,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "West 22nd Street",
+    "mi": 1.04,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "South Valley View Road",
+    "mi": 1.0,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "South Louise Avenue",
+    "mi": 1.0,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "West 26th Street",
+    "mi": 0.98,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "North Louise Avenue",
+    "mi": 0.91,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "West 41st Street",
+    "mi": 0.87,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "West 41st Street",
+    "mi": 0.87,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "South Terry Avenue",
+    "mi": 0.87,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "West Silver Valley Drive",
+    "mi": 0.86,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "West 12th Street",
+    "mi": 0.86,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "West Burnside Street",
+    "mi": 0.83,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "West 33rd Street",
+    "mi": 0.81,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "South West Avenue",
+    "mi": 0.8,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "North Lyon Boulevard",
+    "mi": 0.76,
+    "mph": 35,
+    "conflict": false
+   }
+  ]
+ },
+ "smithsgrove": {
+  "reports": [],
+  "conflicts": [],
+  "gap": [
+   {
+    "name": "Glasgow Road",
+    "mi": 7.45,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Smiths Grove- Scottsville Road",
+    "mi": 6.89,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Louisville Road",
+    "mi": 6.38,
+    "mph": 55,
+    "conflict": false
+   }
+  ]
+ },
+ "spokanevalley": {
+  "reports": [],
+  "conflicts": [
+   {
+    "name": "East Upriver Drive",
+    "mi": 1.73,
+    "mph": 30,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "East 4th Avenue",
+    "mi": 0.99,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "East Upriver Drive",
+    "mi": 0.89,
+    "mph": 30,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "South Park Road",
+    "mi": 0.62,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "East Frederick Avenue",
+    "mi": 0.56,
+    "mph": 30,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "South Dishman-Mica Road",
+    "mi": 0.32,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "South Park Road",
+    "mi": 0.07,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   }
+  ],
+  "gap": [
+   {
+    "name": "East Upriver Drive",
+    "mi": 1.73,
+    "mph": 30,
+    "conflict": true
+   },
+   {
+    "name": "East 4th Avenue",
+    "mi": 0.99,
+    "mph": 35,
+    "conflict": true
+   },
+   {
+    "name": "East Upriver Drive",
+    "mi": 0.89,
+    "mph": 30,
+    "conflict": true
+   },
+   {
+    "name": "East Broadway Avenue",
+    "mi": 1.97,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "East Upriver Drive",
+    "mi": 1.86,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "East Columbia Drive",
+    "mi": 1.67,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "North Fancher Road",
+    "mi": 1.57,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "North Argonne Road",
+    "mi": 1.37,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "East Broadway Avenue",
+    "mi": 1.28,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "North Thierman Road",
+    "mi": 1.25,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "East Bigelow Gulch Road",
+    "mi": 1.09,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "North Argonne Road",
+    "mi": 1.08,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "East Valley Springs Road",
+    "mi": 1.01,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "East Mission Avenue",
+    "mi": 0.95,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "East Empire Avenue",
+    "mi": 0.94,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "East Mission Avenue",
+    "mi": 0.92,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "East 3rd Avenue",
+    "mi": 0.89,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "North Argonne Road",
+    "mi": 0.84,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "East 8th Avenue",
+    "mi": 0.77,
+    "mph": 35,
+    "conflict": false
+   }
+  ]
+ },
+ "starid": {
+  "reports": [],
+  "conflicts": [
+   {
+    "name": "North Pollard Lane",
+    "mi": 0.99,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "North Star Road",
+    "mi": 0.62,
+    "mph": 50,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "North Tree Farm Way",
+    "mi": 0.56,
+    "mph": 20,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "North Star Road",
+    "mi": 0.53,
+    "mph": 50,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "West Floating Feather Road",
+    "mi": 0.5,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "North Tree Farm Way",
+    "mi": 0.33,
+    "mph": 20,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "North Can Ada Road",
+    "mi": 0.31,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "West Tree Crest Drive",
+    "mi": 0.27,
+    "mph": 20,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "North Palmer Lane",
+    "mi": 0.23,
+    "mph": 45,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "West State Street",
+    "mi": 0.18,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "North Del Sol Way",
+    "mi": 0.13,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "West Floating Feather Road",
+    "mi": 0.11,
+    "mph": 40,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "North Star Road",
+    "mi": 0.1,
+    "mph": 50,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "South Star Road",
+    "mi": 0.09,
+    "mph": 50,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "North Black Cat Road",
+    "mi": 0.08,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "West State Street",
+    "mi": 0.08,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "North Star Road",
+    "mi": 0.08,
+    "mph": 50,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "West State Street",
+    "mi": 0.07,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "North Star Road",
+    "mi": 0.05,
+    "mph": 50,
+    "kind": "neighbour_disagrees"
+   }
+  ],
+  "gap": [
+   {
+    "name": "Emmett Highway",
+    "mi": 2.35,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "West Chinden Boulevard",
+    "mi": 2.27,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "West Lanktree Gulch Road",
+    "mi": 2.1,
+    "mph": 20,
+    "conflict": false
+   },
+   {
+    "name": "North Can Ada Road",
+    "mi": 1.99,
+    "mph": 50,
+    "conflict": false
+   },
+   {
+    "name": "Idaho Medal of Honor Highway",
+    "mi": 1.98,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "Emmett Highway",
+    "mi": 1.61,
+    "mph": 65,
+    "conflict": false
+   },
+   {
+    "name": "Joplin Road",
+    "mi": 1.48,
+    "mph": 45,
+    "conflict": false
+   }
+  ]
+ },
+ "stcharlesmo": {
+  "reports": [],
+  "conflicts": [],
+  "gap": [
+   {
+    "name": "South Saint Peters Parkway",
+    "mi": 4.59,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "North Saint Peters Parkway",
+    "mi": 4.51,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Mid Rivers Mall Drive",
+    "mi": 4.22,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "McClay Road",
+    "mi": 3.52,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Jungermann Road",
+    "mi": 3.15,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Saint Peters Howell Road",
+    "mi": 2.41,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Willott Road",
+    "mi": 2.35,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Towers Road",
+    "mi": 2.15,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Greens Bottom Road",
+    "mi": 2.14,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Westwood Drive",
+    "mi": 2.01,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Caulks Hill Road",
+    "mi": 1.91,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "West Sunny Hill Boulevard",
+    "mi": 1.9,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "Wolfrum Road",
+    "mi": 1.84,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Dingledine Road",
+    "mi": 1.78,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Kimberly Lane",
+    "mi": 1.76,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "MO N",
+    "mi": 1.74,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Kisker Road",
+    "mi": 1.68,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Greens Bottom Road",
+    "mi": 1.62,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "Pitman Hill Road",
+    "mi": 1.54,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Central School Road",
+    "mi": 1.49,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Ohmes Road",
+    "mi": 1.46,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Cambridge Crossing Drive",
+    "mi": 1.38,
+    "mph": 25,
+    "conflict": false
+   }
+  ]
+ },
+ "stgeorgeut": {
+  "reports": [],
+  "conflicts": [
+   {
+    "name": "Bloomington Hills Drive",
+    "mi": 1.22,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "East Brigham Road",
+    "mi": 0.99,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Sunland Drive",
+    "mi": 0.51,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "South 3000 East",
+    "mi": 0.44,
+    "mph": 40,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "South Dixie Drive",
+    "mi": 0.37,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "River Road",
+    "mi": 0.22,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Auto Mall Drive",
+    "mi": 0.07,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "East Fort Pierce Drive",
+    "mi": 0.06,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   }
+  ],
+  "gap": [
+   {
+    "name": "Bloomington Hills Drive",
+    "mi": 1.22,
+    "mph": 25,
+    "conflict": true
+   },
+   {
+    "name": "East Brigham Road",
+    "mi": 0.99,
+    "mph": 35,
+    "conflict": true
+   },
+   {
+    "name": "Pioneer Road",
+    "mi": 2.48,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "George Washington Boulevard",
+    "mi": 2.29,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "River Road",
+    "mi": 1.97,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Little Valley Road",
+    "mi": 1.96,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "South Hidden Valley Drive",
+    "mi": 1.76,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Carnelian Parkway",
+    "mi": 1.26,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Horseman Park Drive",
+    "mi": 1.12,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "South 3430 East",
+    "mi": 1.0,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Dixie Drive",
+    "mi": 0.94,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "Auto Mall Drive",
+    "mi": 0.94,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "East Commerce Drive",
+    "mi": 0.89,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "East Brigham Road",
+    "mi": 0.8,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "Cloud Drive",
+    "mi": 0.79,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Black Ridge Drive",
+    "mi": 0.78,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Indian Hills Drive",
+    "mi": 0.77,
+    "mph": 20,
+    "conflict": false
+   },
+   {
+    "name": "Man O War Road",
+    "mi": 0.73,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "South 3000 East",
+    "mi": 0.71,
+    "mph": 40,
+    "conflict": false
+   }
+  ]
+ },
+ "sumas": {
+  "reports": [],
+  "conflicts": [
+   {
+    "name": "West Front Street",
+    "mi": 0.22,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   }
+  ],
+  "gap": [
+   {
+    "name": "Garrison Road",
+    "mi": 1.77,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Boundary Road",
+    "mi": 1.01,
+    "mph": 60,
+    "conflict": false
+   },
+   {
+    "name": "Angus Campbell Road",
+    "mi": 1.0,
+    "mph": 50,
+    "conflict": false
+   },
+   {
+    "name": "McKenzie Road",
+    "mi": 0.87,
+    "mph": 50,
+    "conflict": false
+   }
+  ]
+ },
+ "summerset": {
+  "reports": [],
+  "conflicts": [
+   {
+    "name": "Deadwood Avenue",
+    "mi": 0.74,
+    "mph": 55,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Universal Drive",
+    "mi": 0.41,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Deadwood Avenue North",
+    "mi": 0.3,
+    "mph": 45,
+    "kind": "neighbour_disagrees"
+   }
+  ],
+  "gap": [
+   {
+    "name": "Erickson Ranch Road",
+    "mi": 5.3,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Sturgis Road",
+    "mi": 4.31,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Sturgis Road",
+    "mi": 2.78,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Norman Avenue",
+    "mi": 2.51,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Peaceful Pines Road",
+    "mi": 2.26,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Quaal Road",
+    "mi": 2.06,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Sturgis Road",
+    "mi": 1.57,
+    "mph": 50,
+    "conflict": false
+   }
+  ]
+ },
+ "thibodaux": {
+  "reports": [],
+  "conflicts": [
+   {
+    "name": "North Canal Boulevard",
+    "mi": 0.24,
+    "mph": 35,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Percy Brown Road",
+    "mi": 0.21,
+    "mph": 55,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Jackson Street",
+    "mi": 0.13,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Saint Mary Street",
+    "mi": 0.08,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   }
+  ],
+  "gap": []
+ },
+ "twinfalls": {
+  "reports": [],
+  "conflicts": [
+   {
+    "name": "Elizabeth Boulevard",
+    "mi": 0.18,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   }
+  ],
+  "gap": [
+   {
+    "name": "Addison Avenue East",
+    "mi": 3.86,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "North 3300 East",
+    "mi": 2.99,
+    "mph": 50,
+    "conflict": false
+   },
+   {
+    "name": "East 3700 North",
+    "mi": 2.87,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Kimberly Road",
+    "mi": 2.64,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Eastland Drive North",
+    "mi": 2.46,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Kimberly Road",
+    "mi": 2.07,
+    "mph": 60,
+    "conflict": false
+   },
+   {
+    "name": "Blue Lakes Boulevard North",
+    "mi": 2.06,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Hankins Road",
+    "mi": 1.99,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Stadium Boulevard",
+    "mi": 1.99,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Locust Street North",
+    "mi": 1.98,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "East 4000 North",
+    "mi": 1.85,
+    "mph": 50,
+    "conflict": false
+   },
+   {
+    "name": "Falls Avenue East",
+    "mi": 1.83,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Harrison Street South",
+    "mi": 1.5,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Orchard Drive East",
+    "mi": 1.49,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Madrona Street North",
+    "mi": 1.42,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "North 3100 East",
+    "mi": 1.01,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Heyburn Avenue",
+    "mi": 1.0,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Filer Avenue",
+    "mi": 1.0,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Locust Street",
+    "mi": 1.0,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Hankins Road North",
+    "mi": 1.0,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "East 3600 North",
+    "mi": 1.0,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Blue Lakes Boulevard South",
+    "mi": 1.0,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Highland Avenue East",
+    "mi": 0.99,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "East 3600 North",
+    "mi": 0.99,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "3000 North",
+    "mi": 0.99,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Falls Avenue",
+    "mi": 0.99,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Park Avenue",
+    "mi": 0.99,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "North 3100 East",
+    "mi": 0.99,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Shoup Avenue",
+    "mi": 0.97,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Orchard Drive",
+    "mi": 0.97,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "East 4000 North",
+    "mi": 0.94,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Blue Lakes Boulevard",
+    "mi": 0.92,
+    "mph": 99,
+    "conflict": false
+   }
+  ]
+ },
+ "wichitae": {
+  "reports": [],
+  "conflicts": [
+   {
+    "name": "South Rock Road",
+    "mi": 7.35,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "East Central Avenue",
+    "mi": 3.63,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "East Pawnee Street",
+    "mi": 1.81,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "East Douglas Avenue",
+    "mi": 1.43,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "North Webb Road",
+    "mi": 0.92,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "East Douglas Avenue",
+    "mi": 0.49,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "North Webb Road",
+    "mi": 0.4,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "East Kellogg Drive",
+    "mi": 0.31,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "East Lincoln Street",
+    "mi": 0.31,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "South 127th Street East",
+    "mi": 0.19,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "South Rock Road",
+    "mi": 0.07,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   }
+  ],
+  "gap": [
+   {
+    "name": "South Rock Road",
+    "mi": 7.35,
+    "mph": 99,
+    "conflict": true
+   },
+   {
+    "name": "East Central Avenue",
+    "mi": 3.63,
+    "mph": 99,
+    "conflict": true
+   },
+   {
+    "name": "South Greenwich Road",
+    "mi": 4.99,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "North Greenwich Road",
+    "mi": 3.38,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "South Webb Road",
+    "mi": 3.29,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "East Pawnee Street",
+    "mi": 3.15,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "South Greenwich Road",
+    "mi": 3.0,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "East Harry Street",
+    "mi": 2.69,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "East Harry Street",
+    "mi": 2.65,
+    "mph": 40,
+    "conflict": false
+   }
+  ]
+ },
+ "wichitaw": {
+  "reports": [],
+  "conflicts": [
+   {
+    "name": "South Maize Road",
+    "mi": 3.68,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "South 119th Street West",
+    "mi": 1.99,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "West Central Avenue",
+    "mi": 1.87,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "West Kellogg Drive",
+    "mi": 1.08,
+    "mph": 40,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "West Kellogg Drive North",
+    "mi": 0.77,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "North Maize Road",
+    "mi": 0.62,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "North 119th Street West",
+    "mi": 0.43,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "North Maize Road",
+    "mi": 0.32,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "North Maize Road",
+    "mi": 0.3,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "South Tyler Road",
+    "mi": 0.28,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "North 119th Street West",
+    "mi": 0.13,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   }
+  ],
+  "gap": [
+   {
+    "name": "South Maize Road",
+    "mi": 3.68,
+    "mph": 99,
+    "conflict": true
+   },
+   {
+    "name": "South 135th Street West",
+    "mi": 6.21,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "West Maple Street",
+    "mi": 5.45,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "South 151st Street West",
+    "mi": 4.51,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "West 23rd Street South",
+    "mi": 3.3,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "West Southwest Boulevard",
+    "mi": 3.27,
+    "mph": 60,
+    "conflict": false
+   },
+   {
+    "name": "South Tyler Road",
+    "mi": 3.16,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "West Central Street",
+    "mi": 3.16,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "West Pawnee Street",
+    "mi": 2.69,
+    "mph": 30,
+    "conflict": false
+   }
+  ]
+ },
+ "woodworth": {
+  "reports": [],
+  "conflicts": [
+   {
+    "name": "Robinson Bridge Road",
+    "mi": 0.45,
+    "mph": 25,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Robinson Bridge Road",
+    "mi": 0.34,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   }
+  ],
+  "gap": []
+ },
+ "youngstownoh": {
+  "reports": [],
+  "conflicts": [
+   {
+    "name": "West Western Reserve Road",
+    "mi": 1.71,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Market Street",
+    "mi": 0.42,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Market Street",
+    "mi": 0.2,
+    "mph": 40,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Woodworth Road",
+    "mi": 0.16,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   },
+   {
+    "name": "Market Street",
+    "mi": 0.09,
+    "mph": 99,
+    "kind": "neighbour_disagrees"
+   }
+  ],
+  "gap": [
+   {
+    "name": "Detwiler Road",
+    "mi": 3.14,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Sharrott Road",
+    "mi": 3.02,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Tippecanoe Road",
+    "mi": 2.51,
+    "mph": 25,
+    "conflict": false
+   }
+  ]
  }
 }

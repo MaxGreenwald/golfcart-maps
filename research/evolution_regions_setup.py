@@ -19,7 +19,7 @@ Rule for this batch (Max t562u: never mark a road legal without an official sour
 import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, "..")
 sys.path.insert(0, HERE)
-from evolution_regions_table import NEW, BATCH2
+from evolution_regions_table import NEW, BATCH2, BATCH3
 def J(p): return json.load(open(os.path.join(ROOT, p)))
 def W(p, d, indent=1):
     fp = os.path.join(ROOT, p)
@@ -100,6 +100,115 @@ NOT_FOUND = "No town golf cart or LSV ordinance was found in the Dec 16 search. 
 NOT_FOUND2 = "The Dec 16 search results (titles and snippets) did not show a town golf cart ordinance or LSV road ban; town codes were not read in full. "
 SEARCH2 = {}
 
+# Batch 3 (t730u, Dec 16 2026): states whose LSV statute was read in full (/workspace/gcm/notes/eeg54-batch3.md).
+# Per state: name, LSV (cite, url, what it says), golf carts (cite, url, what it says), why plain golf carts stay red.
+# LSV caps come from the state entry in public/data/rules.json (IL 30, PA 25, NJ 25, KS planned at 35 though its statute says 40).
+# Plain golf carts stay red in every batch 3 region (same as GA, NC, AZ): no town street list is drawn.
+B3 = {
+ "LA": ("Louisiana", ("La. R.S. 32:300.1", "https://legis.la.gov/Legis/Law.aspx?d=181445", "LSVs on roads posted 35 mph or less; they may cross faster roads"),
+        ("La. R.S. 32:299.4", "https://legis.la.gov/Legis/Law.aspx?d=962468", "golf carts only on parish roads or town streets the parish or town designates and signs"),
+        "Louisiana allows plain golf carts only on parish roads or town streets the parish or town has designated and signed."),
+ "MO": ("Missouri", ("RSMo 304.029", "https://revisor.mo.gov/main/OneSection.aspx?section=304.029", "LSVs on roads posted 35 mph or less; they may cross faster roads"),
+        ("RSMo 304.034", "https://revisor.mo.gov/main/OneSection.aspx?section=304.034", "golf carts only where a city allows them by ordinance or resolution, never on state or federal highways except to cross"),
+        "Missouri allows plain golf carts on streets only where a city allows them by ordinance or resolution."),
+ "MN": ("Minnesota", ("Minn. Stat. 169.224", "https://www.revisor.mn.gov/statutes/cite/169.224", "neighborhood electric vehicles not on streets posted over 35 mph, except to cross"),
+        ("Minn. Stat. 169.045", "https://www.revisor.mn.gov/statutes/cite/169.045", "motorized golf carts only on roads a county, city or town designates by ordinance, with a permit"),
+        "Minnesota allows plain golf carts only on roads a county, city or town has designated by ordinance, with a permit."),
+ "IN": ("Indiana", ("IC 9-21-5-8.5", "https://iga.in.gov/ic/2026/Title_9/Article_21/Chapter_5.pdf", "LSVs not on highways with a speed limit over 35 mph"),
+        ("IC 9-21-8-57", "https://law.justia.com/codes/indiana/title-9/article-21/chapter-8/section-9-21-8-57/", "golf carts not on highways unless a local ordinance allows them"),
+        "Indiana allows plain golf carts on streets only where a local ordinance allows them."),
+ "OK": ("Oklahoma", ("47 O.S. 11-805.1", "https://law.justia.com/codes/oklahoma/title-47/section-47-11-805-1/", "LSVs not on streets posted over 35 mph; they may cross faster streets"),
+        ("47 O.S. 11-1116", "https://law.justia.com/codes/oklahoma/title-47/section-47-11-1116/", "golf carts only where a city ordinance allows them, or on county roads posted 25 mph or less that the county approves and signs"),
+        "Oklahoma allows plain golf carts on streets only where a city ordinance allows them, or on county roads the county has approved and signed."),
+ "VA": ("Virginia", ("Va. Code 46.2-908.3", "https://law.lis.virginia.gov/vacode/title46.2/chapter8/section46.2-908.3/", "LSVs on highways posted 35 mph or less; they may cross faster highways"),
+        ("Va. Code 46.2-916.2", "https://law.lis.virginia.gov/vacode/title46.2/chapter8/section46.2-916.2/", "golf carts only on highways a county, city or town designates by ordinance"),
+        "Virginia allows plain golf carts only on highways a county, city or town has designated by ordinance."),
+ "WA": ("Washington", ("RCW 46.61.725", "https://app.leg.wa.gov/RCW/default.aspx?cite=46.61.725", "neighborhood electric vehicles on roads posted 35 mph or less, but not on state highways where they are posted over 30 mph"),
+        ("RCW 46.08.175", "https://app.leg.wa.gov/RCW/default.aspx?cite=46.08.175", "golf carts only inside a golf cart zone a city or county creates, on streets posted 25 mph or less"),
+        "Washington allows plain golf carts only inside a golf cart zone a city or county has created."),
+ "NE": ("Nebraska", ("Neb. Rev. Stat. 60-6,380", "https://nebraskalegislature.gov/laws/statutes.php?statute=60-6,380", "LSVs on roads posted 35 mph or less; they may cross faster roads"),
+        ("Neb. Rev. Stat. 60-6,381", "https://nebraskalegislature.gov/laws/statutes.php?statute=60-6,381", "golf car vehicles only where a city, village or county ordinance allows them, in daylight, on streets posted 35 mph or less"),
+        "Nebraska allows plain golf carts on streets only where a city, village or county ordinance allows them."),
+ "NY": ("New York", ("N.Y. VTL 2262", "https://www.nysenate.gov/legislation/laws/VAT/2262", "LSVs not on highways with a speed limit over 35 mph; they may cross where the road meets one posted 35 mph or less"),
+        ("NY DMV unregistered vehicles", "https://dmv.ny.gov/registration/electric-scooters-and-bicycles-and-other-unregistered-vehicles", "a golf cart cannot be registered or driven on New York streets"),
+        "The New York DMV says a golf cart cannot be registered or driven on public streets."),
+ "OH": ("Ohio", ("ORC 4511.214", "https://codes.ohio.gov/ohio-revised-code/section-4511.214", "LSVs not on streets posted over 35 mph; they may cross faster streets"),
+        ("ORC 4511.215", "https://codes.ohio.gov/ohio-revised-code/section-4511.215", "under-speed vehicles such as golf carts only where the local authority allows them, on streets posted 35 mph or less"),
+        "Ohio allows plain golf carts on streets only where the local authority allows them."),
+ "NM": ("New Mexico", ("NMSA 66-3-1103", "https://law.justia.com/codes/new-mexico/chapter-66/article-3/part-12/section-66-3-1103/", "registered neighborhood electric cars on roads posted 35 mph or less; they may cross faster roads"),
+        ("NMSA 66-3-1103", "https://law.justia.com/codes/new-mexico/chapter-66/article-3/part-12/section-66-3-1103/", "covers neighborhood electric cars only; no state law opens streets to plain golf carts"),
+        "New Mexico has no state law that opens streets to plain golf carts, so only local rules could."),
+ "NV": ("Nevada", ("NRS 484B.637", "https://www.leg.state.nv.us/nrs/NRS-484B.html", "registered LSVs on highways posted 35 mph or less; faster highways only to cross"),
+        ("NRS 482.210", "https://www.leg.state.nv.us/Division/Legal/LaWLibrary/NRS/NRS-482.html", "golf carts only on highways a city or county designates, with a permit"),
+        "Nevada allows plain golf carts only on highways a city or county has designated, with a permit."),
+ "OR": ("Oregon", ("ORS 811.512", "https://www.oregonlegislature.gov/bills_laws/ors/ors811.html", "LSVs not on highways posted over 35 mph unless a city or county ordinance allows it"),
+        ("ORS 810.070", "https://www.oregonlegislature.gov/bills_laws/ors/ors810.html", "golf carts only on highways a road authority designates by ordinance, next to a golf course in a qualifying development"),
+        "Oregon allows plain golf carts only on highways a road authority has designated by ordinance."),
+ "SD": ("South Dakota", ("SDCL 32-25-27", "https://sdlegislature.gov/Statutes/32-25-27", "LSVs not on highways posted over 35 mph"),
+        ("SDCL 32-14-15.1", "https://sdlegislature.gov/Statutes/32-14-15.1", "golf carts on town streets where a town or township ordinance allows them; on a state or county highway only where it is posted 25 mph or less"),
+        "South Dakota leaves town streets to town and township ordinances."),
+ "CO": ("Colorado", ("C.R.S. 42-4-109.5", "https://leg.colorado.gov/sites/default/files/images/olls/crs2024-title-42.pdf", "LSVs on roads posted 35 mph or less; they may cross faster roads"),
+        ("C.R.S. 42-4-111(1)(bb)", "https://leg.colorado.gov/sites/default/files/images/olls/crs2024-title-42.pdf", "golf cars only where a local authority allows them, not on state highways except to cross"),
+        "Colorado allows plain golf carts on streets only where a local authority allows them."),
+ "KY": ("Kentucky", ("KRS 189.282", "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=6359", "LSVs on roads posted 35 mph or less; they cross faster roads only at a signalized intersection"),
+        ("KRS 189.286", "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=50004", "golf carts only on roads a local ordinance names, with a permit and inspection"),
+        "Kentucky allows plain golf carts only on roads a local ordinance names, with a permit."),
+ "ND": ("North Dakota", ("N.D.C.C. 39-29.1-07", "https://ndlegis.gov/cencode/t39c29-1.pdf", "LSVs not on highways posted over 35 mph; they may cross to reach a road posted 35 mph or less"),
+        ("N.D.C.C. 40-05-22", "https://ndlegis.gov/cencode/t40c05.pdf", "golf carts only on city streets a city ordinance allows, not at night"),
+        "North Dakota allows plain golf carts only on city streets a city ordinance allows."),
+ "NH": ("New Hampshire", ("RSA 265:158", "https://www.gc.nh.gov/rsa/html/XXI/265/265-158.htm", "neighborhood electric vehicles only on ways posted 35 mph or less; they may cross faster ways"),
+        ("RSA 265:158", "https://www.gc.nh.gov/rsa/html/XXI/265/265-158.htm", "covers neighborhood electric vehicles only; no state law opens streets to plain golf carts"),
+        "New Hampshire has no state law that opens streets to plain golf carts."),
+ "UT": ("Utah", ("Utah Code 41-6a-1508", "https://le.utah.gov/xcode/Title41/Chapter6a/41-6a-S1508.html", "LSVs not on highways posted over 35 mph, except to cross"),
+        ("Utah Code 41-6a-1510", "https://le.utah.gov/xcode/Title41/Chapter6a/41-6a-S1510.html", "golf carts not on highways unless the city allows them by ordinance on named highways"),
+        "Utah allows plain golf carts only on highways a city has named by ordinance."),
+ "ID": ("Idaho", ("Idaho Code 49-663", "https://legislature.idaho.gov/statutesrules/idstat/title49/t49ch6/sect49-663/", "neighborhood electric vehicles not on highways posted over 35 mph, and they may not cross a highway posted over 45 mph"),
+        ("Idaho Code 49-663", "https://legislature.idaho.gov/statutesrules/idstat/title49/t49ch6/sect49-663/", "covers neighborhood electric vehicles only; no state law opens streets to plain golf carts"),
+        "Idaho has no state law that opens streets to plain golf carts, so only local rules could."),
+ "MI": ("Michigan", ("MCL 257.660(8)", "https://www.legislature.mi.gov/Laws/MCL?objectName=MCL-257-660", "LSVs not on streets with a speed limit over 35 mph, except to cross"),
+        ("MCL 257.657a", "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-257-657a", "golf carts only where a city, village or township allows them by resolution, not on state trunk lines except to cross"),
+        "Michigan allows plain golf carts only where a city, village or township has adopted a resolution."),
+ "IL": ("Illinois", ("625 ILCS 5/11-1426.2", "https://www.ilga.gov/documents/legislation/ilcs/documents/062500050K11-1426.2.htm", "LSVs on streets posted 30 mph or less; a town may open streets posted 31 to 35 mph by ordinance with signs"),
+        ("625 ILCS 5/11-1426.1", "https://www.ilga.gov/documents/legislation/ilcs/documents/062500050K11-1426.1.htm", "golf carts only where a local ordinance or resolution allows them, on streets posted 35 mph or less"),
+        "Illinois allows plain golf carts on streets only where a town ordinance or resolution allows them."),
+ "PA": ("Pennsylvania", ("75 Pa.C.S. 3593", "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.035.093.000..HTM", "LSVs on roads posted 25 mph or less; 26 to 35 mph only where PennDOT or a local ordinance allows it"),
+        ("75 Pa.C.S. 77A01", "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.077A001.000..HTM", "golf carts not on highways except golf course crossings and direct crossings"),
+        "Pennsylvania does not allow plain golf carts on highways except to cross."),
+ "NJ": ("New Jersey", ("N.J.S.A. 39:4-31.1", "https://www.nj.gov/mvc/vehicletopics/lowspeed.htm", "LSVs on roads posted 25 mph or less; 26 to 35 mph only by local ordinance or NJDOT order"),
+        ("NJ MVC low-speed vehicles", "https://www.nj.gov/mvc/vehicletopics/lowspeed.htm", "only titled, registered LSVs; plain golf carts are not street-legal"),
+        "New Jersey allows only titled, registered LSVs on public roads, not plain golf carts."),
+ "KS": ("Kansas", ("K.S.A. 8-15,101", "https://www.ksrevisor.gov/statutes/chapters/ch08/008_015_0101.html", "LSVs on roads posted 40 mph or less; this map plans on 35 mph or less"),
+        ("K.S.A. 8-15,108", "https://www.ksrevisor.gov/statutes/chapters/ch08/008_015_0108.html", "golf carts not on state or federal highways, inside a city only where the city allows them, and never on roads posted over 30 mph"),
+        "Kansas allows plain golf carts inside a city only where the city allows them."),
+}
+B3_CAP = {"IL": 30, "PA": 25, "NJ": 25}   # LSV cap on this map; every other batch 3 state is 35 (Kansas planned at 35)
+B3_UNV = {
+ "WA": "RCW 46.61.725 keeps neighborhood electric vehicles off state highways where they are posted over 30 mph. This map bans every numbered state, US and interstate route in the box end to end, which is stricter than the statute.",
+ "KS": "Kansas lets LSVs use roads posted up to 40 mph (K.S.A. 8-15,101). This map plans on 35 mph or less.",
+ "IL": "An Illinois town may open streets posted 31 to 35 mph to LSVs by ordinance with signs. No such ordinance is drawn, so this map uses the 30 mph default.",
+ "PA": "PennDOT (state roads) or a local ordinance (local roads) may open roads posted 26 to 35 mph to LSVs. None is drawn, so this map uses the 25 mph default.",
+ "NJ": "A town, county or NJDOT may open roads posted 26 to 35 mph to LSVs. None is drawn, so this map uses the 25 mph default.",
+ "SD": "SDCL 32-14-15.1 lets golf carts use a state or county highway posted 25 mph or less. That allowance is not drawn; plain golf carts stay red here.",
+ "OR": "ORS 811.512 lets a city or county ordinance open roads over 35 mph to LSVs. None is drawn, so this map uses the 35 mph limit.",
+}
+# Washington: numbered state routes (RCW 47.17 lists the state highways, including US and interstate routes) banned end to end.
+WA_STATE_HWY = r"(^|;) ?(SR|WA|US|I) ?-?[0-9]+[A-Z]?($|;| )"
+NOT_FOUND3 = ("Batch 3 (Dec 16 2026): web search results (titles and snippets) were screened for a town LSV road ban, and none showed; "
+              "town codes were not read in full. A town golf cart ordinance may exist; plain golf carts stay red here until its street list is drawn. ")
+
+def profile3(rid, st, town):
+    name, (lc, lu, ld), (gc, gu, gd), why = B3[st]
+    note = f"{why} {town}'s own golf cart rules are not drawn on this map yet, so plain golf carts stay red here."
+    rule = {"golf_cart": cart_red(note, f"{gc}: {gd}.", gu)}
+    enf = [src(lc, lu)] + ([src(gc, gu)] if gu != lu or gc != lc else [])
+    law = f"{lc} ({ld}) and {gc} ({gd})." if gc != lc else f"{lc} ({ld})."
+    unv = ["Untagged residential, service and unclassified roads are assumed 25 mph. A road posted above the cap would show as legal until a sign or a DOT speed is added. A posted sign still wins.",
+           "This box is drawn around the town, not its city limits, so it can include unincorporated county roads. A county or town can still ban LSVs from a specific road."]
+    if st in B3_UNV: unv.append(B3_UNV[st])
+    return rule, enf, law, lu, unv
+
+BANS3 = {}   # filled below for Washington regions
+
 def cart_red(note, cite, url, desig=False):
     o = {"not_street_legal": True, "max_posted": 0, "cross": False} if not desig else {"designated_only": True, "max_posted": 25, "cross": True}
     o.update(note=note, cite=cite, url=url)
@@ -108,6 +217,7 @@ def cart_red(note, cite, url, desig=False):
 def profile(rid, st, town):
     """(region rule or None, enforcement sources, state-law text, unverified lines) for one new region."""
     loc = LOCAL.get(rid)
+    if rid in BATCH3: return profile3(rid, st, town)
     if st == "TX":
         # Max t743u (Dec 16 2026, "texas yes"): every Texas region follows the state flag rules.json TX.carts_same_as_lsv,
         # so plain golf carts use the same roads as LSVs. No region rule, like Port Aransas and Rockport.
@@ -193,11 +303,13 @@ def build():
                "cover": f"{names} and the streets around them only, not the whole metro area. Pick another city in the menu above.", "slug": slug}
         if rule: reg["rule"] = rule
         bans = BANS.get(rid, [])
+        if rid in BATCH3 and st == "WA":
+            bans = [{"names": WA_STATE_HWY, "url": B3["WA"][1][1], "label": "RCW 46.61.725: no neighborhood electric vehicles on state highways (RCW 47.17) where posted over 30 mph; this map bans the whole numbered route"}]
         cfg = {"poly": rect(*bb), "bans": bans, "unverified": unv,
                "sources": [f'{x["label"]} {x["url"]}' for x in enf] + ["OpenStreetMap", "FHWA HPMS speed limits"],
                "enforcement": {"checked": DAY, "result": "bans_applied" if bans else "none_found", "sources": enf,
-                               "note": (LOCAL[rid][1] + " " if rid in LOCAL else SEARCH2.get(rid, NOT_FOUND2 if rid in BATCH2 else NOT_FOUND)) +
-                                       ("Its named road bans are applied for golf carts and LSVs. " if bans else "No town road ban for LSVs was found. ") +
+                               "note": (LOCAL[rid][1] + " " if rid in LOCAL else NOT_FOUND3 if rid in BATCH3 else SEARCH2.get(rid, NOT_FOUND2 if rid in BATCH2 else NOT_FOUND)) +
+                                       (("The state LSV statute's state highway rule is applied as a ban on numbered routes. No town road ban for LSVs was found. " if rid in BATCH3 else "Its named road bans are applied for golf carts and LSVs. ") if bans else "No town road ban for LSVs was found. ") +
                                        "Posted signs do not lift a ban. A golf cart street list that is not digitized stays red for plain golf carts."},
                "status": f"Added (evolution dealers, {DAY})"}
         if rid in LOCAL:
@@ -205,12 +317,16 @@ def build():
                    "applied": ("research/regions/%s.json bans; " % rid if bans else "") + "plain golf carts kept to the state rule or red; LSVs follow the state LSV statute"}
             acc_kind = "regions"
         else:
-            acc = {"text": "state law, no local ordinance found", "law": law, "law_url": law_url,
-                   "searched": (f"Web search '{town} {st} golf cart ordinance' on {DAY} (batch 2: result titles and snippets screened, town codes not read in full)." if rid in BATCH2 else f"Web search '{town} {st} golf cart ordinance city streets' on {DAY} and the town code results it returned.") + " No town golf cart ordinance was found."}
+            if rid in BATCH3:
+                acc = {"text": "state law, no local ordinance found", "law": law, "law_url": law_url,
+                       "searched": f"Web search '{town} {B3[st][0]} golf cart ordinance low speed vehicle city streets' on {DAY} (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."}
+            else:
+                acc = {"text": "state law, no local ordinance found", "law": law, "law_url": law_url,
+                       "searched": (f"Web search '{town} {st} golf cart ordinance' on {DAY} (batch 2: result titles and snippets screened, town codes not read in full)." if rid in BATCH2 else f"Web search '{town} {st} golf cart ordinance city streets' on {DAY} and the town code results it returned.") + " No town golf cart ordinance was found."}
             acc_kind = "state_law"
         lead = {"TX": "Texas's neighborhood electric vehicle statute", "FL": "Florida's LSV statute", "CA": "California's LSV and golf cart statutes",
                 "SC": "South Carolina's LSV and golf cart statutes", "NC": "North Carolina's LSV statute", "AZ": "Arizona's NEV statute",
-                "AL": "Foley's published LSV rule", "DE": "Delaware's LSV statute", "GA": "Georgia's LSV statute"}[st]
+                "AL": "Foley's published LSV rule", "DE": "Delaware's LSV statute", "GA": "Georgia's LSV statute"}[st] if rid not in BATCH3 else f"{B3[st][0]}'s LSV statute"
         res = [{"lead": f"{lead} is the road rule used for {town}.", "name": enf[0]["label"] + ("" if len(enf[0]["label"].split()) >= 3 else ", official state law text"), "url": enf[0]["url"]}]
         out.append(dict(region=reg, cfg=cfg, acc=acc, acc_kind=acc_kind, res=res, towns=towns, st=st, rid=rid, slug=slug, loc=LOCAL.get(rid), bans=bans))
     return out
