@@ -83,6 +83,10 @@ def text(st, rid, town):
         return ("Street-legal LSVs yes, plain golf carts no. In {n}, LSVs may use roads posted 35 mph or less. Delaware does not allow golf carts on its highways.",
                 ("no", "Not on public roads", "n/a", "Delaware DMV"), LSV_ROW, [DELSV, DEGC],
                 [("Can I drive a regular golf cart in {n}?", "No. The Delaware DMV says golf carts are not allowed on Delaware highways.")])
+    if st == "GA" and rid != "brunswickga":
+        return ("Street-legal LSVs yes. Plain golf carts are red on this map for now. In {n}, LSVs may use roads posted 35 mph or less. Georgia leaves golf carts to city and county ordinances, and {n}'s rules are not drawn here yet.",
+                ("limited", "Only where the city or county allows", "n/a", "Not drawn on this map yet"), LSV_ROW, [GALSV, GAGC],
+                [("Can I drive a regular golf cart in {n}?", RED_FAQ.format(why="Georgia leaves golf carts to local ordinances, and the town's street rules are not drawn here."))])
     if st == "GA":
         return ("Street-legal LSVs yes. Plain golf carts are red on this map for now. In {n}, LSVs may use roads posted 35 mph or less. Brunswick regulates golf carts by city ordinance, and its street rules are not drawn here yet.",
                 ("limited", "Only where the city allows", "n/a", "Not drawn on this map yet"), LSV_ROW, [GALSV, GAGC],
@@ -125,7 +129,7 @@ def fix_town(t):
 
 # Wording for guides whose town code allows golf carts on qualifying streets (Max t897u, Gary GTM wording, Dec 16 2026).
 # Wording only: the map road data and the plain-cart map setting are unchanged.
-CODE_ALLOWS = {"lakeway", "katy", "tomball", "kyle", "magnolia", "roanoke", "chinagrove", "gilbert", "beaufortnc"}
+CODE_ALLOWS = {"lakeway", "katy", "tomball", "kyle", "magnolia", "roanoke", "chinagrove", "gilbert", "beaufortnc", "bridgecity"}
 CODE_SENTENCE = "{n}'s code allows golf carts on qualifying streets, but our map doesn't show its cart streets yet, so check posted signs."
 _RED_TX = "Plain golf carts are red here for now: Texas lets a city open its streets to golf carts, and {n}'s own golf cart rules are not drawn yet."
 _RED_NC = "Plain golf carts are red on this map for now."
