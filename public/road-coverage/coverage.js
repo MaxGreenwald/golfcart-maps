@@ -1,5 +1,5 @@
 // /road-coverage dashboard (pages built by scripts/road_coverage.py; data in window.RC).
-// Overview: coverage map, sortable and filterable region table. Region page: road map drawn with public/roadrule.js,
+// Overview: coverage map, sortable, filterable, paged region table. Region page: road map drawn with public/roadrule.js,
 // the same classes and styles as the main map (public/app.js and /evolution).
 (function(){
   const RC = window.RC || {};
@@ -7,9 +7,6 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const base = () => L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap contributors' });
   const COL = { pass: '#12a150', watch: '#e0a100', fail: '#e5484d' };
-
-  // Charts scroll sideways on phones: start at the newest week (right edge).
-  document.querySelectorAll('.chartwrap').forEach(w => { w.scrollLeft = w.scrollWidth; });
 
   // ---- overview ----
   if ($('usmap') && RC.regions) {
@@ -34,22 +31,44 @@
     const cb = $('showDealers'); if (cb) cb.addEventListener('change', () => cb.checked ? onTop() : map.removeLayer(dl));
   }
 
-  // ---- region table: sort + filter ----
+  // ---- region table: sort + filter + 50-row pages ----
   const tbl = $('regions');
   if (tbl) {
     const body = tbl.tBodies[0], rows = Array.from(body.rows);
     const q = $('q'), stf = $('stf'), cnt = $('cnt');
-    const apply = () => {
-      const t = (q.value || '').toLowerCase().trim(), s = stf.value; let n = 0;
-      rows.forEach(r => { const ok = (!t || r.cells[0].textContent.toLowerCase().includes(t)) && (!s || r.dataset.st === s); r.hidden = !ok; n += ok; });
-      cnt.textContent = n + ' of ' + rows.length + ' regions';
+    const pager = $('pager'), prev = $('pgPrev'), next = $('pgNext'), stat = $('pgStat');
+    const PAGE = Math.max(1, parseInt((pager && pager.dataset.pageSize) || '50', 10) || 50);
+    let page = 1;
+    const matched = () => {
+      const t = (q.value || '').toLowerCase().trim(), s = stf.value;
+      return rows.filter(r => (!t || r.cells[0].textContent.toLowerCase().includes(t)) && (!s || r.dataset.st === s));
     };
-    q.addEventListener('input', apply); stf.addEventListener('change', apply); apply();
+    const paint = () => {
+      const list = matched();
+      const pages = Math.max(1, Math.ceil(list.length / PAGE));
+      if (page > pages) page = pages;
+      if (page < 1) page = 1;
+      const show = new Set(list.slice((page - 1) * PAGE, page * PAGE));
+      rows.forEach(r => { r.hidden = !show.has(r); });
+      cnt.textContent = list.length + ' of ' + rows.length + ' regions';
+      if (!pager) return;
+      pager.hidden = list.length <= PAGE;
+      prev.disabled = page <= 1;
+      next.disabled = page >= pages;
+      stat.textContent = 'Page ' + page + ' of ' + pages;
+    };
+    const reset = () => { page = 1; paint(); };
+    q.addEventListener('input', reset);
+    stf.addEventListener('change', reset);
+    if (prev) prev.addEventListener('click', () => { if (page > 1) { page -= 1; paint(); } });
+    if (next) next.addEventListener('click', () => { page += 1; paint(); });
+    reset();
     tbl.tHead.rows[0].querySelectorAll('th').forEach((th, i) => th.addEventListener('click', () => {
       const num = th.dataset.t === 'n', asc = !th.classList.contains('asc');
       tbl.tHead.querySelectorAll('th').forEach(h => h.classList.remove('asc', 'desc')); th.classList.add(asc ? 'asc' : 'desc');
       rows.sort((a, b) => { const x = a.cells[i].dataset.v, y = b.cells[i].dataset.v; const c = num ? (+x) - (+y) : x.localeCompare(y); return asc ? c : -c; });
       rows.forEach(r => body.appendChild(r));
+      reset();
     }));
   }
 
