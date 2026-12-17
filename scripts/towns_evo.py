@@ -45,9 +45,16 @@ COVER_FAQ = ("Does this map cover all of {n}?", "No. It covers a box around {n} 
 def text(st, rid, town):
     loc = S.LOCAL.get(rid)
     if st == "TX":
-        return ("Street-legal LSVs yes, under Texas law. In {n}, a registered neighborhood electric vehicle may use roads posted 35 mph or less on this map. Plain golf carts are red here for now: Texas lets a city open its streets to golf carts, and {n}'s own golf cart rules are not drawn yet.",
-                ("limited", "Only where the city or county allows", "n/a", "Not drawn on this map yet"), ("yes", "Roads posted 35 mph or less", "35 mph", "Registered and insured; this map plans on 35 mph"),
-                [TXLSV, TXGC], [("Can I drive a regular golf cart in {n}?", RED_FAQ.format(why="Texas allows it where a city or county authorizes golf carts, or in daytime near a golf course. The town's own rules and city limits are not drawn here."))])
+        # Max t743u (Dec 16 2026, "texas yes"): plain golf carts use the same roads as LSVs in every Texas region.
+        bans = " Streets the city bans for golf carts and NEVs stay red. Posted signs win." if rid in BAN_ROADS else \
+               " Streets the town's code names as off limits are listed below. Posted signs win." if rid in NAMED_BANS else \
+               " Posted signs win."
+        return ("Street-legal LSVs yes, under Texas law. In {n}, a registered neighborhood electric vehicle may use roads posted 35 mph or less on this map. Plain golf carts use the same roads as LSVs on this map: roads posted 35 mph or less." + bans,
+                ("yes", "Same roads as LSVs: roads posted 35 mph or less", "35 mph", "Texas treats golf carts and LSVs the same on this map"), ("yes", "Roads posted 35 mph or less", "35 mph", "Registered and insured; this map plans on 35 mph"),
+                [TXLSV, TXGC], [("Can I drive a regular golf cart in {n}?", "Yes. Plain golf carts use the same roads as LSVs on this map: roads posted 35 mph or less." +
+                    (" The streets the city bans for golf carts and NEVs, listed below, stay red for both." if rid in BAN_ROADS else
+                     " The town's code also names streets where golf carts are not allowed, listed below." if rid in NAMED_BANS else "") +
+                    " Posted signs win.")])
     if st == "FL":
         return ("Street-legal LSVs yes. Plain golf carts only on designated streets. In {n}, LSVs may use roads posted 35 mph or less. Florida allows plain golf carts only on streets a city or county has designated and signed, and no designated street list is drawn here yet.",
                 ("limited", "Designated streets only", "n/a", "Street list not drawn yet"), LSV_ROW, [FLGC, FLLSV],
@@ -129,7 +136,8 @@ def fix_town(t):
 
 # Wording for guides whose town code allows golf carts on qualifying streets (Max t897u, Gary GTM wording, Dec 16 2026).
 # Wording only: the map road data and the plain-cart map setting are unchanged.
-CODE_ALLOWS = {"lakeway", "katy", "tomball", "kyle", "magnolia", "roanoke", "chinagrove", "gilbert", "beaufortnc", "bridgecity"}
+# Texas towns left this set on Dec 16 2026 (Max t743u, "texas yes"): their guides now say plain golf carts use the same roads as LSVs.
+CODE_ALLOWS = {"chinagrove", "gilbert", "beaufortnc"}
 CODE_SENTENCE = "{n}'s code allows golf carts on qualifying streets, but our map doesn't show its cart streets yet, so check posted signs."
 _RED_TX = "Plain golf carts are red here for now: Texas lets a city open its streets to golf carts, and {n}'s own golf cart rules are not drawn yet."
 _RED_NC = "Plain golf carts are red on this map for now."

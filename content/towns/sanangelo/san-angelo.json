@@ -4,12 +4,12 @@
  "name": "San Angelo",
  "state": "TX",
  "question_title": "Can you drive a golf cart in San Angelo?",
- "answer_short": "Street-legal LSVs yes, under Texas law. In San Angelo, a registered neighborhood electric vehicle may use roads posted 35 mph or less on this map. Plain golf carts are red here for now: Texas lets a city open its streets to golf carts, and San Angelo's own golf cart rules are not drawn yet.",
+ "answer_short": "Street-legal LSVs yes, under Texas law. In San Angelo, a registered neighborhood electric vehicle may use roads posted 35 mph or less on this map. Plain golf carts use the same roads as LSVs on this map: roads posted 35 mph or less. Posted signs win.",
  "golf_cart": {
-  "allowed": "limited",
-  "roads": "Only where the city or county allows",
-  "speed_line": "n/a",
-  "notes": "Not drawn on this map yet"
+  "allowed": "yes",
+  "roads": "Same roads as LSVs: roads posted 35 mph or less",
+  "speed_line": "35 mph",
+  "notes": "Texas treats golf carts and LSVs the same on this map"
  },
  "lsv": {
   "allowed": "yes",
@@ -45,7 +45,7 @@
   },
   {
    "q": "Can I drive a regular golf cart in San Angelo?",
-   "a": "No, not on this map yet. Texas allows it where a city or county authorizes golf carts, or in daytime near a golf course. The town's own rules and city limits are not drawn here. Cart paths tagged for golf carts still show."
+   "a": "Yes. Plain golf carts use the same roads as LSVs on this map: roads posted 35 mph or less. Posted signs win."
   },
   {
    "q": "Does this map cover all of San Angelo?",

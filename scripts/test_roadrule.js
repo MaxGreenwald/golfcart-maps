@@ -120,18 +120,27 @@ t('switch sublabels name the active side without em dashes',()=>{
 // Texas, every region (Max t674u and t675u, "golf carts and lsvs are all allowed"; source Mark Searcy, Mark's Karts: "Galveston doesn't have an LSV law.
 // It's the same as golf carts."). Tex. Transp. Code 551.303 (NEV, posted 45 mph or less, never faster than 35) and 551.403/551.404 (golf carts, posted 35 or less):
 // both fit the map's 35 mph cap, so Texas golf cart mode is the LSV rule, not the 25 mph cap.
-const optOut=r=>!!(r.rule&&r.rule.carts_same_as_lsv===false);
-const TX=regs.filter(r=>r.state==='TX'&&!optOut(r)),TXOFF=regs.filter(r=>r.state==='TX'&&optOut(r)),nonTX=regs.filter(r=>r.state!=='TX');
-// A Texas town whose golf cart ordinance and city limits are not drawn yet opts out (rule.carts_same_as_lsv false, Max t562u):
-// golf carts stay red in both switch positions' golf cart rule, LSVs keep the 35 mph state map.
-t('Texas opt-out: rule.carts_same_as_lsv false keeps plain golf carts red and LSVs on the 35 mph map',()=>{
+// Max t743u (Dec 16 2026, "texas yes"): every Texas region, including the Evolution dealer towns, follows the statewide rule,
+// so plain golf carts use the same roads as LSVs. No Texas region may opt out.
+const TX=regs.filter(r=>r.state==='TX'),nonTX=regs.filter(r=>r.state!=='TX');
+// The opt-out mechanism itself still works for a synthetic region (rule.carts_same_as_lsv false).
+t('opt-out mechanism: rule.carts_same_as_lsv false keeps plain golf carts red and LSVs on the 35 mph map',()=>{
   const town={id:'optout',state:'TX',rule:{carts_same_as_lsv:false,golf_cart:{not_street_legal:true,max_posted:0,cross:false}}};
   a.ok(!R.sameRule(town,rules));a.equal(R.modeTitle(town,rules),R.MODE_TITLE);
-  for(const r of [town,...TXOFF]){const G=R.modeRule(rules,r,'golf_cart'),L=R.modeRule(rules,r,'lsv');a.ok(!R.sameRule(r,rules),r.id);
+  for(const r of [town]){const G=R.modeRule(rules,r,'golf_cart'),L=R.modeRule(rules,r,'lsv');a.ok(!R.sameRule(r,rules),r.id);
     a.ok(G.not_street_legal,r.id);a.equal(L.max_posted,35,r.id);
     for(const mph of [20,25,30,35])a.equal(R.cls(seg(mph,'v'),G),3,r.id+' golf cart '+mph+' stays red');
     for(const mph of [20,25,30,35])a.equal(R.cls(seg(mph,'v'),L),0,r.id+' LSV '+mph+' legal');
     a.equal(R.cls(seg(40,'v'),L),3,r.id+' LSV 40 red');a.equal(R.cls(seg(25,'c','path'),G),0,r.id+' cart path ok')}});
+t('Texas: no region opts out, and the golf cart rule itself (ruleFor, partner pages and region pages) is not red',()=>{
+  a.deepEqual(TX.filter(r=>r.rule&&r.rule.carts_same_as_lsv===false).map(r=>r.id),[]);
+  a.deepEqual(TX.filter(r=>r.rule&&r.rule.golf_cart&&(r.rule.golf_cart.not_street_legal||r.rule.golf_cart.designated_only)).map(r=>r.id),[]);
+  for(const id of ['weatherford','lakeway','katy','bridgecity','tomball','tyler','austinnw','ponder'])a.ok(TX.some(r=>r.id===id),id);
+  for(const r of TX){const g=R.ruleFor(rules,r,'golf_cart'),l=R.ruleFor(rules,r,'lsv');
+    a.ok(!g.not_street_legal&&!g.designated_only,r.id+' golf cart rule red');a.equal(g.max_posted,l.max_posted,r.id);
+    a.ok(R.sameRule(r,rules),r.id);
+    for(const mph of [20,25,30,35])a.notEqual(R.cls(seg(mph,'v'),R.modeRule(rules,r,'golf_cart')),3,r.id+' golf cart '+mph);
+    a.equal(R.cls(seg(40,'v'),R.modeRule(rules,r,'golf_cart')),3,r.id+' golf cart 40 red')}});
 t('Texas: the state flag makes every Texas region same-rule, including ones added later',()=>{
   a.equal(rules.TX.carts_same_as_lsv,true);a.ok(TX.length>=8);for(const id of ['galveston','portaransas','southpadre','rockport','crystalbeach','padre','horseshoebay','surfside'])a.ok(reg(id),id);
   for(const r of TX)a.ok(R.sameRule(r,rules),r.id);

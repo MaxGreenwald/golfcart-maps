@@ -9,9 +9,10 @@ Rule for this batch (Max t562u: never mark a road legal without an official sour
 - Street-legal LSVs follow the state LSV statute (roads posted 35 mph or less; Texas 551.303 is planned at 35).
 - Plain golf carts follow state law only where the statute itself allows them without a local act:
   California (CVC 21716) and South Carolina (S.C. Code 56-2-90). Florida stays designated-only (F.S. 316.212).
-- Where a golf cart network needs a local act (Texas 551.404, North Carolina 160A-300.6, Arizona, Alabama, Georgia),
-  plain golf carts stay red here until that town's ordinance, street list and city limits are drawn. For Texas this
-  sets rule.carts_same_as_lsv = false (public/roadrule.js), so golf cart mode does not borrow the LSV map.
+- Where a golf cart network needs a local act (North Carolina 160A-300.6, Arizona, Alabama, Georgia),
+  plain golf carts stay red here until that town's ordinance, street list and city limits are drawn.
+- Texas (Max t743u, Dec 16 2026, "texas yes"): plain golf carts use the same roads as LSVs in every Texas region
+  (rules.json TX.carts_same_as_lsv), so Texas regions get no rule.carts_same_as_lsv = false.
 - Town ordinances found in the Dec 16 search are recorded (access_sources, enforcement notes). Road bans they name
   are applied as bans (Lakeway, Katy). Street lists that open roads to golf carts are not digitized yet.
 """
@@ -108,9 +109,9 @@ def profile(rid, st, town):
     """(region rule or None, enforcement sources, state-law text, unverified lines) for one new region."""
     loc = LOCAL.get(rid)
     if st == "TX":
-        note = (f"Texas lets a city or county open its streets to golf carts (Tex. Transp. Code 551.404). {town}'s own golf cart rules and city limits are not drawn on this map yet, so plain golf carts stay red here. The narrow state allowance (daytime, within 5 miles of where the cart is parked, to or from a golf course) is not drawn.")
-        rule = {"carts_same_as_lsv": False,
-                "golf_cart": cart_red(note, "Tex. Transp. Code 551.403 and 551.404: outside a master-planned community or a beach, a golf cart may use a road posted 35 mph or less only in daytime within 5 miles of where it is parked on a golf trip, or where a city or eligible county authorizes it.", TX404)}
+        # Max t743u (Dec 16 2026, "texas yes"): every Texas region follows the state flag rules.json TX.carts_same_as_lsv,
+        # so plain golf carts use the same roads as LSVs. No region rule, like Port Aransas and Rockport.
+        rule = None
         enf = [src("Tex. Transp. Code 551.303", TX303), src("Tex. Transp. Code 551.403", TX403), src("Tex. Transp. Code 551.404", TX404)]
         law = "Tex. Transp. Code 551.303 (a registered neighborhood electric vehicle on roads posted 45 mph or less, never faster than 35; this map plans on 35 mph or less) and 551.403 and 551.404 (golf carts need a city or county authorization for a street network)."
         law_url = TX303
