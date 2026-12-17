@@ -4,7 +4,7 @@
  "name": "Lakeway",
  "state": "TX",
  "question_title": "Can you drive a golf cart in Lakeway?",
- "answer_short": "Street-legal LSVs yes, under Texas law. In Lakeway, a registered neighborhood electric vehicle may use roads posted 35 mph or less on this map. Plain golf carts are red here for now: Texas lets a city open its streets to golf carts, and Lakeway's own golf cart rules are not drawn yet.",
+ "answer_short": "Street-legal LSVs yes, under Texas law. In Lakeway, a registered neighborhood electric vehicle may use roads posted 35 mph or less on this map. Lakeway's code allows golf carts on qualifying streets, but our map doesn't show its cart streets yet, so check posted signs.",
  "golf_cart": {
   "allowed": "limited",
   "roads": "Only where the city or county allows",
@@ -39,8 +39,38 @@
  ],
  "banned_roads": [
   {
-   "name": "no golf carts or NEVs on Lakeway Drive (Lakeway Boulevard to Cross Creek), Lohmans Spur (RM 620 to Lohmans Crossing), Se",
-   "rule": "No golf carts or LSVs",
+   "name": "Lakeway Drive (Lakeway Boulevard to Cross Creek)",
+   "rule": "No golf carts or NEVs, except to cross",
+   "crossings_ok": true
+  },
+  {
+   "name": "Lohmans Spur (RM 620 to Lohmans Crossing)",
+   "rule": "No golf carts or NEVs, except to cross",
+   "crossings_ok": true
+  },
+  {
+   "name": "Serene Hills Drive",
+   "rule": "No golf carts or NEVs, except to cross",
+   "crossings_ok": true
+  },
+  {
+   "name": "Bee Creek Road",
+   "rule": "No golf carts or NEVs, except to cross",
+   "crossings_ok": true
+  },
+  {
+   "name": "Flint Rock Road",
+   "rule": "No golf carts or NEVs, except to cross",
+   "crossings_ok": true
+  },
+  {
+   "name": "SH 71",
+   "rule": "No golf carts or NEVs, except to cross",
+   "crossings_ok": true
+  },
+  {
+   "name": "RM 620",
+   "rule": "No golf carts or NEVs, except to cross",
    "crossings_ok": true
   }
  ],
@@ -51,7 +81,7 @@
   },
   {
    "q": "Can I drive a regular golf cart in Lakeway?",
-   "a": "No, not on this map yet. Texas allows it where a city or county authorizes golf carts, or in daytime near a golf course. The town's own rules and city limits are not drawn here. Cart paths tagged for golf carts still show."
+   "a": "Lakeway's code allows golf carts on qualifying streets, but our map doesn't show its cart streets yet, so check posted signs. Cart paths tagged for golf carts still show."
   },
   {
    "q": "Does this map cover all of Lakeway?",

@@ -4,7 +4,7 @@
  "name": "Gilbert",
  "state": "AZ",
  "question_title": "Can you drive a golf cart in Gilbert?",
- "answer_short": "Street-legal LSVs yes. Plain golf carts are red on this map for now. In Gilbert, a neighborhood electric vehicle may use roads posted 35 mph or less. Town golf cart rules are not drawn here yet.",
+ "answer_short": "Street-legal LSVs yes. In Gilbert, a neighborhood electric vehicle may use roads posted 35 mph or less. Gilbert's code allows golf carts on qualifying streets, but our map doesn't show its cart streets yet, so check posted signs.",
  "golf_cart": {
   "allowed": "limited",
   "roads": "Registered and insured, where the town allows",
@@ -45,7 +45,7 @@
   },
   {
    "q": "Can I drive a regular golf cart in Gilbert?",
-   "a": "No, not on this map yet. Arizona treats a golf cart on a public road as a motor vehicle that must be registered and insured, and the town's own rules are not drawn here. Cart paths tagged for golf carts still show."
+   "a": "Gilbert's code allows golf carts on qualifying streets, but our map doesn't show its cart streets yet, so check posted signs. Cart paths tagged for golf carts still show."
   },
   {
    "q": "Does this map cover all of Gilbert?",

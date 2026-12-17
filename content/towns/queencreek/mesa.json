@@ -23,12 +23,6 @@
    "rule": "A neighborhood electric vehicle may not use a highway posted over 35 mph, except to cross at an intersection",
    "citation": "A.R.S. 28-966",
    "source_url": "https://www.azleg.gov/ars/28/00966.htm"
-  },
-  {
-   "topic": "Local rules",
-   "rule": "Queen Creek police: a golf cart on a public street is a motor vehicle; it needs a licensed driver, registration and insurance.",
-   "citation": "Queen Creek golf cart rules",
-   "source_url": "https://www.queencreekaz.gov/government/police-department/motorized-devices"
   }
  ],
  "banned_roads": [
@@ -65,7 +59,6 @@
  "last_checked": "2026-12-16",
  "checked_by": "Golf Cart Maps",
  "sources": [
-  "https://www.azleg.gov/ars/28/00966.htm",
-  "https://www.queencreekaz.gov/government/police-department/motorized-devices"
+  "https://www.azleg.gov/ars/28/00966.htm"
  ]
 }
