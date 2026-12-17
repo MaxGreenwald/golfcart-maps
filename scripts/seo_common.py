@@ -46,7 +46,8 @@ def website():
 
 def lsv_limits(R=None):
     """LSV road limit per region, from public/roadrule.js (the map's own rule). Most regions are 35 mph; a few (NJ, Catalina,
-    Gulf Shores) are 25. Pages say "35 mph or less in N of our M regions" from this, never a blanket 35."""
+    Gulf Shores) are 25. Pages say "35 mph or less in most regions" and name those towns, from this, never a blanket 35,
+    and never a region count (Max, Dec 16 2026: drop the counts)."""
     R = R or effective_rules(); regs = regions(); other = {}
     for g in regs:
         mp = R[g["id"]]["lsv"].get("max_posted")
@@ -54,8 +55,8 @@ def lsv_limits(R=None):
     return {"n": len(regs), "n35": len(regs) - sum(len(v) for v in other.values()), "other": other}
 
 def lsv_line(L):
-    """'posted 35 mph or less in 59 of our 64 regions (25 mph in Ocean City, NJ, ...)'"""
-    s = "posted 35 mph or less in %d of our %d regions" % (L["n35"], L["n"])
+    """'posted 35 mph or less in most regions (25 mph in Ocean City, NJ, ...)', with no region count."""
+    s = "posted 35 mph or less in most regions" if L["other"] else "posted 35 mph or less"
     if L["other"]:
         s += " (" + "; ".join("%s mph in %s" % (mp, "; ".join(g["name"] for g in sorted(gs, key=lambda g: g["name"]))) for mp, gs in sorted(L["other"].items(), key=lambda kv: kv[0] or 0)) + ")"
     return s

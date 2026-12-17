@@ -44,7 +44,7 @@ class App(unittest.TestCase):
     def test_home_says_golf_cart_map_near_the_top(self):
         h = L.render()
         sub = re.search(r'<p class="sub">(.*?)</p>', h).group(1)
-        self.assertTrue(sub.startswith("The golf cart map for %d beach and golf towns." % len(C.regions())), sub)
+        self.assertTrue(sub.startswith("The golf cart map for beach and golf towns."), sub)
         self.assertIn('href="/app"', h)
         # Homepage og description: "Free to use." removed (Max t826u). The /app page keeps it.
         self.assertNotRegex(re.search(r'og:description" content="([^"]*)"', h).group(1), r"(?i)free")
