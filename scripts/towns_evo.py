@@ -4,6 +4,23 @@ import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "research"))
 import evolution_regions_setup as S
 P, T, RID = {}, [], {}
+
+# Roads to avoid, one entry per road the town ordinance names (Gary GTM review, Dec 16 2026).
+BAN_ROADS = {
+ "lakeway": [(n, "No golf carts or NEVs, except to cross", True) for n in (
+     "Lakeway Drive (Lakeway Boulevard to Cross Creek)", "Lohmans Spur (RM 620 to Lohmans Crossing)", "Serene Hills Drive",
+     "Bee Creek Road", "Flint Rock Road", "SH 71", "RM 620")],
+ "katy": [(n, "No golf carts or NEVs", True) for n in (
+     "Avenue D", "Highway 90", "Morton Road", "Kingsland Boulevard", "Franz Road (Katyland Drive to Scott Ranch Road)",
+     "Katyland Drive", "Katy Hockley Cut-Off", "Katy Hockley Road", "Katy Mills Circle")],
+}
+# Local rules rows that name banned streets but are not applied as map bans: list the named streets on the guide too.
+NAMED_BANS = {
+ "tomball": [(n, "No golf carts, except to cross", True) for n in (
+     "Tomball Parkway", "SH 249", "Main Street", "FM 2978", "Hufsmith-Kohrville Road", "FM 2920")],
+ "beaufortnc": [(n, "No golf carts", False) for n in (
+     "Highway 70", "Highway 101", "Live Oak Street north of Cedar Street", "Carraway Drive", "Turner Street north of Pine Street")],
+}
 DAY = S.DAY
 
 TXLSV = ("LSV roads", "A registered neighborhood electric vehicle may use a road posted 45 mph or less and may not travel faster than 35 mph. This map plans on 35 mph or less.", "Tex. Transp. Code 551.303", S.TX303)
@@ -79,9 +96,66 @@ for o in S.build():
     rules = list(rules)
     if o["loc"] and not any(x[3] == o["loc"][0] for x in rules):
         rules.append(("Local rules", o["loc"][1], f"{town} golf cart rules", o["loc"][0]))
-    banned = [(b["label"].split(": ", 1)[-1][:120], "No golf carts or LSVs", True) for b in o["bans"]] or [("Roads posted over 35 mph", "LSVs cross only, at an intersection", True)]
+    banned = list(BAN_ROADS[rid]) if rid in BAN_ROADS else [(b["label"].split(": ", 1)[-1], "No golf carts or LSVs", True) for b in o["bans"]]
+    banned = banned or NAMED_BANS.get(rid, []) + [("Roads posted over 35 mph", "LSVs cross only, at an intersection", True)]
     P[rid] = dict(q="Can you drive a golf cart in {n}?", a=a, gc=dict(zip(("allowed", "roads", "speed_line", "notes"), gc)),
                   lsv=dict(zip(("allowed", "roads", "speed_line", "notes"), lsv)), rules=rules, banned=banned,
                   faq=list(faq) + [COVER_FAQ], sources=sorted({x[3] for x in rules}), day=DAY)
     RID[slug] = rid
     for tslug, name, lat, lng in o["towns"]: T.append((slug, tslug, name, st, lat, lng))
+
+# Per-town fixes for multi-town regions (Gary GTM review, Dec 16 2026). The LOCAL note is keyed by region, so a region with
+# two towns copied one town's note and label onto the other. gen_town_pages.py calls fix_town() on each generated guide.
+def fix_town(t):
+    slug = t["slug"]
+    loc = [r for r in t["rules"] if r["topic"] == "Local rules"]
+    if slug == "weatherford" and loc:   # the Aledo sentence belongs to Aledo, not Weatherford
+        loc[0]["rule"] = "No Weatherford golf cart article was found in its code."
+    elif slug == "aledo" and loc:
+        loc[0]["citation"] = "Aledo golf cart rules"
+    elif slug == "ellenton" and loc:    # the source is Manatee County Ordinance 16-027
+        loc[0]["citation"] = "Manatee County golf cart rules"
+    elif slug == "largo" and loc:       # drop Pinellas Park's rule and label from Largo's guide
+        loc[0]["rule"] = "Largo has not designated streets."
+        loc[0]["citation"] = "Largo golf cart rules"
+    elif slug == "mesa":                # Queen Creek police guidance is not Mesa's; no Mesa source is on file
+        t["rules"] = [r for r in t["rules"] if r["topic"] != "Local rules"]
+        t["sources"] = sorted({r["source_url"] for r in t["rules"]})
+    return t
+
+# Wording for guides whose town code allows golf carts on qualifying streets (Max t897u, Gary GTM wording, Dec 16 2026).
+# Wording only: the map road data and the plain-cart map setting are unchanged.
+CODE_ALLOWS = {"lakeway", "katy", "tomball", "kyle", "magnolia", "roanoke", "chinagrove", "gilbert", "beaufortnc"}
+CODE_SENTENCE = "{n}'s code allows golf carts on qualifying streets, but our map doesn't show its cart streets yet, so check posted signs."
+_RED_TX = "Plain golf carts are red here for now: Texas lets a city open its streets to golf carts, and {n}'s own golf cart rules are not drawn yet."
+_RED_NC = "Plain golf carts are red on this map for now."
+_RED_NC_TAIL = "North Carolina allows plain golf carts only by town or county ordinance, and {n}'s rules are not drawn here yet."
+_RED_AZ_TAIL = "Town golf cart rules are not drawn here yet."
+_fix_town_facts = fix_town
+
+def fix_town(t):
+    t = _fix_town_facts(t)
+    if t["region"] not in CODE_ALLOWS:
+        return t
+    a = t["answer_short"]
+    n = t["name"]
+    red_tx, red_nc_tail = _RED_TX.replace("{n}", n), _RED_NC_TAIL.replace("{n}", n)
+    if red_tx in a:
+        a = a.replace(red_tx, CODE_SENTENCE).replace('{n}', t['name'])
+    elif (_RED_NC + " ") in a:
+        a = a.replace(_RED_NC + " ", "", 1)
+        if red_nc_tail in a:
+            a = a.replace(red_nc_tail, CODE_SENTENCE).replace('{n}', t['name'])
+        elif a.endswith(_RED_AZ_TAIL):
+            a = a[:-len(_RED_AZ_TAIL)] + CODE_SENTENCE.replace('{n}', t['name'])
+    if "red here" in a.lower() or "red on this map" in a.lower() or "{n}" in a:
+        raise ValueError("code-allows wording not applied: " + t["slug"])
+    t["answer_short"] = a
+    hit = 0
+    for q in t["faq"]:
+        if q["q"].startswith("Can I drive a regular golf cart in ") and q["a"].startswith("No, not on this map yet."):
+            q["a"] = CODE_SENTENCE.replace('{n}', t['name']) + " Cart paths tagged for golf carts still show."
+            hit += 1
+    if hit != 1:
+        raise ValueError("code-allows FAQ not applied: " + t["slug"])
+    return t
