@@ -63,9 +63,11 @@ table.src td:first-child{word-break:break-word}
 .filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0 10px}
 .filters input,.filters select{font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;min-height:40px}
 .filters input{flex:1;min-width:180px;max-width:320px}
-.chartwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}.chart{width:100%;height:auto;display:block;margin-top:8px}
-.chart .b{fill:var(--teal)}.chart .bv{font-size:12px;fill:var(--ink);text-anchor:middle;font-weight:700}
-.chart .bl{font-size:11px;fill:var(--muted);text-anchor:middle}.chart .ax{stroke:var(--line)}
+.pager{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 12px}
+.pager[hidden]{display:none}
+.pager button{font:inherit;font-weight:600;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);min-height:40px;cursor:pointer}
+.pager button:disabled{opacity:.45;cursor:default}
+#pgStat{font-size:13.5px;color:var(--muted);font-weight:700}
 .feed{list-style:none;margin:8px 0 0;padding:0;max-height:560px;overflow:auto}
 .feed li{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
 .feed time{font-size:12.5px;color:var(--muted);font-weight:700;padding-top:2px;white-space:nowrap}
@@ -99,4 +101,4 @@ table.src td:first-child{word-break:break-word}
 @media(max-width:1000px){.kpis.k6{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:860px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2,.grid2.wide{grid-template-columns:1fr}.map.big{height:360px}}
 @media(max-width:520px){.wrap{padding:0 14px}.hero h1{font-size:26px}.kpis.k6,.kpis.k3{grid-template-columns:repeat(2,minmax(0,1fr))}.kv{font-size:23px}
-.chart{min-width:540px}table.mini{font-size:13.5px}table.mini th,table.mini td{padding:7px 6px}table.mini .hs{display:none}.kpi{padding:12px}.card{padding:15px}.map{height:340px}.feed li{grid-template-columns:1fr;gap:2px}.dates{grid-template-columns:1fr 1fr}.live{font-size:12px}}
+table.mini{font-size:13.5px}table.mini th,table.mini td{padding:7px 6px}table.mini .hs{display:none}.kpi{padding:12px}.card{padding:15px}.map{height:340px}.feed li{grid-template-columns:1fr;gap:2px}.dates{grid-template-columns:1fr 1fr}.live{font-size:12px}}
