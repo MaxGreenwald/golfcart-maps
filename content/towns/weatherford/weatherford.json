@@ -29,12 +29,6 @@
    "rule": "Outside a master-planned community or a beach, a golf cart may use a road posted 35 mph or less only in daytime within 5 miles of where it is parked on a golf trip, or where a city or eligible county authorizes it",
    "citation": "Tex. Transp. Code 551.403 and 551.404",
    "source_url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
-  },
-  {
-   "topic": "Local rules",
-   "rule": "No Weatherford golf cart article was found in its code.",
-   "citation": "Weatherford golf cart rules",
-   "source_url": "https://aledoledger.com/news/aledo-golf-cart-ordinance-what-the-adopted-rules-say-2026-o-24-bicycles-e-bikes-2026-o-25/"
   }
  ],
  "banned_roads": [
@@ -71,7 +65,6 @@
  "last_checked": "2026-12-16",
  "checked_by": "Golf Cart Maps",
  "sources": [
-  "https://aledoledger.com/news/aledo-golf-cart-ordinance-what-the-adopted-rules-say-2026-o-24-bicycles-e-bikes-2026-o-25/",
   "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.303",
   "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
  ]
