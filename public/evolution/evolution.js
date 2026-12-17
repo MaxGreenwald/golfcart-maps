@@ -84,7 +84,9 @@
   }
   function sorted() {
     const list = DEALERS.map(d => ({ d, mi: origin ? miles(origin.lat, origin.lng, d.lat, d.lng) : null }));
-    if (origin) list.sort((a, b) => a.mi - b.mi); else list.sort((a, b) => a.d.state.localeCompare(b.d.state) || a.d.city.localeCompare(b.d.city) || a.d.name.localeCompare(b.d.name));
+    // No origin: A to Z by dealer name. Near me, a city, or a ZIP sets origin and sorts by distance.
+    if (origin) list.sort((a, b) => a.mi - b.mi);
+    else list.sort((a, b) => a.d.name.localeCompare(b.d.name, 'en', { sensitivity: 'base' }) || a.d.city.localeCompare(b.d.city, 'en', { sensitivity: 'base' }) || a.d.state.localeCompare(b.d.state, 'en', { sensitivity: 'base' }));
     return list;
   }
   function drawList() {

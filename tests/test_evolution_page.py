@@ -1,6 +1,6 @@
 """/evolution: Evolution dealer locator demo (Max t718u, Dec 16 2026). Unlisted, not in the sitemap,
 and it must not change /for-manufacturers (which still bans manufacturer names)."""
-import json, os, re, sys, tempfile, unittest
+import json, os, re, subprocess, sys, tempfile, unittest
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import build_web as B
@@ -48,6 +48,45 @@ class EvolutionPage(unittest.TestCase):
             self.assertTrue(15 <= d["lat"] <= 50 and -125 <= d["lng"] <= -66 or d["state"] == "HI", d["name"])
             if d["website"]:
                 self.assertRegex(d["website"], r"^https?://", d["name"])
+
+    def test_default_order_is_dealer_name(self):
+        """No nearby origin: A to Z by dealer name. Near me, city, and ZIP still sort by distance."""
+        self.assertIn("if (origin) list.sort((a, b) => a.mi - b.mi)", self.js)
+        self.assertIn("setOrigin(p.coords.latitude, p.coords.longitude, 'you')", self.js)
+        self.assertIn("setOrigin(+p.lat, +p.lon, q)", self.js)
+        self.assertIn("Legal-road map", self.js)
+        self.assertIn("Road rules not mapped yet", self.js)
+        m = re.search(r"else list\.sort\(\(a, b\) => (.+)\);", self.js)
+        self.assertIsNotNone(m, "default name sort")
+        expr = m.group(1)
+        self.assertIn("a.d.name.localeCompare(b.d.name, 'en', { sensitivity: 'base' })", expr)
+        self.assertNotIn("a.d.state.localeCompare(b.d.state) || a.d.city.localeCompare(b.d.city) || a.d.name", expr)
+        node = (
+            "const d=JSON.parse(require('fs').readFileSync(process.argv[1],'utf8')).dealers;"
+            "const cmp=new Function('a','b','return ('+process.argv[2]+');');"
+            "const got=d.map(x=>({d:x,mi:null})).sort(cmp).map(x=>x.d.id);"
+            "const tie=(a,b)=>a.name.localeCompare(b.name,'en',{sensitivity:'base'})"
+            "||a.city.localeCompare(b.city,'en',{sensitivity:'base'})"
+            "||a.state.localeCompare(b.state,'en',{sensitivity:'base'});"
+            "const exp=d.slice().sort(tie).map(x=>x.id);"
+            "if(got.join('\\n')!==exp.join('\\n')){console.error('not name order');process.exit(1)}"
+            "const miles=(a,b,c,e)=>{const R=3958.8,rad=x=>x*Math.PI/180;"
+            "const x=Math.sin(rad(c-a)/2)**2+Math.cos(rad(a))*Math.cos(rad(c))*Math.sin(rad(e-b)/2)**2;"
+            "return 2*R*Math.asin(Math.sqrt(x))};"
+            "const o={lat:32.8,lng:-117.2};"
+            "const near=d.map(x=>({d:x,mi:miles(o.lat,o.lng,x.lat,x.lng)})).sort((a,b)=>a.mi-b.mi);"
+            "if(!(near[0].mi<=near[1].mi&&near[1].mi<=near.at(-1).mi)){console.error('distance sort');process.exit(1)}"
+            "if(near[0].d.id===got[0]){console.error('distance order matches name order');process.exit(1)}"
+            "console.log(JSON.stringify(exp.slice(0,8).map(id=>d.find(x=>x.id===id).name)))"
+        )
+        p = subprocess.run(
+            ["node", "-e", node, os.path.join(self.out, "evolution", "dealers.json"), expr],
+            capture_output=True, text=True,
+        )
+        self.assertEqual(p.returncode, 0, p.stderr or p.stdout)
+        names = json.loads(p.stdout)
+        self.assertEqual(names, sorted(names, key=str.casefold))
+        self.assertNotEqual(names[0], "Diamond Golf Cars")
 
     def test_features(self):
         for needle in ('id="nearMe"', 'id="list"', 'id="card"', 'id="map"', 'Dealers near me'):
