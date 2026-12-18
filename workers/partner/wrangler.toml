@@ -32,6 +32,8 @@
 # (same value as the analytics Worker's STATS_KEY):
 #   wrangler secret put ANALYTICS_STATS_KEY [--env preview]
 # Until that secret is set, /shop/stats answers ready:false and the admin says so.
+# Calls go over the ANALYTICS service binding. A workers.dev-to-workers.dev fetch
+# fails with 1042 without a Service Binding.
 # Renter texts and Google review requests. Off until RENTER_SMS = "on" and a provider is set up
 # (lib/partner_sms.js; Twilio is the default). With it off, every text is logged as "would send".
 # Setup, costs and 10DLC steps: research/texting_setup.md. Secrets and vars (same for [env.preview]):
@@ -67,6 +69,10 @@ class_name = "PartnerStore"
 binding = "MAILER"
 service = "gcm-mailer"
 
+[[services]]
+binding = "ANALYTICS"
+service = "gcm-analytics"
+
 [[r2_buckets]]
 binding = "MEDIA"
 bucket_name = "gcm-partner-media"
@@ -87,3 +93,6 @@ class_name = "PartnerStore"
 [[env.preview.services]]
 binding = "MAILER"
 service = "gcm-mailer"
+[[env.preview.services]]
+binding = "ANALYTICS"
+service = "gcm-analytics-preview"
