@@ -62,11 +62,13 @@ function both(rows) {
   return { a, b };
 }
 const strip = s => { const c = plain(s); delete c.generated; return c; };
+// The 4-step funnel is new. Every field the old /stats SQL returned must still match it.
+const legacyView = s => { const c = strip(s); delete c.funnel; return c; };
 
 test('/stats is identical to the old read-time SQL for 1, 7, 30 and 400 days', () => {
   const { a, b } = both(synth(4000));
   for (const days of [1, 7, 30, 400]) {
-    assert.deepEqual(strip(computeStats(a.q, days, NOW)), strip(legacyStats(b.q, days, NOW)), `days=${days}`);
+    assert.deepEqual(legacyView(computeStats(a.q, days, NOW)), strip(legacyStats(b.q, days, NOW)), `days=${days}`);
   }
   const s = computeStats(a.q, 30, NOW);
   assert.ok(s.excluded.weekly_active > 0 && s.excluded.by_reason.length >= 2, 'fixture exercises the exclusion');
@@ -75,7 +77,7 @@ test('/stats is identical to the old read-time SQL for 1, 7, 30 and 400 days', (
 test('/stats with an extra denylisted install matches the old SQL', () => {
   const { a, b } = both(synth(1500));
   const extra = ['iid-000007', 'iid-000011'];
-  assert.deepEqual(strip(computeStats(a.q, 7, NOW, { extraIids: extra })), strip(legacyStats(b.q, 7, NOW, { extraIids: extra })));
+  assert.deepEqual(legacyView(computeStats(a.q, 7, NOW, { extraIids: extra })), strip(legacyStats(b.q, 7, NOW, { extraIids: extra })));
 });
 
 // The shop dashboard (weekly rows, stop opens, map opens, routes) and partner stops (opens, navs) add fields the old SQL never had.
@@ -112,7 +114,7 @@ test('upgrading a pre-change store flags every event once and gives the same /st
   const before = strip(legacyStats(b.q, 30, NOW));
   const exec = (s, ...a) => { b.db.prepare(s).run(...a); };
   assert.deepEqual(ensureSchema(exec, b.q), { migrated: true, checked: 'all' });
-  assert.deepEqual(strip(computeStats(b.q, 30, NOW)), before);
+  assert.deepEqual(legacyView(computeStats(b.q, 30, NOW)), before);
   assert.deepEqual(ensureSchema(exec, b.q), { migrated: false, checked: 0 }, 'second wake does not rescan');
   assert.equal(b.q(`SELECT v FROM meta WHERE k='signal'`)[0].v, signalVersion());
 });
@@ -129,7 +131,7 @@ test('rollback-safe: events written by the old Worker (9-value INSERT) are flagg
   const wake = ensureSchema(a.exec, a.q);
   assert.equal(wake.migrated, false);
   assert.ok(wake.checked > 0);
-  assert.deepEqual(strip(computeStats(a.q, 30, NOW)), strip(legacyStats(b.q, 30, NOW)));
+  assert.deepEqual(legacyView(computeStats(a.q, 30, NOW)), strip(legacyStats(b.q, 30, NOW)));
 });
 
 test('a changed internal/test rule re-flags stored events on the next wake', () => {
@@ -155,7 +157,7 @@ test('no /stats or /shop-stats statement walks every stored event or re-runs the
   const { a } = both(synth(4000));
   a.db.exec('ANALYZE');
   for (const [name, run, count] of [
-    ['/stats', q => computeStats(q, 30, NOW), 10],
+    ['/stats', q => computeStats(q, 30, NOW), 11], // 10 + the day-bounded route funnel
     ['/shop-stats', q => computeShopStats(q, { shop: 'beachmode', days: 30, now: NOW }), 8],   // 5 + dashboard weekly and stops + partner stops
   ]) {
     const r = recorder(a.db);

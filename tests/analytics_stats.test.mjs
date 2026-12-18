@@ -54,6 +54,45 @@ function fixture() {
   ]);
 }
 
+test('route funnel splits searched, started, engaged and completed by phone and CarPlay', () => {
+  const OTHER = '99999999-9999-4999-8999-999999999999';
+  const db = dbWith([
+    { iid: REAL, event: 'route_searched', platform: 'web', props: { ok: true } },
+    { iid: REAL, event: 'route_searched', platform: 'web', props: { ok: false } },
+    { iid: REAL, event: 'route_started', platform: 'ios' },
+    { iid: REAL, event: 'route_engaged', platform: 'ios' },
+    { iid: REAL, event: 'route_completed', platform: 'ios' },
+    { iid: REAL, event: 'route_searched', platform: 'carplay', props: { ok: true } },
+    { iid: REAL, event: 'route_started', platform: 'carplay' },
+    { iid: REAL, event: 'route_started', platform: 'carplay' },
+    { iid: REAL, event: 'route_engaged', platform: 'carplay' },
+    { iid: OTHER, event: 'route_completed', platform: 'carplay' },
+    { iid: E2E, event: 'route_started', platform: 'carplay', props: { internal: 'e2e' } },
+    { iid: REAL, event: 'route_engaged', platform: 'android' },
+  ]);
+  const f = computeStats(qOf(db), 7, NOW).funnel;
+  assert.equal(f.overall.searched, 3);
+  assert.equal(f.overall.found, 2, 'ok=1 legal routes stay counted');
+  assert.equal(f.web.searched, 2);
+  assert.equal(f.web.found, 1);
+  assert.equal(f.ios.started, 1);
+  assert.equal(f.ios.engaged, 1);
+  assert.equal(f.ios.completed, 1);
+  assert.equal(f.phone.searched, 2, 'phone is web + iPhone');
+  assert.equal(f.phone.started, 1);
+  assert.equal(f.phone.engaged, 1);
+  assert.equal(f.phone.completed, 1);
+  assert.equal(f.carplay.searched, 1);
+  assert.equal(f.carplay.found, 1);
+  assert.equal(f.carplay.started, 2);
+  assert.equal(f.carplay.engaged, 1);
+  assert.equal(f.carplay.completed, 1);
+  assert.equal(f.overall.started, 3, 'internal carplay start is excluded');
+  assert.equal(f.overall.engaged, 3, 'android engage counts overall, not as phone or CarPlay');
+  assert.equal(f.phone.started + f.carplay.started, 3);
+  assert.ok(f.by_platform.some(p => p.platform === 'carplay' && p.completed === 1));
+});
+
 test('excluded traffic does not count as weekly active installs or route users', () => {
   const s = computeStats(qOf(fixture()), 7, NOW, { extraIids: [DENY] });
   assert.equal(s.weekly_active, 2, 'real user + flyer');

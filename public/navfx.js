@@ -145,6 +145,14 @@
     lastKey = key;
     root.__gcmArrivals = (root.__gcmArrivals || 0) + 1;
     celebrate(o);
+    // Once per celebration. The map page dedupes this against a passive arrival; other pages send it here.
+    try {
+      if (root.gcmNoteArrival) root.gcmNoteArrival();
+      else if (root.GCMTrack) {
+        const mi = root.lastRoute && root.lastRoute.mi;
+        root.GCMTrack.track('route_completed', mi != null && isFinite(+mi) ? { mi: Math.round(+mi * 2) / 2 } : {}, root._trackOpts);
+      }
+    } catch (e) {}
     const detail = { place: o && o.place || '' };
     listeners.slice().forEach(f => { try { f(detail); } catch (e) {} });
     try { root.dispatchEvent && root.dispatchEvent(new CustomEvent('gcm:arrive', { detail })); } catch (e) {}
