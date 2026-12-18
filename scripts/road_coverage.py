@@ -209,7 +209,7 @@ def head(title, extra=""):
 def topbar(today, crumb=""):
     return f"""<header class="top"><div class="wrap topin">
 <a class="brand" href="{PATH}/"><span class="logo" aria-hidden="true">🏖️</span><span><b>Golf Cart Maps</b><small>Road coverage</small></span></a>
-<div class="live"><span class="dot" aria-hidden="true"></span>Built {e(nice(today))}</div></div>{crumb}</header>"""
+<div class="live"><span class="dot" aria-hidden="true"></span>Last Updated: {e(nice(today))}</div></div>{crumb}</header>"""
 
 
 def foot(today):
