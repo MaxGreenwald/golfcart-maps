@@ -36,8 +36,9 @@ class Landing(unittest.TestCase):
         self.assertEqual(json.load(open(os.path.join(C.PUB, "site.webmanifest")))["start_url"], "/map")
     def test_root_function(self):
         js = ("import('%s').then(m=>{const o=[m.target('https://x/?lat=1&lon=2&z=3',''),m.target('https://x/?utm_source=qr',''),"
-              "m.target('https://x/','a=1; gcm_skip=1'),m.target('https://x/?paid=cancel',''),m.target('https://x/','gcm_skip=0')];console.log(JSON.stringify(o))})") % os.path.join(B.ROOT, "functions", "index.js")
+              "m.target('https://x/','a=1; gcm_skip=1'),m.target('https://x/?paid=cancel',''),m.target('https://x/','gcm_skip=0'),"
+              "m.target('https://x/?upgrade=map','')];console.log(JSON.stringify(o))})") % os.path.join(B.ROOT, "functions", "index.js")
         o = json.loads(subprocess.run(["node", "--input-type=module", "-e", js], capture_output=True, text=True, check=True).stdout)
         self.assertEqual(o, [{"location": "/map?lat=1&lon=2&z=3", "reason": "param"}, None, {"location": "/map", "reason": "cookie"},
-                             {"location": "/map?paid=cancel", "reason": "param"}, None])
+                             {"location": "/map?paid=cancel", "reason": "param"}, None, {"location": "/map?upgrade=map", "reason": "param"}])
 if __name__ == "__main__": unittest.main()

@@ -121,7 +121,7 @@ function summarize(parts,H){let dist=0,stretches=[],cur=null,line=[];const legs=
 window.popSet=f=>{if(!covers(window._pll)&&!GCMAnywhere.inUS(window._pll.lat,window._pll.lng))return;map.closePopup();setField(f,{ll:window._pll,label:lbl(window._pll)})};
 const ft=m=>GCMRouter.shownFeet(m)+' ft',mi=m=>(m/1609.34).toFixed(1)+' mi';
 let routing=false,routeGen=0;
-async function route(){const gen=++routeGen;window._routeFail='';$('title').innerHTML='<span class="spin">🛺</span> Finding a cart-friendly route…';$('sub').textContent='';
+async function route(){if(window.PAY&&PAY.blockRoute(start,end))return null;const gen=++routeGen;window._routeFail='';$('title').innerHTML='<span class="spin">🛺</span> Finding a cart-friendly route…';$('sub').textContent='';
  // Max t590u/t591u: the route's two ends pick the area first (one mapped town, else general US roads, else not covered).
  const area=await fitArea([start,end]);if(gen!==routeGen)return null;if(area==='out'){routeOut(outMsg(GCMAnywhere.inUS(start.lat,start.lng)?end:start));return null}
  if(REG&&REG.general)return routeGeneral(gen);const P=0.06;const roadsOk=await ensure(Math.min(start.lat,end.lat)-P,Math.min(start.lng,end.lng)-P,Math.max(start.lat,end.lat)+P,Math.max(start.lng,end.lng)+P);if(gen!==routeGen)return null;if(!roadsOk){showTileError();return null}if(routeG)map.removeLayer(routeG);routeG=null;const [a,da,a2]=nearest(start),[b,db,b2]=nearest(end);
@@ -148,7 +148,7 @@ async function showRoute(r,gen,x){const {a,b,a2,b2,da,db,deadline,stateLeft}=x;t
  $('title').innerHTML=r.stretches.length?`⚠️ ${min} min · ${mi(r.dist)}`:`🛺 ${min} min · ${mi(r.dist)}`;
  $('sub').innerHTML=x.general?`<span class="anyw" id="anyWarn">⚠️ ${esc(GCMAnywhere.WARNING)}</span>`:r.stretches.length?`Includes <b>${r.stretches.length}</b> risky stretch${r.stretches.length>1?'es':''} (${r.stretches.map(s=>ft(s.len)).join(', ')}) on faster roads.`:(RULE.designated_only?'All on cart paths & designated roads 🌴':(r.legs.some(l=>l.u)?`Mostly ≤${RULE.max_posted} mph roads; <b>❓ ${mi(r.legs.filter(l=>l.u).reduce((a,l)=>a+l.s._len,0))} with no posted limit, check signs</b>`:`All on roads ≤${RULE.max_posted} mph 🌴`))+ruleNotes()+(da>150||db>150?' · snapped to nearest legal road':'');
  r.back=x.general?r.dist:await backDist(a,b,a2,b2,r.dist,deadline,stateLeft);if(gen!==routeGen)return null;renderRange(r);if(r.legs.some(l=>l.a&&!l.a.text))$('sub').innerHTML+=' · <span class="advw">⚠️ Uses a Del Mar road still posted 40–45 mph until Nov 19, 2026</span>';if(r.legs.some(l=>l.a&&l.a.text))$('sub').innerHTML+=' · <span class="advw">⚠️ Uses a road where posted signs may not match our data. Check signs</span>';$('steps').innerHTML=r.steps.filter(s=>s.d>15).map(s=>`<div class="st" role="button" tabindex="0" data-ll="${s.ll.join(',')}"><span class="badge ${s.f?'y':''}">${s.f?ft(s.d):mi(s.d)}</span><span>${s.f?'⚠️ Risky: ':s.u?'❓ Speed unknown — check signs: ':''}${s.n}${s.f&&s.sp&&s.sp!=99?` (${s.sp} mph)`:''}${s.a?`<br><span class="advw">⚠️ ${advText(s.a)}</span>`:''}</span></div>`).join('');
- liveNavSet(r);if(!navOn())focusStart();if(!navOn())setSnap('half');window.gcmHaptic&&gcmHaptic(r.stretches.length?'warn':'ok');shareBtn();window.lastRoute={mi:+(r.dist/1609.34).toFixed(2),rt:+((r.dist+r.back)/1609.34).toFixed(2),range:window._rangeRes,min,risky:r.stretches.map(s=>({road:s.name,ft:GCMRouter.shownFeet(s.len)}))};window._lastDetail=r;return r}
+ liveNavSet(r);if(!navOn())focusStart();if(!navOn())setSnap('half');window.gcmHaptic&&gcmHaptic(r.stretches.length?'warn':'ok');shareBtn();window.lastRoute={mi:+(r.dist/1609.34).toFixed(2),rt:+((r.dist+r.back)/1609.34).toFixed(2),range:window._rangeRes,min,risky:r.stretches.map(s=>({road:s.name,ft:GCMRouter.shownFeet(s.len)}))};window._lastDetail=r;if(window.PAY)PAY.noteRoute(start,end);return r}
 // ---- Outside our mapped towns (Max t590u/t591u): anywhere in the US still gets a route from general road data, with one warning ----
 const inBoxR=(r,ll)=>!!(r&&r.bbox&&ll.lat>=r.bbox[0]&&ll.lat<=r.bbox[2]&&ll.lng>=r.bbox[1]&&ll.lng<=r.bbox[3]);
 // covers: the loaded area can route this point (a mapped town inside its box and outline, or any US point in general mode)
@@ -447,7 +447,9 @@ $('city').onchange=e=>{setURL(e.target.value,true);window._regHow='picker';loadR
  try{if(window.GCMShopCard&&!P.get('partner'))GCMShopCard.run({params:P,fetchJSON:u=>fetch(u).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}),region:()=>REG,inRegion:(la,lo)=>covers(L.latLng(la,lo)),locate:pos=>locate(pos),note:t=>{$('sub').textContent=t},doc:document,ss:(()=>{try{return sessionStorage}catch(_){return null}})(),geo:navigator.geolocation})}catch(_){}})();  // shop QR card (shopcard.js)
 // Partner overlay: when /map?partner=<slug>&code=… unlocks, lock the city chip and draw larger affiliate pins + experience stops.
 window.gcmPartnerOverlay=async function(P){
-  const slug=P.get('partner'),code=(P.get('code')||'').trim(); if(!slug||!code)return;
+  const slug=P.get('partner'),code=(P.get('code')||'').trim();
+  if(slug&&window.GCMRouteLimit)try{GCMRouteLimit.grantPartner(localStorage,slug)}catch(e){}
+  if(!slug||!code)return;
   const r=await fetch((window.GCM_NATIVE?'https://golfcartmap.com':'')+'/api/partner/public/'+encodeURIComponent(slug)+'/unlock?code='+encodeURIComponent(code));
   if(!r.ok)return false; const j=await r.json(); if(!j.unlocked||!j.shop)return false;  // false/true: qrpopup.js shows whether a typed code worked
   try{localStorage.setItem('gcm_partner_access',JSON.stringify({slug,code:j.code||code,at:Date.now(),shop:j.shop,experiences:j.experiences,affiliates:j.affiliates,booking:j.booking||null}))}catch(_){}  // CarPlay Experiences
@@ -463,6 +465,7 @@ window.gcmPartnerOverlay=async function(P){
   if(bounds.length)try{map.fitBounds(bounds,{padding:[40,40],maxZoom:15})}catch(_){}
   const tip=document.createElement('div'); tip.id='partnerTip'; tip.style.cssText='position:absolute;left:50%;transform:translateX(-50%);top:10px;z-index:500;background:#0b3c50;color:#fff;padding:8px 12px;border-radius:12px;font:700 13px Nunito;box-shadow:0 4px 14px #0005';
   tip.textContent=(j.shop.name||'Partner')+' · partner offers (★) and experience stops'; document.body.appendChild(tip);
+  window.gcmPartnerShop=true;
   return true;
 };
 
