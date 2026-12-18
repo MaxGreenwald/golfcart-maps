@@ -1356,16 +1356,45 @@ function wireAffiliatePicker() {
   });
 }
 
+/** Signed-out /partner/ keeps #partnerLanding. Signed-in admin hides it and uses #app only. */
+function setPortalMode(signedIn) {
+  document.body.classList.toggle('signed-in', !!signedIn);
+  const land = document.getElementById('partnerLanding');
+  if (land) land.hidden = !!signedIn;
+  document.title = signedIn ? 'Partner admin · Golf Cart Maps' : 'For rental shops and dealers · Golf Cart Maps';
+}
+
+function bindLandingCtas() {
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('[data-scroll-login]').forEach(a => {
+    a.onclick = (ev) => {
+      ev.preventDefault();
+      const login = $('#login');
+      if (login && login.scrollIntoView) login.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      const focusEl = $('#loginEmail') || $('#devEmail') || $('#googleStart');
+      if (focusEl) setTimeout(() => focusEl.focus({ preventScroll: true }), reduce ? 0 : 400);
+    };
+  });
+}
+
 function render() {
   const who = $('#who');
   const logout = $('#logoutBtn');
+  const mount = $('#loginMount');
   if (!me || !me.user) {
     who.textContent = '';
     logout.classList.add('hidden');
-    app.innerHTML = loginView();
+    setPortalMode(false);
+    const html = loginView();
+    if (mount) {
+      app.innerHTML = '';
+      mount.innerHTML = html;
+    } else app.innerHTML = html;
     bindLogin();
     return;
   }
+  if (mount) mount.innerHTML = '';
+  setPortalMode(true);
   who.textContent = me.user.email + (me.user.super ? ' · super admin' : ' · shop admin');
   logout.classList.remove('hidden');
   if (me.user.super && state.view !== 'shop') app.innerHTML = superView();
@@ -1572,6 +1601,7 @@ async function runRouteCheck() {
 }
 
 function bindLogin() {
+  bindLandingCtas();
   // A claim link (?invite=) rides through Google sign-in in the signed OAuth state (t701s3633).
   const gs = $('#googleStart');
   const inviteQ = new URLSearchParams(location.search).get('invite');
@@ -2048,7 +2078,7 @@ async function refreshShop() {
 
 $('#logoutBtn').onclick = async () => {
   await api('/auth/logout', { method: 'POST', body: '{}' });
-  me = { user: null, dev_auth: me && me.dev_auth, google: me && me.google };
+  me = { user: null, dev_auth: me && me.dev_auth, google: me && me.google, email_login: me && me.email_login };
   state = { view: 'home', shopBundle: null, shops: [], msg: '', err: '' };
   render();
 };
@@ -2103,4 +2133,11 @@ async function boot() {
   }
 }
 
-boot().catch(e => { app.innerHTML = `<div class="card msg err">${esc(e.message)}</div>`; });
+boot().catch(e => {
+  const msg = `<div class="card msg err">${esc(e.message)}</div>`;
+  const mount = $('#loginMount');
+  if (mount && !(me && me.user)) {
+    setPortalMode(false);
+    mount.innerHTML = msg;
+  } else app.innerHTML = msg;
+});
