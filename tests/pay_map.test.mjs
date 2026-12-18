@@ -245,6 +245,12 @@ test('the route gate counts only a drawn route, and the iOS app is not exempt', 
   assert.equal(fresh.includes('\u2014'), false);
   assert.equal(/\bbeta\b/i.test(fresh), false);
   assert.equal(/verified/i.test(fresh), false);
+  assert.match(fresh, /golf course pins and their cart policies/);
+  assert.match(pay, /function mapOpen\(\)\{return partnerOn\(\)\|\|mapUnlocked\(\)\}/);
+  const showGolf = app.slice(app.indexOf('async function showGolf'), app.indexOf('window.showGolf'));
+  assert.match(showGolf, /!PAY\.mapOpen\(\)\)\{PAY\.mapSheet\(\);return\}/);
+  assert.doesNotMatch(showGolf, /PAY\.unlocked\(\)/);
+  assert.doesNotMatch(showGolf, /PAY\.sheet\(\)/);
   assert.match(read('public/p.js'), /grantPartner\(localStorage, slug\)/);
   assert.match(read('public/p.html'), /routelimit\.js/);
   assert.doesNotMatch(read('public/p.html'), /pay\.js/);
