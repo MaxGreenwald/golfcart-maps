@@ -1930,7 +1930,12 @@ export default {
       const slug = bundle.shop && bundle.shop.slug;
       if (!slug) return J({ error: 'not found' }, 404);
       const days = u.searchParams.get('days') || '30';
-      return J(await fetchShopStats(globalThis.fetch.bind(globalThis), {
+      // A workers.dev-to-workers.dev fetch fails with 1042, so the deployed Worker uses the
+      // ANALYTICS service binding. Unit tests have no binding and keep global fetch.
+      const statsFetch = env.ANALYTICS && typeof env.ANALYTICS.fetch === 'function'
+        ? (url, init) => env.ANALYTICS.fetch(url, init)
+        : globalThis.fetch.bind(globalThis);
+      return J(await fetchShopStats(statsFetch, {
         base: env.ANALYTICS_STATS_URL, key: env.ANALYTICS_STATS_KEY, shop: slug, days,
       }));
     }
