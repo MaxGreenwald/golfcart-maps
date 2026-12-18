@@ -61,6 +61,16 @@ class RoadCoverage(unittest.TestCase):
             self.assertIn(html.escape(r["name"], quote=True), self.pages[p], r["id"])
         self.assertEqual(len(self.pages), len(self.regions) + 1)
 
+    def test_header_date_badge(self):
+        """Header date badge reads Last Updated, not Built."""
+        shown = html.escape(RC.nice(RC.C.today()), quote=True)
+        badge = f'<div class="live"><span class="dot" aria-hidden="true"></span>Last Updated: {shown}</div>'
+        for name, page in self.pages.items():
+            self.assertIn(badge, page, name)
+            header = page.split("</header>", 1)[0]
+            self.assertIn("Last Updated: ", header, name)
+            self.assertNotIn("Built ", header, name)
+
     def test_copy_rules(self):
         label = RC.LIKELY_LABEL
         for name, html in self.pages.items():
@@ -144,6 +154,11 @@ class RoadCoverage(unittest.TestCase):
 
 
 class RoadCoverageCopy(unittest.TestCase):
+    def test_topbar_says_last_updated(self):
+        bar = RC.topbar("2026-12-17")
+        self.assertIn("Last Updated: Dec 17, 2026", bar)
+        self.assertNotIn("Built ", bar)
+
     def test_label_allowed_and_other_verified_banned(self):
         RC.check_copy("ok", "<p>Automated Road-Class Model verified, likely legal</p>")
         with self.assertRaises(SystemExit):
