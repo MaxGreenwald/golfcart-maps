@@ -74,6 +74,10 @@ def clean_subject(s, short=None):
     if SKIP.search(s) or len(s) < 12:
         return None
     s = s.replace("\u2014", ", ").replace(" -- ", ", ").strip().rstrip(".;,")
+    # A shallow CI checkout has no parents, so git attributes every road file to the tip commit.
+    # Drop a subject the coverage page is not allowed to show (a price, "free", and the other bans).
+    if BANNED.search(s):
+        return None
     if len(s) > 170:
         s = s[:167].rsplit(" ", 1)[0].rstrip(",;:") + "..."
     return s[0].upper() + s[1:]

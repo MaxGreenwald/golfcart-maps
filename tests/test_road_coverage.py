@@ -106,7 +106,7 @@ class RoadCoverage(unittest.TestCase):
     def test_feed_skips_internal_subjects(self):
         short = {"hhi": "Hilton Head"}
         self.assertEqual(RC.clean_subject("hhi: close Foo Rd (#12)", short), "Hilton Head: close Foo Rd")
-        for s in ("Merge branch 'master' into x", "Galveston: Mark's Dec 8 fixes (#99)", "Del Mar: switch back #123's block", "WIP checkpoint", "Fix typo"):
+        for s in ("Merge branch 'master' into x", "Galveston: Mark's Dec 8 fixes (#99)", "Del Mar: switch back #123's block", "WIP checkpoint", "Fix typo", "Add a 3-route limit and a $1/month map subscription"):
             self.assertIsNone(RC.clean_subject(s, short), s)
         self.assertEqual(RC.clean_subject("Venice: close Laurel Rd (Max OK, Dec 1)"), "Venice: close Laurel Rd")
         self.assertEqual(RC.clean_subject("Galveston: Mile Rds green per Max t672u"), "Galveston: Mile Rds green")
