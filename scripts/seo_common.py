@@ -86,11 +86,36 @@ CSS = ("body{margin:0;font:17px/1.55 -apple-system,system-ui,Segoe UI,Roboto,san
        "nav{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;flex:1}"
        "nav a{color:#0b6e86;text-decoration:none;font-weight:600}"
        "nav a.nav-app{background:#0b7d91;color:#fff;font-weight:800;padding:8px 14px;border-radius:20px;margin-left:auto}"
+       ".nav-app-bar,.nav-toggle{display:none}"
+       ".nav-toggle{align-items:center;justify-content:center;width:40px;height:40px;padding:0;border:1px solid #c5dde3;border-radius:10px;background:#fff;cursor:pointer;box-sizing:border-box;-webkit-appearance:none;appearance:none}"
+       ".nav-toggle:focus-visible{outline:2px solid #0b6e86;outline-offset:2px}"
+       ".nav-burger{display:block;width:16px;height:2px;background:#0b6e86;border-radius:1px;position:relative}"
+       ".nav-burger:before,.nav-burger:after{content:\"\";position:absolute;left:0;width:16px;height:2px;background:#0b6e86;border-radius:1px}"
+       ".nav-burger:before{top:-5px}.nav-burger:after{top:5px}"
        "h1{font-size:30px;line-height:1.2;margin:.4em 0}h2{margin-top:1.6em}a{color:#0b6e86}"
        ".cta{display:inline-block;background:#0b7d91;color:#fff;font-weight:800;padding:13px 22px;border-radius:28px;text-decoration:none;margin:8px 0}"
        "table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #dde9ec;padding:8px;text-align:left;vertical-align:top}"
        ".muted{color:#5a7684;font-size:14px}footer{border-top:1px solid #dde9ec;margin-top:40px}ul.cols{columns:2}"
-       "@media(max-width:640px){nav a.nav-app{margin-left:0}}")
+       "@media(max-width:640px){nav a.nav-app{margin-left:0}}"
+       "@media(max-width:768px){"
+       "header{flex-wrap:nowrap;gap:8px;padding:8px 12px;position:relative;z-index:20;background:#fff;border-bottom:1px solid #e3eef1}"
+       "header a.home{flex:1 1 auto;min-width:0;font-size:16px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"
+       "a.nav-app-bar{display:inline-block;flex:none;background:#0b7d91;color:#fff;font-weight:800;font-size:13px;line-height:1.2;padding:8px 10px;border-radius:20px;text-decoration:none;white-space:nowrap;box-sizing:border-box}"
+       ".nav-toggle{display:inline-flex;flex:none}"
+       "#site-nav{display:none;position:absolute;top:calc(100% + 6px);left:12px;right:12px;z-index:30;flex:none;flex-direction:column;align-items:stretch;gap:2px;margin:0;padding:6px;background:#fff;border:1px solid #d5e6eb;border-radius:12px;box-shadow:0 10px 28px rgba(23,56,74,.14)}"
+       "#site-nav.is-open{display:flex}"
+       "#site-nav a{display:block;padding:11px 12px;border-radius:8px}"
+       "#site-nav a:hover,#site-nav a:focus-visible{background:#e6fbfc}"
+       "#site-nav a.nav-app{display:none}"
+       "}")
+
+# Phones keep the brand and Get the App on one row. The other links sit in the menu.
+NAV_JS = ("<script>(function(){var b=document.querySelector('.nav-toggle'),n=document.getElementById('site-nav');"
+          "if(!b||!n)return;function set(open){b.setAttribute('aria-expanded',open?'true':'false');n.classList.toggle('is-open',!!open)}"
+          "b.addEventListener('click',function(ev){ev.stopPropagation();set(b.getAttribute('aria-expanded')!=='true')});"
+          "n.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a');if(a)set(false)});"
+          "document.addEventListener('click',function(ev){if(!b.contains(ev.target)&&!n.contains(ev.target))set(false)});"
+          "document.addEventListener('keydown',function(ev){if(ev.key==='Escape'||ev.key==='Esc')set(false)})})();</script>")
 
 def page(title, desc, path, body, ld, extra_head="", footer_status=None):
     # Max, Dec 15 2026: /for-manufacturers may promise Android Auto. Other pages still block it.
@@ -109,12 +134,13 @@ def page(title, desc, path, body, ld, extra_head="", footer_status=None):
 <style>{CSS}</style>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head><body>
-<header><a class="home" href="/">🏖️ {BRAND}</a><nav aria-label="Site"><a href="/map">Map</a><a href="/golf-cart-maps">Towns</a><a href="/for-rental-shops">For Rental Shops</a><a href="/for-manufacturers">For Manufacturers</a><a class="nav-app" href="{APPSTORE}" data-ev="app_store_click" data-p='{{"position":"nav"}}'>Get the App</a></nav></header>
+<header><a class="home" href="/">🏖️ {BRAND}</a><a class="nav-app nav-app-bar" href="{APPSTORE}" data-ev="app_store_click" data-p='{{"position":"nav"}}'>Get the App</a><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span class="nav-burger" aria-hidden="true"></span></button><nav id="site-nav" aria-label="Site"><a href="/map">Map</a><a href="/golf-cart-maps">Towns</a><a href="/for-rental-shops">For Rental Shops</a><a href="/for-manufacturers">For Manufacturers</a><a class="nav-app" href="{APPSTORE}" data-ev="app_store_click" data-p='{{"position":"nav"}}'>Get the App</a></nav></header>
 <main>
 {body}
 </main>
 <footer><p class="muted">{BRAND} (golfcartmap.com){POS.FOOTER_STATUS if footer_status is None else footer_status}. Not legal advice; posted signs and local law win. Updated {e(today())}. &copy; {LEGAL}. <a href="/privacy">Privacy</a> · <a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a> · <a href="{GOLF_CAR_OPTIONS}" target="_blank" rel="noopener">Golf Car Options</a> · Contact: <a href="mailto:{CONTACT}">{CONTACT}</a></p></footer>
 <script defer src="/track.js"></script><script>addEventListener('load',function(){{var T=window.GCMTrack;if(!T)return;document.addEventListener('click',function(ev){{var a=ev.target.closest&&ev.target.closest('a[data-ev]');if(a)T.track(a.dataset.ev,JSON.parse(a.dataset.p||'{{}}'))}})}})</script>
 <script defer src="/hubspot.js"></script>
+{NAV_JS}
 </body></html>
 """
