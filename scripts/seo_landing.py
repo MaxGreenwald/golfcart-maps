@@ -48,7 +48,12 @@ LCSS = (".appstore{display:inline-block;vertical-align:middle;line-height:0}.app
         ".promo video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;background:#04202c}.promo .promo-links{margin:14px 0 0}.promo .promo-links a{color:#9fe7f0;font-weight:700}"
         ".band{padding:22px;border-radius:16px;margin:26px 0}.app{background:linear-gradient(135deg,#0b7d91,#0b6e86);color:#fff}.app .cta{background:#fff;color:#0b6e86}"
         "@media(max-width:860px){.hero{grid-template-columns:1fr}.hero h1{font-size:32px}.how-grid,.teasers,.stats{grid-template-columns:1fr 1fr}}"
-        "@media(max-width:600px){.hero h1{font-size:28px}.stats,.how-grid,.teasers{grid-template-columns:1fr}.stats b{font-size:24px}}")
+        "@media(max-width:600px){.hero h1{font-size:28px}.stats,.how-grid,.teasers{grid-template-columns:1fr}.stats b{font-size:24px}}"
+        "@media(max-width:768px){.hero,.hero-copy,.hero-visual,.find{min-width:0;max-width:100%}"
+        ".hero-copy .pill{display:inline-block;max-width:100%;white-space:normal;line-height:1.45;box-sizing:border-box;border-radius:14px}"
+        ".find{flex-wrap:nowrap;align-items:stretch}"
+        ".find input{min-width:0;flex:1 1 0;width:auto;box-sizing:border-box;padding:12px 10px}"
+        ".find button{flex:none;white-space:nowrap;box-sizing:border-box;padding:12px 14px}}")
 
 
 def stats():
