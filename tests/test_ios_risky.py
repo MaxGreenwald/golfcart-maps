@@ -15,7 +15,8 @@ class IosRisky(unittest.TestCase):
         self.assertIn(".ios-app #tip,.ios-app #cChg,.ios-app #cityBeta{display:none!important}", html)
         self.assertNotIn("if(window.GCM_IOS)v=false", app)
         self.assertNotIn("allowRisky&&!window.GCM_IOS", cp)
-        self.assertIn("Try <b>⚠️ Risky</b>", app)
+        self.assertIn("Turn on Risky", app)
+        self.assertIn("What's Risky?", rd("public/index.html"))
     def test_iphone_defaults_on_and_carplay_uses_the_chip(self):
         app, cp, swift = rd("public/app.js"), rd("public/carplay.js"), rd("ios/App/App/CarPlaySceneDelegate.swift")
         self.assertIn("localStorage.getItem('gcm-risky')", app)

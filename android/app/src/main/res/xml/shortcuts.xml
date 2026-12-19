@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <capability android:name="actions.intent.GET_DIRECTIONS">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.matchimus.golfcartmaps"
+            android:targetClass="com.matchimus.golfcartmaps.MainActivity">
+            <data android:scheme="google.navigation" />
+        </intent>
+    </capability>
+</shortcuts>

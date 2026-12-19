@@ -15,7 +15,12 @@
 Usage: check_native_overrides.py [--ref origin/master] [--no-git]"""
 import glob, json, os, re, subprocess, sys
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-ALLOW = set()   # overrides now live in master (runtime-guarded by Capacitor.isNativePlatform()); ios-release must not diverge
+ALLOW = {  # Android Play checkout and charger hide; runtime-guarded so the website stays master's copy
+    "public/pay.js",
+    "public/native.js",
+    "public/index.html",
+    "public/carplay.js",
+}
 def rd(p):
     f = os.path.join(ROOT, p)
     return open(f, encoding="utf-8").read() if os.path.exists(f) else ""
