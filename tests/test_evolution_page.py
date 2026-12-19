@@ -1,9 +1,10 @@
 """/evolution: Evolution dealer locator demo (Max t718u, Dec 16 2026). Unlisted, not in the sitemap,
 and it must not change /for-manufacturers (which still bans manufacturer names)."""
-import json, os, re, subprocess, sys, tempfile, unittest
+import json, os, re, subprocess, sys, unittest
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
-import build_web as B
+import gcm_built
 
 SRC = os.path.join(ROOT, "public", "evolution")
 
@@ -11,16 +12,10 @@ SRC = os.path.join(ROOT, "public", "evolution")
 class EvolutionPage(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.t = tempfile.TemporaryDirectory()
-        cls.out = os.path.join(cls.t.name, "w")
-        B.build(out=cls.out, native=False)
+        cls.out = gcm_built.web()
         cls.html = open(os.path.join(cls.out, "evolution", "index.html"), encoding="utf-8").read()
         cls.js = open(os.path.join(cls.out, "evolution", "evolution.js"), encoding="utf-8").read()
         cls.data = json.load(open(os.path.join(cls.out, "evolution", "dealers.json"), encoding="utf-8"))
-
-    @classmethod
-    def tearDownClass(cls):
-        cls.t.cleanup()
 
     def test_unlisted(self):
         self.assertRegex(self.html, r'<meta name="robots" content="noindex,nofollow">')

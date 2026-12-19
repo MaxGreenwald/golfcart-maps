@@ -1,20 +1,20 @@
 """Landing page at /, map at /map, native build keeps the map as index.html, SW shell is /map."""
-import json, os, re, subprocess, sys, tempfile, unittest
+import json, os, re, subprocess, sys, unittest
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
-import build_web as B, seo_landing as L, seo_common as C
+import gcm_built, build_web as B, seo_landing as L, seo_common as C
 class Landing(unittest.TestCase):
     def test_web_and_native_builds(self):
-        with tempfile.TemporaryDirectory() as t:
-            B.build(out=os.path.join(t, "w"), native=False); B.build(out=os.path.join(t, "n"), native=True)
-            w, m = open(os.path.join(t, "w", "index.html")).read(), open(os.path.join(t, "w", "map.html")).read()
-            n = open(os.path.join(t, "n", "index.html")).read()
-            self.assertIn("<h1>Know which roads your golf cart can legally ride.</h1>", w); self.assertNotIn("leaflet", w.lower())
-            self.assertIn("/for-rental-shops", w); self.assertIn("/for-manufacturers", w)
-            self.assertIn('id="map"', m); self.assertIn('<link rel="canonical" href="https://golfcartmap.com/map">', m)
-            self.assertIn('id="map"', n); self.assertFalse(os.path.exists(os.path.join(t, "n", "map.html")))
-            src = open(os.path.join(C.PUB, "index.html")).read()
-            for frozen in re.findall(r'<meta (?:property="og:description"|name="twitter:description")[^>]*>', src):
-                self.assertIn(frozen, m); self.assertTrue(frozen.endswith('Free to use.">'))   # og/twitter text: Max Oct 22 'Free to use'
+        wdir, ndir = gcm_built.web(), gcm_built.native()
+        w, m = open(os.path.join(wdir, "index.html")).read(), open(os.path.join(wdir, "map.html")).read()
+        n = open(os.path.join(ndir, "index.html")).read()
+        self.assertIn("<h1>Know which roads your golf cart can legally ride.</h1>", w); self.assertNotIn("leaflet", w.lower())
+        self.assertIn("/for-rental-shops", w); self.assertIn("/for-manufacturers", w)
+        self.assertIn('id="map"', m); self.assertIn('<link rel="canonical" href="https://golfcartmap.com/map">', m)
+        self.assertIn('id="map"', n); self.assertFalse(os.path.exists(os.path.join(ndir, "map.html")))
+        src = open(os.path.join(C.PUB, "index.html")).read()
+        for frozen in re.findall(r'<meta (?:property="og:description"|name="twitter:description")[^>]*>', src):
+            self.assertIn(frozen, m); self.assertTrue(frozen.endswith('Free to use.">'))   # og/twitter text: Max Oct 22 'Free to use'
     def test_landing_content(self):
         h = L.render()
         self.assertIn('<link rel="canonical" href="https://golfcartmap.com/">', h)
