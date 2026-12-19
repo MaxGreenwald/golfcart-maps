@@ -60,7 +60,7 @@ function mapSheet(){close();const store=storeRoute();
   document.body.appendChild(d);d.querySelector('.pbk').onclick=close;d.querySelector('.px').onclick=close;wireMap()}
 function blockRoute(){if(mapOpen()||window._navRerouting)return false;const L=RL();if(!L)return false;if(L.used(localStorage)>=L.FREE){mapSheet();return true}return false}
 function noteRoute(a,b){try{const L=RL();if(!L)return;if(mapOpen()||window._navRerouting){paintLeft();return}L.note(localStorage,a,b);paintLeft()}catch(_){}}
-function sheet(){close();if(IOS||ANDROID)return; // Native stores hide the $10/yr charger layer (iOS 3.1.1, Play checkout policy)
+function sheet(){close();if(IOS)return;if(ANDROID)return; // Native stores hide the $10/yr charger layer (iOS 3.1.1, Play checkout policy)
 const d=document.createElement('div');d.id='paySheet';d.innerHTML=`<div class="pbk"></div><div class="pcard" role="dialog" aria-label="Charging stations">
 <button class="px" aria-label="Close">✕</button><h3>🔌 Charging stations${IOS||ANDROID?'':', $10/year'}</h3>
 <p>See public EV chargers near your route, with plug types, hours and price.</p>
