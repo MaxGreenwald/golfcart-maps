@@ -16,6 +16,15 @@ test('internal channel survives sanitize and the /api/e forward, junk does not',
   assert.equal(sanitize({ ...base, e: 'session', p: { internal: 'tf' } }).props.internal, 'tf');
 });
 
+test('route_engaged is allowlisted and keeps no location or distance', () => {
+  assert.deepEqual(EVENTS.route_engaged, []);
+  const r = sanitize({ ...base, e: 'route_engaged', pl: 'carplay', p: { lat: 32.96, lon: -117.27, mi: 1.2, ok: true } });
+  assert.equal(r.event, 'route_engaged');
+  assert.equal(r.platform, 'carplay');
+  assert.deepEqual(r.props, {});
+  assert.equal(sanitize({ ...base, e: 'route_started', p: { mi: 2 } }).props.mi, undefined);
+});
+
 test('unknown events are dropped', () => {
   assert.equal(sanitize({ ...base, e: 'pageview' }), null);
   assert.equal(sanitize({ ...base, e: '__proto__' }), null);

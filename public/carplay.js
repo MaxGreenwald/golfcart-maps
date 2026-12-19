@@ -13,10 +13,22 @@ async function ready(){await READY;for(let i=0;i<200&&!window.ready;i++)await ne
 const CP={platform:'carplay'};
 async function asCarPlay(f){const prev=window._trackOpts;window._trackOpts=CP;try{return await f()}finally{window._trackOpts=prev}}
 async function regionFor(lat,lon){if(REG&&REG.bbox&&inBox(REG,lat,lon))return;const r=REGIONS.find(x=>inBox(x,lat,lon));if(r){window._regHow='carplay';await asCarPlay(async()=>{await loadRegion(r.id,true);await ready()})}}
-// Native hooks call these (CarPlaySceneDelegate.swift via GCMBridge): connect -> session, Go -> route_started, arrival -> route_completed.
-const CP_EVENTS={session:1,route_started:1,route_completed:1};
-function cpTrack(name,props){if(!CP_EVENTS[name])return {ok:false,reason:'not allowed'};const p={};if(props&&props.mi!=null&&isFinite(+props.mi))p.mi=Math.round(+props.mi*2)/2;
+// Native hooks call these (CarPlaySceneDelegate.swift via GCMBridge): connect -> session, Go -> route_started.
+// Arrival and the 25 ft engage also fire from navFix, once per trip. A second native track of the same step is ignored.
+const CP_EVENTS={session:1,route_started:1,route_engaged:1,route_completed:1};
+let cpStarted=false,cpEngaged=false,cpDone=false,cpOrigin=null,cpMiles=null,cpLive=false;
+function cpSend(name,props){const p={};if(props&&props.mi!=null&&isFinite(+props.mi))p.mi=Math.round(+props.mi*2)/2;
  if(!window.GCMTrack)return {ok:false,reason:'no tracker'};window.GCMTrack.track(name,p,name==='session'?{platform:'carplay',force:true}:CP);return {ok:true,event:name,platform:'carplay',props:p}}
+function cpTrack(name,props){if(!CP_EVENTS[name])return {ok:false,reason:'not allowed'};
+ if(name==='route_started'){if(cpLive&&cpStarted)return {ok:true,event:name,platform:'carplay',deduped:true};cpStarted=true;cpEngaged=false;cpDone=false;cpOrigin=null;
+  if(window.gcmBeginNav){const sent=window.gcmBeginNav(null,null,CP);return sent?{ok:true,event:name,platform:'carplay',props:{}}:{ok:true,event:name,platform:'carplay',deduped:true}}}
+ if(name==='route_engaged'){if(cpEngaged)return {ok:true,event:name,platform:'carplay',deduped:true};cpEngaged=true}
+ if(name==='route_completed'){if(cpDone)return {ok:true,event:name,platform:'carplay',deduped:true};cpDone=true;if(window.gcmRouteCount)window.gcmRouteCount()}
+ return cpSend(name,props)}
+function cpNoteMove(lat,lon){if(cpEngaged||!Number.isFinite(lat)||!Number.isFinite(lon))return;
+ if(window.gcmNoteEngage){if(window.gcmNoteEngage(lat,lon,CP))cpEngaged=true;return}
+ if(!cpOrigin){cpOrigin=[lat,lon];return}
+ if(window.GCMNav&&GCMNav.pastEngage(cpOrigin,[lat,lon]))cpTrack('route_engaged')}
 // Shop activity for the rental saved on this phone. Tokens only (slug, experience id, affiliate id).
 function shopTrack(e,props){if(!window.GCMTrack)return {ok:false,reason:'no tracker'};let a=null;try{a=JSON.parse(localStorage.getItem(XP_KEY)||'null')}catch(_){}
  const shop=a&&a.slug?String(a.slug).toLowerCase():'';if(!shop)return {ok:false,reason:'no rental'};
@@ -126,13 +138,17 @@ window.GCMCarPlay={
   const route=window.navStepsFor(r,dest||'');cpLast=route;
   cpStory=window.GCMStories?window.GCMStories.matchNote(cpNotes,to,dest||''):'';
   const line=route.pts.map(p=>[+p[0].toFixed(6),+p[1].toFixed(6)]);
+  cpMiles=lr.mi;
   return {ok:true,mode:MODE,region:REG.id,general:!!REG.general,note:REG.general&&window.GCMAnywhere?GCMAnywhere.WARNING:undefined,meters:Math.round(r.dist),miles:lr.mi,roundTripMiles:lr.rt,minutes:lr.min,range:lr.range,
    risky:lr.risky,line,maneuvers:maneuvers(r,route)}},
  // Start live guidance on the last plan() (Go, or after a reroute plan). Same engine as the phone.
  // Speech comes from the phone's promptPlan too (t459u): native only speaks `say` through GCMVoice, never its own timing.
- navStart(){if(!cpLast)return {ok:false,reason:'no plan'};cpNav=GCMFollow.engine(cpLast);cpPlan=GCMFollow.promptPlan();cpArrived=false;cpSpeak={phase:'idle'};return {ok:true,steps:cpLast.steps.length,say:cpLast.steps[0].text}},
+ navStart(){if(!cpLast)return {ok:false,reason:'no plan'};const fresh=!cpNav;cpNav=GCMFollow.engine(cpLast);cpPlan=GCMFollow.promptPlan();cpArrived=false;cpSpeak={phase:'idle'};cpLive=true;
+  if(fresh){cpEngaged=false;cpOrigin=null;if(window.gcmEngageArmed&&!window.gcmEngageArmed()&&window.gcmBeginNav)window.gcmBeginNav(null,null,CP)}
+  return {ok:true,steps:cpLast.steps.length,say:cpLast.steps[0].text}},
  // One GPS fix {lat,lon,course,speed,accuracy,t (ms)}. reroute: {reason, course} once when the phone rules say so.
  navFix(f){if(!cpNav||!f)return null;const now=Number.isFinite(+f.t)&&f.t!==null?+f.t:Date.now();
+  cpNoteMove(+f.lat,+f.lon);
   const st=cpNav.fix({latitude:+f.lat,longitude:+f.lon,heading:f.course>=0?+f.course:null,speed:f.speed>=0?+f.speed:null},now);
   // "wrong way" is the on-the-line reversal (Calle del Oro). The native nav log stores this reason.
   const rr=cpNav.offCheck(now)?{reason:(st.wrong?'wrong way, ':'')+'off route '+Math.round(st.off)+' m',course:st.course}:null;if(rr)cpNav.reset();
@@ -142,11 +158,12 @@ window.GCMCarPlay={
    const GS=window.GCMStories;
    const callout=cpStory&&GS?GS.arrivalLines(last.name||'',cpStory,'').callout:last.text;
    const step=GS?GS.onArrive(cpSpeak,{arrived:true,callout,story:cpStory}):{state:{phase:'done'},say:cpArrived?null:last.text};
-   cpSpeak=step.state;cpArrived=true;say=voiceOff()?null:step.say}else say=cpPlan.update(st,f.speed>=0?+f.speed:null);
+   cpSpeak=step.state;if(!cpArrived){if(!(window.gcmRouteCounted&&window.gcmRouteCounted()))cpTrack('route_completed',{mi:cpMiles});else cpDone=true}cpArrived=true;say=voiceOff()?null:step.say}else say=cpPlan.update(st,f.speed>=0?+f.speed:null);
   if(window.GCMRemind&&now-cpNudgeAt>60000){cpNudgeAt=now;refreshCpNudge(+f.lat,+f.lon).catch(()=>{})}
   if(!say&&!remindMuted()){const n=cpNudge.find(x=>!cpNudgeSaid.has(x.id));if(n){cpNudgeSaid.add(n.id);say=n.text}}
   return navOut(st,rr,say)},
- navEnd(){cpNav=null;cpPlan=null;return {ok:true}},
+ navEnd(){cpNav=null;cpPlan=null;cpLive=false;cpStarted=false;if(window.gcmEndNav&&!(window.gcmFollow&&window.gcmFollow.state().navigating))window.gcmEndNav();return {ok:true}},
+ guiding(){return !!cpNav},
  // legal-road overlay for the visible CarPlay map. Returns up to `max` polylines: ok (green) + avoid (red).
  async overlay(s,w,n,e,max){await ready();await regionFor((s+n)/2,(w+e)/2);await ensure(s,w,n,e);max=max||1500;const ok=[],bad=[];
   for(const x of D.segs){if(ok.length+bad.length>=max)break;const p=x[7];let hit=false;for(const q of p)if(q[1]>=s&&q[1]<=n&&q[0]>=w&&q[0]<=e){hit=true;break}

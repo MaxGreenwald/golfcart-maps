@@ -2,6 +2,15 @@ try{localStorage.removeItem('gcm-mode')}catch(_){}
 // ---- usage analytics (public/track.js): town level only, never coordinates or free text ----
 const track=(e,p,o)=>{try{window.GCMTrack&&window.GCMTrack.track(e,p,o)}catch(_){}};
 let _rtKey=null,_rtAt=0,_doneKey=null,_wasFar=null; // route_completed = live location reaches the destination after being 150+ m away
+let _startedFor=null,_engArmed=false,_engFired=false,_engOrigin=null; // one Start, one 25 ft engage, per guided trip
+function gcmBeginNav(lat,lng,opts){const k=_rtKey||'*';const fresh=_startedFor!==k;if(fresh){_doneKey=null;_engFired=false;_engOrigin=Number.isFinite(lat)&&Number.isFinite(lng)?[lat,lng]:null;_startedFor=k;_engArmed=true;track('route_started',{},opts||window._trackOpts);return true}if(Number.isFinite(lat)&&Number.isFinite(lng)&&!_engOrigin)_engOrigin=[lat,lng];_engArmed=true;return false}
+function gcmEndNav(){_startedFor=null;_engArmed=false;_engFired=false;_engOrigin=null}
+function gcmEngageArmed(){return _engArmed&&!_engFired}
+function gcmNoteEngage(lat,lng,opts){if(!_engArmed||_engFired||!Number.isFinite(lat)||!Number.isFinite(lng))return false;if(!_engOrigin){_engOrigin=[lat,lng];return false}if(!window.GCMNav||!GCMNav.pastEngage(_engOrigin,[lat,lng]))return false;_engFired=true;const cp=window.GCMCarPlay&&GCMCarPlay.guiding&&GCMCarPlay.guiding();track('route_engaged',{},cp?{platform:'carplay'}: (opts||window._trackOpts));return true}
+function gcmRouteCounted(){return !!(_rtKey&&_doneKey===_rtKey)}
+function gcmRouteCount(){if(_rtKey)_doneKey=_rtKey}
+function gcmNoteArrival(){if(_rtKey&&_doneKey===_rtKey)return false;if(_rtKey)_doneKey=_rtKey;const mi=window.lastRoute&&window.lastRoute.mi;track('route_completed',mi!=null&&isFinite(+mi)?{mi:Math.round(+mi*2)/2}:{},window._trackOpts);return true}
+window.gcmBeginNav=gcmBeginNav;window.gcmEndNav=gcmEndNav;window.gcmEngageArmed=gcmEngageArmed;window.gcmNoteEngage=gcmNoteEngage;window.gcmRouteCounted=gcmRouteCounted;window.gcmRouteCount=gcmRouteCount;window.gcmNoteArrival=gcmNoteArrival;
 function trackRoute(ok,mi,reason){const k=(to&&to.ll?to.ll.lat.toFixed(4)+','+to.ll.lng.toFixed(4):'')+'|'+risky;const now=Date.now();if(k===_rtKey&&now-_rtAt<600000)return;_rtKey=k;_rtAt=now;try{window.GCMQrAttrib&&window.GCMQrAttrib.routedHere&&window.GCMQrAttrib.routedHere()}catch(_){}
  track('route_searched',ok?{ok:true,risky:!!risky,mi:mi!=null&&isFinite(mi)?Math.round(mi*2)/2:undefined}:{ok:false,risky:!!risky,reason:reason||'no_legal_route'},window._trackOpts);
  if(!ok){const cell=p=>p&&isFinite(p.lat)&&isFinite(p.lng)?(Math.round(p.lat*100)/100).toFixed(2)+','+(Math.round(p.lng*100)/100).toFixed(2):undefined; // failed search: town + start/end rounded to 0.01 degree (about 0.7 mi), never exact points
@@ -264,7 +273,7 @@ function locate(p0){p0=p0&&p0.coords?p0:null;if(!navigator.geolocation){$('sub')
   if(!meAcc)meAcc=L.circle(myLL,{radius:acc,color:'#1d6fe0',weight:1,fillColor:'#1d6fe0',fillOpacity:.12,interactive:false,renderer}).addTo(map);else meAcc.setLatLng(myLL).setRadius(acc);
   if(!me)me=meMarker(myLL);else me.setLatLng(myLL)
   liveNavFix(p.coords);if(navOn()){first=false;if(!(from&&from.me)&&!(to&&to.me))return;sync();return}
-  try{if(routeG&&end&&_rtKey&&myLL.distanceTo(end)>150)_wasFar=_rtKey;if(routeG&&end&&_rtKey&&_wasFar===_rtKey&&_doneKey!==_rtKey&&myLL.distanceTo(end)<40){_doneKey=_rtKey;track('route_completed',window.lastRoute&&window.lastRoute.mi!=null?{mi:Math.round(window.lastRoute.mi*2)/2}:{})}}catch(_){}
+  try{const cpOn=window.GCMCarPlay&&GCMCarPlay.guiding&&GCMCarPlay.guiding();if(!cpOn&&routeG&&end&&_rtKey&&myLL.distanceTo(end)>150)_wasFar=_rtKey;if(!cpOn&&routeG&&end&&_rtKey&&_wasFar===_rtKey&&_doneKey!==_rtKey&&myLL.distanceTo(end)<40)gcmNoteArrival()}catch(_){}
   if(first){first=false;const here=myLL;fitArea([here,to&&!to.me?P(to):null]).then(a=>{if(a==='out')$('help').textContent='⚠️ '+outMsg(here)});map.setView(myLL,16);$('showloc').style.display='none';if(to&&to.me){sync();if(start&&end)route()}else setField('from',{me:true})}else if((from&&from.me)||(to&&to.me)){sync()}};
  const err=e=>{$('showloc').textContent='📍 Show my location';$('sub').textContent=e.code===1?'Location is blocked. Turn it on in Settings › Safari › Location.':'Couldn’t find you: '+e.message};
  if(watching){if(p0){first=true;ok(p0);return}navigator.geolocation.getCurrentPosition(p=>{first=true;ok(p)},err,{enableHighAccuracy:true});return}

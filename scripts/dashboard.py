@@ -66,6 +66,33 @@ def table(rows, cols, empty="_none yet_"):
 def pct(a, b): return f"{100 * a / b:.0f}%" if b else "–"
 
 
+def funnel_section(s):
+    """4-step route funnel overall, and phone (web + iPhone) vs CarPlay. Missing on an older Worker."""
+    f = s.get("funnel")
+    if not f:
+        return ["## Route funnel", "", "_not available yet (the analytics Worker has no 4-step route funnel)_", ""]
+    def g(block, key):
+        return (block or {}).get(key) or 0
+    overall, phone = f.get("overall") or {}, f.get("phone") or {}
+    web, ios, cp = f.get("web") or {}, f.get("ios") or {}, f.get("carplay") or {}
+    def line(label, key):
+        return f"| {label} | {g(overall, key)} | {g(phone, key)} | {g(web, key)} | {g(ios, key)} | {g(cp, key)} |"
+    return ["## Route funnel", "",
+            "Four steps, once per trip: searched (added a destination), started (Start), engaged (moved more than 25 ft), completed (arrived).",
+            "Phone is web + iPhone. Each event is tagged `web`, `ios`, or `carplay` (`pl` in the browser, stored as `platform`).",
+            "",
+            "| step | overall | phone (web + iPhone) | web | iPhone | CarPlay |",
+            "|---|---|---|---|---|---|",
+            line("searched", "searched"), line("started", "started"), line("engaged", "engaged"), line("completed", "completed"),
+            "",
+            (f"Phone vs CarPlay: searched {g(phone, 'searched')} vs {g(cp, 'searched')}, "
+             f"started {g(phone, 'started')} vs {g(cp, 'started')}, "
+             f"engaged {g(phone, 'engaged')} vs {g(cp, 'engaged')}, "
+             f"completed {g(phone, 'completed')} vs {g(cp, 'completed')}."),
+            (f"Legal routes found (searched with ok): overall {g(overall, 'found')} · phone {g(phone, 'found')} · CarPlay {g(cp, 'found')}."),
+            ""]
+
+
 def exclude_line(s):
     """Kept for callers/tests. Headline numbers are filtered permanently (EXCLUDE_IIDS);
     do not print an Unfiltered caveat."""
@@ -87,6 +114,7 @@ def render(s, env, base, today, failed=False):
            *exclude_line(s),
            f"- {s.get('days')}-day installs: {t.get('installs') or 0} · sessions: {t.get('sessions') or 0} · events: {t.get('events') or 0}",
            f"- Routes searched: {srch} · found a legal route: {found} ({pct(found, srch)}) · completed: {done} ({pct(done, found)} of found)", "",
+           *funnel_section(s),
            "## Daily", "",
            table(d, [("day", "day"), ("active installs", "active_installs"), ("new installs", "new_installs"), ("sessions", "sessions"),
                      ("town views", "town_views"), ("routes searched", "routes_searched"), ("routes found", "routes_found"),

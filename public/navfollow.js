@@ -453,6 +453,16 @@ body.gcm-navigating #navCtl #navRecenter{border:2px solid #d6e2ee}
     const E = () => { const r = opts.getRoute && opts.getRoute(); if (r !== engRoute) { engRoute = r; eng = r && r.pts && r.pts.length > 1 ? engine(r.cum && r.cum.length === r.pts.length ? r : Object.assign({}, r, withCum(r)), opts.offRoute) : null; lastSt = null; } return eng; };
     const track = { reset() { if (eng) eng.reset(); } };
     let navigating = false, following = false, heading = null, compass = null, last = null, prevLL = null, course = null, courseAt = 0;
+    let tripOrigin = null, tripEngaged = false;
+    function phoneTrack(e) { try { if (root.GCMTrack) root.GCMTrack.track(e, {}, root._trackOpts); } catch (err) {} }
+    function noteEngage(coords) {
+      const lat = coords.latitude, lon = coords.longitude;
+      if (root.gcmNoteEngage) { root.gcmNoteEngage(lat, lon); return; }
+      if (tripEngaged || !Number.isFinite(lat) || !Number.isFinite(lon)) return;
+      const ll = [lat, lon];
+      if (!tripOrigin) { tripOrigin = ll; return; }
+      if (root.GCMNav && root.GCMNav.pastEngage(tripOrigin, ll)) { tripEngaged = true; phoneTrack('route_engaged'); }
+    }
     let timer = 0, rerouting = false, moving = 0, previewing = false;
     let mapBearing = null; // unwrapped; null = north-up
     const rot = rotator(map);
@@ -624,6 +634,7 @@ body.gcm-navigating #navCtl #navRecenter{border:2px solid #d6e2ee}
         if (!prevLL || hav(prevLL, [coords.latitude, coords.longitude]) >= 8) prevLL = [coords.latitude, coords.longitude];
         last = coords;
         const e = E(); lastSt = e ? e.fix(coords, Date.now()) : null;
+        if (navigating) noteEngage(coords);
         aimBearing();
         paintHeading();
         if (navigating && following) center([coords.latitude, coords.longitude]);
@@ -639,6 +650,10 @@ body.gcm-navigating #navCtl #navRecenter{border:2px solid #d6e2ee}
         if (navigating) return;
         if (opts.canStart && !opts.canStart()) return;
         navigating = true; following = true; track.reset(); startedAt = Date.now(); touching = false;
+        tripEngaged = false;
+        tripOrigin = last && Number.isFinite(last.latitude) && Number.isFinite(last.longitude) ? [last.latitude, last.longitude] : null;
+        if (root.gcmBeginNav) root.gcmBeginNav(tripOrigin ? tripOrigin[0] : null, tripOrigin ? tripOrigin[1] : null);
+        else phoneTrack('route_started');
         listenCompass();
         paintBtns();
         if (opts.onStart) opts.onStart();
@@ -651,6 +666,7 @@ body.gcm-navigating #navCtl #navRecenter{border:2px solid #d6e2ee}
         if (!navigating) return;
         navigating = false; following = false; clearTimeout(timer); track.reset(); stopCompass();
         paintBtns();
+        if (root.gcmEndNav && !(root.GCMCarPlay && root.GCMCarPlay.guiding && root.GCMCarPlay.guiding())) root.gcmEndNav();
         if (opts.onEnd) opts.onEnd();
       },
       recenter() { following = true; paintBtns(); if (last) center([last.latitude, last.longitude]); aimBearing(); },
