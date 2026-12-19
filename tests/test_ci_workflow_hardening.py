@@ -28,6 +28,17 @@ class CiWorkflowHardening(unittest.TestCase):
         self.assertRegex(self.text, r"(?m)^permissions:\n  contents: read\n")
         self.assertNotRegex(self.text, r"(?m)^\s+permissions:\s*\n?\s*(write-all|.*: write)")
 
+    def test_push_runs_on_master_only_and_pull_requests_cancel_in_progress(self):
+        self.assertRegex(self.text, r"(?m)^on:\n  push:\n    branches: \[master\]\n  pull_request:\n")
+        self.assertIn("cancel-in-progress: ${{ github.event_name == 'pull_request' }}", self.text)
+        self.assertIn("github.event.pull_request.number || github.ref", self.text)
+
+    def test_browser_job_is_sharded_and_keeps_every_region_chip_check(self):
+        self.assertIn("shard: [layout, map, partner, nav]", self.text)
+        self.assertIn("fail-fast: false", self.text)
+        self.assertIn("python scripts/test_chip_overflow.py", self.text)
+        self.assertIn("if: matrix.shard == 'map'", self.text)
+
 
 if __name__ == "__main__":
     unittest.main()

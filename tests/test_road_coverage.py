@@ -1,18 +1,17 @@
 """/road-coverage: unlisted Road Coverage dashboard (Max t727u, Dec 16 2026). Noindex, not in the sitemap, not linked
 from any other page; one drill-down per live region; numbers come from the data (scripts/road_coverage_stats.js)."""
-import html, json, os, re, subprocess, sys, tempfile, unittest
+import html, json, os, re, subprocess, sys, unittest
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
-import build_web as B
+import gcm_built
 import road_coverage as RC
 
 
 class RoadCoverage(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.t = tempfile.TemporaryDirectory()
-        cls.out = os.path.join(cls.t.name, "w")
-        B.build(out=cls.out, native=False)
+        cls.out = gcm_built.web()
         cls.dir = os.path.join(cls.out, "road-coverage")
         cls.index = RC.read(os.path.join(cls.dir, "index.html"))
         cls.regions = [r for r in json.loads(RC.read(os.path.join(ROOT, "public", "data", "regions.json"))) if not r.get("hidden")]
@@ -21,10 +20,6 @@ class RoadCoverage(unittest.TestCase):
             for f in fs:
                 if f.endswith(".html"):
                     cls.pages[os.path.relpath(os.path.join(a, f), cls.dir)] = RC.read(os.path.join(a, f))
-
-    @classmethod
-    def tearDownClass(cls):
-        cls.t.cleanup()
 
     def test_noindex_everywhere(self):
         for name, html in self.pages.items():
