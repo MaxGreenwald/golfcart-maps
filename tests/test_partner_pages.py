@@ -1,7 +1,8 @@
 """Partner invite pages and top nav (Max via Gary, Nov 6 2026)."""
-import os, re, sys, tempfile, unittest
+import os, re, sys, unittest
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
-import build_web as B, seo_common as C, seo_partner as P, seo_landing as L
+import gcm_built, seo_common as C, seo_partner as P, seo_landing as L
 
 EM = "\u2014"
 CAL = "calendar.app.google"
@@ -13,13 +14,7 @@ class PartnerPages(unittest.TestCase):
         cls.shops = P.shops_page()
         cls.mfg = P.manufacturers_page()
         cls.home = L.render()
-        cls.t = tempfile.TemporaryDirectory()
-        cls.out = os.path.join(cls.t.name, "w")
-        B.build(out=cls.out, native=False)
-
-    @classmethod
-    def tearDownClass(cls):
-        cls.t.cleanup()
+        cls.out = gcm_built.web()
 
     def test_nav(self):
         for html in (self.home, self.shops, self.mfg):

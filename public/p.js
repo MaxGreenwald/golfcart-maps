@@ -1,5 +1,6 @@
 /* Renter page at /p/<slug> and /p/<slug>/go?code=.
-   Locked: waitlist-style landing. Unlocked: full-screen map, experience sheet, Start experience. */
+   Locked: waitlist-style landing. Unlocked: full-screen map, experience sheet, Start experience.
+   A visit stores a 7-day partner pass. Renters are not subject to the consumer 3-route limit. */
 const panel = document.getElementById('panel');
 const titleEl = document.getElementById('title');
 const blurbEl = document.getElementById('blurb');
@@ -18,6 +19,7 @@ const API = AL.apiBase(window);
 function slugFromPath() { return AL.slugFrom(location.pathname, location.search); }
 
 const slug = slugFromPath();
+try { if (slug && window.GCMRouteLimit) GCMRouteLimit.grantPartner(localStorage, slug); } catch (e) {}
 const params = new URLSearchParams(location.search);
 const codeParam = (params.get('code') || '').trim().toUpperCase();
 const handoffParam = (params.get('handoff') || '').trim();

@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Partner admin · Golf Cart Maps</title>
+<title>For rental shops and dealers · Golf Cart Maps</title>
+<meta name="description" content="A branded golf cart map for rental shops and dealers: legal roads, curated rides, QR dash stickers, and shop activity.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.svg">
 <style>
@@ -104,16 +105,362 @@ label input[type=checkbox]{width:auto;margin-right:8px}
 .sticker-pick{display:block;font-weight:700;margin:4px 0}.sticker-pick input{width:auto;margin-right:8px}.sticker-carts{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:0 8px}
 .sticker-proof{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;padding:12px;border-radius:14px;background:#eef6f7;min-height:140px}.sticker-fig{margin:0}.sticker-fig svg{width:100%;height:auto;display:block}
 .sticker-price{margin-top:10px}.sticker-total{margin:0;font-size:26px;color:var(--deep)}
+/* Signed-out marketing page. Signed-in admin adds body.signed-in and this block stays off screen. */
+body:not(.signed-in){background:
+  radial-gradient(900px 420px at 0% -10%, #e5f7f4 0%, transparent 60%),
+  radial-gradient(760px 380px at 100% 0%, #f6ead2 0%, transparent 55%),
+  var(--bg)}
+body:not(.signed-in) #portalRole{display:none}
+body:not(.signed-in) #app{display:none}
+body.signed-in #partnerLanding{display:none !important}
+#partnerLanding{color:var(--ink)}
+.pl-wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.pl-hero{padding:28px 0 12px}
+.pl-hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.92fr);grid-template-areas:"intro login" "more login";column-gap:44px;row-gap:16px;align-items:start}
+.pl-intro{grid-area:intro}
+#loginMount{grid-area:login;display:flex;align-items:center;min-width:0}
+.pl-more{grid-area:more}
+.pl-kicker{display:inline-block;margin:0 0 12px;background:var(--sand);color:#5a4500;font-weight:800;font-size:13px;letter-spacing:.02em;padding:5px 12px;border-radius:999px}
+#plHeroTitle{margin:0;font-size:clamp(32px,4vw,46px);line-height:1.12;font-weight:800;letter-spacing:-.02em;color:var(--ink);max-width:14em}
+.pl-lede{margin:14px 0 0;font-size:18px;line-height:1.45;font-weight:600;color:#1e4d60;max-width:38em}
+.pl-points{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.pl-points li{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.4;font-weight:700;color:var(--ink);min-width:0}
+.pl-points li span{min-width:0}
+.pl-points svg{flex:none;margin-top:1px}
+.pl-trust{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0}
+.pl-trust li{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:800;color:var(--ink);max-width:100%;min-width:0}
+.pl-trust svg{flex:none;color:var(--deep)}
+#partnerLanding #login{max-width:none;width:100%;margin:0;padding:20px 20px 16px;border-top:4px solid var(--aqua);box-shadow:0 18px 40px #0b3c5018}
+#partnerLanding #login h2{font-size:22px}
+#partnerLanding #login .muted{opacity:1;color:#3d5c6b;font-size:13px;line-height:1.45}
+#partnerLanding #login input{font-size:16px}
+#partnerLanding #login .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;text-align:center;text-decoration:none;background:var(--deep)}
+#partnerLanding #login .btn.alt{background:#e3f6f8;color:var(--deep)}
+#partnerLanding #login{scroll-margin-top:16px}
+.pl-band{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:48px 0}
+.pl-sec{padding:48px 0}
+.pl-h{margin:0;font-size:clamp(26px,3vw,34px);line-height:1.15;font-weight:800;color:var(--ink)}
+.pl-sub{margin:8px 0 0;max-width:40em;color:#1e4d60;font-size:16px;line-height:1.45;font-weight:600}
+.pl-shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
+.pl-shot{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:14px;min-width:0;box-shadow:0 8px 24px #0b3c500c}
+.pl-shot h3{margin:12px 0 4px;font-size:18px;color:var(--deep)}
+.pl-shot p{margin:0;color:#1e4d60;font-size:14px;line-height:1.45;font-weight:600}
+.pl-preview{display:inline-block;margin:0 0 8px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#5a4500;background:var(--sand);border-radius:999px;padding:3px 8px}
+.mock-browser{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.mock-top{display:flex;align-items:center;gap:8px;padding:8px 10px;background:#f4fafb;border-bottom:1px solid var(--line)}
+.mock-dots{display:flex;gap:4px;flex:none}
+.mock-dots i{width:7px;height:7px;border-radius:50%;background:#b7d5dc;display:block}
+.mock-url{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:#fff;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800;color:#3d5c6b}
+.mock-shop{display:flex;gap:10px;align-items:center;padding:10px 12px}
+.mock-logo{width:36px;height:36px;border-radius:10px;background:var(--sand);color:var(--ink);display:flex;align-items:center;justify-content:center;font-weight:800;flex:none;border:2px solid var(--aqua)}
+.mock-shop b{display:block;font-size:14px}
+.mock-shop span{display:block;font-size:12px;font-weight:700;color:#3d5c6b}
+#partnerLanding img{max-width:100%;height:auto;display:block}
+.mock-map-frame{height:220px;overflow:hidden;border-top:1px solid var(--line);background:#d7e6ea}
+#partnerLanding .mock-map{width:190%;max-width:none;height:auto;margin-left:-78%;display:block}
+.mock-chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px 12px}
+.mock-chips span{background:#e3f6f8;color:var(--deep);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800}
+.sticker-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.sticker{width:min(210px,100%);flex:0 1 210px;min-width:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:0 8px 18px #0b3c5012}
+.sticker-band{background:var(--deep);color:#fff;display:flex;gap:8px;align-items:center;padding:10px 12px;font-weight:800;font-size:14px}
+.sticker-band i{width:22px;height:22px;border-radius:6px;background:var(--sand);color:var(--ink);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;flex:none}
+.sticker-body{padding:12px;text-align:center}
+.sticker-body svg{width:132px;height:132px;display:block;margin:0 auto}
+.sticker-body strong{display:block;margin-top:6px;font-size:16px}
+.sticker-body em{display:block;margin-top:2px;font-style:normal;font-size:12px;font-weight:700;color:#3d5c6b}
+.scan-preview{flex:1 1 180px;min-width:0}
+.scan-preview h4{margin:0 0 4px;font-size:13px;color:var(--deep)}
+.scan-note{margin:0;font-size:13px;font-weight:600;color:#1e4d60}
+.scan-row{display:flex;align-items:center;gap:8px;margin-top:8px}
+.scan-row b{flex:none;width:92px;font-size:12px;font-weight:800}
+.scan-track{flex:1;height:8px;background:#e3f6f8;border-radius:99px;overflow:hidden}
+.scan-track i{display:block;height:100%;background:var(--deep);border-radius:99px}
+.stack{display:flex;flex-direction:column;gap:8px}
+.mini{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.mini b{display:block;font-size:13px;margin-bottom:4px;color:var(--ink)}
+.mini p,.mini li{font-size:13px;font-weight:700;color:#1e4d60}
+.mini ul{margin:6px 0 0;padding:0;list-style:none}
+.mini li{padding:4px 8px;border-radius:8px;margin-top:4px;background:#f4fafb}
+.mini li.on{background:#e5f6ea;color:#0e7a3c}
+.zone-svg{width:100%;height:auto;display:block;border-radius:8px}
+.mock-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mock-stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px}
+.mock-stat .bar{height:8px;border-radius:99px;background:#e3f6f8;overflow:hidden;margin-bottom:8px}
+.mock-stat .bar i{display:block;height:100%;background:var(--deep);border-radius:99px}
+.mock-stat b{font-size:13px}
+.pl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.pl-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 16px 18px;min-width:0;box-shadow:0 8px 22px #0b3c500c}
+.pl-ico{width:42px;height:42px;border-radius:12px;background:#e3f6f8;color:var(--deep);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.pl-card h3{margin:0 0 6px;font-size:17px;color:var(--ink)}
+.pl-card p{margin:0;font-size:14px;line-height:1.45;font-weight:600;color:#1e4d60}
+.pl-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:22px 0 0;padding:0;list-style:none}
+.pl-steps li{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;min-width:0}
+.pl-step-n{width:36px;height:36px;border-radius:50%;background:var(--deep);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;margin-bottom:10px}
+.pl-steps h3{margin:0 0 6px;font-size:17px}
+.pl-steps p{margin:0;font-size:14px;line-height:1.45;font-weight:600;color:#1e4d60}
+.pl-check{margin:16px 0 0;font-size:14px;font-weight:700;color:#1e4d60}
+.pl-final{background:var(--deep);color:#fff;padding:52px 0}
+.pl-final h2{margin:0 0 8px;font-size:clamp(28px,3vw,36px);line-height:1.15;color:#fff}
+.pl-final p{margin:0 0 18px;max-width:36em;color:#e7f7f8;font-size:16px;line-height:1.45;font-weight:600}
+.pl-cta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 20px;border-radius:14px;background:var(--sand);color:var(--ink);font-weight:800;font-size:16px;text-decoration:none}
+.pl-cta:hover{background:#fff}
+.pl-cta:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.pl-note{padding:22px 0 36px}
+.pl-note p{margin:0;max-width:46em;font-size:13px;line-height:1.5;font-weight:700;color:#3d5c6b}
+@media (max-width:880px){
+  .pl-hero{padding:18px 0 8px}
+  .pl-hero-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "login" "more";row-gap:18px}
+  #loginMount{align-items:stretch}
+  .pl-lede{font-size:16px}
+}
+@media (max-width:800px){
+  .pl-shots,.pl-steps{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:980px){
+  .pl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .pl-wrap{padding:0 16px}
+  .pl-grid{grid-template-columns:minmax(0,1fr)}
+  .pl-band,.pl-sec{padding:32px 0}
+  .pl-final{padding:36px 0}
+  .scan-row b{width:auto}
+}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&display=swap" rel="stylesheet">
 </head>
 <body>
 <header>
-  <h1>Golf Cart Maps · Partner admin</h1>
+  <h1><span id="portalBrand">Golf Cart Maps</span><span id="portalRole"> · Partner admin</span></h1>
   <span class="who" id="who"></span>
   <button class="btn alt hidden" id="logoutBtn" type="button">Sign out</button>
 </header>
+<div id="partnerLanding">
+  <section class="pl-hero" aria-labelledby="plHeroTitle">
+    <div class="pl-wrap pl-hero-grid">
+      <div class="pl-intro">
+        <p class="pl-kicker">For rental shops and dealers</p>
+        <h2 id="plHeroTitle">Turn every cart into your branded local guide.</h2>
+        <p class="pl-lede">Renters scan a dash sticker and open your shop page in the browser: legal roads, the rides you curate, and a route back to you.</p>
+      </div>
+      <div id="loginMount">
+        <div class="card login-pending" role="status"><h2>Sign in</h2><p class="muted">Loading sign-in…</p></div>
+      </div>
+      <div class="pl-more">
+        <ul class="pl-points">
+          <li>
+            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#e3f6f8"/><path d="M7 12.5l3 3 7-7" fill="none" stroke="#0b6e86" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Your page at /p/your-shop, with your logo, brand color, welcome popup, and rides.</span>
+          </li>
+          <li>
+            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#e3f6f8"/><path d="M7 12.5l3 3 7-7" fill="none" stroke="#0b6e86" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Printable QR stickers, one code per cart, with a scan count for each.</span>
+          </li>
+          <li>
+            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#e3f6f8"/><path d="M7 12.5l3 3 7-7" fill="none" stroke="#0b6e86" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Off-limits zones you draw, a rules quiz, a rules sign-off, and return reminders.</span>
+          </li>
+        </ul>
+        <ul class="pl-trust">
+          <li>
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="1.5" width="6" height="13" rx="1.4" fill="none" stroke="#0b6e86" stroke-width="1.6"/><path d="M7.2 12.2h1.6" stroke="#0b6e86" stroke-width="1.6" stroke-linecap="round"/></svg>
+            Works on any phone
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="#0b6e86" stroke-width="1.6"/><path d="M8 4.5V8l2.4 1.6" fill="none" stroke="#0b6e86" stroke-width="1.6" stroke-linecap="round"/></svg>
+            Set up in minutes
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="1.5" width="8" height="13" rx="1.6" fill="none" stroke="#0b6e86" stroke-width="1.6"/><path d="M7 12.2h2" stroke="#0b6e86" stroke-width="1.6" stroke-linecap="round"/></svg>
+            No app download required for renters
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="pl-band" id="plSee" aria-labelledby="plSeeTitle">
+    <div class="pl-wrap">
+      <h2 class="pl-h" id="plSeeTitle">What your renters see, and what you get</h2>
+      <p class="pl-sub">Previews of tools already in the partner portal, wrapped around the real Golf Cart Maps. Not a live shop, and not customer results.</p>
+      <div class="pl-shots">
+        <article class="pl-shot">
+          <div class="mock-browser">
+            <div class="mock-top">
+              <span class="mock-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="mock-url">golfcartmap.com/p/your-shop</span>
+            </div>
+            <div class="mock-shop">
+              <span class="mock-logo" aria-hidden="true">YS</span>
+              <div><b>Your shop</b><span>Welcome. Stay on the green roads.</span></div>
+            </div>
+            <div class="mock-map-frame">
+              <img class="mock-map" src="/hero-map.jpg" width="900" height="506" alt="Golf Cart Maps with streets a cart may use in green and streets to avoid in red" loading="lazy" decoding="async">
+            </div>
+            <div class="mock-chips" aria-hidden="true"><span>Your ride</span><span>Parking pin</span><span>Place to see</span></div>
+          </div>
+          <h3>Branded shop page</h3>
+          <p>Logo, brand color, a welcome popup, curated rides, and pins for parking and local places. Routes follow the roads for a golf cart or a street-legal LSV.</p>
+        </article>
+
+        <article class="pl-shot">
+          <span class="pl-preview">Preview</span>
+          <div class="sticker-row">
+            <div class="sticker">
+              <div class="sticker-band"><i aria-hidden="true">YS</i> Your shop</div>
+              <div class="sticker-body">
+                <svg viewBox="0 0 25 25" aria-hidden="true">
+                  <rect width="25" height="25" fill="#fff"/>
+                  <g fill="#0b3c50">
+                    <rect x="1" y="1" width="7" height="7"/><rect x="2" y="2" width="5" height="5" fill="#fff"/><rect x="3" y="3" width="3" height="3"/>
+                    <rect x="17" y="1" width="7" height="7"/><rect x="18" y="2" width="5" height="5" fill="#fff"/><rect x="19" y="3" width="3" height="3"/>
+                    <rect x="1" y="17" width="7" height="7"/><rect x="2" y="18" width="5" height="5" fill="#fff"/><rect x="3" y="19" width="3" height="3"/>
+                    <rect x="10" y="1" width="1" height="1"/><rect x="12" y="1" width="2" height="1"/><rect x="10" y="3" width="1" height="2"/>
+                    <rect x="13" y="3" width="2" height="1"/><rect x="11" y="5" width="1" height="2"/><rect x="14" y="5" width="1" height="1"/>
+                    <rect x="10" y="10" width="2" height="2"/><rect x="13" y="11" width="1" height="2"/><rect x="16" y="10" width="2" height="1"/>
+                    <rect x="19" y="10" width="1" height="2"/><rect x="21" y="12" width="2" height="1"/><rect x="10" y="14" width="1" height="2"/>
+                    <rect x="13" y="15" width="3" height="1"/><rect x="17" y="14" width="2" height="2"/><rect x="20" y="16" width="1" height="1"/>
+                    <rect x="10" y="18" width="2" height="1"/><rect x="14" y="19" width="1" height="3"/><rect x="11" y="21" width="2" height="1"/>
+                    <rect x="17" y="19" width="2" height="1"/><rect x="20" y="20" width="3" height="1"/><rect x="18" y="22" width="1" height="2"/>
+                  </g>
+                </svg>
+                <strong>Cart 12</strong>
+                <em>Example sticker. Scan opens your page.</em>
+              </div>
+            </div>
+            <div class="scan-preview">
+              <h4>Scan dashboard</h4>
+              <p class="scan-note">Visits per sticker. No sample counts.</p>
+              <div class="scan-row"><b>Cart 12</b><span class="scan-track" aria-hidden="true"><i style="width:72%"></i></span></div>
+              <div class="scan-row"><b>Cart 4</b><span class="scan-track" aria-hidden="true"><i style="width:46%"></i></span></div>
+              <div class="scan-row"><b>Counter card</b><span class="scan-track" aria-hidden="true"><i style="width:28%"></i></span></div>
+            </div>
+          </div>
+          <h3>QR dash stickers</h3>
+          <p>Print a sticker and a counter card, or one sticker per cart. The scan dashboard counts visits and how many went on to search a route. Counts are visits, never people.</p>
+        </article>
+
+        <article class="pl-shot">
+          <span class="pl-preview">Preview</span>
+          <div class="stack">
+            <div class="mini">
+              <b>Off-limits zone</b>
+              <svg class="zone-svg" viewBox="0 0 280 92" role="img" aria-label="A small street grid with a shaded off-limits block">
+                <rect width="280" height="92" rx="8" fill="#f4fafb"/>
+                <path d="M16 24h248M16 48h248M16 72h248M40 8v76M100 8v76M160 8v76M230 8v76" stroke="#12a150" stroke-width="4" stroke-linecap="round"/>
+                <path d="M108 28h44v36h-44z" fill="#e5484d" fill-opacity=".28" stroke="#b42318" stroke-width="2"/>
+              </svg>
+              <p>Example zone: Boardwalk. Routes go around it.</p>
+            </div>
+            <div class="mini">
+              <b>Rules quiz</b>
+              <p>The map and a posted sign disagree. Which do you follow?</p>
+              <ul>
+                <li class="on">The posted sign</li>
+                <li>The map</li>
+              </ul>
+            </div>
+            <div class="mini">
+              <b>Return reminder</b>
+              <p>Set a return time. Renters get a nudge in the map before it, and a warning when the ride back is close to the cart range.</p>
+            </div>
+          </div>
+          <h3>Zones, quiz, and the ride home</h3>
+          <p>Draw an area or a road segment renters should skip. Require the rules quiz before the map opens. Keep a sign-off when a renter says they read the local cart rules.</p>
+        </article>
+
+        <article class="pl-shot">
+          <span class="pl-preview">Preview of Shop activity. No sample counts.</span>
+          <div class="mock-stats" aria-hidden="true">
+            <div class="mock-stat"><div class="bar"><i style="width:80%"></i></div><b>Renter opens</b></div>
+            <div class="mock-stat"><div class="bar"><i style="width:62%"></i></div><b>Routes started</b></div>
+            <div class="mock-stat"><div class="bar"><i style="width:48%"></i></div><b>Unlocks</b></div>
+            <div class="mock-stat"><div class="bar"><i style="width:36%"></i></div><b>Rides started</b></div>
+          </div>
+          <h3>Shop activity</h3>
+          <p>Unlocks by code, rides started and finished, routes, and the stops renters open. Pick 7 days, 30 days, or 12 weeks. Test installs are left out.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="pl-sec" id="plFeatures" aria-labelledby="plFeatTitle">
+    <div class="pl-wrap">
+      <h2 class="pl-h" id="plFeatTitle">Everything included</h2>
+      <p class="pl-sub">The same portal you sign into. Nothing on this page is a separate product.</p>
+      <div class="pl-grid">
+        <article class="pl-card">
+          <div class="pl-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.2"/></svg></div>
+          <h3>Branded map page</h3>
+          <p>golfcartmap.com/p/your-shop carries your logo, brand color, welcome popup, curated rides, parking pins, and local places.</p>
+        </article>
+        <article class="pl-card">
+          <div class="pl-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><path d="M14 14h2v2h-2zm4 0h2v2h-2zM14 18h2v2h-2zm4 4"/></svg></div>
+          <h3>QR kits and dash stickers</h3>
+          <p>Print a QR kit, fleet stickers with one code per cart, rack cards, and dash placards. Each sticker's scans are counted, and a permanent QR link can point somewhere else later without a reprint.</p>
+        </article>
+        <article class="pl-card">
+          <div class="pl-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 18c3-6 5-6 8 0s5 6 8 0"/><path d="M5 6h6l2 3h6"/><path d="M8 6v4"/></svg></div>
+          <h3>Legal roads and off-limits zones</h3>
+          <p>Routes use the roads your vehicle may use. Draw an area or a road segment to keep renters out. Routes go around it when there is another legal way.</p>
+        </article>
+        <article class="pl-card">
+          <div class="pl-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></div>
+          <h3>Quiz, sign-off, and return reminders</h3>
+          <p>Turn on a short rules quiz before the map opens. Renters can confirm they read the local cart rules, and you keep the cart, time, and rules version. A nudge fires in the map before return time.</p>
+        </article>
+        <article class="pl-card">
+          <div class="pl-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5M4 19h16"/><path d="M8 15v-3M12 15V8M16 15v-5"/></svg></div>
+          <h3>Shop activity</h3>
+          <p>Unlocks, routes, rides started and finished, and the stops renters open. By day, by week, and by access code. Golf Cart Maps' own phones do not count.</p>
+        </article>
+        <article class="pl-card">
+          <div class="pl-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10h16v9H4z"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M4 14h16"/></svg></div>
+          <h3>Fleets and dealerships</h3>
+          <p>Built for rental fleets and for dealers. A dealer can turn on a sales page and send a buyer a link for their home address: legal roads they can reach, your places in range, and a card to buy from you.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="pl-band" id="plHow" aria-labelledby="plHowTitle">
+    <div class="pl-wrap">
+      <h2 class="pl-h" id="plHowTitle">How it works</h2>
+      <ol class="pl-steps">
+        <li>
+          <div class="pl-step-n">1</div>
+          <h3>Create your shop</h3>
+          <p>Sign in with an email link or Google. Name the shop and pick the town. No password.</p>
+        </li>
+        <li>
+          <div class="pl-step-n">2</div>
+          <h3>Brand it and print</h3>
+          <p>Add your logo and color, curate rides, draw off-limits spots, and print QR stickers for the dash.</p>
+        </li>
+        <li>
+          <div class="pl-step-n">3</div>
+          <h3>Hand renters the map</h3>
+          <p>They scan and ride in the browser. You watch unlocks, routes, rides, and the stops they open.</p>
+        </li>
+      </ol>
+      <p class="pl-check">You can set up the brand, rides, codes, and stickers right away. The public page turns on after a quick check by Golf Cart Maps.</p>
+    </div>
+  </section>
+
+  <section class="pl-final" id="plBottom" aria-labelledby="plBottomTitle">
+    <div class="pl-wrap">
+      <h2 id="plBottomTitle">Put your shop on every cart.</h2>
+      <p>Same form if you are new or you already run a shop. An email link works once, for 15 minutes.</p>
+      <a class="pl-cta" href="#login" data-scroll-login>Sign in or create your shop</a>
+    </div>
+  </section>
+  <section class="pl-note" aria-label="Notes">
+    <div class="pl-wrap">
+      <p>Not legal advice. Posted signs always take precedence over the map. The rules quiz is a reminder of the local cart rules, not a waiver and not a contract. Drivers can still open the city map free, with no account.</p>
+    </div>
+  </section>
+</div>
 <main id="app"></main>
 <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
 <script src="/vendor/leaflet/leaflet.js"></script>

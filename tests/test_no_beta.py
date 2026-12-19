@@ -28,11 +28,11 @@ class NoBeta(unittest.TestCase):
     def test_public_source(self):
         self.assertEqual(hits(os.path.join(ROOT, "public")), [])
     def test_built_site(self):
-        import build_web
-        with tempfile.TemporaryDirectory() as t:
-            build_web.build(out=t)
-            self.assertTrue(os.path.exists(os.path.join(t, "index.html")))
-            self.assertEqual(hits(t), [])
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import gcm_built
+        t = gcm_built.web()
+        self.assertTrue(os.path.exists(os.path.join(t, "index.html")))
+        self.assertEqual(hits(t), [])
     def test_positioning_strings(self):
         import positioning as P
         for k, v in vars(P).items():

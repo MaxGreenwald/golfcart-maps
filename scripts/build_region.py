@@ -3,7 +3,12 @@
 Input: cache/<id>_osm.json (from pbf_extract.py) + optional research/regions/<id>.json (overrides/bans/notes).
 Priority: overrides/bans > cart paths (OSM golf_cart tags) > Mapillary (2+ signs to flip) > OSM maxspeed > default.
 Output: public/data/<id>/{index.json,pois.json,tiles/*.json}; same segment format as San Diego, plus
-src 'c' = cart path, 'd' = OSM-designated golf cart road (golf_cart=yes|designated on a road)."""
+src 'c' = cart path, 'd' = OSM-designated golf cart road (golf_cart=yes|designated on a road).
+
+New region, after this build: python3 scripts/build_golf.py <id>. Then check each course's
+public page for personal-cart rules (allowed vs fleet carts only, tire-size limits, trail fee,
+cart parking) and record them in research/golf_policies.json with source_url and checked_date.
+Leave personal_cart_policy unknown until that page is checked. Do not guess."""
 import json, os, sys, math, gzip, time, re
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, "..")
 sys.path.insert(0, HERE)

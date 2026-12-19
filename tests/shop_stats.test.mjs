@@ -116,6 +116,78 @@ test('workers expose shop stats behind the stats key and the shop session', () =
   assert.match(web, /if \(!handoffParam\) trackShop\('partner_unlock'/);
 });
 
+test('shop stats uses the ANALYTICS service binding instead of a workers.dev fetch', async () => {
+  const toml = readFileSync(new URL('../workers/partner/wrangler.toml', import.meta.url), 'utf8');
+  const partner = readFileSync(new URL('../workers/partner/src/index.js', import.meta.url), 'utf8');
+  assert.match(toml, /workers\.dev-to-workers\.dev fetch\n# fails with 1042 without a Service Binding/);
+  assert.match(toml, /\[\[services\]\]\nbinding = "ANALYTICS"\nservice = "gcm-analytics"/);
+  assert.match(toml, /\[\[env\.preview\.services\]\]\nbinding = "ANALYTICS"\nservice = "gcm-analytics-preview"/);
+  const route = partner.indexOf("pathname === '/shop/stats'");
+  assert.ok(route > 0);
+  const slice = partner.slice(route, partner.indexOf("pathname === '/shop'", route + 1));
+  assert.match(slice, /env\.ANALYTICS && typeof env\.ANALYTICS\.fetch === 'function'/);
+  assert.match(slice, /env\.ANALYTICS\.fetch\(url, init\)/);
+  assert.match(slice, /globalThis\.fetch\.bind\(globalThis\)/);
+  assert.match(slice, /fetchShopStats\(statsFetch/);
+
+  const { makePartner } = await import('./partner_worker_harness.mjs');
+  const calls = [];
+  const leaked = [];
+  const p = makePartner({
+    env: {
+      ANALYTICS_STATS_URL: 'https://gcm-analytics.maxgreenwald-assistant.workers.dev',
+      ANALYTICS_STATS_KEY: 'stats-key',
+      ANALYTICS: {
+        fetch: async (url, init) => {
+          calls.push([String(url), init && init.headers]);
+          return new Response(JSON.stringify({
+            shop: 'lajollacartco', days: 14, totals: { unlocks: 4 },
+          }), { headers: { 'content-type': 'application/json' } });
+        },
+      },
+    },
+    fetch: async (url) => {
+      const s = String(url);
+      if (s.includes('/shop-stats') || s.includes('workers.dev')) leaked.push(s);
+      return null;
+    },
+  });
+  const { owner } = await p.seedShop({ slug: 'lajollacartco' });
+  const r = await p.call('/shop/stats?days=14', { as: owner });
+  assert.equal(r.status, 200);
+  assert.equal(r.body.ready, true);
+  assert.equal(r.body.shop, 'lajollacartco');
+  assert.equal(r.body.days, 14);
+  assert.equal(r.body.totals.unlocks, 4);
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0][0], 'https://gcm-analytics.maxgreenwald-assistant.workers.dev/shop-stats?shop=lajollacartco&days=14');
+  assert.equal(calls[0][1]['x-stats-key'], 'stats-key');
+  assert.deepEqual(leaked, [], 'the public workers.dev URL must not be fetched');
+
+  const fallbackCalls = [];
+  const plain = makePartner({
+    env: {
+      ANALYTICS_STATS_URL: 'https://gcm-analytics.example',
+      ANALYTICS_STATS_KEY: 'stats-key',
+    },
+    fetch: async (url, init) => {
+      if (!String(url).includes('/shop-stats')) return null;
+      fallbackCalls.push([String(url), init && init.headers]);
+      return new Response(JSON.stringify({ shop: 'lajollacartco', days: 30, totals: { unlocks: 1 } }), {
+        headers: { 'content-type': 'application/json' },
+      });
+    },
+  });
+  const seeded = await plain.seedShop({ slug: 'lajollacartco' });
+  const fb = await plain.call('/shop/stats', { as: seeded.owner });
+  assert.equal(fb.status, 200);
+  assert.equal(fb.body.ready, true);
+  assert.equal(fb.body.totals.unlocks, 1);
+  assert.equal(fallbackCalls.length, 1);
+  assert.equal(fallbackCalls[0][0], 'https://gcm-analytics.example/shop-stats?shop=lajollacartco&days=30');
+  assert.equal(fallbackCalls[0][1]['x-stats-key'], 'stats-key');
+});
+
 test('weekly renter opens, routes, ride and stop opens; Max installs and other shops left out', () => {
   const MON = '2026-11-09', SUN = '2026-11-15', NEXT = '2026-11-16', LAST = '2026-11-08';
   const now = Date.parse('2026-11-17T18:00:00Z');

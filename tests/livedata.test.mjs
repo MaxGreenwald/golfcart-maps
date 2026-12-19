@@ -180,6 +180,8 @@ test('shipped JSON matches the schema the app accepts', () => {
   assert.equal(L.validate('data/putinbay/tiles/-829_416.json', read('data/putinbay/tiles/-829_416.json')), true);
   assert.equal(L.validate('data/putinbay/pois.json', read('data/putinbay/pois.json')), true);
   assert.equal(L.validate('data/sd/chargers.json', read('data/sd/chargers.json')), true);
+  assert.equal(L.validate('data/sd/golf.json', read('data/sd/golf.json')), true);
+  assert.equal(L.validate('data/sd/golf.json', { courses: 'no' }), false);
   assert.equal(L.validate('data/sd/verified.json', read('data/sd/verified.json')), true);
   const html = fs.readFileSync(path.join(pub, 'index.html'), 'utf8');
   const sw = fs.readFileSync(path.join(pub, 'sw.js'), 'utf8');

@@ -8,7 +8,7 @@
   dealers                  public/evolution/dealers.json against region bounding boxes
 
 Unlisted: noindex (meta + public/_headers), never in the sitemap, never linked from another page or the nav
-(tests/test_road_coverage.py). No prices, terms or "free" here; never the word the verified-wording check bans."""
+(tests/test_road_coverage.py). No prices, terms or "free" here. The word verified is banned except the likely-legal class label."""
 import datetime, html, json, math, os, re, subprocess, sys
 from zoneinfo import ZoneInfo
 
@@ -24,9 +24,10 @@ PT = ZoneInfo("America/Los_Angeles")
 NEAR_MI = 25          # "near" a mapped region: dealer within this many miles of the region's box
 FEED_N = 24           # recent improvements on the overview
 REGION_FEED_N = 15
-WEEKS = 12
 e = lambda s: html.escape(str(s), quote=True)
 # Copy rules for every rendered page (tests/test_road_coverage.py checks the output too).
+# "verified" is banned except this one class label.
+LIKELY_LABEL = "Automated Road-Class Model verified, likely legal"
 BANNED = re.compile(r"(?i)verified|\bbeta\b|\bfree\b|exclusiv|\$\d|\u2014")
 
 ROADFILE = re.compile(r"^public/data/([a-z0-9]+)/(?:index\.json|tiles/)|^research/regions/([a-z0-9]+)\.json$|^public/data/(rules|regions)\.json$")
@@ -73,6 +74,10 @@ def clean_subject(s, short=None):
     if SKIP.search(s) or len(s) < 12:
         return None
     s = s.replace("\u2014", ", ").replace(" -- ", ", ").strip().rstrip(".;,")
+    # A shallow CI checkout has no parents, so git attributes every road file to the tip commit.
+    # Drop a subject the coverage page is not allowed to show (a price, "free", and the other bans).
+    if BANNED.search(s):
+        return None
     if len(s) > 170:
         s = s[:167].rsplit(" ", 1)[0].rstrip(",;:") + "..."
     return s[0].upper() + s[1:]
@@ -208,7 +213,7 @@ def head(title, extra=""):
 def topbar(today, crumb=""):
     return f"""<header class="top"><div class="wrap topin">
 <a class="brand" href="{PATH}/"><span class="logo" aria-hidden="true">🏖️</span><span><b>Golf Cart Maps</b><small>Road coverage</small></span></a>
-<div class="live"><span class="dot" aria-hidden="true"></span>Built {e(nice(today))}</div></div>{crumb}</header>"""
+<div class="live"><span class="dot" aria-hidden="true"></span>Last Updated: {e(nice(today))}</div></div>{crumb}</header>"""
 
 
 def foot(today):
@@ -222,7 +227,7 @@ def bar(parts, total):
     return f'<div class="sbar" role="img" aria-label="{e("; ".join(f"{l} {fmt_mi(v)} mi" for c, v, l in parts))}">{segs}</div>'
 
 
-CLS = [("legal", "g", "Legal, posted limit"), ("likely", "lg", "Likely legal, check signs"), ("cartpath", "cp", "Cart paths"), ("no", "no", "Not allowed")]
+CLS = [("legal", "g", "Legal, posted limit"), ("likely", "lg", LIKELY_LABEL), ("cartpath", "cp", "Cart paths"), ("no", "no", "Not allowed")]
 
 
 def mix(m):
@@ -274,29 +279,6 @@ def source_links(row):
     return urls
 
 
-def weekly(hist, today):
-    end = datetime.date.fromisoformat(today)
-    start = end - datetime.timedelta(days=end.weekday()) - datetime.timedelta(weeks=WEEKS - 1)
-    wk = [0] * WEEKS
-    for h in hist:
-        d = datetime.date.fromisoformat(h["date"])
-        i = (d - start).days // 7
-        if 0 <= i < WEEKS: wk[i] += 1
-    return start, wk
-
-
-def svg_bars(vals, labels, title):
-    w, hgt, n = 600, 150, len(vals); mx = max(vals) or 1; bw = w / n
-    out = ['<div class="chartwrap">' + f'<svg viewBox="0 0 {w} {hgt + 34}" class="chart" role="img" aria-label="{e(title)}">']
-    for i, v in enumerate(vals):
-        bh = (hgt - 18) * v / mx; x = i * bw + bw * 0.18
-        out.append(f'<rect x="{x:.1f}" y="{hgt - bh:.1f}" width="{bw * 0.64:.1f}" height="{bh:.1f}" rx="4" class="b"><title>{e(labels[i])}: {v}</title></rect>')
-        if v: out.append(f'<text x="{x + bw * 0.32:.1f}" y="{hgt - bh - 5:.1f}" class="bv">{v}</text>')
-        out.append(f'<text x="{x + bw * 0.32:.1f}" y="{hgt + 18}" class="bl">{e(labels[i])}</text>')
-    out.append(f'<line x1="0" x2="{w}" y1="{hgt}" y2="{hgt}" class="ax"/></svg></div>')
-    return "".join(out)
-
-
 def feed(items, names, n):
     lis = []
     for h in items:
@@ -336,15 +318,6 @@ def overview(M):
          kpi("Source links cited", f"{len(links):,}", f"{fmt_mi(src_mi)} mi tied to a cited source"),
          kpi("Local enforcement sources checked", f"{enf} of {len(rows)}", "sheriff, police, city or county rules"),
          kpi("Road data updates, last 30 days", f"{len(last30)}", f"touching {reg30} regions")]
-    start, wk = weekly(M["hist"], today)
-    wl = [(start + datetime.timedelta(weeks=i)).strftime("%b %-d") for i in range(WEEKS)]
-    added = sorted(x["added"] for x in rows if x["added"])
-    growth = ""
-    if added and len(added) == len(rows):
-        a0 = datetime.date.fromisoformat(added[0]); w0 = a0 - datetime.timedelta(days=a0.weekday())
-        weeks = [w0 + datetime.timedelta(weeks=i) for i in range((t - w0).days // 7 + 1)]
-        cum = [sum(1 for a in added if a < (w + datetime.timedelta(days=7)).isoformat()) for w in weeks]
-        growth = f'<section class="card"><h2>Regions on the map over time</h2><p class="muted">Running total by week, from the date each region\'s road data first landed (git history).</p>{svg_bars(cum, [w.strftime("%b %-d") for w in weeks], "Regions on the map by week")}</section>'
     D = M["dealers"]
     dealer_card = ""
     if D:
@@ -387,16 +360,13 @@ def overview(M):
 <div class="lgd"><span><i class="sign"></i>Posted or official speed, {pct1(posted, road)}%</span><span><i class="mdl"></i>Automated Road-Class Model, {pct1(model, road)}%</span><span><i class="cp"></i>Cart paths, {pct1(cpath, road)}%</span><span><i class="rest"></i>Untagged through-roads, {pct1(rest, road)}%</span></div>
 <p>{pct1(posted, road)}% of mapped miles carry a posted or official speed limit (sign image, government record, or OpenStreetMap speed tag). Another {pct1(model, road)}% are small residential neighborhood streets (residential, living street and service roads) with no recorded speed; the Automated Road-Class Model assigns them the 25 mph road-type default. Together that is {pct1(posted + model, road)}% speed coverage. Cart paths ({pct1(cpath, road)}%) have no speed limit of their own. The remaining {pct1(rest, road)}% are larger through-roads (secondary, tertiary, unclassified and similar) with no recorded speed; they show as likely legal, so riders know to check the posted signs.</p></section>
 </div>
-<div class="grid2">
-<section class="card"><h2>Road data updates per week</h2><p class="muted">Commits that changed road data, last {WEEKS} weeks (git history).</p>{svg_bars(wk, wl, "Road data updates per week")}</section>
-{growth}
-</div>
 <div class="grid2 feedgrid">
 <section class="card"><h2>Recent improvements</h2>{feed(M['hist'], names, FEED_N)}</section>
 {dealer_card}
 </div>
 <section class="card"><h2>All regions</h2>
 <div class="filters"><input id="q" type="search" placeholder="Filter regions" aria-label="Filter regions"><select id="stf" aria-label="State"><option value="">All states</option>{''.join(f'<option>{e(s)}</option>' for s in states)}</select><span class="muted" id="cnt"></span></div>
+<nav class="pager" id="pager" data-page-size="50" aria-label="Region pages" hidden><button type="button" id="pgPrev" disabled>Previous</button><span id="pgStat" aria-live="polite">Page 1 of 1</span><button type="button" id="pgNext" disabled>Next</button></nav>
 <div class="tblwrap"><table id="regions" class="sortable"><thead><tr><th data-t="s">Region</th><th data-t="s">State</th><th data-t="n" class="n">Road mi</th><th data-t="n" class="n">LSV-legal mi</th><th data-t="n" class="n">Golf cart mi</th><th data-t="n" class="n">Speed coverage</th><th data-t="n">Checks</th><th data-t="s">Last change</th></tr></thead>
 <tbody>{''.join(trs)}</tbody></table></div></section>
 </main>{foot(today)}
@@ -492,6 +462,7 @@ def region_page(M, x):
 
 def check_copy(path, txt):
     vis = re.sub(r"<script>window\.RC=.*?</script>", " ", txt, flags=re.S)
+    vis = vis.replace(LIKELY_LABEL, " ")
     m = BANNED.search(re.sub(r"<[^>]+>", " ", vis))
     if m: raise SystemExit(f"road coverage: banned text {m.group(0)!r} in {path}")
 
