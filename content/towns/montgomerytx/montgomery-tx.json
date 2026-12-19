@@ -1,0 +1,76 @@
+{
+ "slug": "montgomery-tx",
+ "region": "montgomerytx",
+ "name": "Montgomery",
+ "state": "TX",
+ "question_title": "Can you drive a golf cart in Montgomery?",
+ "answer_short": "Street-legal LSVs yes, under Texas law. In Montgomery, a registered neighborhood electric vehicle may use roads posted 35 mph or less on this map. Plain golf carts use the same roads as LSVs on this map: roads posted 35 mph or less. Posted signs win.",
+ "golf_cart": {
+  "allowed": "yes",
+  "roads": "Same roads as LSVs: roads posted 35 mph or less",
+  "speed_line": "35 mph",
+  "notes": "Texas treats golf carts and LSVs the same on this map"
+ },
+ "lsv": {
+  "allowed": "yes",
+  "roads": "Roads posted 35 mph or less",
+  "speed_line": "35 mph",
+  "notes": "Registered and insured; this map plans on 35 mph"
+ },
+ "rules": [
+  {
+   "topic": "LSV roads",
+   "rule": "A registered neighborhood electric vehicle may use a road posted 45 mph or less and may not travel faster than 35 mph. This map plans on 35 mph or less.",
+   "citation": "Tex. Transp. Code 551.303",
+   "source_url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.303"
+  },
+  {
+   "topic": "Golf carts",
+   "rule": "Outside a master-planned community or a beach, a golf cart may use a road posted 35 mph or less only in daytime within 5 miles of where it is parked on a golf trip, or where a city or eligible county authorizes it",
+   "citation": "Tex. Transp. Code 551.403 and 551.404",
+   "source_url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
+  },
+  {
+   "topic": "Local rules",
+   "rule": "Montgomery registers and permits golf carts inside the city limits.",
+   "citation": "Montgomery golf cart rules",
+   "source_url": "https://www.montgomerytexas.gov/210/Golf-Carts-Information-and-Permits"
+  }
+ ],
+ "banned_roads": [
+  {
+   "name": "Roads posted over 35 mph",
+   "rule": "LSVs cross only, at an intersection",
+   "crossings_ok": true
+  }
+ ],
+ "faq": [
+  {
+   "q": "Where can I drive my LSV in Montgomery?",
+   "a": "Roads posted 35 mph or less. Registered and insured; this map plans on 35 mph. A town or county can still ban LSVs from a specific road, and posted signs win."
+  },
+  {
+   "q": "Can I drive a regular golf cart in Montgomery?",
+   "a": "Yes. Plain golf carts use the same roads as LSVs on this map: roads posted 35 mph or less. Posted signs win."
+  },
+  {
+   "q": "Does this map cover all of Montgomery?",
+   "a": "No. It covers a box around Montgomery and the nearby streets. Roads outside the box are not drawn."
+  }
+ ],
+ "rental_shops": [],
+ "nearby": [],
+ "map_center": [
+  30.3883,
+  -95.6963
+ ],
+ "zoom": 15,
+ "published": "2026-12-16",
+ "last_checked": "2026-12-16",
+ "checked_by": "Golf Cart Maps",
+ "sources": [
+  "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.303",
+  "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404",
+  "https://www.montgomerytexas.gov/210/Golf-Carts-Information-and-Permits"
+ ]
+}

@@ -6,7 +6,7 @@ import positioning as POS
 import seo_common as SC
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = lambda *a: os.path.join(ROOT, "public", *a)
-STATES = {"CA":"California","FL":"Florida","GA":"Georgia","SC":"South Carolina","TX":"Texas","AL":"Alabama","AZ":"Arizona","OH":"Ohio","NC":"North Carolina","HI":"Hawaii","ME":"Maine","NJ":"New Jersey","DE":"Delaware","VA":"Virginia","CT":"Connecticut"}
+STATES = SC.STATES   # one state-name table (scripts/seo_common.py)
 
 def render():
     regs = [r for r in json.load(open(P("data", "regions.json"))) if not r.get("hidden")]
@@ -14,7 +14,7 @@ def render():
     by = {}
     for r in regs: by.setdefault(r["state"], []).append(r)
     o = ["# Golf Cart Maps", "",
-         "> Golf Cart Maps (golfcartmap.com) is a golf cart map, LSV map and route planner for golf carts and street-legal LSVs (low speed vehicles), %s. It shows which roads are legal for golf carts and street-legal LSVs in %d beach and golf towns across the U.S., plans routes that stay on them, and cites the state law behind each rule." % (POS.STATUS_PHRASE, len(regs)), "",
+         "> Golf Cart Maps (golfcartmap.com) is a golf cart map, LSV map and route planner for golf carts and street-legal LSVs (low speed vehicles), %s. It shows which roads are legal for golf carts and street-legal LSVs in beach and golf towns across the U.S., plans routes that stay on them, and cites the state law behind each rule." % POS.STATUS_PHRASE, "",
          "URL: https://golfcartmap.com/",
          "Also written: Golf Cart Map, GolfCartMap (same site).", "",
          "## What it does",
@@ -29,7 +29,7 @@ def render():
          "- Native iPhone app with Apple CarPlay: legal cart roads and turn-by-turn routes on your car's dashboard screen.",
          "- Download the iPhone app: " + SC.APPSTORE, "",
          "## For rental shops and manufacturers",
-         "- Rental shops (design partners at no cost): https://golfcartmap.com/for-rental-shops",
+         "- Rental shops: https://golfcartmap.com/for-rental-shops",
          "- Manufacturers and dealers (CarPlay pilot): https://golfcartmap.com/for-manufacturers", "",
          "## Contact",
          "- Sales, partners, manufacturers and OEMs: max@golfcartmap.com", "",
@@ -43,7 +43,14 @@ def render():
         s = rules.get(st)
         if not isinstance(s, dict): continue
         l = s.get("lsv", {}); g = s.get("golf_cart", {})
-        line = "- %s: LSVs on roads posted %s mph or less (%s)." % (s.get("name", st), l.get("max_posted", "?"), l.get("cite", ""))
+        if l.get("not_street_legal"):
+            line = "- %s: LSV roads are closed on this map (%s)." % (s.get("name", st), l.get("cite", ""))
+        elif l.get("no_posted_cap"):
+            line = "- %s: public roads except interstates, with no posted-speed cap (%s)." % (s.get("name", st), l.get("cite", ""))
+        elif l.get("public_band"):
+            line = "- %s: %s (%s)." % (s.get("name", st), l["public_band"], l.get("cite", ""))
+        else:
+            line = "- %s: LSVs on roads posted %s mph or less (%s)." % (s.get("name", st), l.get("max_posted", "?"), l.get("cite", ""))
         if g.get("cite"): line += " Golf carts: %s." % g["cite"].rstrip(".")
         o.append(line)
     o += ["", "## How rules are sourced",

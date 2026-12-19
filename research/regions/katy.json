@@ -1,0 +1,68 @@
+{
+ "poly": [
+  [
+   -95.82,
+   29.771
+  ],
+  [
+   -95.73,
+   29.771
+  ],
+  [
+   -95.73,
+   29.851
+  ],
+  [
+   -95.82,
+   29.851
+  ],
+  [
+   -95.82,
+   29.771
+  ]
+ ],
+ "bans": [
+  {
+   "names": "^(Avenue D|Morton Road|Kingsland Boulevard|Franz Road|Katyland Drive|Katy Hockley Cut-Off|Katy-Hockley Cut Off Road|Katy Hockley Road|Katy-Hockley Road|Katy Mills Circle)$|(^|;)US ?90( Alternate)?($|;)",
+   "url": "https://communityimpact.com/katy-fulshear/government/city-of-katy-implements-golf-cart-regulations/",
+   "label": "City of Katy golf cart ordinance (April 2026), as reported: no golf carts or NEVs on Avenue D, Highway 90, Morton Road, Kingsland Boulevard, Franz Road (Katyland Drive to Scott Ranch Road), Katyland Drive, Katy Hockley Cut-Off, Katy Hockley Road or Katy Mills Circle"
+  }
+ ],
+ "unverified": [
+  "Katy's April 2026 ordinance allows golf carts and NEVs in daylight on public roads except Avenue D, Highway 90, Morton Road, Kingsland Boulevard, Franz Road (Katyland Drive to Scott Ranch Road), Katyland Drive, Katy Hockley Cut-Off, Katy Hockley Road and Katy Mills Circle. Street lists that open roads to golf carts are not drawn yet.",
+  "Untagged residential, service and unclassified roads are assumed 25 mph. A road posted above the cap would show as legal until a sign or a DOT speed is added. A posted sign still wins.",
+  "This box is drawn around the town, not its city limits, so it can include unincorporated county roads. A county or town can still ban LSVs from a specific road."
+ ],
+ "sources": [
+  "Tex. Transp. Code 551.303 https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.303",
+  "Tex. Transp. Code 551.403 https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.403",
+  "Tex. Transp. Code 551.404 https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404",
+  "Katy local golf cart rules https://communityimpact.com/katy-fulshear/government/city-of-katy-implements-golf-cart-regulations/",
+  "OpenStreetMap",
+  "FHWA HPMS speed limits"
+ ],
+ "enforcement": {
+  "checked": "2026-12-16",
+  "result": "bans_applied",
+  "sources": [
+   {
+    "label": "Tex. Transp. Code 551.303",
+    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.303"
+   },
+   {
+    "label": "Tex. Transp. Code 551.403",
+    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.403"
+   },
+   {
+    "label": "Tex. Transp. Code 551.404",
+    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
+   },
+   {
+    "label": "Katy local golf cart rules",
+    "url": "https://communityimpact.com/katy-fulshear/government/city-of-katy-implements-golf-cart-regulations/"
+   }
+  ],
+  "note": "Katy's April 2026 ordinance allows golf carts and NEVs in daylight on public roads except Avenue D, Highway 90, Morton Road, Kingsland Boulevard, Franz Road (Katyland Drive to Scott Ranch Road), Katyland Drive, Katy Hockley Cut-Off, Katy Hockley Road and Katy Mills Circle. Its named road bans are applied for golf carts and LSVs. Posted signs do not lift a ban. A golf cart street list that is not digitized stays red for plain golf carts."
+ },
+ "status": "Added (evolution dealers, 2026-12-16)"
+}

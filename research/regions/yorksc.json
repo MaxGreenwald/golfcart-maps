@@ -1,0 +1,52 @@
+{
+ "poly": [
+  [
+   -81.27,
+   34.945
+  ],
+  [
+   -81.18,
+   34.945
+  ],
+  [
+   -81.18,
+   35.025
+  ],
+  [
+   -81.27,
+   35.025
+  ],
+  [
+   -81.27,
+   34.945
+  ]
+ ],
+ "bans": [],
+ "unverified": [
+  "York City Council voted in August 2026 not to allow golf carts on city streets. Street lists that open roads to golf carts are not drawn yet.",
+  "Untagged residential, service and unclassified roads are assumed 25 mph. A road posted above the cap would show as legal until a sign or a DOT speed is added. A posted sign still wins.",
+  "This box is drawn around the town, not its city limits, so it can include unincorporated county roads. A county or town can still ban LSVs from a specific road."
+ ],
+ "sources": [
+  "S.C. Code 56-2-100 and 56-2-90 https://www.scstatehouse.gov/code/t56c002.php",
+  "York local golf cart rules https://justmelaniew.com/2026/08/21/york-city-council-says-no-to-golf-carts-on-city-streets-utvs-will-be-allowed-but-with-registration-process/",
+  "OpenStreetMap",
+  "FHWA HPMS speed limits"
+ ],
+ "enforcement": {
+  "checked": "2026-12-16",
+  "result": "none_found",
+  "sources": [
+   {
+    "label": "S.C. Code 56-2-100 and 56-2-90",
+    "url": "https://www.scstatehouse.gov/code/t56c002.php"
+   },
+   {
+    "label": "York local golf cart rules",
+    "url": "https://justmelaniew.com/2026/08/21/york-city-council-says-no-to-golf-carts-on-city-streets-utvs-will-be-allowed-but-with-registration-process/"
+   }
+  ],
+  "note": "York City Council voted in August 2026 not to allow golf carts on city streets. No town road ban for LSVs was found. Posted signs do not lift a ban. A golf cart street list that is not digitized stays red for plain golf carts."
+ },
+ "status": "Added (evolution dealers, 2026-12-16)"
+}

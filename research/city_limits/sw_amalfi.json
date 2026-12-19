@@ -1,0 +1,31 @@
+{
+ "name": "Amalfi (South Walton Golf Cart Rentals shop map, Dec 4 2026, shop note: Cannot Rent)",
+ "source": "Google My Map mid=1MhmjGNBHnBapMGvZk_m8kWItwvVQySs, KML placemark \"Amalfi\"; untrusted shop data",
+ "geojson": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -86.363283,
+     30.376905
+    ],
+    [
+     -86.363428,
+     30.375263
+    ],
+    [
+     -86.360542,
+     30.375225
+    ],
+    [
+     -86.360442,
+     30.376824
+    ],
+    [
+     -86.363283,
+     30.376905
+    ]
+   ]
+  ]
+ }
+}

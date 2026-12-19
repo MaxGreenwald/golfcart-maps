@@ -1,0 +1,35 @@
+{
+ "name": "Grand Caribbean (South Walton Golf Cart Rentals shop map, Dec 4 2026, shop note: Cannot Rent)",
+ "source": "Google My Map mid=1MhmjGNBHnBapMGvZk_m8kWItwvVQySs, KML placemark \"Grand Caribbean\"; untrusted shop data",
+ "geojson": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -86.419294,
+     30.382765
+    ],
+    [
+     -86.419386,
+     30.382117
+    ],
+    [
+     -86.418314,
+     30.381983
+    ],
+    [
+     -86.417242,
+     30.381867
+    ],
+    [
+     -86.417127,
+     30.382494
+    ],
+    [
+     -86.419294,
+     30.382765
+    ]
+   ]
+  ]
+ }
+}

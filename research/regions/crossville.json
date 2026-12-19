@@ -1,0 +1,59 @@
+{
+ "poly": [
+  [
+   -84.978,
+   35.954
+  ],
+  [
+   -84.888,
+   35.954
+  ],
+  [
+   -84.888,
+   36.034
+  ],
+  [
+   -84.978,
+   36.034
+  ],
+  [
+   -84.978,
+   35.954
+  ]
+ ],
+ "bans": [
+  {
+   "names": "(^|;) ?I[- ]?[0-9]+[A-Z]?($|;| )",
+   "url": "https://law.justia.com/codes/tennessee/title-55/chapter-8/part-1/section-55-8-185/",
+   "label": "Tenn. Code Ann. 55-8-185: no utility terrain vehicle on an interstate highway"
+  }
+ ],
+ "unverified": [
+  "A state or US highway, or a county road, opens only when its route number is on the road and the posted speed is 45 mph or less. A road with no route number stays closed, including a city street and a county road that is not numbered on this map. A state highway with no posted speed stays closed. Interstates and roads tagged controlled-access (expressway) stay closed.",
+  "This box is drawn around the dealer, not the city limits, so it can include roads outside the town. A county or town can still ban a specific road."
+ ],
+ "sources": [
+  "Tenn. Code Ann. 55-8-185 https://law.justia.com/codes/tennessee/title-55/chapter-8/part-1/section-55-8-185/",
+  "OpenStreetMap",
+  "FHWA HPMS speed limits"
+ ],
+ "enforcement": {
+  "checked": "2026-12-17",
+  "result": "bans_applied",
+  "sources": [
+   {
+    "label": "Tenn. Code Ann. 55-8-185",
+    "url": "https://law.justia.com/codes/tennessee/title-55/chapter-8/part-1/section-55-8-185/"
+   }
+  ],
+  "note": "Tenn. Code Ann. 55-8-185: a registered low-speed vehicle may use a state highway posted 45 mph or less or a county road, and may not use an interstate or a controlled-access highway. The statute does not name city streets. Named bans from that source are applied. Posted signs do not lift a ban."
+ },
+ "status": "Added (evolution dealers, 2026-12-17)",
+ "designate_refs": {
+  "refs": "(^|;) ?((US|U\\.S\\.|SR|TN|State Route|State Highway)[- ]?[0-9]+[A-Z]?|(CR|County Road|County Hwy|County Highway)[- ]?[0-9]+[A-Z]?)($|;| )",
+  "skip": "(^|;) ?I[- ]?[0-9]+|Parkway",
+  "url": "https://law.justia.com/codes/tennessee/title-55/chapter-8/part-1/section-55-8-185/",
+  "label": "Tenn. Code Ann. 55-8-185: state highways posted 45 mph or less and numbered county roads"
+ },
+ "designate_max": 45
+}

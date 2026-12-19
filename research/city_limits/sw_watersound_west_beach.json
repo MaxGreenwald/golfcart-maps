@@ -1,0 +1,47 @@
+{
+ "name": "Watersound West Beach (South Walton Golf Cart Rentals shop map, Dec 4 2026, shop note: Only homeowners can rent)",
+ "source": "Google My Map mid=1MhmjGNBHnBapMGvZk_m8kWItwvVQySs, KML placemark \"Watersound\"; untrusted shop data",
+ "geojson": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -86.08598,
+     30.310756
+    ],
+    [
+     -86.087718,
+     30.311404
+    ],
+    [
+     -86.088072,
+     30.310839
+    ],
+    [
+     -86.087975,
+     30.306736
+    ],
+    [
+     -86.083898,
+     30.306263
+    ],
+    [
+     -86.083791,
+     30.305958
+    ],
+    [
+     -86.08246,
+     30.305902
+    ],
+    [
+     -86.082772,
+     30.309089
+    ],
+    [
+     -86.08598,
+     30.310756
+    ]
+   ]
+  ]
+ }
+}

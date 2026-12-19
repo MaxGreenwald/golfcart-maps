@@ -1,5 +1,6 @@
 /* Renter page at /p/<slug> and /p/<slug>/go?code=.
-   Locked: waitlist-style landing. Unlocked: full-screen map, experience sheet, Start experience. */
+   Locked: waitlist-style landing. Unlocked: full-screen map, experience sheet, Start experience.
+   A visit stores a 7-day partner pass. Renters are not subject to the consumer 3-route limit. */
 const panel = document.getElementById('panel');
 const titleEl = document.getElementById('title');
 const blurbEl = document.getElementById('blurb');
@@ -18,13 +19,47 @@ const API = AL.apiBase(window);
 function slugFromPath() { return AL.slugFrom(location.pathname, location.search); }
 
 const slug = slugFromPath();
+try { if (slug && window.GCMRouteLimit) GCMRouteLimit.grantPartner(localStorage, slug); } catch (e) {}
 const params = new URLSearchParams(location.search);
 const codeParam = (params.get('code') || '').trim().toUpperCase();
 const handoffParam = (params.get('handoff') || '').trim();
 const isGo = /\/go\/?$/.test(location.pathname) || !!codeParam || !!handoffParam;
 const GRANT_KEY = 'gcm_partner_grant:' + slug;
 
+// Shop activity (public/track.js). Tokens only: slug, access code, experience id, affiliate id.
+function trackShop(e, props) {
+  try {
+    const T = window.GCMTrack;
+    if (!T) return;
+    const shop = ((unlocked && unlocked.shop && unlocked.shop.slug) || slug || '').toLowerCase();
+    if (!shop) return;
+    const p = { shop };
+    const src = props || {};
+    for (const k of ['code', 'ride', 'pin']) if (src[k]) p[k] = String(src[k]).toLowerCase();
+    const town = (region && region.id) || (unlocked && unlocked.shop && unlocked.shop.region_id) || null;
+    T.track(e, p, { town });
+  } catch (_) {}
+}
+
 let map, pins = null, routeLayer = null, liveLayer = null, regions = [], region = null, rules = null;
+// Seasonal rides (public/season.js) show only between the shop's dates, by this device's date.
+// Español / English toggle (public/i18n.js swaps the words). The shop's own Spanish rules and the
+// season dates are rendered here, so repaint them when the language flips.
+(function wireLang() {
+  const b = document.getElementById('langBtn');
+  if (b && window.GCMLang) b.onclick = () => GCMLang.set(GCMLang.lang() === 'es' ? 'en' : 'es');
+  window.addEventListener('gcm-lang', () => {
+    const card = document.getElementById('rentalCard');
+    if (card && unlocked && unlocked.shop) card.outerHTML = rentalCard(unlocked.shop) || '';
+    document.querySelectorAll('.chip.season').forEach(c => {
+      c.textContent = GCMSeason.label({ starts_on: c.dataset.from, ends_on: c.dataset.until }, GCMLang.lang());
+    });
+  });
+})();
+function seasonal(a) {
+  if (!a || !Array.isArray(a.experiences) || !window.GCMSeason) return a;
+  return { ...a, experiences: a.experiences.filter(e => GCMSeason.inSeason(e)) };
+}
 let unlocked = null, activeEx = null, stopIdx = 0, drawToken = 0, startToken = 0;
 // baseEx: the partner's experience as saved. activeEx: the same ride in visit order (nearest-stop start, Max t441u).
 let baseEx = null, riderShopOrder = false;
@@ -184,6 +219,32 @@ function setLockedChrome() {
   guided = false;
 }
 
+function telHref(phone) {
+  const t = String(phone || '').trim();
+  const digits = t.replace(/\D/g, '');
+  if (digits.length < 7) return '';
+  return 'tel:' + (t.startsWith('+') ? '+' : '') + digits;
+}
+function rentalCard(shop) {
+  const r = shop && shop.rental;
+  if (!r) return '';
+  const rows = [];
+  const add = (label, value, href) => {
+    const v = String(value || '').trim();
+    if (!v) return;
+    const inner = href ? `<a href="${esc(href)}">${esc(v)}</a>` : esc(v);
+    rows.push(`<div><dt>${label}</dt><dd translate="no">${inner}</dd></div>`);
+  };
+  add('Pickup', r.pickup);
+  add('Return', r.return_spot);
+  add('Return by', r.return_by);
+  add('Shop phone', r.phone, telHref(r.phone));
+  const es = window.GCMLang && GCMLang.lang() === 'es' && String(r.rules_es || '').trim();
+  add('Cart rules', es ? r.rules_es : r.rules);
+  add('If the cart dies', r.if_cart_dies);
+  if (!rows.length) return '';
+  return `<section class="rental" id="rentalCard"><h2 class="sec">Your rental</h2><dl>${rows.join('')}</dl></section>`;
+}
 function countWord(n, one, many) {
   return `${n} ${n === 1 ? one : many}`;
 }
@@ -400,6 +461,17 @@ function drawRoadCanvas() {
   ctx.setLineDash([]);
 }
 
+// Stop number in the shop's saved order (the ride may be shown in visit order).
+function stopNumber(s, i) {
+  const list = (baseEx && baseEx.stops) || [];
+  let k = list.indexOf(s);
+  if (k < 0) k = list.findIndex(x => x && +x.lat === +s.lat && +x.lon === +s.lon);
+  return k >= 0 ? k + 1 : i + 1;
+}
+function stopPopupHtml(s, i) {
+  const photo = safeLogo(s.photo);
+  return `<b>${i + 1}. ${esc(s.label)}</b>${photo ? `<br><img src="${esc(photo)}" alt="" style="max-width:220px;border-radius:8px;margin-top:6px">` : ''}${s.note ? `<br>${esc(s.note)}` : ''}`;
+}
 function stopIcon(n) {
   return L.divIcon({
     className: '',
@@ -427,6 +499,26 @@ function placeIcon(cat) {
 function placePopup(p) {
   const [ico, lab] = placeUi(p.category);
   return `<b>${ico} ${esc(p.name)}</b><br><span class="muted">${esc(lab)}</span>${p.note ? `<br>${esc(p.note)}` : ''}${/^https:\/\//i.test(p.link || '') ? `<br><a href="${esc(p.link)}" target="_blank" rel="noopener">More</a>` : ''}`;
+}
+// "Take me there" on a partner offer or place: a legal route through the same free-route nav.
+function goThereBtn(id) {
+  return `<br><button type="button" class="popgo" data-go-pin="${esc(id)}">\u{1F9ED} Take me there</button>`;
+}
+function wireGoThere(popup) {
+  const el = popup && popup.getElement && popup.getElement();
+  const b = el && el.querySelector('[data-go-pin]');
+  if (b) b.onclick = () => { goPartner(b.dataset.goPin); };
+}
+async function goPartner(id) {
+  const all = [...(unlocked.affiliates || []), ...(unlocked.places || [])];
+  const hit = all.find(x => x.id === id);
+  if (!hit || !finite(hit.lat, hit.lon)) return;
+  trackShop('partner_nav', { pin: hit.id });
+  if (map) map.closePopup();
+  freeMode(true);
+  freeRisky = false;
+  document.querySelectorAll('#goMode button').forEach(x => x.setAttribute('aria-pressed', x.dataset.mode === 'legal' ? 'true' : 'false'));
+  await pickDest({ name: hit.name, lat: +hit.lat, lon: +hit.lon });
 }
 function meIcon() {
   return L.divIcon({
@@ -476,17 +568,60 @@ function vehLegend() {
     : 'Golf cart rules: roads up to 25 mph.';
 }
 
+function routePoint(s) {
+  const d = window.GCMPark ? GCMPark.dest(s) : { lat: +s.lat, lon: +s.lon, parked: false };
+  return Object.assign({}, s, { lat: d.lat, lon: d.lon, parked: !!d.parked });
+}
 function connectStops(stops, opts) {
   return withRoads(async () => {
     await loadRules();
     const veh = shopVeh();
-    const key = (region && region.id || 'sd') + ':' + veh;
+    const zs = zones();
+    const key = (region && region.id || 'sd') + ':' + veh + ':' + zs.map(z => z.id).join(',');
     if (!roadApi || roadKey !== key) {
-      roadApi = await GCMRouter.openRegion(region, rules, veh, freshFetch);
+      // The shop's off-limits zones cost far more in the shared router, so routes go around them when they can.
+      const avoid = window.GCMOffLimits ? GCMOffLimits.segAvoid(zs) : null;
+      roadApi = await GCMRouter.openRegion(region, rules, veh, freshFetch, avoid ? { avoid } : undefined);
       roadKey = key;
     }
     return roadApi.legs(stops, opts);
   });
+}
+// Off-limits zones the shop drew (public/offlimits.js): shaded on the map, avoided by the router,
+// called out when a route still has to cross one, and announced when the rider gets close.
+function zones() { return (unlocked && Array.isArray(unlocked.offlimits)) ? unlocked.offlimits : []; }
+function drawZones(layer) {
+  for (const z of zones()) {
+    if (!Array.isArray(z.points) || z.points.length < 2) continue;
+    const pop = `<b>⛔ Off limits: ${esc(z.name)}</b>${z.note ? `<br>${esc(z.note)}` : ''}<br><span class="muted">Marked by the shop</span>`;
+    const shape = z.kind === 'area'
+      ? L.polygon(z.points, { color: '#b42318', weight: 2, dashArray: '6 4', fillColor: '#e5484d', fillOpacity: 0.2 })
+      : L.polyline(z.points, { color: '#b42318', weight: 8, opacity: 0.55, dashArray: '2 10', lineCap: 'round' });
+    shape.bindPopup(pop).addTo(layer);
+  }
+}
+function zoneWarning(paths, stops, free) {
+  if (!window.GCMOffLimits || !zones().length) return '';
+  const hits = [];
+  for (const p of paths) for (const h of GCMOffLimits.routeHits(p, zones())) if (!hits.some(x => x.id === h.id)) hits.push(h);
+  const inside = GCMOffLimits.stopsInside(stops || [], zones());
+  const parts = [];
+  if (hits.length) parts.push(GCMOffLimits.warnText(hits));
+  for (const s of inside) parts.push(free
+    ? `⛔ ${s.label || 'That spot'} is inside ${s.zone}. Park outside it and walk in.`
+    : `⛔ Stop ${s.index + 1}${s.label ? ` (${s.label})` : ''} is inside ${s.zone}. Park outside it and walk in.`);
+  return parts.join(' ');
+}
+let zoneSaid = '';
+function zoneAlert(ll) {
+  const el = document.getElementById('zoneBar');
+  if (!el || !window.GCMOffLimits || !zones().length || !ll) return;
+  const z = GCMOffLimits.near(ll, zones(), zoneSaid ? 80 : 50);
+  if (!z) { el.hidden = true; el.textContent = ''; zoneSaid = ''; return; }
+  const text = (z.meters === 0 ? `⛔ You are in an off-limits area: ${z.name}.` : `⛔ Off limits ahead: ${z.name}.`) + (z.note ? ' ' + z.note : '');
+  el.textContent = text;
+  el.hidden = false;
+  if (zoneSaid !== z.id + ':' + (z.meters === 0)) { zoneSaid = z.id + ':' + (z.meters === 0); say(text.replace(/^⛔ /, '')); }
 }
 function describeRoute(legs, nStops) {
   if (nStops < 2) return nStops ? 'One stop. Hit Start experience to route there from you.' : '';
@@ -501,7 +636,7 @@ async function drawUnlocked(opts) {
   const token = ++drawToken;
   if (!map || !pins || !routeLayer) return;
   const stops = (activeEx && activeEx.stops) || [];
-  const goodStops = stops.filter(s => finite(s.lat, s.lon));
+  const goodStops = stops.filter(s => finite(s.lat, s.lon)).map(routePoint);
   let legs = null;
   if (goodStops.length > 1) {
     setRouteNote(`Tracing ${vehWord()} roads…`);
@@ -522,14 +657,17 @@ async function drawUnlocked(opts) {
   (unlocked.affiliates || []).forEach(a => {
     if (!finite(a.lat, a.lon)) return;
     const m = L.marker([+a.lat, +a.lon], { icon: affIcon(), zIndexOffset: 600 }).addTo(pins);
-    m.bindPopup(`<b>${esc(a.name)}</b><br>${esc(a.offer || '')}${a.coupon ? `<br>Coupon: <code>${esc(a.coupon)}</code>` : ''}<br><span class="muted">Partner offer</span>`);
+    m.bindPopup(`<b>${esc(a.name)}</b><br>${esc(a.offer || '')}${a.coupon ? `<br>Coupon: <code>${esc(a.coupon)}</code>` : ''}<br><span class="muted">Partner offer</span>${goThereBtn(a.id)}`);
+    m.on('popupopen', e => wireGoThere(e.popup));
+    m.on('click', () => trackShop('affiliate_tap', { pin: a.id }));
     affMarks.push({ id: a.id, marker: m });
     bounds.push([+a.lat, +a.lon]);
   });
   (unlocked.places || []).forEach(p => {
     if (!finite(p.lat, p.lon)) return;
     const m = L.marker([+p.lat, +p.lon], { icon: placeIcon(p.category), zIndexOffset: 500, title: p.name }).addTo(pins);
-    m.bindPopup(placePopup(p));
+    m.bindPopup(placePopup(p) + goThereBtn(p.id));
+    m.on('popupopen', e => { trackShop('place_opened', { pin: p.id }); wireGoThere(e.popup); });
     placeMarks.push({ id: p.id, marker: m });
     bounds.push([+p.lat, +p.lon]);
   });
@@ -537,11 +675,21 @@ async function drawUnlocked(opts) {
     (activeEx.stops || []).forEach((s, i) => {
       if (!finite(s.lat, s.lon)) return;
       const m = L.marker([+s.lat, +s.lon], { icon: stopIcon(i + 1), zIndexOffset: 700 }).addTo(pins);
-      m.bindPopup(`<b>${i + 1}. ${esc(s.label)}</b>${s.note ? `<br>${esc(s.note)}` : ''}`);
+      m.bindPopup(stopPopupHtml(s, i));
+      m.on('popupopen', () => trackShop('stop_opened', { ride: activeEx && activeEx.id, pin: String(stopNumber(s, i)) }));
       bounds.push([+s.lat, +s.lon]);
+      const park = routePoint(s);
+      if (park.parked) {
+        const dot = L.marker([park.lat, park.lon], { icon: L.divIcon({ className: '', html: '<div style="width:22px;height:22px;border-radius:50%;background:#0b3c50;color:#fff;font:800 11px Nunito;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 1px 4px #0006">P</div>', iconSize: [22, 22], iconAnchor: [11, 11] }), zIndexOffset: 650 }).addTo(pins);
+        dot.bindPopup(`<b>Park here</b><br>${esc(s.label || 'this stop')}`);
+      }
     });
   }
-  setRouteNote(describeRoute(legs, goodStops.length));
+  drawZones(pins);
+  const warn = zoneWarning((legs || []).filter(l => l.points).map(l => l.points), activeEx ? activeEx.stops : []);
+  setRouteNote([describeRoute(legs, goodStops.length), warn].filter(Boolean).join(' '));
+  const rn = document.getElementById('routeNote');
+  if (rn) rn.classList.toggle('zone-warn', !!warn);
   if (bounds.length && !(opts && opts.noFrame)) frameLatLngs(bounds);
   scheduleRoads();
   updateNext();
@@ -565,6 +713,12 @@ function updateNext(opts) {
   document.body.classList.add('has-next');
   const s = stops[stopIdx];
   nextLabel.textContent = `Stop ${stopIdx + 1}/${stops.length}: ${s.label || 'Stop'}`;
+  const photo = document.getElementById('nextPhoto');
+  const src = safeLogo(s.photo);
+  if (photo) {
+    if (src) { photo.hidden = false; photo.src = src; }
+    else { photo.hidden = true; photo.removeAttribute('src'); }
+  }
   if (opts && opts.pan && map && finite(s.lat, s.lon)) panIntoView(L.latLng(+s.lat, +s.lon), 16);
 }
 nextBtn.onclick = () => {
@@ -590,7 +744,9 @@ function navEl() {
   el.innerHTML = `<div class="nav-row"><span class="nav-arrow" id="navArrow" aria-hidden="true">↑</span>
     <div class="nav-main"><b id="navText">Starting…</b><span id="navSub"></span></div>
     <button type="button" id="navMute" class="nav-btn" aria-pressed="false"></button></div>
+    <p id="navStoryText" hidden></p>
     <div class="nav-acts"><button type="button" id="navListBtn" class="nav-link" aria-expanded="false">All steps</button>
+    <button type="button" id="navStory" class="nav-go" hidden>Play story</button>
     <button type="button" id="navGo" class="nav-go" hidden></button></div>
     <div id="navOrder" class="nav-order" hidden></div>
     <ol id="navSteps" hidden></ol>`;
@@ -611,7 +767,7 @@ function navEl() {
   return el;
 }
 function paintMute() {
-  const b = document.getElementById('navMute');
+  const b = document.querySelector('#navBanner #navMute');
   if (!b) return;
   b.textContent = navMuted ? '🔇' : '🔊';
   b.setAttribute('aria-pressed', navMuted ? 'true' : 'false');
@@ -622,7 +778,42 @@ function say(text) {
   if (follow && !follow.state().navigating) return;
   if (navMuted || !text || text === navSpoken) return;
   navSpoken = text;
-  navVoice.say(text);
+  navVoice.say(window.GCMLang ? GCMLang.t(text) : text);
+}
+// Shop note for this stop, spoken after the arrival callout. Same voice (mute + ducking).
+let navStory = '';
+function hideStory() {
+  navStory = '';
+  const el = document.getElementById('navBanner');
+  if (!el) return;
+  const t = el.querySelector('#navStoryText'), b = el.querySelector('#navStory');
+  if (t) { t.hidden = true; t.textContent = ''; }
+  if (b) b.hidden = true;
+}
+function showStory(note) {
+  navStory = window.GCMStories ? GCMStories.storyLine(note) : '';
+  const el = navEl();
+  const t = el.querySelector('#navStoryText'), b = el.querySelector('#navStory');
+  if (!navStory) { hideStory(); return; }
+  t.hidden = false;
+  t.textContent = navStory;
+  b.hidden = false;
+  b.onclick = () => {
+    const off = navMuted || (window.GCMFollow && GCMFollow.isMuted && GCMFollow.isMuted());
+    if (off) { t.textContent = 'Voice is muted. Unmute to hear this stop.'; return; }
+    t.textContent = navStory;
+    navVoice.stop();
+    navSpoken = '';
+    navVoice.say(navStory);
+  };
+}
+function arrivedSpeech(place, note, nextLabel) {
+  const lines = window.GCMStories
+    ? GCMStories.arrivalLines(place, note, nextLabel)
+    : { callout: `You’ve arrived at ${place || 'the stop'}.` + (nextLabel ? ` Next stop: ${nextLabel}.` : ''), story: '' };
+  say(lines.callout);
+  if (lines.story) say(lines.story);
+  showStory(lines.story);
 }
 // One spoken sentence at a time, one per turn (Max t419u).
 const navVoice = GCMFollow.voice(GCMFollow.bestEngine()), navPlan = GCMFollow.promptPlan();
@@ -631,6 +822,9 @@ window.GCMNavDebug = () => navRoute && { pts: navRoute.pts, steps: navRoute.step
 function stopNav() {
   if (navWatch != null && navigator.geolocation) navigator.geolocation.clearWatch(navWatch);
   navWatch = null; navRoute = null; navState = null; navStop = -1; navArrived = false;
+  hideStory();
+  zoneSaid = '';
+  const zb = document.getElementById('zoneBar'); if (zb) { zb.hidden = true; zb.textContent = ''; }
   if (navFlagMk) { navFlagMk.remove(); navFlagMk = null; }
   trimNav(0);
   const el = document.getElementById('navBanner');
@@ -645,10 +839,12 @@ function beginNav(leg, i, target) {
   const runs = leg.runs && leg.runs.length ? leg.runs : [{ name: '', points: leg.points }];
   navRoute = GCMNav.buildSteps(runs, stop.label || `stop ${i + 1}`, { continuing: !!leg.ahead });
   navStop = target ? -1 : i; navState = null; navArrived = false; navSpoken = ''; navPlan.reset();
+  hideStory();
   GCMNavFx.resetTrip();
   // Finish flag: the free-ride destination, or the experience's last stop.
   if (navFlagMk) navFlagMk.remove();
-  const end = target || (stops || []).filter(s => finite(s.lat, s.lon)).pop();
+  const endRaw = target || (stops || []).filter(s => finite(s.lat, s.lon)).pop();
+  const end = endRaw && (target ? endRaw : routePoint(endRaw));
   navFlagMk = end && map ? GCMNavFx.flag(L, map, [+end.lat, +end.lon]) : null;
   const el = navEl();
   el.classList.add('show');
@@ -686,6 +882,7 @@ async function onNavFix(ll) {
   if (!finite(ll.lat, ll.lon)) return;
   meLL = { lat: ll.lat, lon: ll.lon };
   placeMe();
+  zoneAlert(meLL);
   if (follow) follow.fix(ll.coords || { latitude: ll.lat, longitude: ll.lon });
   if (!navRoute || navArrived || navRerouting) return;
   const st = GCMNav.status(navRoute, [ll.lat, ll.lon], navState, ll.coords ? { course: ll.coords.heading, speed: ll.coords.speed } : null);
@@ -696,7 +893,7 @@ async function onNavFix(ll) {
     navArrived = true;
     paintNav('⚑', `You’ve arrived at ${freeDest.label}`, 'Back to experiences any time.');
     navEl().querySelector('#navGo').hidden = true;
-    say(`You’ve arrived at ${freeDest.label}.`);
+    arrivedSpeech(freeDest.label, '', '');
     GCMNavFx.arrive(navRoute, { place: freeDest.label, say });
     return;
   }
@@ -704,15 +901,19 @@ async function onNavFix(ll) {
     navArrived = true;
     const here = stops[navStop];
     const nxt = stops.findIndex((s, k) => k > navStop && finite(s.lat, s.lon));
-    paintNav('⚑', `You’ve arrived at ${here.label || 'the stop'}`, nxt >= 0 ? `Next: stop ${nxt + 1}, ${stops[nxt].label || ''}` : 'That was the last stop. Nice ride!');
+    const storyNote = here.note || '';
+    paintNav('⚑', `You’ve arrived at ${here.label || 'the stop'}`, storyNote ? '' : (nxt >= 0 ? `Next: stop ${nxt + 1}, ${stops[nxt].label || ''}` : 'That was the last stop. Nice ride!'));
     const go = navEl().querySelector('#navGo');
     if (nxt >= 0) {
       go.hidden = false;
       go.textContent = `Go to stop ${nxt + 1}`;
       go.onclick = () => routeToStop(nxt);
     } else go.hidden = true;
-    say(`You’ve arrived at ${here.label || 'the stop'}.` + (nxt >= 0 ? ` Next stop: ${stops[nxt].label || ''}.` : ''));
-    if (nxt < 0) GCMNavFx.arrive(navRoute, { place: here.label || '', say });
+    arrivedSpeech(here.label || 'the stop', storyNote, nxt >= 0 ? (stops[nxt].label || '') : '');
+    if (nxt < 0) {
+      GCMNavFx.arrive(navRoute, { place: here.label || '', say });
+      trackShop('experience_finished', { ride: activeEx && activeEx.id });
+    }
     return;
   }
   // Off route: GCMFollow waits ~5 s past 30 m, then calls navReroute (debounced).
@@ -743,7 +944,7 @@ async function routeToStop(i, quiet) {
   updateNext();
   const from = meLL || (map && { lat: map.getCenter().lat, lon: map.getCenter().lng });
   let legs = null;
-  try { legs = await connectStops([from, stop], { heading: rerouteCourse }); } catch (e) { legs = null; }
+  try { legs = await connectStops([from, routePoint(stop)], { heading: rerouteCourse }); } catch (e) { legs = null; }
   const leg = legs && legs[0];
   if (liveLayer) liveLayer.clearLayers();
   if (leg && leg.points && leg.points.length >= 2) {
@@ -814,7 +1015,7 @@ function freeMode(on) {
 }
 function setGoNote(t) { const el = document.getElementById('goNote'); if (el) el.textContent = t; }
 async function pickDest(d) {
-  freeDest = { label: d.name || 'Dropped pin', lat: +d.lat, lon: +d.lon };
+  freeDest = { label: d.name || 'Dropped pin', lat: +d.lat, lon: +d.lon, back: !!d.back };
   const sg = document.getElementById('goSugg'); if (sg) sg.innerHTML = '';
   const inp = document.getElementById('goQ'); if (inp) inp.value = freeDest.label;
   if (freeMark) map.removeLayer(freeMark);
@@ -835,16 +1036,20 @@ async function routeFree(dest, quiet) {
   if (liveLayer) liveLayer.clearLayers();
   if (!leg || !leg.points || leg.points.length < 2) {
     stopNav();
-    setGoNote(freeRisky ? 'No way through, even with risky stretches.' : 'No legal route there. Try ⚠️ Risky to see short-stretch options.');
+    const rule = roadApi && roadApi.rule;
+    const stopped = leg && (leg.reason === 'timeout' || leg.reason === 'budget');
+    setGoNote(rule && GCMRule.routeStop ? GCMRule.routeStop(rule, { risky: !!freeRisky, reason: stopped ? 'timeout' : 'none' }) : (freeRisky ? 'No way through, even with risky stretches.' : 'No legal route there. Try ⚠️ Risky to see short-stretch options.'));
     return;
   }
   addRouteLine(leg.points, liveLayer, leg.dashed);
   const risky = (leg.runs || []).filter(r => r.risky);
   risky.forEach(r => L.polyline(r.points, { renderer: routeR, pane: 'route', color: '#e5484d', weight: 6, dashArray: '8 8', interactive: false }).addTo(liveLayer));
   const mi = (navRouteLen(leg.points) / 1609.34).toFixed(1);
-  setGoNote(risky.length ? `${mi} mi · ⚠️ ${risky.length} risky stretch${risky.length > 1 ? 'es' : ''} (red dashes). Use caution.` : `${mi} mi on legal golf cart roads.`);
+  const zw = zoneWarning([leg.points], [dest], true);
+  setGoNote((risky.length ? `${mi} mi · ⚠️ ${risky.length} risky stretch${risky.length > 1 ? 'es' : ''} (red dashes). Use caution.` : `${mi} mi on legal golf cart roads.`) + (zw ? ' ' + zw : ''));
   if (!quiet) frameLatLngs(leg.points.concat([[from.lat, from.lon]]));
   beginNav(leg, -1, dest);
+  if (!quiet) trackShop('partner_route');
 }
 function navRouteLen(pts) { let m = 0; for (let i = 1; i < pts.length; i++) m += GCMNav.hav(pts[i - 1], pts[i]); return m; }
 function wireFree() {
@@ -936,7 +1141,7 @@ async function startExperience() {
   drawUnlocked({ noFrame: true });
   const first = ordered[0];
   let legs = null;
-  try { legs = await connectStops([from, first]); }
+  try { legs = await connectStops([from, routePoint(first)]); }
   catch (e) { legs = null; }
   if (token !== startToken || !liveLayer) return;
   liveLayer.clearLayers();
@@ -957,6 +1162,7 @@ async function startExperience() {
     setStartNote('Legal golf cart roads from you to the first stop.');
   }
   guided = true;
+  trackShop('experience_started', { ride: activeEx && activeEx.id });
   stopIdx = activeEx.stops.indexOf(first);
   if (drawn) frameLatLngs(leg.points);
   else panIntoView(L.latLng(+first.lat, +first.lon), 15);
@@ -1013,6 +1219,7 @@ function focusEx(on) {
 function selectEx(id) {
   const ex = (unlocked && unlocked.experiences) || [];
   activeEx = baseEx = ex.find(x => x.id === id) || null;
+  if (activeEx) trackShop('experience_opened', { ride: activeEx.id });
   riderShopOrder = false;
   setOrderNote(false);
   stopIdx = 0;
@@ -1034,9 +1241,18 @@ function wireOffline() {
   const O = window.GCMOffline, b = document.getElementById('offBtn'), n = document.getElementById('offNote');
   if (!O || !b || !region) return;
   b.hidden = false;
-  const extra = () => [location.pathname + location.search, '/p.js', '/offline.js', '/roadrule.js', '/router.js', '/nav.js',
-    '/vendor/leaflet/leaflet.js', '/vendor/leaflet/leaflet.css',
-    `/api/partner/public/${encodeURIComponent(slug)}` + (codeParam ? `/unlock?code=${encodeURIComponent(codeParam)}` : '')];
+  const extra = () => {
+    const photos = [];
+    const shop = unlocked && unlocked.shop;
+    if (shop && safeLogo(shop.logo_url)) photos.push(shop.logo_url);
+    for (const e of (unlocked && unlocked.experiences) || []) {
+      for (const s of e.stops || []) if (safeLogo(s.photo)) photos.push(s.photo);
+    }
+    return [location.pathname + location.search, '/track.js', '/p.js', '/offline.js', '/roadrule.js', '/router.js', '/nav.js',
+      '/vendor/leaflet/leaflet.js', '/vendor/leaflet/leaflet.css',
+      `/api/partner/public/${encodeURIComponent(slug)}` + (codeParam ? `/unlock?code=${encodeURIComponent(codeParam)}` : ''),
+      ...photos];
+  };
   let busy = false;
   const paint = async () => {
     const m = O.list()[region.id];
@@ -1054,8 +1270,104 @@ function wireOffline() {
   addEventListener('gcm-offline-refreshed', paint);
   paint();
 }
+// Rules quiz gate: when the shop turned it on, the map opens only after every answer is right.
+// The pass is recorded by the partner Worker (code and time) and remembered on this device for a day.
+async function quizGate() {
+  const shop = unlocked && unlocked.shop;
+  const code = (unlocked && unlocked.code) || codeParam;
+  if (!shop || !shop.quiz_on || !window.GCMQuiz) return false;
+  if (GCMQuiz.passed(localStorage, slug, code)) return false;
+  applyShop(shop, true);
+  ticker.hidden = true;
+  const top = document.getElementById('goTop'); if (top) top.hidden = true;
+  blurbEl.textContent = 'One quick rules check, then your map opens.';
+  let rule = null;
+  try {
+    const [regs, rr] = [await loadRegions(), await loadRules()];
+    const region = regs.find(r => r.id === shop.region_id);
+    if (region && rr && rr[region.state]) rule = GCMRule.ruleFor(rr, region, shopVeh());
+  } catch (e) { rule = null; }
+  const qs = GCMQuiz.build({ rule, vehicle: shopVeh(), shopRules: shop.rental && shop.rental.rules });
+  panel.innerHTML = `<div class="dock-scroll" id="dockScroll"><form id="quizForm" class="quiz" novalidate>
+    <p class="yay-kicker">Before you drive</p>
+    <h2 class="sec">Quick rules check</h2>
+    <p class="fine">${esc(shop.name)} asks every renter to answer these first. It takes under a minute.</p>
+    <p class="fine" id="quizNotice">${esc(GCMQuiz.NOTICE)}</p>
+    ${qs.map((q, i) => `<fieldset class="qz" data-q="${esc(q.id)}"><legend>${i + 1}. ${esc(q.text)}</legend>
+      ${q.options.map(o => `<label class="qz-opt"><input type="radio" name="qz_${esc(q.id)}" value="${esc(o.id)}"> ${esc(o.text)}</label>`).join('')}
+      <p class="qz-why" hidden></p></fieldset>`).join('')}
+    <p><button type="submit" class="start" id="quizSend">Check my answers</button></p>
+    <p class="msg" id="quizMsg" hidden role="status"></p>
+  </form></div>`;
+  const form = document.getElementById('quizForm');
+  const msg = document.getElementById('quizMsg');
+  const say = (ok, t) => { msg.hidden = false; msg.className = 'msg' + (ok ? '' : ' err'); msg.textContent = t; };
+  form.onsubmit = async e => {
+    e.preventDefault();
+    const answers = {};
+    qs.forEach(q => { const c = form.querySelector(`input[name="qz_${q.id}"]:checked`); if (c) answers[q.id] = c.value; });
+    const g = GCMQuiz.grade(qs, answers);
+    form.querySelectorAll('.qz').forEach(fs => {
+      const q = qs.find(x => x.id === fs.dataset.q);
+      const bad = g.wrong.includes(q.id);
+      fs.classList.toggle('bad', bad);
+      const why = fs.querySelector('.qz-why');
+      why.hidden = !bad;
+      why.textContent = bad ? (answers[q.id] ? 'Not quite. Try again.' : 'Pick an answer.') : '';
+    });
+    if (!g.ok) { say(false, g.wrong.length === 1 ? 'One answer needs another look.' : g.wrong.length + ' answers need another look.'); return; }
+    document.getElementById('quizSend').disabled = true;
+    try {
+      const r = await fetch(`${API}/public/${encodeURIComponent(slug)}/quiz`, {
+        method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code, answers }),
+      });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) { say(false, j.error || 'Could not save your answers. Try again.'); return; }
+      GCMQuiz.markPassed(localStorage, slug, code);
+      await unlockedView();
+    } catch (err) {
+      say(false, 'Could not save your answers. Check your connection and try again.');
+    } finally {
+      const b = document.getElementById('quizSend'); if (b) b.disabled = false;
+    }
+  };
+  return true;
+}
+
+// Cart home page (public/cartpage.js): a fresh scan of a fleet cart sticker opens that cart's page
+// first (phone, return time, report, charging tips, local rules and sign-off, spots). Open the map goes on.
+let cartHomeDone = false;
+async function cartHome() {
+  if (cartHomeDone || !window.GCMCartPage || !unlocked) return false;
+  if (!GCMCartPage.shouldShow({ cart: unlocked.cart, codeParam, params })) return false;
+  cartHomeDone = true;
+  const shop = unlocked.shop || {};
+  const code = unlocked.code || codeParam;
+  applyShop(shop, true);
+  blurbEl.textContent = 'Cart ' + unlocked.cart + ': help, rules, and the map for this cart.';
+  ticker.hidden = true;
+  const top = document.getElementById('goTop'); if (top) top.hidden = true;
+  let rule = null;
+  try {
+    const [regs, rr] = [await loadRegions(), await loadRules()];
+    const reg = regs.find(r => r.id === shop.region_id);
+    if (reg && rr && rr[reg.state]) rule = GCMRule.ruleFor(rr, reg, shopVeh());
+  } catch (e) { rule = null; }
+  const r = shop.rental || {};
+  const phoneText = (window.GCMHelp && GCMHelp.display && GCMHelp.display(r.phone || shop.phone)) || '';
+  GCMCartPage.mount(panel, {
+    api: API, slug, code, data: unlocked, rule, vehicle: shopVeh(), storage: localStorage, phoneText,
+    report: slot => { if (window.GCMReport) GCMReport.mount(slot, { api: API, slug, code, cart: unlocked.cart || '', shopName: shop.name, phone: phoneText }); },
+    onMap: () => { unlockedView(); },
+  });
+  return true;
+}
+
 async function unlockedView() {
+  if (await cartHome()) return;
+  if (await quizGate()) return;
   const shop = unlocked.shop;
+  trackShop('partner_open', { code: unlocked.code || codeParam });
   applyShop(shop, true);
   document.body.classList.add('is-open');
   ticker.hidden = true;
@@ -1067,8 +1379,10 @@ async function unlockedView() {
     <div class="dock-scroll" id="dockScroll">
       <div class="yay">
         <p class="yay-kicker">You’re in</p>
-        <p>Code <b>${esc(code)}</b> unlocked ${esc(shop.name)}. Pick a ride, then start from where you are.</p>
+        <p>Code <b>${esc(code)}</b>${unlocked.cart ? ` (cart ${esc(unlocked.cart)})` : ''} unlocked ${esc(shop.name)}. Pick a ride, then start from where you are.</p>
       </div>
+      ${rentalCard(shop)}
+      <div id="reportSlot"></div>
       <div class="offrow"><button class="allex" id="offBtn" type="button" hidden>⬇️ Download map for offline</button><p class="fine" id="offNote" aria-live="polite"></p></div>
       <div id="goPane" hidden>
         <button class="allex" id="goBack" type="button">‹ Back to experiences</button>
@@ -1084,11 +1398,11 @@ async function unlockedView() {
       <h2 class="sec">Experiences</h2>
       <p class="subsec">Tap one. Its stops light up on the map.</p>
       ${ex.map((e, i) => `<button class="xcard" type="button" data-ex="${esc(e.id)}" aria-pressed="false">
-        <span class="xmeta"><span class="num">${String(i + 1).padStart(2, '0')}</span><span class="chip">${(e.stops || []).length} ${(e.stops || []).length === 1 ? 'stop' : 'stops'}</span></span>
-        <span class="xtitle">${esc(e.title)}</span>
-        ${e.description ? `<span class="xdesc">${esc(e.description)}</span>` : ''}
+        <span class="xmeta"><span class="num">${String(i + 1).padStart(2, '0')}</span><span class="chip">${(e.stops || []).length} ${(e.stops || []).length === 1 ? 'stop' : 'stops'}</span>${window.GCMSeason && GCMSeason.label(e) ? `<span class="chip season" translate="no" data-from="${esc(e.starts_on || '')}" data-until="${esc(e.ends_on || '')}">${esc(GCMSeason.label(e, window.GCMLang ? GCMLang.lang() : 'en'))}</span>` : ''}</span>
+        <span class="xtitle" translate="no">${esc(e.title)}</span>
+        ${e.description ? `<span class="xdesc" translate="no">${esc(e.description)}</span>` : ''}
         <span class="xgo">Show stops</span>
-      </button>`).join('') || '<p class="fine">No rides pinned yet. Ask the shop — partner offers may still be on the map.</p>'}
+      </button>`).join('') || '<p class="fine">No rides pinned yet. Ask the shop. Partner offers may still be on the map.</p>'}
       <div class="offers"><h2 class="sec">Partner offers</h2>
       ${af.map(a => `<button class="ocard" type="button" data-af="${esc(a.id)}">
         <span class="star" aria-hidden="true">★</span>
@@ -1101,6 +1415,7 @@ async function unlockedView() {
       </button>`).join('')}` : ''}</div>
       <p class="legend">Green roads are legal for a ${esc(vehWord())}. Red roads are off limits. The blue line is your route.</p>
       <p class="legend muted" id="vehLegend">${esc(vehLegend())}</p>
+      ${zones().length ? '<p class="legend zone-legend">⛔ Red shaded areas and red dotted roads are off limits. The shop marked them. Routes go around them when there is a legal way.</p>' : ''}
       <p class="legend">Numbered pins are stops. Amber ★ pins are partner offers.${(unlocked.places || []).length ? ' Icon pins (🍽️ 🌅 ❓ 💡 📍) are places to see. Tap one to read about it.' : ''}</p>
       <p class="legend" id="routeNote" aria-live="polite"></p>
     </div>
@@ -1115,6 +1430,7 @@ async function unlockedView() {
   if (allBtn) allBtn.onclick = () => focusEx(false);
   panel.querySelectorAll('.ocard').forEach(el => {
     el.onclick = () => {
+      if (el.dataset.af) trackShop('affiliate_tap', { pin: el.dataset.af });
       const hit = el.dataset.place ? placeMarks.find(a => a.id === el.dataset.place) : affMarks.find(a => a.id === el.dataset.af);
       if (hit && map) {
         panIntoView(hit.marker.getLatLng(), Math.max(map.getZoom(), 15));
@@ -1138,6 +1454,112 @@ async function unlockedView() {
     setRouteNote('Map couldn’t load. Your stops are still listed above.');
     mapCard.hidden = false;
   }
+  if (window.GCMHelp && unlocked && unlocked.shop && unlocked.shop.phone) {
+    GCMHelp.mount(document, { phone: unlocked.shop.phone, shopName: unlocked.shop.name, getFix: () => meLL });
+  }
+  if (window.GCMReport && unlocked && unlocked.shop) {
+    const r = unlocked.shop.rental || {};
+    GCMReport.mount(document.getElementById('reportSlot'), {
+      api: API, slug, code: unlocked.code || codeParam, cart: unlocked.cart || '',
+      shopName: unlocked.shop.name, phone: (window.GCMHelp && GCMHelp.display && GCMHelp.display(r.phone || unlocked.shop.phone)) || '',
+    });
+  }
+  armNudges();
+  // The "head back soon" email links here with back=1: open straight to the route back.
+  if (params.get('back') === '1' && map) routeBack().catch(() => {});
+}
+
+// Return-by and range reminders. The shop sets return_by (HH:MM), range_mi, and a return spot.
+let nudgeTimer = 0, nudgeSaid = new Set();
+function batteryPct() {
+  try {
+    const s = JSON.parse(localStorage.getItem('gcm-range') || '{}');
+    if (s.battery == null || s.battery === '') return 100;
+    const n = +s.battery;
+    return Number.isFinite(n) ? n : 100;
+  } catch (e) { return 100; }
+}
+function paintNudge(lines) {
+  const el = document.getElementById('nudgeBar');
+  if (!el) return;
+  if (!lines || !lines.length) { el.hidden = true; el.textContent = ''; return; }
+  el.hidden = false;
+  const s = (unlocked && unlocked.shop) || {};
+  const canRoute = finite(s.return_lat, s.return_lon) && !(freeOn && freeDest && freeDest.back);
+  el.innerHTML = `<span class="nudge-text">${esc(lines.map(n => n.text).join(' '))}</span>` +
+    (canRoute ? '<button type="button" id="nudgeBack" class="nudge-back">Route me back</button>' : '');
+  const b = document.getElementById('nudgeBack');
+  if (b) b.onclick = () => { routeBack(); };
+}
+// Cart-legal route to the shop's return spot, through the same free-route nav as any destination.
+async function routeBack() {
+  const s = (unlocked && unlocked.shop) || {};
+  if (!finite(s.return_lat, s.return_lon) || !map) return false;
+  freeMode(true);
+  freeRisky = false;
+  document.querySelectorAll('#goMode button').forEach(x => x.setAttribute('aria-pressed', x.dataset.mode === 'legal' ? 'true' : 'false'));
+  const el = document.getElementById('nudgeBack'); if (el) el.remove();
+  await pickDest({ name: 'Return spot: ' + ((s.rental && s.rental.return_spot) || s.name || 'shop'), lat: +s.return_lat, lon: +s.return_lon, back: true });
+  return true;
+}
+function voiceBusy() {
+  return !!(navVoice && (navVoice.speaking() || navVoice.pending()));
+}
+function nudgeMuted() {
+  return navMuted || !!(window.GCMFollow && GCMFollow.isMuted && GCMFollow.isMuted());
+}
+async function homeTrip() {
+  const s = (unlocked && unlocked.shop) || {};
+  if (!meLL || !finite(s.return_lat, s.return_lon) || !window.GCMRemind || !window.GCMNav) return null;
+  let leg = null;
+  try {
+    const legs = await connectStops([meLL, { lat: +s.return_lat, lon: +s.return_lon }]);
+    leg = legs && legs[0];
+  } catch (e) { leg = null; }
+  if (!leg || !leg.points || leg.points.length < 2) return null;
+  const homeMi = GCMRemind.pathMiles(leg.points, GCMNav.hav);
+  if (homeMi == null) return null;
+  return { homeMi, travelMin: GCMRemind.travelMinutes(homeMi, shopVeh()) };
+}
+async function refreshNudge() {
+  if (!window.GCMRemind || !unlocked || !unlocked.shop) { paintNudge([]); return 60000; }
+  const s = unlocked.shop;
+  const plan = GCMRemind.returnPlan ? GCMRemind.returnPlan(s, unlocked.booking) : { returnBy: s.return_by || '' };
+  const hasTime = GCMRemind.hasReturnTime ? GCMRemind.hasReturnTime(plan) : !!s.return_by;
+  const hasRange = +s.range_mi > 0;
+  if (!hasTime && !hasRange) { paintNudge([]); return 60000; }
+  if (!meLL) { const loc = await locateMe(); if (loc) { meLL = loc; placeMe(); } }
+  const pinned = finite(s.return_lat, s.return_lon);
+  const trip = pinned ? await homeTrip() : null;
+  if (pinned && !trip) return 5000;
+  const lines = GCMRemind.nudges({
+    now: new Date(),
+    returnBy: plan.returnBy,
+    returnAt: plan.returnAt,
+    leadMin: plan.leadMin,
+    travelMin: trip ? trip.travelMin : (hasTime ? 0 : null),
+    homeMi: trip ? trip.homeMi : null,
+    rangeMi: s.range_mi,
+    batteryPct: batteryPct(),
+  });
+  paintNudge(lines);
+  for (const n of lines) {
+    if (nudgeSaid.has(n.id)) continue;
+    if (nudgeMuted()) { nudgeSaid.add(n.id); continue; }
+    if (voiceBusy()) continue;
+    navVoice.say(n.text);
+    nudgeSaid.add(n.id);
+  }
+  return 60000;
+}
+function armNudges() {
+  if (nudgeTimer) clearTimeout(nudgeTimer);
+  const tick = async () => {
+    let wait = 60000;
+    try { wait = await refreshNudge(); } catch (e) { wait = 15000; }
+    nudgeTimer = setTimeout(tick, wait || 60000);
+  };
+  tick();
 }
 
 async function boot() {
@@ -1165,17 +1587,19 @@ async function boot() {
         renderLocked(j.shop ? { shop: j.shop } : null, j.error || 'Could not unlock');
         return;
       }
-      unlocked = j;
+      unlocked = seasonal(j);
+      // A handoff redeem does not spend a code, so it is not another unlock.
+      if (!handoffParam) trackShop('partner_unlock', { code: j.code || codeParam });
       // CarPlay Experiences (public/carplay.js experiences()) reads this to show the shop's rides in the car.
       // The whole unlock answer is saved because unlock counts a use (single-use codes would fail a second call).
-      try { localStorage.setItem('gcm_partner_access', JSON.stringify({ slug, code: j.code || codeParam, at: Date.now(), shop: j.shop, experiences: j.experiences, affiliates: j.affiliates })); } catch (e) {}
+      try { localStorage.setItem('gcm_partner_access', JSON.stringify({ slug, code: j.code || codeParam, cart: j.cart || '', at: Date.now(), shop: j.shop, experiences: j.experiences, affiliates: j.affiliates, booking: j.booking || null })); } catch (e) {}
       try { if (j.grant) localStorage.setItem(GRANT_KEY, j.grant); } catch (_) {}
 
       await unlockedView();
       addAppButton();
     } else if (savedAccess()) {
       // Unlocked earlier (rental code in Settings, or a code link): show it again without another code use.
-      unlocked = savedAccess();
+      unlocked = seasonal(savedAccess());
       await unlockedView();
     } else {
       const r = await fetch(`${API}/public/${encodeURIComponent(slug)}`);

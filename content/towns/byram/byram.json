@@ -1,0 +1,62 @@
+{
+ "slug": "byram",
+ "region": "byram",
+ "name": "Byram",
+ "state": "MS",
+ "question_title": "Can you drive a golf cart in Byram?",
+ "answer_short": "Roads are closed on this map. In Byram, Mississippi allows golf carts and low-speed vehicles only on streets the town designates, and that street list is not drawn here.",
+ "golf_cart": {
+  "allowed": "no",
+  "roads": "Not drawn on this map",
+  "speed_line": "n/a",
+  "notes": "No street list on file"
+ },
+ "lsv": {
+  "allowed": "no",
+  "roads": "Not drawn on this map",
+  "speed_line": "n/a",
+  "notes": "No street list on file"
+ },
+ "rules": [
+  {
+   "topic": "State rule",
+   "rule": "Miss. Code 63-32-3: golf carts and low-speed vehicles only on public roads a municipality designates by ordinance, not along a state or federal highway except to cross.",
+   "citation": "Miss. Code 63-32-3",
+   "source_url": "https://law.justia.com/codes/mississippi/title-63/chapter-32/section-63-32-3/"
+  }
+ ],
+ "banned_roads": [
+  {
+   "name": "Public roads",
+   "rule": "Closed on this map until an official street list is drawn",
+   "crossings_ok": false
+  }
+ ],
+ "faq": [
+  {
+   "q": "Where can I drive my LSV in Byram?",
+   "a": "Not drawn on this map. No street list on file. A town or county can still ban LSVs from a specific road, and posted signs win."
+  },
+  {
+   "q": "Can I drive a regular golf cart in Byram?",
+   "a": "Not on this map. No Byram golf cart or LSV street list was found."
+  },
+  {
+   "q": "Does this map cover all of Byram?",
+   "a": "No. It covers a box around Byram and the nearby streets. Roads outside the box are not drawn."
+  }
+ ],
+ "rental_shops": [],
+ "nearby": [],
+ "map_center": [
+  32.1343,
+  -90.2868
+ ],
+ "zoom": 15,
+ "published": "2026-12-17",
+ "last_checked": "2026-12-17",
+ "checked_by": "Golf Cart Maps",
+ "sources": [
+  "https://law.justia.com/codes/mississippi/title-63/chapter-32/section-63-32-3/"
+ ]
+}

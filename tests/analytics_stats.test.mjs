@@ -5,6 +5,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
+import { ensureSchema } from '../lib/analytics_store.js';
 import { computeStats } from '../lib/analytics_stats.js';
 import { EXCLUDE_IIDS, utmIsExcluded, rowIsInternalSql, internalChannel, cleanInternal } from '../lib/analytics_exclude.js';
 
@@ -21,9 +22,11 @@ const LATER = '77777777-7777-4777-8777-777777777777';
 
 function dbWith(rows) {
   const db = new DatabaseSync(':memory:');
-  db.exec(`CREATE TABLE events(ts INTEGER NOT NULL, day TEXT NOT NULL, event TEXT NOT NULL, town TEXT, platform TEXT, pwa INTEGER, iid TEXT, sid TEXT, props TEXT)`);
-  const ins = db.prepare('INSERT INTO events VALUES (?,?,?,?,?,?,?,?,?)');
+  const exec = (s, ...a) => { db.prepare(s).run(...a); };
+  ensureSchema(exec, (s, ...a) => db.prepare(s).all(...a));
+  const ins = db.prepare('INSERT INTO events(ts, day, event, town, platform, pwa, iid, sid, props) VALUES (?,?,?,?,?,?,?,?,?)');
   for (const r of rows) ins.run(r.ts || NOW, r.day || DAY, r.event, r.town ?? 'sd', r.platform || 'web', r.pwa || 0, r.iid ?? null, r.sid || 'sess-aaaaaaaa', JSON.stringify(r.props || {}));
+  ensureSchema(exec, (s, ...a) => db.prepare(s).all(...a));   // flags rows stored without a check, as the Worker does on wake
   return db;
 }
 function qOf(db) {
@@ -50,6 +53,45 @@ function fixture() {
     { iid: '88888888-8888-4888-8888-888888888888', event: 'session', props: { utm_source: 'flyer', ft_source: 'flyer', new_install: true } },
   ]);
 }
+
+test('route funnel splits searched, started, engaged and completed by phone and CarPlay', () => {
+  const OTHER = '99999999-9999-4999-8999-999999999999';
+  const db = dbWith([
+    { iid: REAL, event: 'route_searched', platform: 'web', props: { ok: true } },
+    { iid: REAL, event: 'route_searched', platform: 'web', props: { ok: false } },
+    { iid: REAL, event: 'route_started', platform: 'ios' },
+    { iid: REAL, event: 'route_engaged', platform: 'ios' },
+    { iid: REAL, event: 'route_completed', platform: 'ios' },
+    { iid: REAL, event: 'route_searched', platform: 'carplay', props: { ok: true } },
+    { iid: REAL, event: 'route_started', platform: 'carplay' },
+    { iid: REAL, event: 'route_started', platform: 'carplay' },
+    { iid: REAL, event: 'route_engaged', platform: 'carplay' },
+    { iid: OTHER, event: 'route_completed', platform: 'carplay' },
+    { iid: E2E, event: 'route_started', platform: 'carplay', props: { internal: 'e2e' } },
+    { iid: REAL, event: 'route_engaged', platform: 'android' },
+  ]);
+  const f = computeStats(qOf(db), 7, NOW).funnel;
+  assert.equal(f.overall.searched, 3);
+  assert.equal(f.overall.found, 2, 'ok=1 legal routes stay counted');
+  assert.equal(f.web.searched, 2);
+  assert.equal(f.web.found, 1);
+  assert.equal(f.ios.started, 1);
+  assert.equal(f.ios.engaged, 1);
+  assert.equal(f.ios.completed, 1);
+  assert.equal(f.phone.searched, 2, 'phone is web + iPhone');
+  assert.equal(f.phone.started, 1);
+  assert.equal(f.phone.engaged, 1);
+  assert.equal(f.phone.completed, 1);
+  assert.equal(f.carplay.searched, 1);
+  assert.equal(f.carplay.found, 1);
+  assert.equal(f.carplay.started, 2);
+  assert.equal(f.carplay.engaged, 1);
+  assert.equal(f.carplay.completed, 1);
+  assert.equal(f.overall.started, 3, 'internal carplay start is excluded');
+  assert.equal(f.overall.engaged, 3, 'android engage counts overall, not as phone or CarPlay');
+  assert.equal(f.phone.started + f.carplay.started, 3);
+  assert.ok(f.by_platform.some(p => p.platform === 'carplay' && p.completed === 1));
+});
 
 test('excluded traffic does not count as weekly active installs or route users', () => {
   const s = computeStats(qOf(fixture()), 7, NOW, { extraIids: [DENY] });

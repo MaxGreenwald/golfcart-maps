@@ -142,6 +142,8 @@ def build(src=os.path.join(ROOT, "public"), out=os.path.join(ROOT, "dist"), nati
         seo_hubs.build(out)   # /golf-cart-maps and /lsv (not precached)
         import seo_partner
         seo_partner.build(out)   # /for-rental-shops and /for-manufacturers (not precached)
+        import road_coverage
+        road_coverage.build(out)   # unlisted /road-coverage dashboard + /road-coverage/<slug>/ (noindex, not in sitemap, not precached)
     stamp_analytics_internal(out)
     return name
 

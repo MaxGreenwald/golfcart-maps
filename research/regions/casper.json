@@ -1,0 +1,58 @@
+{
+ "poly": [
+  [
+   -106.484,
+   42.847
+  ],
+  [
+   -106.394,
+   42.847
+  ],
+  [
+   -106.394,
+   42.927
+  ],
+  [
+   -106.484,
+   42.927
+  ],
+  [
+   -106.484,
+   42.847
+  ]
+ ],
+ "bans": [
+  {
+   "names": "(^|;) ?I[- ]?[0-9]+[A-Z]?($|;| )",
+   "url": "https://law.justia.com/codes/wyoming/title-31/chapter-5/article-1/section-31-5-124/",
+   "label": "W.S. 31-5-124: no multipurpose vehicle on an interstate highway"
+  }
+ ],
+ "unverified": [
+  "Untagged residential, service and unclassified roads are assumed 25 mph. A road posted above the cap would show as legal until a sign or a DOT speed is added. A posted sign still wins.",
+  "This box is drawn around the dealer, not the city limits, so it can include roads outside the town. A county or town can still ban a specific road.",
+  "Wyoming sets no posted-speed cap for a multipurpose vehicle. Interstates stay red. A public road posted 75 mph or less stays open."
+ ],
+ "sources": [
+  "W.S. 31-5-124 https://law.justia.com/codes/wyoming/title-31/chapter-5/article-1/section-31-5-124/",
+  "W.S. 31-5-102 https://law.justia.com/codes/wyoming/title-31/chapter-5/article-1/section-31-5-102/",
+  "OpenStreetMap",
+  "FHWA HPMS speed limits"
+ ],
+ "enforcement": {
+  "checked": "2026-12-17",
+  "result": "bans_applied",
+  "sources": [
+   {
+    "label": "W.S. 31-5-124",
+    "url": "https://law.justia.com/codes/wyoming/title-31/chapter-5/article-1/section-31-5-124/"
+   },
+   {
+    "label": "W.S. 31-5-102",
+    "url": "https://law.justia.com/codes/wyoming/title-31/chapter-5/article-1/section-31-5-102/"
+   }
+  ],
+  "note": "W.S. 31-5-124 and 31-5-102: a golf cart used away from a golf course is a multipurpose vehicle. It may use public streets and highways except interstates. The statute sets no posted-speed cap. Named bans from that source are applied. Posted signs do not lift a ban."
+ },
+ "status": "Added (evolution dealers, 2026-12-17)"
+}

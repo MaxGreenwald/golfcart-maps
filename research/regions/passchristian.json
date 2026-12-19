@@ -1,0 +1,51 @@
+{
+ "poly": [
+  [
+   -89.388,
+   30.374
+  ],
+  [
+   -89.298,
+   30.374
+  ],
+  [
+   -89.298,
+   30.454
+  ],
+  [
+   -89.388,
+   30.454
+  ],
+  [
+   -89.388,
+   30.374
+  ]
+ ],
+ "bans": [],
+ "unverified": [
+  "Pass Christian published a golf cart map image. The red streets on that image are not transcribed here, so roads stay closed rather than guessed.",
+  "This box is drawn around the dealer, not the city limits, so it can include roads outside the town. A county or town can still ban a specific road."
+ ],
+ "sources": [
+  "Miss. Code 63-32-3 https://law.justia.com/codes/mississippi/title-63/chapter-32/section-63-32-3/",
+  "Pass Christian golf cart page https://pass-christian.com/golf-cart-map-and-low-speed-vehicles-map/",
+  "OpenStreetMap",
+  "FHWA HPMS speed limits"
+ ],
+ "enforcement": {
+  "checked": "2026-12-17",
+  "result": "none_found",
+  "sources": [
+   {
+    "label": "Miss. Code 63-32-3",
+    "url": "https://law.justia.com/codes/mississippi/title-63/chapter-32/section-63-32-3/"
+   },
+   {
+    "label": "Pass Christian golf cart page",
+    "url": "https://pass-christian.com/golf-cart-map-and-low-speed-vehicles-map/"
+   }
+  ],
+  "note": "Miss. Code 63-32-3: golf carts and low-speed vehicles only on public roads a municipality designates by ordinance, not along a state or federal highway except to cross. Pass Christian published a golf cart map image. The red streets on that image are not transcribed here, so roads stay closed rather than guessed. No street list is drawn, so roads stay closed. Posted signs do not lift a ban."
+ },
+ "status": "Added (evolution dealers, 2026-12-17)"
+}

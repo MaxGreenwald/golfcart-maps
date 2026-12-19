@@ -29,6 +29,33 @@ def fetch(base, days):
         return json.load(r)
 
 
+def fetch_failed(base, days):
+    """Failed route searches (/failed-searches). None when the Worker is older than that route or unreachable."""
+    req = urllib.request.Request(f"{base}/failed-searches?days={days}", headers={"x-stats-key": key(), "user-agent": "gcm-dashboard"})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return json.load(r)
+    except Exception:
+        return None
+
+
+def failed_section(f, towns):
+    """Markdown for the failed-search section. towns = /stats towns (for the failure rate per town)."""
+    if f is None:
+        return ["## Failed searches", "", "_not available yet (the analytics Worker has no /failed-searches route)_", ""]
+    searched = {t.get("town"): t.get("routes_searched") or 0 for t in (towns or [])}
+    by_town = [{**t, "rate": pct(t["failed"], searched.get(t["town"], 0))} for t in f.get("by_town") or []]
+    md = ["## Failed searches", "",
+          f"Searches that found no route in the last {f.get('days')} days: **{f.get('total', 0)}**"
+          + (" (capped; read fewer than all)" if f.get("truncated") else ""), "",
+          "By reason:", "", table(f.get("by_reason"), [("reason", "reason"), ("searches", "n")]),
+          "By town:", "", table(by_town, [("town", "town"), ("failed", "failed"), ("no legal route", "no_legal_route"), ("share of that town's searches", "rate")]),
+          "Most repeated start and end areas (0.01 degree cells, about 0.7 mi; latitude,longitude):", "",
+          table(f.get("top_routes"), [("from", "from"), ("to", "to"), ("searches", "n")]),
+          "Daily:", "", table(f.get("daily"), [("day", "day"), ("failed", "failed")])]
+    return md
+
+
 def table(rows, cols, empty="_none yet_"):
     if not rows: return empty + "\n"
     out = ["| " + " | ".join(h for h, _ in cols) + " |", "|" + "---|" * len(cols)]
@@ -39,13 +66,40 @@ def table(rows, cols, empty="_none yet_"):
 def pct(a, b): return f"{100 * a / b:.0f}%" if b else "–"
 
 
+def funnel_section(s):
+    """4-step route funnel overall, and phone (web + iPhone) vs CarPlay. Missing on an older Worker."""
+    f = s.get("funnel")
+    if not f:
+        return ["## Route funnel", "", "_not available yet (the analytics Worker has no 4-step route funnel)_", ""]
+    def g(block, key):
+        return (block or {}).get(key) or 0
+    overall, phone = f.get("overall") or {}, f.get("phone") or {}
+    web, ios, cp = f.get("web") or {}, f.get("ios") or {}, f.get("carplay") or {}
+    def line(label, key):
+        return f"| {label} | {g(overall, key)} | {g(phone, key)} | {g(web, key)} | {g(ios, key)} | {g(cp, key)} |"
+    return ["## Route funnel", "",
+            "Four steps, once per trip: searched (added a destination), started (Start), engaged (moved more than 25 ft), completed (arrived).",
+            "Phone is web + iPhone. Each event is tagged `web`, `ios`, or `carplay` (`pl` in the browser, stored as `platform`).",
+            "",
+            "| step | overall | phone (web + iPhone) | web | iPhone | CarPlay |",
+            "|---|---|---|---|---|---|",
+            line("searched", "searched"), line("started", "started"), line("engaged", "engaged"), line("completed", "completed"),
+            "",
+            (f"Phone vs CarPlay: searched {g(phone, 'searched')} vs {g(cp, 'searched')}, "
+             f"started {g(phone, 'started')} vs {g(cp, 'started')}, "
+             f"engaged {g(phone, 'engaged')} vs {g(cp, 'engaged')}, "
+             f"completed {g(phone, 'completed')} vs {g(cp, 'completed')}."),
+            (f"Legal routes found (searched with ok): overall {g(overall, 'found')} · phone {g(phone, 'found')} · CarPlay {g(cp, 'found')}."),
+            ""]
+
+
 def exclude_line(s):
     """Kept for callers/tests. Headline numbers are filtered permanently (EXCLUDE_IIDS);
     do not print an Unfiltered caveat."""
     return []
 
 
-def render(s, env, base, today):
+def render(s, env, base, today, failed=False):
     t, d = s.get("totals") or {}, s.get("daily") or []
     srch = sum(x.get("routes_searched") or 0 for x in d); found = sum(x.get("routes_found") or 0 for x in d)
     done = sum(x.get("routes_completed") or 0 for x in d)
@@ -60,6 +114,7 @@ def render(s, env, base, today):
            *exclude_line(s),
            f"- {s.get('days')}-day installs: {t.get('installs') or 0} · sessions: {t.get('sessions') or 0} · events: {t.get('events') or 0}",
            f"- Routes searched: {srch} · found a legal route: {found} ({pct(found, srch)}) · completed: {done} ({pct(done, found)} of found)", "",
+           *funnel_section(s),
            "## Daily", "",
            table(d, [("day", "day"), ("active installs", "active_installs"), ("new installs", "new_installs"), ("sessions", "sessions"),
                      ("town views", "town_views"), ("routes searched", "routes_searched"), ("routes found", "routes_found"),
@@ -75,6 +130,8 @@ def render(s, env, base, today):
            "## Referrers", "", table(s.get("referrers"), [("referrer host", "ref"), ("sessions", "sessions")]),
            "## First touch (how installs first arrived)", "", table(s.get("first_touch"), [("first-touch source", "ft_source"), ("installs", "installs")]),
            "## Events", "", table(merge_aliases(s.get("events")), [("event", "event"), ("count", "n"), ("installs", "installs")])]
+    if failed is not False:   # False = the caller did not ask (older callers and tests); None = asked but unavailable
+        md += failed_section(failed, s.get("towns"))
     return "\n".join(md)
 
 
@@ -98,7 +155,7 @@ def main():
     a = ap.parse_args()
     env = "production" if a.prod else "preview"; base = a.url or URLS[env]
     today = datetime.datetime.now(ZoneInfo("America/Los_Angeles")).date().isoformat()
-    md = render(fetch(base, a.days), env, base, today)
+    md = render(fetch(base, a.days), env, base, today, failed=fetch_failed(base, a.days))
     out = a.out or f"/workspace/gcm/dashboard/{today}.md"
     os.makedirs(os.path.dirname(out), exist_ok=True); open(out, "w").write(md)
     print(out)

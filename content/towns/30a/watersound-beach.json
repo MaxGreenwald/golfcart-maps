@@ -4,7 +4,7 @@
  "name": "WaterSound Beach",
  "state": "FL",
  "question_title": "Can I drive a golf cart in WaterSound Beach?",
- "answer_short": "In WaterSound Beach, street-legal LSVs yes; regular golf carts no. The Walton County Sheriff says golf carts are not permitted on any public road. Registered LSVs may use roads posted 35 mph or less, but not US 98 or the roads marked red on the sheriff's LSV map.",
+ "answer_short": "In WaterSound Beach, LSVs may use public roads posted 35 mph or less, but private communities set their own rules: Watersound West Beach and Prominence do not allow outside rental carts, so check each community's rules first. US 98 and roads red on the sheriff's map are off limits.",
  "golf_cart": {
   "allowed": "no",
   "roads": "Not on any public road",
@@ -12,10 +12,10 @@
   "notes": "Walton County Sheriff"
  },
  "lsv": {
-  "allowed": "yes",
+  "allowed": "limited",
   "roads": "Roads posted 35 mph or less, except red roads on the sheriff's map",
   "speed_line": "35 mph",
-  "notes": "Cross US 98 only at a four-way intersection"
+  "notes": "Private communities set their own rules; check before driving in"
  },
  "rules": [
   {
@@ -47,6 +47,18 @@
    "rule": "LSVs on county-jurisdiction roads must display the county LSV safety sticker",
    "citation": "Walton County Sheriff LSV laws",
    "source_url": "https://waltonso.org/lsv/"
+  },
+  {
+   "topic": "Watersound West Beach",
+   "rule": "Rental golf carts are not permitted in West Beach",
+   "citation": "Watersound West Beach association rules",
+   "source_url": "https://watersoundwb.org/download-documents.php?conn=&docdate=2025-06-26&id=859&size=170316&tm=0"
+  },
+  {
+   "topic": "Prominence",
+   "rule": "The Prominence POA has an exclusive vendor for short-term LSV rentals; no other vendor is permitted",
+   "citation": "Prominence LSV policy",
+   "source_url": "https://prom30a.com/Prominence-LSV-Policy.pdf"
   }
  ],
  "banned_roads": [
@@ -97,6 +109,14 @@
   {
    "q": "Where do I get the LSV safety sticker?",
    "a": "The Walton County Sheriff's Office hands it out at its Santa Rosa Beach administration office, 133 Sheriff Drive, weekdays 8 am to 5 pm."
+  },
+  {
+   "q": "Can I drive a rental LSV into Watersound West Beach or Prominence?",
+   "a": "No. Both communities bar outside rental carts and LSVs, and owners' carts follow each community's rules. Prominence's POA has one exclusive vendor for short-term LSV rentals. For other private neighborhoods, check the community's rules before driving in."
+  },
+  {
+   "q": "Can I drive my own LSV in Prominence?",
+   "a": "Owners' carts must follow the Prominence POA's LSV policy. Outside rental LSVs from other vendors are not permitted."
   }
  ],
  "rental_shops": [],
@@ -111,10 +131,12 @@
  ],
  "zoom": 15,
  "published": "2026-10-21",
- "last_checked": "2026-10-21",
+ "last_checked": "2026-12-04",
  "checked_by": "Golf Cart Maps",
  "sources": [
   "https://waltonso.org/lsv/",
-  "https://waltonso.org/wp-content/uploads/2022/10/lsv_map_102022.png"
+  "https://waltonso.org/wp-content/uploads/2022/10/lsv_map_102022.png",
+  "https://watersoundwb.org/download-documents.php?conn=&docdate=2025-06-26&id=859&size=170316&tm=0",
+  "https://prom30a.com/Prominence-LSV-Policy.pdf"
  ]
 }

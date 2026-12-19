@@ -1,5 +1,6 @@
 """Shared bits for the static SEO pages (region, town, compare, landing). Plain HTML, no map JS.
-Product name on these pages: "Golf Cart Maps" (Max, Oct 19). Never "beta" (Max Oct 22: say "Free to use"), never "verified", no CarPlay/Android claims."""
+Product name on these pages: "Golf Cart Maps" (Max, Oct 19). Never "beta" (Max Oct 22: say "Free to use"), never "verified".
+The word android is blocked on every page except /for-manufacturers, which may promise Android Auto (Max, Dec 15 2026)."""
 import html, json, os, re, subprocess, datetime
 import positioning as POS
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
@@ -13,7 +14,8 @@ SALES = "mailto:max@golfcartmap.com?subject=Golf%20Cart%20Maps%20sales%20inquiry
 APPSTORE = "https://apps.apple.com/us/app/golf-cart-maps/id6823958385"  # live listing (Nov 4 2026). Badge href and schema installUrl. Never say testflight on the page.
 APP_ID = "6823958385"  # Apple Smart App Banner + App Store id
 LINKEDIN = "https://www.linkedin.com/company/golf-cart-maps"  # company page (Max, Nov 6 2026)
-STATES = {"CA":"California","FL":"Florida","GA":"Georgia","SC":"South Carolina","TX":"Texas","AL":"Alabama","AZ":"Arizona","OH":"Ohio","NC":"North Carolina","HI":"Hawaii","ME":"Maine","NJ":"New Jersey","DE":"Delaware","VA":"Virginia","CT":"Connecticut"}
+GOLF_CAR_OPTIONS = "https://www.golfcaroptions.com"  # magazine linkback (Jodi at Golf Car Options, Dec 4 2026)
+STATES = {"CA":"California","FL":"Florida","GA":"Georgia","SC":"South Carolina","TX":"Texas","AL":"Alabama","AZ":"Arizona","OH":"Ohio","NC":"North Carolina","HI":"Hawaii","ME":"Maine","NJ":"New Jersey","DE":"Delaware","VA":"Virginia","CT":"Connecticut","MI":"Michigan","WI":"Wisconsin","RI":"Rhode Island","CO":"Colorado","ID":"Idaho","IL":"Illinois","IN":"Indiana","KS":"Kansas","KY":"Kentucky","LA":"Louisiana","MN":"Minnesota","MO":"Missouri","ND":"North Dakota","NE":"Nebraska","NH":"New Hampshire","NM":"New Mexico","NV":"Nevada","NY":"New York","OK":"Oklahoma","OR":"Oregon","PA":"Pennsylvania","SD":"South Dakota","UT":"Utah","WA":"Washington","MS":"Mississippi","TN":"Tennessee","AR":"Arkansas","MT":"Montana","WY":"Wyoming"}
 BANNED = re.compile(r"(?i)\bbeta\b|verified|android")  # guard-change: free allowed (Max Oct 22), beta banned
 e = lambda s: html.escape(str(s), quote=True)
 
@@ -42,20 +44,43 @@ def org():
 def website():
     return {"@context":"https://schema.org","@type":"WebSite","@id":SITE+"/#website","name":BRAND,"alternateName":ALT_NAMES,"url":SITE+"/","publisher":{"@id":SITE+"/#org"}}
 
+def _names(gs):
+    return "; ".join(g["name"] for g in sorted(gs, key=lambda g: g["name"]))
+
 def lsv_limits(R=None):
     """LSV road limit per region, from public/roadrule.js (the map's own rule). Most regions are 35 mph; a few (NJ, Catalina,
-    Gulf Shores) are 25. Pages say "35 mph or less in N of our M regions" from this, never a blanket 35."""
-    R = R or effective_rules(); regs = regions(); other = {}
+    Gulf Shores) are 25. Pages say "35 mph or less in most regions" and name those towns, from this, never a blanket 35,
+    and never a region count (Max, Dec 16 2026: drop the counts).
+    Closed roads, a no-cap state, and a road-class rule are named on their own so a closed town is not described as 35 mph."""
+    R = R or effective_rules(); regs = regions(); other = {}; closed = []; nocap = []; bands = {}
     for g in regs:
-        mp = R[g["id"]]["lsv"].get("max_posted")
+        rule = R[g["id"]]["lsv"]
+        if rule.get("not_street_legal") or not rule.get("max_posted"):
+            closed.append(g); continue
+        if rule.get("no_posted_cap"):
+            nocap.append(g); continue
+        if rule.get("public_band"):
+            bands.setdefault(rule["public_band"], []).append(g); continue
+        mp = rule.get("max_posted")
         if mp != 35: other.setdefault(mp, []).append(g)
-    return {"n": len(regs), "n35": len(regs) - sum(len(v) for v in other.values()), "other": other}
+    extra = len(closed) + len(nocap) + sum(len(v) for v in bands.values())
+    return {"n": len(regs), "n35": len(regs) - sum(len(v) for v in other.values()) - extra,
+            "other": other, "closed": closed, "nocap": nocap, "bands": bands}
 
 def lsv_line(L):
-    """'posted 35 mph or less in 59 of our 64 regions (25 mph in Ocean City, NJ, ...)'"""
-    s = "posted 35 mph or less in %d of our %d regions" % (L["n35"], L["n"])
+    """'posted 35 mph or less in most regions (25 mph in Ocean City, NJ, ...)', with no region count.
+    Towns whose LSV roads are closed, uncapped, or limited to a road class are named too."""
+    parts = []
     if L["other"]:
-        s += " (" + "; ".join("%s mph in %s" % (mp, "; ".join(g["name"] for g in sorted(gs, key=lambda g: g["name"]))) for mp, gs in sorted(L["other"].items(), key=lambda kv: kv[0] or 0)) + ")"
+        parts.append("; ".join("%s mph in %s" % (mp, _names(gs)) for mp, gs in sorted(L["other"].items(), key=lambda kv: kv[0] or 0)))
+    for label, gs in sorted(L.get("bands", {}).items()):
+        parts.append("%s in %s" % (label, _names(gs)))
+    if L.get("nocap"):
+        parts.append("public roads except interstates in " + _names(L["nocap"]))
+    if L.get("closed"):
+        parts.append("roads closed on this map in " + _names(L["closed"]))
+    s = "posted 35 mph or less in most regions" if parts else "posted 35 mph or less"
+    if parts: s += " (" + "; ".join(parts) + ")"
     return s
 
 SOFTWARE_DESC = ("Golf cart map and LSV map app: shows which roads golf carts and street-legal low speed vehicles (LSVs) may use in each town, "
@@ -83,15 +108,42 @@ CSS = ("body{margin:0;font:17px/1.55 -apple-system,system-ui,Segoe UI,Roboto,san
        "nav{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;flex:1}"
        "nav a{color:#0b6e86;text-decoration:none;font-weight:600}"
        "nav a.nav-app{background:#0b7d91;color:#fff;font-weight:800;padding:8px 14px;border-radius:20px;margin-left:auto}"
+       ".nav-app-bar,.nav-toggle{display:none}"
+       ".nav-toggle{align-items:center;justify-content:center;width:40px;height:40px;padding:0;border:1px solid #c5dde3;border-radius:10px;background:#fff;cursor:pointer;box-sizing:border-box;-webkit-appearance:none;appearance:none}"
+       ".nav-toggle:focus-visible{outline:2px solid #0b6e86;outline-offset:2px}"
+       ".nav-burger{display:block;width:16px;height:2px;background:#0b6e86;border-radius:1px;position:relative}"
+       ".nav-burger:before,.nav-burger:after{content:\"\";position:absolute;left:0;width:16px;height:2px;background:#0b6e86;border-radius:1px}"
+       ".nav-burger:before{top:-5px}.nav-burger:after{top:5px}"
        "h1{font-size:30px;line-height:1.2;margin:.4em 0}h2{margin-top:1.6em}a{color:#0b6e86}"
        ".cta{display:inline-block;background:#0b7d91;color:#fff;font-weight:800;padding:13px 22px;border-radius:28px;text-decoration:none;margin:8px 0}"
        "table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #dde9ec;padding:8px;text-align:left;vertical-align:top}"
        ".muted{color:#5a7684;font-size:14px}footer{border-top:1px solid #dde9ec;margin-top:40px}ul.cols{columns:2}"
-       "@media(max-width:640px){nav a.nav-app{margin-left:0}}")
+       "@media(max-width:640px){nav a.nav-app{margin-left:0}}"
+       "@media(max-width:768px){"
+       "header{flex-wrap:nowrap;gap:8px;padding:8px 12px;position:relative;z-index:20;background:#fff;border-bottom:1px solid #e3eef1}"
+       "header a.home{flex:1 1 auto;min-width:0;font-size:16px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"
+       "a.nav-app-bar{display:inline-block;flex:none;background:#0b7d91;color:#fff;font-weight:800;font-size:13px;line-height:1.2;padding:8px 10px;border-radius:20px;text-decoration:none;white-space:nowrap;box-sizing:border-box}"
+       ".nav-toggle{display:inline-flex;flex:none}"
+       "#site-nav{display:none;position:absolute;top:calc(100% + 6px);left:12px;right:12px;z-index:30;flex:none;flex-direction:column;align-items:stretch;gap:2px;margin:0;padding:6px;background:#fff;border:1px solid #d5e6eb;border-radius:12px;box-shadow:0 10px 28px rgba(23,56,74,.14)}"
+       "#site-nav.is-open{display:flex}"
+       "#site-nav a{display:block;padding:11px 12px;border-radius:8px}"
+       "#site-nav a:hover,#site-nav a:focus-visible{background:#e6fbfc}"
+       "#site-nav a.nav-app{display:none}"
+       "}")
 
-def page(title, desc, path, body, ld, extra_head=""):
+# Phones keep the brand and Get the App on one row. The other links sit in the menu.
+NAV_JS = ("<script>(function(){var b=document.querySelector('.nav-toggle'),n=document.getElementById('site-nav');"
+          "if(!b||!n)return;function set(open){b.setAttribute('aria-expanded',open?'true':'false');n.classList.toggle('is-open',!!open)}"
+          "b.addEventListener('click',function(ev){ev.stopPropagation();set(b.getAttribute('aria-expanded')!=='true')});"
+          "n.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a');if(a)set(false)});"
+          "document.addEventListener('click',function(ev){if(!b.contains(ev.target)&&!n.contains(ev.target))set(false)});"
+          "document.addEventListener('keydown',function(ev){if(ev.key==='Escape'||ev.key==='Esc')set(false)})})();</script>")
+
+def page(title, desc, path, body, ld, extra_head="", footer_status=None):
+    # Max, Dec 15 2026: /for-manufacturers may promise Android Auto. Other pages still block it.
+    banned = re.compile(r"(?i)\bbeta\b|verified") if path == "/for-manufacturers" else BANNED
     for t in (title, desc, body, json.dumps(ld)):
-        m = BANNED.search(re.sub(r"<[^>]+>", " ", t))
+        m = banned.search(re.sub(r"<[^>]+>", " ", t))
         if m: raise SystemExit(f"banned word {m.group(0)!r} in page {path}")
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -104,11 +156,13 @@ def page(title, desc, path, body, ld, extra_head=""):
 <style>{CSS}</style>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head><body>
-<header><a class="home" href="/">🏖️ {BRAND}</a><nav aria-label="Site"><a href="/map">Map</a><a href="/golf-cart-maps">Towns</a><a href="/for-rental-shops">For Rental Shops</a><a href="/for-manufacturers">For Manufacturers</a><a class="nav-app" href="{APPSTORE}" data-ev="app_store_click" data-p='{{"position":"nav"}}'>Get the App</a></nav></header>
+<header><a class="home" href="/">🏖️ {BRAND}</a><a class="nav-app nav-app-bar" href="{APPSTORE}" data-ev="app_store_click" data-p='{{"position":"nav"}}'>Get the App</a><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span class="nav-burger" aria-hidden="true"></span></button><nav id="site-nav" aria-label="Site"><a href="/map">Map</a><a href="/golf-cart-maps">Towns</a><a href="/for-rental-shops">For Rental Shops</a><a href="/for-manufacturers">For Manufacturers</a><a class="nav-app" href="{APPSTORE}" data-ev="app_store_click" data-p='{{"position":"nav"}}'>Get the App</a></nav></header>
 <main>
 {body}
 </main>
-<footer><p class="muted">{BRAND} (golfcartmap.com){POS.FOOTER_STATUS}. Not legal advice; posted signs and local law win. Updated {e(today())}. &copy; {LEGAL}. <a href="/privacy">Privacy</a> · <a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a> · Contact: <a href="mailto:{CONTACT}">{CONTACT}</a></p></footer>
+<footer><p class="muted">{BRAND} (golfcartmap.com){POS.FOOTER_STATUS if footer_status is None else footer_status}. Not legal advice; posted signs and local law win. Updated {e(today())}. &copy; {LEGAL}. <a href="/privacy">Privacy</a> · <a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a> · <a href="{GOLF_CAR_OPTIONS}" target="_blank" rel="noopener">Golf Car Options</a> · Contact: <a href="mailto:{CONTACT}">{CONTACT}</a></p></footer>
 <script defer src="/track.js"></script><script>addEventListener('load',function(){{var T=window.GCMTrack;if(!T)return;document.addEventListener('click',function(ev){{var a=ev.target.closest&&ev.target.closest('a[data-ev]');if(a)T.track(a.dataset.ev,JSON.parse(a.dataset.p||'{{}}'))}})}})</script>
+<script defer src="/hubspot.js"></script>
+{NAV_JS}
 </body></html>
 """
