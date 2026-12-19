@@ -9,9 +9,10 @@ must not put a count back on a later regeneration.
 This replaces the earlier rule that those counts equal the number of regions in regions.json.
 guard-change: test_town_count.py now forbids public count phrases instead of requiring them.
 """
-import glob, os, re, sys, tempfile, unittest
+import glob, os, re, sys, unittest
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
-import build_web as B
+import gcm_built
 import gen_llms
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
@@ -43,13 +44,7 @@ def hits(text):
 class NoPublicCounts(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.t = tempfile.TemporaryDirectory()
-        cls.out = os.path.join(cls.t.name, "w")
-        B.build(out=cls.out, native=False)
-
-    @classmethod
-    def tearDownClass(cls):
-        cls.t.cleanup()
+        cls.out = gcm_built.web()
 
     def _pages(self):
         files = [os.path.join(self.out, p) for p in PUBLIC]
