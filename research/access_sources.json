@@ -276,9 +276,9 @@
   },
   "euharlee": {
    "kind": "city ordinance",
-   "url": "https://euharlee.com/wp-content/uploads/2024/04/Ordinance-2025-03-Golf-Cart-Amended-5-6-2025-1.pdf",
-   "label": "Euharlee Ord. 2025-03 golf carts and low-speed vehicles",
-   "applied": "public/data/regions.json rule.golf_cart (25 mph) + research/regions/euharlee.json cart_only_bans"
+   "url": "https://library.municode.com/ga/euharlee/codes/code_of_ordinances?nodeId=PTIICOOR_CH22TRVE",
+   "label": "Euharlee Code Ch. 22, Art. III (Secs. 22-60 to 22-66), Ord. No. 2025-03 golf carts and low-speed vehicles",
+   "applied": "public/data/regions.json rule.golf_cart (25 mph) + research/regions/euharlee.json cart_only_bans + segment_speeds"
   },
   "stmarys": {
    "kind": "city ordinance (named road)",
