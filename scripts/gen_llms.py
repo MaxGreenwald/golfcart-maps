@@ -43,7 +43,14 @@ def render():
         s = rules.get(st)
         if not isinstance(s, dict): continue
         l = s.get("lsv", {}); g = s.get("golf_cart", {})
-        line = "- %s: LSVs on roads posted %s mph or less (%s)." % (s.get("name", st), l.get("max_posted", "?"), l.get("cite", ""))
+        if l.get("not_street_legal"):
+            line = "- %s: LSV roads are closed on this map (%s)." % (s.get("name", st), l.get("cite", ""))
+        elif l.get("no_posted_cap"):
+            line = "- %s: public roads except interstates, with no posted-speed cap (%s)." % (s.get("name", st), l.get("cite", ""))
+        elif l.get("public_band"):
+            line = "- %s: %s (%s)." % (s.get("name", st), l["public_band"], l.get("cite", ""))
+        else:
+            line = "- %s: LSVs on roads posted %s mph or less (%s)." % (s.get("name", st), l.get("max_posted", "?"), l.get("cite", ""))
         if g.get("cite"): line += " Golf carts: %s." % g["cite"].rstrip(".")
         o.append(line)
     o += ["", "## How rules are sourced",

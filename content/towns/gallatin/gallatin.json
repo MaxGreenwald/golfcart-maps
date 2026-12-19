@@ -1,0 +1,78 @@
+{
+ "slug": "gallatin",
+ "region": "gallatin",
+ "name": "Gallatin",
+ "state": "TN",
+ "question_title": "Can you drive a golf cart in Gallatin?",
+ "answer_short": "Street-legal LSVs only on state highways posted 45 mph or less and on county roads. In Gallatin, city streets stay closed. Plain golf carts stay red.",
+ "golf_cart": {
+  "allowed": "no",
+  "roads": "Not on city streets",
+  "speed_line": "n/a",
+  "notes": "No city street list on file"
+ },
+ "lsv": {
+  "allowed": "limited",
+  "roads": "State highways posted 45 mph or less, and county roads",
+  "speed_line": "45 mph",
+  "notes": "Registered and insured. City streets stay closed"
+ },
+ "rules": [
+  {
+   "topic": "LSV roads",
+   "rule": "Tenn. Code Ann. 55-8-185: a registered low-speed vehicle may use a state highway posted 45 mph or less or a county road, and may not use an interstate or a controlled-access highway. The statute does not name city streets.",
+   "citation": "Tenn. Code Ann. 55-8-185",
+   "source_url": "https://law.justia.com/codes/tennessee/title-55/chapter-8/part-1/section-55-8-185/"
+  },
+  {
+   "topic": "Golf carts",
+   "rule": "Tenn. Code Ann. 55-8-185 covers low-speed vehicles and other utility terrain vehicles. It does not open city streets to a plain golf cart. Plain golf carts stay red until a city street list is drawn.",
+   "citation": "Tenn. Code Ann. 55-8-185",
+   "source_url": "https://law.justia.com/codes/tennessee/title-55/chapter-8/part-1/section-55-8-185/"
+  }
+ ],
+ "banned_roads": [
+  {
+   "name": "City streets",
+   "rule": "The statute does not name them, so they stay closed",
+   "crossings_ok": false
+  },
+  {
+   "name": "Interstate highways",
+   "rule": "Closed",
+   "crossings_ok": false
+  },
+  {
+   "name": "State highways posted over 45 mph",
+   "rule": "Closed. A county road posted over 45 mph also stays closed on this map",
+   "crossings_ok": false
+  }
+ ],
+ "faq": [
+  {
+   "q": "Where can I drive my LSV in Gallatin?",
+   "a": "State highways posted 45 mph or less, and county roads. Registered and insured. City streets stay closed. A town or county can still ban LSVs from a specific road, and posted signs win."
+  },
+  {
+   "q": "Can I drive an LSV on a city street in Gallatin?",
+   "a": "Not on this map. The statute names state highways and county roads. It does not name city streets, and no city rule opening them is drawn here."
+  },
+  {
+   "q": "Does this map cover all of Gallatin?",
+   "a": "No. It covers a box around Gallatin and the nearby streets. Roads outside the box are not drawn."
+  }
+ ],
+ "rental_shops": [],
+ "nearby": [],
+ "map_center": [
+  36.4039,
+  -86.4475
+ ],
+ "zoom": 15,
+ "published": "2026-12-17",
+ "last_checked": "2026-12-17",
+ "checked_by": "Golf Cart Maps",
+ "sources": [
+  "https://law.justia.com/codes/tennessee/title-55/chapter-8/part-1/section-55-8-185/"
+ ]
+}

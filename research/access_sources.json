@@ -603,6 +603,24 @@
    "url": "https://library.municode.com/tx/bridge_city/codes/code_of_ordinances?nodeId=PTIICOOR_CH16STSI",
    "label": "Bridge City Code Chapter 16, Article V allows golf carts in daylight on city streets posted 35 mph or less, never on state highways except to cross.",
    "applied": "plain golf carts kept to the state rule or red; LSVs follow the state LSV statute"
+  },
+  "biloxi": {
+   "kind": "ordinance road list",
+   "url": "https://biloxi.ms.us/golfcarts/",
+   "label": "City of Biloxi: golf carts and low-speed vehicles only on city streets posted 25 mph or less, not on US 90, Pass Road, Popp's Ferry Road, Shriners Boulevard, Old Highway 67, or a state or interstate highway.",
+   "applied": "research/regions/biloxi.json bans and the posted-speed cap"
+  },
+  "hattiesburg": {
+   "kind": "ordinance road list",
+   "url": "https://www.hattiesburgms.com/cityclerk/golfcarts/",
+   "label": "City of Hattiesburg Ordinance 3316: golf carts and low-speed vehicles only on public roads posted 30 mph or less, not on the streets the Traffic Committee listed and not on an MDOT highway or interstate.",
+   "applied": "research/regions/hattiesburg.json bans and the posted-speed cap"
+  },
+  "poplarville": {
+   "kind": "ordinance road list",
+   "url": "https://library.municode.com/ms/poplarville/codes/code_of_ordinances?nodeId=COOR_CH44TRVE",
+   "label": "Poplarville Code Sec. 44-51 and 44-52: golf carts and low-speed vehicles only on public roads posted 25 mph or less, not on US 11, MS 53, or MS 26. Main Street is closed on this map at all hours because the ordinance closes a stretch of it on weekday daytime.",
+   "applied": "research/regions/poplarville.json bans and the posted-speed cap"
   }
  },
  "candidates": {
@@ -1844,6 +1862,168 @@
    "law": "RCW 46.61.725 (neighborhood electric vehicles on roads posted 35 mph or less, but not on state highways where they are posted over 30 mph) and RCW 46.08.175 (golf carts only inside a golf cart zone a city or county creates, on streets posted 25 mph or less).",
    "law_url": "https://app.leg.wa.gov/RCW/default.aspx?cite=46.61.725",
    "searched": "Web search 'Sumas Washington golf cart ordinance low speed vehicle city streets' on 2026-12-16 (batch 3: result titles and snippets screened for a town LSV road ban, town codes not read in full). No town LSV road ban showed. Plain golf carts stay red."
+  },
+  "auburnal": {
+   "text": "state law, no local ordinance found",
+   "law": "Auburn's police reminder says a standard golf cart is prohibited on city streets. It does not list streets an LSV may use, so roads stay closed. Ala. Code 11-73-2: a Class 2 municipality may authorize low-speed vehicles by ordinance. It is not a statewide right, and no street list is on file here.",
+   "law_url": "https://law.justia.com/codes/alabama/title-11/title-2/chapter-73/section-11-73-2/",
+   "searched": "State statute and the town's golf cart pages checked on 2026-12-17. A road is open only where that source says so."
+  },
+  "decatural": {
+   "text": "state law, no local ordinance found",
+   "law": "Ala. Code 11-73-2: a Class 2 municipality may authorize low-speed vehicles by ordinance. It is not a statewide right, and no street list is on file here.",
+   "law_url": "https://law.justia.com/codes/alabama/title-11/title-2/chapter-73/section-11-73-2/",
+   "searched": "State statute and the town's golf cart pages checked on 2026-12-17. A road is open only where that source says so."
+  },
+  "gadsden": {
+   "text": "state law, no local ordinance found",
+   "law": "Ala. Code 11-73-2: a Class 2 municipality may authorize low-speed vehicles by ordinance. It is not a statewide right, and no street list is on file here.",
+   "law_url": "https://law.justia.com/codes/alabama/title-11/title-2/chapter-73/section-11-73-2/",
+   "searched": "State statute and the town's golf cart pages checked on 2026-12-17. A road is open only where that source says so."
+  },
+  "huntsville": {
+   "text": "state law, no local ordinance found",
+   "law": "Ala. Code 11-73-2: a Class 2 municipality may authorize low-speed vehicles by ordinance. It is not a statewide right, and no street list is on file here.",
+   "law_url": "https://law.justia.com/codes/alabama/title-11/title-2/chapter-73/section-11-73-2/",
+   "searched": "State statute and the town's golf cart pages checked on 2026-12-17. A road is open only where that source says so."
+  },
+  "prattville": {
+   "text": "state law, no local ordinance found",
+   "law": "Ala. Code 11-73-2: a Class 2 municipality may authorize low-speed vehicles by ordinance. It is not a statewide right, and no street list is on file here.",
+   "law_url": "https://law.justia.com/codes/alabama/title-11/title-2/chapter-73/section-11-73-2/",
+   "searched": "State statute and the town's golf cart pages checked on 2026-12-17. A road is open only where that source says so."
+  },
+  "remlap": {
+   "text": "state law, no local ordinance found",
+   "law": "Ala. Code 11-73-2: a Class 2 municipality may authorize low-speed vehicles by ordinance. It is not a statewide right, and no street list is on file here.",
+   "law_url": "https://law.justia.com/codes/alabama/title-11/title-2/chapter-73/section-11-73-2/",
+   "searched": "State statute and the town's golf cart pages checked on 2026-12-17. A road is open only where that source says so."
+  },
+  "tuscaloosa": {
+   "text": "state law, no local ordinance found",
+   "law": "Ala. Code 11-73-2: a Class 2 municipality may authorize low-speed vehicles by ordinance. It is not a statewide right, and no street list is on file here.",
+   "law_url": "https://law.justia.com/codes/alabama/title-11/title-2/chapter-73/section-11-73-2/",
+   "searched": "State statute and the town's golf cart pages checked on 2026-12-17. A road is open only where that source says so."
+  },
+  "baystlouis": {
+   "text": "state law, no local ordinance found",
+   "law": "Miss. Code 63-32-3: golf carts and low-speed vehicles only on public roads a municipality designates by ordinance, not along a state or federal highway except to cross. The Bay St. Louis police page says golf carts may be used in most residential areas. It does not name the streets, so roads stay closed.",
+   "law_url": "https://law.justia.com/codes/mississippi/title-63/chapter-32/section-63-32-3/",
+   "searched": "State statute and the town's golf cart pages checked on 2026-12-17. A road is open only where that source says so."
+  },
+  "byram": {
+   "text": "state law, no local ordinance found",
+   "law": "Miss. Code 63-32-3: golf carts and low-speed vehicles only on public roads a municipality designates by ordinance, not along a state or federal highway except to cross. No Byram golf cart or LSV street list was found.",
+   "law_url": "https://law.justia.com/codes/mississippi/title-63/chapter-32/section-63-32-3/",
+   "searched": "State statute and the town's golf cart pages checked on 2026-12-17. A road is open only where that source says so."
+  },
+  "passchristian": {
+   "text": "state law, no local ordinance found",
+   "law": "Miss. Code 63-32-3: golf carts and low-speed vehicles only on public roads a municipality designates by ordinance, not along a state or federal highway except to cross. Pass Christian published a golf cart map image. The red streets on that image are not transcribed here, so roads stay closed rather than guessed.",
+   "law_url": "https://law.justia.com/codes/mississippi/title-63/chapter-32/section-63-32-3/",
+   "searched": "State statute and the town's golf cart pages checked on 2026-12-17. A road is open only where that source says so."
+  },
+  "tupelo": {
+   "text": "state law, no local ordinance found",
+   "law": "Miss. Code 63-32-3: golf carts and low-speed vehicles only on public roads a municipality designates by ordinance, not along a state or federal highway except to cross. No Tupelo golf cart or LSV street list was found.",
+   "law_url": "https://law.justia.com/codes/mississippi/title-63/chapter-32/section-63-32-3/",
+   "searched": "State statute and the town's golf cart pages checked on 2026-12-17. A road is open only where that source says so."
+  },
+  "crossville": {
+   "text": "state law, no local ordinance found",
+   "law": "Tenn. Code Ann. 55-8-185: a registered low-speed vehicle may use a state highway posted 45 mph or less or a county road, and may not use an interstate or a controlled-access highway. The statute does not name city streets.",
+   "law_url": "https://law.justia.com/codes/tennessee/title-55/chapter-8/part-1/section-55-8-185/",
+   "searched": "State statute and the town's golf cart pages checked on 2026-12-17. A road is open only where that source says so."
+  },
+  "dandridge": {
+   "text": "state law, no local ordinance found",
+   "law": "Tenn. Code Ann. 55-8-185: a registered low-speed vehicle may use a state highway posted 45 mph or less or a county road, and may not use an interstate or a controlled-access highway. The statute does not name city streets.",
+   "law_url": "https://law.justia.com/codes/tennessee/title-55/chapter-8/part-1/section-55-8-185/",
+   "searched": "State statute and the town's golf cart pages checked on 2026-12-17. A road is open only where that source says so."
+  },
+  "franklintn": {
+   "text": "state law, no local ordinance found",
+   "law": "Tenn. Code Ann. 55-8-185: a registered low-speed vehicle may use a state highway posted 45 mph or less or a county road, and may not use an interstate or a controlled-access highway. The statute does not name city streets.",
+   "law_url": "https://law.justia.com/codes/tennessee/title-55/chapter-8/part-1/section-55-8-185/",
+   "searched": "State statute and the town's golf cart pages checked on 2026-12-17. A road is open only where that source says so."
+  },
+  "gallatin": {
+   "text": "state law, no local ordinance found",
+   "law": "Tenn. Code Ann. 55-8-185: a registered low-speed vehicle may use a state highway posted 45 mph or less or a county road, and may not use an interstate or a controlled-access highway. The statute does not name city streets.",
+   "law_url": "https://law.justia.com/codes/tennessee/title-55/chapter-8/part-1/section-55-8-185/",
+   "searched": "State statute and the town's golf cart pages checked on 2026-12-17. A road is open only where that source says so."
+  },
+  "lebanontn": {
+   "text": "state law, no local ordinance found",
+   "law": "Tenn. Code Ann. 55-8-185: a registered low-speed vehicle may use a state highway posted 45 mph or less or a county road, and may not use an interstate or a controlled-access highway. The statute does not name city streets.",
+   "law_url": "https://law.justia.com/codes/tennessee/title-55/chapter-8/part-1/section-55-8-185/",
+   "searched": "State statute and the town's golf cart pages checked on 2026-12-17. A road is open only where that source says so."
+  },
+  "murfreesboro": {
+   "text": "state law, no local ordinance found",
+   "law": "Tenn. Code Ann. 55-8-185: a registered low-speed vehicle may use a state highway posted 45 mph or less or a county road, and may not use an interstate or a controlled-access highway. The statute does not name city streets.",
+   "law_url": "https://law.justia.com/codes/tennessee/title-55/chapter-8/part-1/section-55-8-185/",
+   "searched": "State statute and the town's golf cart pages checked on 2026-12-17. A road is open only where that source says so."
+  },
+  "nashville": {
+   "text": "state law, no local ordinance found",
+   "law": "Tenn. Code Ann. 55-8-185: a registered low-speed vehicle may use a state highway posted 45 mph or less or a county road, and may not use an interstate or a controlled-access highway. The statute does not name city streets.",
+   "law_url": "https://law.justia.com/codes/tennessee/title-55/chapter-8/part-1/section-55-8-185/",
+   "searched": "State statute and the town's golf cart pages checked on 2026-12-17. A road is open only where that source says so."
+  },
+  "fortsmith": {
+   "text": "state law, no local ordinance found",
+   "law": "No Arkansas statute was found that lets an LSV use public roads. Ark. Code 14-54-1410 lets a city authorize golf carts by ordinance, and no street list is drawn, so roads stay closed.",
+   "law_url": "https://law.justia.com/codes/arkansas/title-14/subtitle-3/chapter-54/subchapter-14/section-14-54-1410/",
+   "searched": "State statute and the town's golf cart pages checked on 2026-12-17. A road is open only where that source says so."
+  },
+  "northlittlerock": {
+   "text": "state law, no local ordinance found",
+   "law": "No Arkansas statute was found that lets an LSV use public roads. Ark. Code 14-54-1410 lets a city authorize golf carts by ordinance, and no street list is drawn, so roads stay closed.",
+   "law_url": "https://law.justia.com/codes/arkansas/title-14/subtitle-3/chapter-54/subchapter-14/section-14-54-1410/",
+   "searched": "State statute and the town's golf cart pages checked on 2026-12-17. A road is open only where that source says so."
+  },
+  "springdale": {
+   "text": "state law, no local ordinance found",
+   "law": "No Arkansas statute was found that lets an LSV use public roads. Ark. Code 14-54-1410 lets a city authorize golf carts by ordinance, and no street list is drawn, so roads stay closed.",
+   "law_url": "https://law.justia.com/codes/arkansas/title-14/subtitle-3/chapter-54/subchapter-14/section-14-54-1410/",
+   "searched": "State statute and the town's golf cart pages checked on 2026-12-17. A road is open only where that source says so."
+  },
+  "texarkana": {
+   "text": "state law, no local ordinance found",
+   "law": "No Arkansas statute was found that lets an LSV use public roads. Ark. Code 14-54-1410 lets a city authorize golf carts by ordinance, and no street list is drawn, so roads stay closed.",
+   "law_url": "https://law.justia.com/codes/arkansas/title-14/subtitle-3/chapter-54/subchapter-14/section-14-54-1410/",
+   "searched": "State statute and the town's golf cart pages checked on 2026-12-17. A road is open only where that source says so."
+  },
+  "belgrade": {
+   "text": "state law, no local ordinance found",
+   "law": "MCA 61-8-378: a low-speed electric vehicle may be operated only by a driver with a low-speed restricted driver's license, and only on a highway posted 25 mph or less. It may not cross a highway posted over 45 mph.",
+   "law_url": "https://mca.legmt.gov/bills/mca/title_0610/chapter_0080/part_0030/section_0780/0610-0080-0030-0780.html",
+   "searched": "State statute and the town's golf cart pages checked on 2026-12-17. A road is open only where that source says so."
+  },
+  "greatfalls": {
+   "text": "state law, no local ordinance found",
+   "law": "MCA 61-8-378: a low-speed electric vehicle may be operated only by a driver with a low-speed restricted driver's license, and only on a highway posted 25 mph or less. It may not cross a highway posted over 45 mph.",
+   "law_url": "https://mca.legmt.gov/bills/mca/title_0610/chapter_0080/part_0030/section_0780/0610-0080-0030-0780.html",
+   "searched": "State statute and the town's golf cart pages checked on 2026-12-17. A road is open only where that source says so."
+  },
+  "kalispell": {
+   "text": "state law, no local ordinance found",
+   "law": "MCA 61-8-378: a low-speed electric vehicle may be operated only by a driver with a low-speed restricted driver's license, and only on a highway posted 25 mph or less. It may not cross a highway posted over 45 mph.",
+   "law_url": "https://mca.legmt.gov/bills/mca/title_0610/chapter_0080/part_0030/section_0780/0610-0080-0030-0780.html",
+   "searched": "State statute and the town's golf cart pages checked on 2026-12-17. A road is open only where that source says so."
+  },
+  "missoula": {
+   "text": "state law, no local ordinance found",
+   "law": "MCA 61-8-378: a low-speed electric vehicle may be operated only by a driver with a low-speed restricted driver's license, and only on a highway posted 25 mph or less. It may not cross a highway posted over 45 mph.",
+   "law_url": "https://mca.legmt.gov/bills/mca/title_0610/chapter_0080/part_0030/section_0780/0610-0080-0030-0780.html",
+   "searched": "State statute and the town's golf cart pages checked on 2026-12-17. A road is open only where that source says so."
+  },
+  "casper": {
+   "text": "state law, no local ordinance found",
+   "law": "W.S. 31-5-124 and 31-5-102: a golf cart used away from a golf course is a multipurpose vehicle. It may use public streets and highways except interstates. The statute sets no posted-speed cap.",
+   "law_url": "https://law.justia.com/codes/wyoming/title-31/chapter-5/article-1/section-31-5-124/",
+   "searched": "State statute and the town's golf cart pages checked on 2026-12-17. A road is open only where that source says so."
   }
  },
  "_note_v3": "v3 is the OFFICIAL bar (Max, Oct 22 2026, 2:47 PM ET): access check = a local-rules search is recorded: 'regions' (local source) or 'state_law' (no local ordinance found, with what was searched)."

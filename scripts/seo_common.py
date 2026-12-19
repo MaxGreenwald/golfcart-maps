@@ -15,7 +15,7 @@ APPSTORE = "https://apps.apple.com/us/app/golf-cart-maps/id6823958385"  # live l
 APP_ID = "6823958385"  # Apple Smart App Banner + App Store id
 LINKEDIN = "https://www.linkedin.com/company/golf-cart-maps"  # company page (Max, Nov 6 2026)
 GOLF_CAR_OPTIONS = "https://www.golfcaroptions.com"  # magazine linkback (Jodi at Golf Car Options, Dec 4 2026)
-STATES = {"CA":"California","FL":"Florida","GA":"Georgia","SC":"South Carolina","TX":"Texas","AL":"Alabama","AZ":"Arizona","OH":"Ohio","NC":"North Carolina","HI":"Hawaii","ME":"Maine","NJ":"New Jersey","DE":"Delaware","VA":"Virginia","CT":"Connecticut","MI":"Michigan","WI":"Wisconsin","RI":"Rhode Island","CO":"Colorado","ID":"Idaho","IL":"Illinois","IN":"Indiana","KS":"Kansas","KY":"Kentucky","LA":"Louisiana","MN":"Minnesota","MO":"Missouri","ND":"North Dakota","NE":"Nebraska","NH":"New Hampshire","NM":"New Mexico","NV":"Nevada","NY":"New York","OK":"Oklahoma","OR":"Oregon","PA":"Pennsylvania","SD":"South Dakota","UT":"Utah","WA":"Washington"}
+STATES = {"CA":"California","FL":"Florida","GA":"Georgia","SC":"South Carolina","TX":"Texas","AL":"Alabama","AZ":"Arizona","OH":"Ohio","NC":"North Carolina","HI":"Hawaii","ME":"Maine","NJ":"New Jersey","DE":"Delaware","VA":"Virginia","CT":"Connecticut","MI":"Michigan","WI":"Wisconsin","RI":"Rhode Island","CO":"Colorado","ID":"Idaho","IL":"Illinois","IN":"Indiana","KS":"Kansas","KY":"Kentucky","LA":"Louisiana","MN":"Minnesota","MO":"Missouri","ND":"North Dakota","NE":"Nebraska","NH":"New Hampshire","NM":"New Mexico","NV":"Nevada","NY":"New York","OK":"Oklahoma","OR":"Oregon","PA":"Pennsylvania","SD":"South Dakota","UT":"Utah","WA":"Washington","MS":"Mississippi","TN":"Tennessee","AR":"Arkansas","MT":"Montana","WY":"Wyoming"}
 BANNED = re.compile(r"(?i)\bbeta\b|verified|android")  # guard-change: free allowed (Max Oct 22), beta banned
 e = lambda s: html.escape(str(s), quote=True)
 
@@ -44,21 +44,43 @@ def org():
 def website():
     return {"@context":"https://schema.org","@type":"WebSite","@id":SITE+"/#website","name":BRAND,"alternateName":ALT_NAMES,"url":SITE+"/","publisher":{"@id":SITE+"/#org"}}
 
+def _names(gs):
+    return "; ".join(g["name"] for g in sorted(gs, key=lambda g: g["name"]))
+
 def lsv_limits(R=None):
     """LSV road limit per region, from public/roadrule.js (the map's own rule). Most regions are 35 mph; a few (NJ, Catalina,
     Gulf Shores) are 25. Pages say "35 mph or less in most regions" and name those towns, from this, never a blanket 35,
-    and never a region count (Max, Dec 16 2026: drop the counts)."""
-    R = R or effective_rules(); regs = regions(); other = {}
+    and never a region count (Max, Dec 16 2026: drop the counts).
+    Closed roads, a no-cap state, and a road-class rule are named on their own so a closed town is not described as 35 mph."""
+    R = R or effective_rules(); regs = regions(); other = {}; closed = []; nocap = []; bands = {}
     for g in regs:
-        mp = R[g["id"]]["lsv"].get("max_posted")
+        rule = R[g["id"]]["lsv"]
+        if rule.get("not_street_legal") or not rule.get("max_posted"):
+            closed.append(g); continue
+        if rule.get("no_posted_cap"):
+            nocap.append(g); continue
+        if rule.get("public_band"):
+            bands.setdefault(rule["public_band"], []).append(g); continue
+        mp = rule.get("max_posted")
         if mp != 35: other.setdefault(mp, []).append(g)
-    return {"n": len(regs), "n35": len(regs) - sum(len(v) for v in other.values()), "other": other}
+    extra = len(closed) + len(nocap) + sum(len(v) for v in bands.values())
+    return {"n": len(regs), "n35": len(regs) - sum(len(v) for v in other.values()) - extra,
+            "other": other, "closed": closed, "nocap": nocap, "bands": bands}
 
 def lsv_line(L):
-    """'posted 35 mph or less in most regions (25 mph in Ocean City, NJ, ...)', with no region count."""
-    s = "posted 35 mph or less in most regions" if L["other"] else "posted 35 mph or less"
+    """'posted 35 mph or less in most regions (25 mph in Ocean City, NJ, ...)', with no region count.
+    Towns whose LSV roads are closed, uncapped, or limited to a road class are named too."""
+    parts = []
     if L["other"]:
-        s += " (" + "; ".join("%s mph in %s" % (mp, "; ".join(g["name"] for g in sorted(gs, key=lambda g: g["name"]))) for mp, gs in sorted(L["other"].items(), key=lambda kv: kv[0] or 0)) + ")"
+        parts.append("; ".join("%s mph in %s" % (mp, _names(gs)) for mp, gs in sorted(L["other"].items(), key=lambda kv: kv[0] or 0)))
+    for label, gs in sorted(L.get("bands", {}).items()):
+        parts.append("%s in %s" % (label, _names(gs)))
+    if L.get("nocap"):
+        parts.append("public roads except interstates in " + _names(L["nocap"]))
+    if L.get("closed"):
+        parts.append("roads closed on this map in " + _names(L["closed"]))
+    s = "posted 35 mph or less in most regions" if parts else "posted 35 mph or less"
+    if parts: s += " (" + "; ".join(parts) + ")"
     return s
 
 SOFTWARE_DESC = ("Golf cart map and LSV map app: shows which roads golf carts and street-legal low speed vehicles (LSVs) may use in each town, "

@@ -19,7 +19,8 @@ Rule for this batch (Max t562u: never mark a road legal without an official sour
 import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, "..")
 sys.path.insert(0, HERE)
-from evolution_regions_table import NEW, BATCH2, BATCH3
+from evolution_regions_table import NEW, BATCH2, BATCH3, BATCH4
+import evolution_regions_batch4 as B4
 def J(p): return json.load(open(os.path.join(ROOT, p)))
 def W(p, d, indent=1):
     fp = os.path.join(ROOT, p)
@@ -215,8 +216,11 @@ def cart_red(note, cite, url, desig=False):
     return o
 
 def profile(rid, st, town):
-    """(region rule or None, enforcement sources, state-law text, unverified lines) for one new region."""
+    """(region rule or None, enforcement sources, state-law text, law url, unverified lines) for one new region."""
     loc = LOCAL.get(rid)
+    if rid in BATCH4:
+        rule, enf, law, law_url, unv, _extra = B4.profile(rid, st, town)
+        return rule, enf, law, law_url, unv
     if rid in BATCH3: return profile3(rid, st, town)
     if st == "TX":
         # Max t743u (Dec 16 2026, "texas yes"): every Texas region follows the state flag rules.json TX.carts_same_as_lsv,
@@ -302,17 +306,36 @@ def build():
                "center": [round((bb[0] + bb[2]) / 2, 4), round((bb[1] + bb[3]) / 2, 4)], "zoom": 13, "bbox": bb,
                "cover": f"{names} and the streets around them only, not the whole metro area. Pick another city in the menu above.", "slug": slug}
         if rule: reg["rule"] = rule
-        bans = BANS.get(rid, [])
+        bans = list(BANS.get(rid, []))
+        if rid in BATCH4:
+            _rule, _enf, _law, _url, _unv, extra = B4.profile(rid, st, town)
+            bans += extra.get("bans", [])
         if rid in BATCH3 and st == "WA":
             bans = [{"names": WA_STATE_HWY, "url": B3["WA"][1][1], "label": "RCW 46.61.725: no neighborhood electric vehicles on state highways (RCW 47.17) where posted over 30 mph; this map bans the whole numbered route"}]
+        if rid in BATCH4:
+            enf_note = law + " " + ("Named bans from that source are applied. " if bans else "No street list is drawn, so roads stay closed. ") + "Posted signs do not lift a ban."
+        else:
+            enf_note = (LOCAL[rid][1] + " " if rid in LOCAL else NOT_FOUND3 if rid in BATCH3 else SEARCH2.get(rid, NOT_FOUND2 if rid in BATCH2 else NOT_FOUND)) + \
+                       (("The state LSV statute's state highway rule is applied as a ban on numbered routes. No town road ban for LSVs was found. " if rid in BATCH3 else "Its named road bans are applied for golf carts and LSVs. ") if bans else "No town road ban for LSVs was found. ") + \
+                       "Posted signs do not lift a ban. A golf cart street list that is not digitized stays red for plain golf carts."
         cfg = {"poly": rect(*bb), "bans": bans, "unverified": unv,
                "sources": [f'{x["label"]} {x["url"]}' for x in enf] + ["OpenStreetMap", "FHWA HPMS speed limits"],
-               "enforcement": {"checked": DAY, "result": "bans_applied" if bans else "none_found", "sources": enf,
-                               "note": (LOCAL[rid][1] + " " if rid in LOCAL else NOT_FOUND3 if rid in BATCH3 else SEARCH2.get(rid, NOT_FOUND2 if rid in BATCH2 else NOT_FOUND)) +
-                                       (("The state LSV statute's state highway rule is applied as a ban on numbered routes. No town road ban for LSVs was found. " if rid in BATCH3 else "Its named road bans are applied for golf carts and LSVs. ") if bans else "No town road ban for LSVs was found. ") +
-                                       "Posted signs do not lift a ban. A golf cart street list that is not digitized stays red for plain golf carts."},
-               "status": f"Added (evolution dealers, {DAY})"}
-        if rid in LOCAL:
+               "enforcement": {"checked": B4.DAY if rid in BATCH4 else DAY, "result": "bans_applied" if bans else "none_found", "sources": enf,
+                               "note": enf_note},
+               "status": f"Added (evolution dealers, {B4.DAY if rid in BATCH4 else DAY})"}
+        if rid in BATCH4:
+            _rule, _enf, _law, _url, _unv, extra = B4.profile(rid, st, town)
+            if extra.get("designate_refs"): cfg["designate_refs"] = extra["designate_refs"]
+            if extra.get("designate_max"): cfg["designate_max"] = extra["designate_max"]
+        if rid in BATCH4 and rid in B4.OPEN_IDS:
+            acc = {"kind": "ordinance road list", "url": law_url, "label": law,
+                   "applied": "research/regions/%s.json bans and the posted-speed cap" % rid}
+            acc_kind = "regions"
+        elif rid in BATCH4:
+            acc = {"text": "state law, no local ordinance found", "law": law, "law_url": law_url,
+                   "searched": f"State statute and the town's golf cart pages checked on {B4.DAY}. A road is open only where that source says so."}
+            acc_kind = "state_law"
+        elif rid in LOCAL:
             acc = {"kind": "town golf cart rules (street list not digitized)", "url": LOCAL[rid][0], "label": LOCAL[rid][1],
                    "applied": ("research/regions/%s.json bans; " % rid if bans else "") + "plain golf carts kept to the state rule or red; LSVs follow the state LSV statute"}
             acc_kind = "regions"
@@ -324,9 +347,18 @@ def build():
                 acc = {"text": "state law, no local ordinance found", "law": law, "law_url": law_url,
                        "searched": (f"Web search '{town} {st} golf cart ordinance' on {DAY} (batch 2: result titles and snippets screened, town codes not read in full)." if rid in BATCH2 else f"Web search '{town} {st} golf cart ordinance city streets' on {DAY} and the town code results it returned.") + " No town golf cart ordinance was found."}
             acc_kind = "state_law"
-        lead = {"TX": "Texas's neighborhood electric vehicle statute", "FL": "Florida's LSV statute", "CA": "California's LSV and golf cart statutes",
-                "SC": "South Carolina's LSV and golf cart statutes", "NC": "North Carolina's LSV statute", "AZ": "Arizona's NEV statute",
-                "AL": "Foley's published LSV rule", "DE": "Delaware's LSV statute", "GA": "Georgia's LSV statute"}[st] if rid not in BATCH3 else f"{B3[st][0]}'s LSV statute"
+        if rid in BATCH4:
+            lead = {"MT": "Montana's low-speed vehicle statute", "WY": "Wyoming's multipurpose vehicle statute",
+                    "MS": "Mississippi's municipal golf cart and LSV statute" if rid not in B4.OPEN_IDS else f"{town}'s golf cart ordinance",
+                    "AL": "Alabama's Class 2 low-speed vehicle statute",
+                    "TN": "Tennessee's utility terrain vehicle statute",
+                    "AR": "Arkansas's municipal golf cart statute"}[st]
+        elif rid in BATCH3:
+            lead = f"{B3[st][0]}'s LSV statute"
+        else:
+            lead = {"TX": "Texas's neighborhood electric vehicle statute", "FL": "Florida's LSV statute", "CA": "California's LSV and golf cart statutes",
+                    "SC": "South Carolina's LSV and golf cart statutes", "NC": "North Carolina's LSV statute", "AZ": "Arizona's NEV statute",
+                    "AL": "Foley's published LSV rule", "DE": "Delaware's LSV statute", "GA": "Georgia's LSV statute"}[st]
         res = [{"lead": f"{lead} is the road rule used for {town}.", "name": enf[0]["label"] + ("" if len(enf[0]["label"].split()) >= 3 else ", official state law text"), "url": enf[0]["url"]}]
         out.append(dict(region=reg, cfg=cfg, acc=acc, acc_kind=acc_kind, res=res, towns=towns, st=st, rid=rid, slug=slug, loc=LOCAL.get(rid), bans=bans))
     return out
@@ -347,6 +379,23 @@ def check(regs, out):
     if len(set(ids)) != len(ids) or len(set(slugs)) != len(slugs): bad.append(("duplicate id or slug", ""))
     if bad: sys.exit("evolution regions: " + ", ".join(f"{a}/{b}" for a, b in bad))
 
+FAIRHOPE_DEALER = (30.571776, -87.8965)  # about 0.8 miles north of the old box
+
+def extend_fairhope(regs):
+    """Hold the Fairhope dealer that sits just north of the existing box. Rules and bans stay as they are."""
+    for r in regs:
+        if r["id"] != "fairhope": continue
+        s, w, n, e = r["bbox"]
+        n2 = round(max(n, FAIRHOPE_DEALER[0] + 0.008), 3)
+        if n2 == n: return
+        r["bbox"] = [s, w, n2, e]
+        cfg = J("research/regions/fairhope.json")
+        cfg["poly"] = rect(s, w, n2, e)
+        cfg["unverified"] = list(cfg.get("unverified") or []) + [
+            "The box was extended north on 2026-12-17 so the dealer on the north side is inside it. The Safe Streets rule is unchanged."]
+        W("research/regions/fairhope.json", cfg)
+        return
+
 def main():
     regs = J("public/data/regions.json"); out = build(); check(regs, out)
     ids = {o["rid"] for o in out}; old = {x["id"]: x for x in regs}
@@ -355,6 +404,7 @@ def main():
         e = o["region"]
         if o["rid"] in old and old[o["rid"]].get("beta"): e["beta"] = True
         regs.append(e)
+    extend_fairhope(regs)
     W("public/data/regions.json", regs)
     for o in out: W(f"research/regions/{o['rid']}.json", o["cfg"])
     acc = J("research/access_sources.json")

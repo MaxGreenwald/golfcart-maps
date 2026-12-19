@@ -63,9 +63,11 @@ class Hubs(unittest.TestCase):
         self.assertIn("35 mph or less in", h)
         Lims = C.lsv_limits()
         self.assertIn("35 mph or less in most regions", re.sub(r"<[^>]+>", " ", h))
-        for mp, gs in Lims["other"].items():
-            for g in gs:
-                self.assertIn(C.e(g["name"]), h)
+        named = [g for gs in Lims["other"].values() for g in gs]
+        named += Lims.get("closed", []) + Lims.get("nocap", [])
+        named += [g for gs in Lims.get("bands", {}).values() for g in gs]
+        for g in named:
+            self.assertIn(C.e(g["name"]), h)
         self.assertIn('href="/map?veh=lsv"', h)
         for slug, rid in (("hiltonhead", "hhi"), ("villages", "villages"), ("gulfshores", "gulfshores"), ("naples", "naples")):
             self.assertIn(f'href="/map?r={rid}&amp;veh=lsv"', h)

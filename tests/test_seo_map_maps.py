@@ -57,6 +57,10 @@ class T(unittest.TestCase):
         self.assertIn("35 mph or less in most regions", t)
         for mp, gs in L["other"].items():
             for g in gs: self.assertIn(g["name"], t); self.assertIn(seo_common.e(g["name"]), h)
+        for g in L.get("closed", []) + L.get("nocap", []):
+            self.assertIn(g["name"], t); self.assertIn(seo_common.e(g["name"]), h)
+        for gs in L.get("bands", {}).values():
+            for g in gs: self.assertIn(g["name"], t); self.assertIn(seo_common.e(g["name"]), h)
 
     def test_llms_lsv(self):
         t = open(os.path.join(PUB, "llms.txt")).read()

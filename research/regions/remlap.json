@@ -1,0 +1,46 @@
+{
+ "poly": [
+  [
+   -86.678,
+   33.727
+  ],
+  [
+   -86.588,
+   33.727
+  ],
+  [
+   -86.588,
+   33.807
+  ],
+  [
+   -86.678,
+   33.807
+  ],
+  [
+   -86.678,
+   33.727
+  ]
+ ],
+ "bans": [],
+ "unverified": [
+  "This box is drawn around the dealer, not the city limits, so it can include roads outside the town. A county or town can still ban a specific road.",
+  "Gulf Shores and Foley stay on their own local rules. This town has no street list of that kind."
+ ],
+ "sources": [
+  "Ala. Code 11-73-2 https://law.justia.com/codes/alabama/title-11/title-2/chapter-73/section-11-73-2/",
+  "OpenStreetMap",
+  "FHWA HPMS speed limits"
+ ],
+ "enforcement": {
+  "checked": "2026-12-17",
+  "result": "none_found",
+  "sources": [
+   {
+    "label": "Ala. Code 11-73-2",
+    "url": "https://law.justia.com/codes/alabama/title-11/title-2/chapter-73/section-11-73-2/"
+   }
+  ],
+  "note": "Ala. Code 11-73-2: a Class 2 municipality may authorize low-speed vehicles by ordinance. It is not a statewide right, and no street list is on file here. No street list is drawn, so roads stay closed. Posted signs do not lift a ban."
+ },
+ "status": "Added (evolution dealers, 2026-12-17)"
+}
