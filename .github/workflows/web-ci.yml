@@ -142,6 +142,8 @@ jobs:
         run: node --test tests/geosearch.test.mjs
       - name: No-legal-route recovery pairs (LSV, risky, unrecoverable)
         run: node --test tests/route_recovery.test.mjs
+      - name: Searchable town picker (city, state, A-Z filter)
+        run: node --test tests/citypick.test.mjs
       - name: Saved places (Home, Favorite beach, favorites)
         run: node --test tests/places.test.mjs
       - name: Offline city download (node --test)
@@ -150,6 +152,8 @@ jobs:
         run: node --test tests/shopcard.test.mjs
       - name: Map route paywall ($1/month plan vs charger plan, route counter, partner pass)
         run: node --test tests/pay_map.test.mjs
+      - name: Golf sample course ranking and unlock checks
+        run: node --test tests/golf.test.mjs
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with: {python-version: "3.12"}
       - name: OpenCV QR reader for tests/test_qr_levels.py (logo-in-the-middle stickers still scan)
@@ -221,7 +225,7 @@ jobs:
       - name: test_ui
         if: matrix.shard == 'map'
         run: python scripts/test_ui.py
-      - name: Golf courses layer (toggle, policy pins, popup, directions)
+      - name: Golf courses layer (default pins, sample course, teaser card, hole maps)
         if: matrix.shard == 'layout'
         run: python -m unittest tests.test_golf_layer -v
       - name: test_verified ('verified' only on two-source coastal SD segments; other regions never)
@@ -251,6 +255,9 @@ jobs:
       - name: "test_city_chip (city chip in the top row, A-Z, San Diego default, switching re-centers, back/forward)"
         if: matrix.shard == 'layout'
         run: python scripts/test_city_chip.py
+      - name: "test_city_picker (search by town or state, pick a filtered town, A-Z, Escape closes)"
+        if: matrix.shard == 'layout'
+        run: python scripts/test_city_picker.py
       - name: "test_regions (saved choice, Villages routes, Greenwich within 50 mi, far-away defaults to San Diego)"
         if: matrix.shard == 'layout'
         run: python scripts/test_regions.py
