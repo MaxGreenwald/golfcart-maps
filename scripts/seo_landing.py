@@ -116,7 +116,7 @@ def render():
 </section>
 <section class="teasers" aria-label="Partners">
 <a class="shop" href="/for-rental-shops" data-ev="sales_click" data-p='{{"section":"home_teaser_shops"}}'><strong>For rental shops</strong><span>Hand every renter a legal-roads map.</span></a>
-<a class="mfg" href="/for-manufacturers" data-ev="partner_click" data-p='{{"section":"home_teaser_mfg"}}'><strong>For manufacturers</strong><span>CarPlay and Android Auto maps as a dealer add-on.</span><span class="muted"> Talk with Max about a pilot.</span></a>
+<a class="mfg" href="/for-manufacturers" data-ev="partner_click" data-p='{{"section":"home_teaser_mfg"}}'><strong>For manufacturers</strong><span>CarPlay and Android Auto maps as a dealer add-on.</span><span class="muted"> Talk with our team about a pilot.</span></a>
 </section>
 <!-- Trusted by: empty on purpose. Add partner names or logos only with that partner's written permission. -->
 <section id="lsv"><h2>LSV map: roads posted 35 mph or less</h2>
