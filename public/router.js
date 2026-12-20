@@ -22,6 +22,10 @@
   // Anything longer would be the chord Max saw crossing the La Jolla water.
   const GAP_MAX_M = 70;
   const UTURN_M = 1500;   // extra cost (as metres) to turn back on the street you are driving on at a reroute (Max t433u)
+  // OSM often omits the clubhouse driveway, so a golf-course cart path sits in its own
+  // component. Bridge that island to the nearest legal street within this distance.
+  const CART_LINK_MAX_M = 600;
+  const CART_LINK_CELL = 0.01;
 
   function hav(a, b) {
     const R = 6371000, r = Math.PI / 180;
@@ -84,12 +88,129 @@
 
   function create() {
     let nodes = {}, adj = {}, fast = new Set(), fnode = new Set(), cnode = new Set();
+    let links = [];
     function reset() {
-      nodes = {}; adj = {}; fast = new Set(); fnode = new Set(); cnode = new Set();
+      nodes = {}; adj = {}; fast = new Set(); fnode = new Set(); cnode = new Set(); links = [];
+    }
+    function dropLinkEdges() {
+      for (const s of links) {
+        const i = s._si;
+        for (const n of [s[5], s[6]]) {
+          const list = adj[n];
+          if (!list) continue;
+          adj[n] = list.filter(e => e[2] !== i);
+        }
+      }
+      links = [];
+    }
+    // Cart-path islands (no legal street edge in the component) get one access
+    // hop to the nearest legal street node. Forbidden / over-limit roads are
+    // never targets, and the hop itself is a cart path so mode rules still apply.
+    function relinkCartPaths(D, o) {
+      dropLinkEdges();
+      const cls = o.cls, rule = o.rule;
+      if (!D || !D.segs || !D.segs.length || !rule || !cls) return;
+      const nReal = D.segs.length;
+      const legal = new Map();
+      const cartNode = new Set();
+      const streetNode = new Set();
+      const addL = (a, b) => { const row = legal.get(a); if (row) row.push(b); else legal.set(a, [b]); };
+      for (let i = 0; i < nReal; i++) {
+        const s = D.segs[i];
+        if (!s || cls(s) === 3) continue;
+        const a = s[5], b = s[6];
+        addL(a, b); addL(b, a);
+        if (s[3] === 'c') { cartNode.add(a); cartNode.add(b); }
+        else { streetNode.add(a); streetNode.add(b); }
+      }
+      if (!cartNode.size || !streetNode.size) return;
+      const seen = new Set();
+      const isolated = [];
+      for (const start of cartNode) {
+        if (seen.has(start)) continue;
+        const comp = [];
+        const q = [start];
+        seen.add(start);
+        let hasStreet = false;
+        while (q.length) {
+          const u = q.pop();
+          comp.push(u);
+          if (streetNode.has(u)) hasStreet = true;
+          const nbrs = legal.get(u);
+          if (!nbrs) continue;
+          for (const v of nbrs) if (!seen.has(v)) { seen.add(v); q.push(v); }
+        }
+        if (hasStreet) continue;
+        const carts = [];
+        for (const n of comp) if (cartNode.has(n)) carts.push(n);
+        if (carts.length) isolated.push(carts);
+      }
+      if (!isolated.length) return;
+      const buckets = new Map();
+      for (const n of streetNode) {
+        const p = nodes[n];
+        if (!p) continue;
+        const k = Math.floor(p[0] / CART_LINK_CELL) + ',' + Math.floor(p[1] / CART_LINK_CELL);
+        const row = buckets.get(k);
+        if (row) row.push(n); else buckets.set(k, [n]);
+      }
+      const reach = Math.ceil(CART_LINK_MAX_M / 111320 / CART_LINK_CELL) + 1;
+      isolated.sort((a, b) => {
+        let ma = a[0], mb = b[0];
+        for (let i = 1; i < a.length; i++) if (a[i] < ma) ma = a[i];
+        for (let i = 1; i < b.length; i++) if (b[i] < mb) mb = b[i];
+        return ma < mb ? -1 : ma > mb ? 1 : 0;
+      });
+      let nameIdx = 0;
+      if (D.names) {
+        const k = D.names.indexOf('Cart path');
+        if (k >= 0) nameIdx = k;
+      }
+      for (const carts of isolated) {
+        let best = null;
+        for (const cn of carts) {
+          const p = nodes[cn];
+          if (!p) continue;
+          const bx = Math.floor(p[0] / CART_LINK_CELL), by = Math.floor(p[1] / CART_LINK_CELL);
+          for (let x = bx - reach; x <= bx + reach; x++) {
+            for (let y = by - reach; y <= by + reach; y++) {
+              const list = buckets.get(x + ',' + y);
+              if (!list) continue;
+              for (const sn of list) {
+                const qn = nodes[sn];
+                if (!qn) continue;
+                const d = hav(p, qn);
+                if (d <= CART_LINK_MAX_M && (!best || d < best.d - 1e-6 || (Math.abs(d - best.d) <= 1e-6 && (sn < best.sn || (sn === best.sn && cn < best.cn))))) {
+                  best = { d, cn, sn, p, q: qn };
+                }
+              }
+            }
+          }
+        }
+        if (!best) continue;
+        const si = nReal + links.length;
+        const seg = [nameIdx, 'path', null, 'c', 0, best.cn, best.sn, [best.p, best.q]];
+        seg._len = best.d;
+        seg._si = si;
+        seg._cartLink = true;
+        links.push(seg);
+        cnode.add(best.cn); cnode.add(best.sn);
+        (adj[best.cn] || (adj[best.cn] = [])).push([best.sn, best.d, si, false, 0, best.d]);
+        (adj[best.sn] || (adj[best.sn] = [])).push([best.cn, best.d, si, true, 0, best.d]);
+      }
+    }
+    function cartLinks() { return links; }
+    function segAt(D, si) {
+      if (D && D.segs && si < D.segs.length) return D.segs[si];
+      return links[si - ((D && D.segs && D.segs.length) || 0)];
+    }
+    function routeSegs(D) {
+      return links.length ? D.segs.concat(links) : D.segs;
     }
     // Same edge build as app.js buildGraph. `from` is the first new segment index.
     function build(D, from, o) {
       const cls = o.cls, unk = o.unk || (() => false), rule = o.rule;
+      dropLinkEdges();
       if (D.meta && D.meta.xnodes) D.meta.xnodes.forEach(n => cnode.add(n));
       const end = o.to != null ? o.to : D.segs.length;
       for (let i = from; i < end; i++) {
@@ -110,6 +231,7 @@
         if (s[4] >= 0) (adj[a] || (adj[a] = [])).push([b, s._len * wmul, i, false, kind, geo]);
         if (s[4] <= 0) (adj[b] || (adj[b] = [])).push([a, s._len * wmul, i, true, kind, geo]);
       }
+      relinkCartPaths(D, o);
     }
     // Snap to the nearest allowed segment. Returns [node, meters, otherNode], same as app.js nearest.
     function nearest(D, buckets, ll, o) {
@@ -477,7 +599,7 @@
       }
       return dist;
     }
-    return { reset, build, nearest, astar, astarAsync, reach };
+    return { reset, build, nearest, astar, astarAsync, reach, cartLinks, segAt, routeSegs };
 
   }
 
@@ -521,10 +643,20 @@
     return { node: best.fwd ? sg[6] : sg[5], backSeg: best.i, si: best.i, stub, stubLen: len(stub) };
   }
 
-  function geometry(D, parts) {
+  function segAt(D, si, links) {
+    if (D && D.segs && si < D.segs.length) return D.segs[si];
+    const extra = links || (D && D._cartLinks) || [];
+    return extra[si - ((D && D.segs && D.segs.length) || 0)];
+  }
+  function routeSegs(D, links) {
+    const extra = links || (D && D._cartLinks) || [];
+    return extra.length ? D.segs.concat(extra) : D.segs;
+  }
+
+  function geometry(D, parts, links) {
     const ll = [];
     for (const [si, rev] of parts) {
-      let p = D.segs[si][7];
+      let p = segAt(D, si, links)[7];
       if (rev) p = p.slice().reverse();
       for (const pt of p) {
         const lat = pt[1], lon = pt[0];
@@ -539,9 +671,11 @@
   // One run per route part with its OSM street name (D.names[s[0]]), for turn-by-turn.
   function namedRuns(D, parts, o) {
     const names = D.names || [];
-    const mask = o && o.rule && o.cls ? riskyMask(D.segs, parts, o.rule, o.cls) : [];
+    const links = o && o.links;
+    const segs = routeSegs(D, links);
+    const mask = o && o.rule && o.cls ? riskyMask(segs, parts, o.rule, o.cls) : [];
     return parts.map(([si, rev], k) => {
-      const s = D.segs[si];
+      const s = segs[si];
       let p = s[7];
       if (rev) p = p.slice().reverse();
       return { name: names[s[0]] || '', hw: s[1], risky: !!mask[k], points: p.map(pt => [pt[1], pt[0]]) };
@@ -579,8 +713,9 @@
       for (const tb of [B[0], B[2]]) { parts = await go(H.node, tb, { backSeg: H.backSeg }); if (parts && parts.length) break; if (lastReason === 'timeout' || lastReason === 'budget') break; parts = null; }
       if (parts) {
         const stubPts = H.stub.map(pt => [pt[1], pt[0]]), names = D.names || [], sg = D.segs[H.si];
-        const runs = namedRuns(D, parts, o);
-        const pts = geometry(D, parts);
+        const links = net.cartLinks ? net.cartLinks() : [];
+        const runs = namedRuns(D, parts, { ...o, links });
+        const pts = geometry(D, parts, links);
         return { points: stubPts.concat(pts.slice(hav(H.stub[H.stub.length - 1], [pts[0][1], pts[0][0]]) < 0.5 ? 1 : 0)), dashed: false,
           runs: [{ name: names[sg[0]] || '', hw: sg[1], risky: false, points: stubPts }].concat(runs), ahead: true };
       }
@@ -594,7 +729,10 @@
         parts = null;
       }
     }
-    if (parts && parts.length) return { points: geometry(D, parts), dashed: false, runs: namedRuns(D, parts, o), reason: 'ok' };
+    if (parts && parts.length) {
+      const links = net.cartLinks ? net.cartLinks() : [];
+      return { points: geometry(D, parts, links), dashed: false, runs: namedRuns(D, parts, { ...o, links }), reason: 'ok' };
+    }
     const d = hav([a.lon, a.lat], [b.lon, b.lat]);
     if (d <= GAP_MAX_M && lastReason !== 'timeout' && lastReason !== 'budget') return { points: [[+a.lat, +a.lon], [+b.lat, +b.lon]], dashed: true, reason: 'none' };
     return { points: null, dashed: false, reason: lastReason === 'budget' ? 'timeout' : lastReason };
@@ -740,7 +878,7 @@
     return { legs, trip, reachable, streets, rule, veh: rule.veh, cover: ensure, segments: () => D.segs, roadStyle };
   }
 
-  const api = { AVOIDW, UTURN_M, aheadStart, bearingDeg, G, RISKY_MAX, SHORT_LEGAL_FT, ROUTE_BUDGET_MS, ROUTE_STATE_BUDGET, HOLD_TRAVEL_M, UNKW, GAP_MAX_M, hav, len, shownFeet, explicitBan, riskyMask, create, geometry, namedRuns, bucketize, routePair, tilesIn, graphOpts, openRegion };
+  const api = { AVOIDW, UTURN_M, CART_LINK_MAX_M, aheadStart, bearingDeg, G, RISKY_MAX, SHORT_LEGAL_FT, ROUTE_BUDGET_MS, ROUTE_STATE_BUDGET, HOLD_TRAVEL_M, UNKW, GAP_MAX_M, hav, len, shownFeet, explicitBan, riskyMask, create, geometry, namedRuns, bucketize, routePair, tilesIn, graphOpts, openRegion, segAt, routeSegs };
   if (typeof module === 'object' && module.exports) module.exports = api;
   root.GCMRouter = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
