@@ -17,8 +17,7 @@ FAQ = [
 ]
 LCSS = (".appstore{display:inline-block;vertical-align:middle;line-height:0}.appstore img{display:block}"
         ".hero{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:center;margin-top:8px}"
-        ".hero-copy .pill{display:inline-block;background:#ffe9a8;color:#5a4500;font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px;margin-bottom:10px}"
-        ".hero h1{font-size:40px;line-height:1.12;margin:.15em 0 .35em;color:#0b3d4d}"
+        ".hero h1{font-size:40px;line-height:1.12;margin:.35em 0 .35em;color:#0b3d4d}"
         ".hero .sub{font-size:19px;line-height:1.45;color:#355968;margin:0 0 16px}"
         ".find{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px;position:relative}"
         ".find input{flex:1;min-width:200px;padding:12px 14px;border:1px solid #b7d5dc;border-radius:12px;font:inherit}"
@@ -50,7 +49,6 @@ LCSS = (".appstore{display:inline-block;vertical-align:middle;line-height:0}.app
         "@media(max-width:860px){.hero{grid-template-columns:1fr}.hero h1{font-size:32px}.how-grid,.teasers,.stats{grid-template-columns:1fr 1fr}}"
         "@media(max-width:600px){.hero h1{font-size:28px}.stats,.how-grid,.teasers{grid-template-columns:1fr}.stats b{font-size:24px}}"
         "@media(max-width:768px){.hero,.hero-copy,.hero-visual,.find{min-width:0;max-width:100%}"
-        ".hero-copy .pill{display:inline-block;max-width:100%;white-space:normal;line-height:1.45;box-sizing:border-box;border-radius:14px}"
         ".find{flex-wrap:nowrap;align-items:stretch}"
         ".find input{min-width:0;flex:1 1 0;width:auto;box-sizing:border-box;padding:12px 10px}"
         ".find button{flex:none;white-space:nowrap;box-sizing:border-box;padding:12px 14px}}")
@@ -80,7 +78,6 @@ def render():
     towns_json = json.dumps([{"name": r["name"], "slug": r["slug"], "id": r["id"], "state": STATES.get(r["state"], r["state"])} for r in sorted(regs, key=lambda r: r["name"])], ensure_ascii=False)
     body = f"""<section class="hero">
 <div class="hero-copy">
-<span class="pill">Golf cart &amp; LSV map · beach &amp; golf towns · iPhone + Android · CarPlay + Android Auto</span>
 <h1>Know which roads your golf cart can legally ride.</h1>
 <p class="sub">The golf cart map for beach and golf towns. Green means go, red means skip. Pick your town, hop in the cart, and cruise the roads your city actually allows.</p>
 <form class="find" id="townFind" action="/map" method="get" role="search">
