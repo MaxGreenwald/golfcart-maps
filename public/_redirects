@@ -361,6 +361,8 @@
 /lsv/ /lsv 301
 /for-rental-shops/ /for-rental-shops 301
 /for-manufacturers/ /for-manufacturers 301
+/guides /guides/ 301
+/guides/:slug /guides/:slug/ 301
 /app/ /app 301
 /golf-cart-map / 301
 /golf-cart-map/ / 301

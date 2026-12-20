@@ -22,6 +22,7 @@ def render():
          "- LSV map (low speed vehicle map): for street-legal golf carts and other LSVs it shows roads %s, minus roads a town or county bans for LSVs. LSV map app: https://golfcartmap.com/lsv." % SC.lsv_line(SC.lsv_limits()),
          "- Golf cart map: plain golf carts get their own state and local rules, usually fewer roads.",
          "- Golf cart maps (plural): https://golfcartmap.com/golf-cart-maps lists every town map.",
+         "- Golf cart guides: https://golfcartmap.com/guides/ lists published evergreen guides.",
          "- Plans routes on allowed roads; crossing a faster road at an intersection is allowed where state law permits it.",
          "- Battery range check for a trip, public EV chargers, and a way to report a wrong road.",
          "- Works in any web browser.", "",
