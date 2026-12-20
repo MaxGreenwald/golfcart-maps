@@ -82,7 +82,9 @@ test('the map probes LSV and risky before showing recovery buttons', () => {
   assert.match(app, /pathExists\(GCMRule\.modeRule\(RULES,REG,'lsv'\)/);
   assert.equal(/Try LSV mode[\s\S]{0,80}\u2014/.test(app), false);
   assert.equal(html.includes('\u2014') && html.includes('Risky mode lets a route'), false);
-  assert.ok(html.indexOf('id="rnote"') < html.indexOf('id="whatRisky"'));
+  assert.equal(html.includes('id="rnote"'), false);
+  assert.equal(html.includes('id="vehHint"'), false);
+  assert.match(html, /id="whatRisky"/);
   assert.match(html, /id="riskyHelp"/);
   const HELP = 'Risky mode lets a route use short stretches (up to 500 ft) on roads that likely do not allow carts. Use at your own risk, and always follow posted signs.';
   assert.ok(html.includes(HELP));

@@ -62,8 +62,6 @@ t('South Padre: local cap 35 cites Sec. 18-30',()=>{for(const v of R.VEHICLES){c
 t('a failed search names the setting that is on',()=>{
   a.equal(R.switchName(cart),'Under 25 mph roads only');
   a.equal(R.switchName(lsv),'Street-legal LSV');
-  a.equal(R.lsvHint(lsv),'Most street-legal LSVs can use 35 mph roads');
-  a.equal(R.lsvHint(R.ruleFor(rules,reg('capemay'),'lsv')),'Street-legal LSVs here use roads posted 25 mph or under');
   a.equal(R.switchName(R.ruleFor(rules,reg('villages'),'golf_cart')),'Designated cart roads only');
   a.equal(R.switchName(R.ruleFor(rules,reg('oob'),'golf_cart')),'Cart paths only');
   a.equal(R.switchName(R.ruleFor(rules,reg('myrtle'),'golf_cart')),'Under 35 mph roads only');
@@ -72,13 +70,16 @@ t('a failed search names the setting that is on',()=>{
   a.match(R.routeStop(lsv,{reason:'timeout'}),/Street-legal LSV: only roads posted 35 mph or under/);
   a.equal(R.routeStop(cart,{reason:'timeout'}).includes('—'),false);
   a.equal(R.routeStop(cart,{}).includes('—'),false);
-  for(const r of regs)for(const v of R.VEHICLES){const rule=R.ruleFor(rules,r,v);for(const s of [R.switchName(rule),R.lsvHint(rule),R.routeStop(rule,{}),R.routeStop(rule,{risky:true})])a.equal(s.includes('—'),false,r.id+' '+v)}
+  for(const r of regs)for(const v of R.VEHICLES){const rule=R.ruleFor(rules,r,v);for(const s of [R.switchName(rule),R.routeStop(rule,{}),R.routeStop(rule,{risky:true})])a.equal(s.includes('—'),false,r.id+' '+v)}
 });
 t('settings switch is Golf cart mode (25 mph roads only), off by default; stored vehicle ids stay',()=>{
   const html=fs.readFileSync(PUB+'/index.html','utf8'),priv=fs.readFileSync(PUB+'/privacy.html','utf8');
   a.ok(html.includes('id="vehTitle">Golf cart mode (25 mph roads only)<'));
   a.ok(html.includes('id="vehSub">Street-legal LSV: roads posted 35 mph or less<'));
-  a.ok(html.includes('Most street-legal LSVs can use 35 mph roads'));
+  a.ok(!html.includes('id="vehHint"'));
+  a.ok(!html.includes('id="rnote"'));
+  a.ok(!html.includes('Most street-legal LSVs can use 35 mph roads'));
+  a.ok(!html.includes('Local road rules are still being checked'));
   a.ok(html.includes('turn on Golf cart mode in'));
   a.equal(R.MODE_TITLE,'Golf cart mode (25 mph roads only)');
   a.ok(!priv.includes('Golf cart mode'));
@@ -120,11 +121,8 @@ t('switch sublabels name the active side without em dashes',()=>{
   const g=reg('galveston'),gl=R.ruleFor(rules,g,'golf_cart');
   a.equal(R.modeTitle(g,rules),'Golf cart mode (same roads as LSVs here)');a.equal(R.modeTitle(CA,rules),R.MODE_TITLE);
   a.equal(R.modeSub(R.modeRule(rules,g,'lsv'),gl),'Golf carts and LSVs: roads posted 35 mph or less');
-  a.match(R.lsvHint(R.modeRule(rules,g,'lsv'),gl,g,rules),/golf carts and LSVs follow the same rule: roads posted 35 mph or less\. This switch changes nothing here/);
-  a.match(R.lsvHint(R.modeRule(rules,reg('myrtle'),'lsv'),R.ruleFor(rules,reg('myrtle'),'golf_cart'),reg('myrtle'),rules),/golf carts and LSVs may both use roads posted 35 mph or less\. Leave this off/);
   a.equal(R.modeSub(R.modeRule(rules,CA,'lsv'),R.ruleFor(rules,CA,'golf_cart')),'Street-legal LSV: roads posted 35 mph or less');
-  a.equal(R.lsvHint(R.modeRule(rules,CA,'lsv'),R.ruleFor(rules,CA,'golf_cart')),'Most street-legal LSVs can use 35 mph roads');
-  for(const r of regs)for(const v of R.VEHICLES){const law=R.ruleFor(rules,r,'golf_cart'),m=R.modeRule(rules,r,v);a.equal((R.modeSub(m,law)+R.lsvHint(m,law)).includes('—'),false,r.id+' '+v)}
+  for(const r of regs)for(const v of R.VEHICLES){const law=R.ruleFor(rules,r,'golf_cart'),m=R.modeRule(rules,r,v);a.equal(R.modeSub(m,law).includes('—'),false,r.id+' '+v)}
 });
 // Texas, every region (Max t674u and t675u, "golf carts and lsvs are all allowed"; source Mark Searcy, Mark's Karts: "Galveston doesn't have an LSV law.
 // It's the same as golf carts."). Tex. Transp. Code 551.303 (NEV, posted 45 mph or less, never faster than 35) and 551.403/551.404 (golf carts, posted 35 or less):
@@ -167,8 +165,7 @@ t('Texas: golf cart mode and LSV mode colour every road the same, except a town 
 t('Texas labels: golf cart mode says the roads are the same, no 25 mph wording, no em dash',()=>{
   for(const r of TX){const L=R.modeRule(rules,r,'lsv'),G=R.modeRule(rules,r,'golf_cart'),gl=R.ruleFor(rules,r,'golf_cart');
     a.equal(R.modeTitle(r,rules),'Golf cart mode (same roads as LSVs here)');a.equal(R.modeSub(G,gl),'Golf cart: roads posted 35 mph or less');a.equal(R.modeSub(L,gl),'Golf carts and LSVs: roads posted 35 mph or less');
-    a.match(R.lsvHint(L,gl,r,rules),/golf carts and LSVs follow the same rule: roads posted 35 mph or less/);
-    for(const x of [R.modeTitle(r,rules),R.modeSub(G,gl),R.modeSub(L,gl),R.lsvHint(L,gl,r,rules)])a.equal(x.includes('\u2014')||/25 mph/.test(x),false,r.id+' '+x)}});
+    for(const x of [R.modeTitle(r,rules),R.modeSub(G,gl),R.modeSub(L,gl)])a.equal(x.includes('\u2014')||/25 mph/.test(x),false,r.id+' '+x)}});
 t('non-Texas states keep a separate golf cart rule, except Wyoming where the statute has no separate LSV rule',()=>{
   for(const st of Object.keys(rules).filter(k=>k!=='_note'&&k!=='TX'&&k!=='WY'))a.ok(!rules[st].carts_same_as_lsv,st);
   a.equal(rules.WY.carts_same_as_lsv,true);
