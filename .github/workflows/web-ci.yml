@@ -154,7 +154,7 @@ jobs:
         run: node --test tests/offline.test.mjs
       - name: Shop QR card helpers (node --test)
         run: node --test tests/shopcard.test.mjs
-      - name: Map route paywall ($1/month plan vs charger plan, route counter, partner pass)
+      - name: Map route paywall ($1/month plan unlocks routes, golf, and chargers; route counter; partner pass)
         run: node --test tests/pay_map.test.mjs
       - name: Golf sample course ranking and unlock checks
         run: node --test tests/golf.test.mjs

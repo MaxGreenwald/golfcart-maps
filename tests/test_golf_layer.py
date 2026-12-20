@@ -223,6 +223,7 @@ class GolfLayer(unittest.TestCase):
         pg.click(".gunlock")
         pg.wait_for_selector("#payMapSub")
         self.assertEqual(pg.locator("#paySub").count(), 0)
+        self.assertNotIn("$10/year", pg.inner_text("#paySheet"))
 
     def test_partner_visitor_toggles_pins_and_opens_popup(self):
         pg = self.page(query="r=sd&partner=beachmode")
