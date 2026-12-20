@@ -1,0 +1,46 @@
+{
+ "poly": [
+  [
+   -80.898,
+   34.954
+  ],
+  [
+   -80.808,
+   34.954
+  ],
+  [
+   -80.808,
+   35.034
+  ],
+  [
+   -80.898,
+   35.034
+  ],
+  [
+   -80.898,
+   34.954
+  ]
+ ],
+ "bans": [],
+ "unverified": [
+  "Untagged residential, service and unclassified roads are assumed 25 mph. A road posted above the cap would show as legal until a sign or a DOT speed is added. A posted sign still wins.",
+  "This box is drawn around the town, not its city limits, so it can include unincorporated county roads. A county or town can still ban LSVs from a specific road."
+ ],
+ "sources": [
+  "S.C. Code 56-2-100 and 56-2-90 https://www.scstatehouse.gov/code/t56c002.php",
+  "OpenStreetMap",
+  "FHWA HPMS speed limits"
+ ],
+ "enforcement": {
+  "checked": "2026-12-16",
+  "result": "none_found",
+  "sources": [
+   {
+    "label": "S.C. Code 56-2-100 and 56-2-90",
+    "url": "https://www.scstatehouse.gov/code/t56c002.php"
+   }
+  ],
+  "note": "No town golf cart or LSV ordinance was found in the Dec 16 search. No town road ban for LSVs was found. Posted signs do not lift a ban. A golf cart street list that is not digitized stays red for plain golf carts."
+ },
+ "status": "Added (evolution dealers, 2026-12-16)"
+}

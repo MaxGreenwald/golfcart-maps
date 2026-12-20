@@ -166,23 +166,34 @@ add(id="augusta", name="Augusta, GA", short="Augusta", state="GA", slug="augusta
     towns=[("augusta", "Augusta", 33.476, -81.975)],
     res=[("Augusta lists the streets where a permitted PTV may drive.", "Augusta personal transportation vehicle rules", AUG)])
 
-EUH = "https://euharlee.com/wp-content/uploads/2024/04/Ordinance-2025-03-Golf-Cart-Amended-5-6-2025-1.pdf"
+EUH = "https://library.municode.com/ga/euharlee/codes/code_of_ordinances?nodeId=PTIICOOR_CH22TRVE"
+EUH_CITE = "Euharlee Code Ch. 22, Art. III (Secs. 22-60 to 22-66), Ord. No. 2025-03"
+EUH_PD = "Euharlee Police Department (Lt. Chris Flowers, Dec 19, 2026)"
 add(id="euharlee", name="Euharlee, GA", short="Euharlee", state="GA", slug="euharlee",
     bbox=[34.12, -84.98, 34.18, -84.90], zoom=14,
     cover="Euharlee, Georgia only. Pick another city in the menu above.",
     rule={"golf_cart": {"max_posted": 25, "cross": True,
-                        "note": "Sunrise to sunset unless the cart has headlights and taillights.",
-                        "cite": "Euharlee Ord. 2025-03: golf carts on public streets posted 25 mph or less; not on state or county highways except to cross at a designated intersection",
+                        "note": "Sunrise to sunset unless the cart has headlights and taillights. City ordinance applies to city-owned streets inside Euharlee city limits.",
+                        "cite": EUH_CITE + " Sec. 22-63(b): golf carts on streets posted 25 mph; not on state or county highways or roads except to cross at a designated intersection. Euharlee has no state highways inside city limits.",
                         "url": EUH}},
-    bans=[], cart_only=[{"names": HW, "url": EUH, "label": "Euharlee Ord. 2025-03: no golf carts on state highways except to cross"},
-                        {"names": CR, "url": EUH, "label": "Euharlee Ord. 2025-03: no golf carts on county roads except to cross"},
-                        {"names": r"^Euharlee Road( Southwest)?$", "url": EUH, "label": "Euharlee Road is the state highway through town (GA 113); carts may cross, not drive along it"}],
-    access=dict(kind="city ordinance", url=EUH, label="Euharlee Ord. 2025-03 golf carts and low-speed vehicles",
-                applied="public/data/regions.json rule.golf_cart (25 mph) + research/regions/euharlee.json cart_only_bans"),
-    enf=[src("Euharlee Ordinance 2025-03", EUH), src("O.C.G.A. 40-6-362", OCGA_LSV)],
-    unverified=["County roads that are not tagged CR or County Road in OpenStreetMap are not in the ban regex. State route refs are."],
+    bans=[], cart_only=[{"names": HW, "url": EUH, "label": EUH_CITE + " Sec. 22-63(b)(2): no golf carts on state highways except to cross at a designated intersection. Euharlee has no state highways inside city limits"},
+                        {"names": CR, "url": EUH, "label": EUH_CITE + " Sec. 22-63(b)(2): no golf carts on county roads except to cross at a designated intersection"},
+                        {"names": r"^Euharlee Road( Southwest)?$", "url": EUH, "label": EUH_CITE + " Sec. 22-63(b)(2): Euharlee Road is a county road; carts may cross at a designated intersection, not drive along it"}],
+    segment_speeds=[
+        {"names": r"^Cliff Nelson Road$", "bbox": [34.1510, -84.95910, 34.1550, -84.94490], "mph": 35, "url": EUH,
+         "label": "Cliff Nelson Road from Hardin Bridge Road to Glenmore Drive posted 35 mph. " + EUH_PD},
+        {"names": r"^Euharlee Five Forks Road( Southwest)?$", "bbox": [34.1435, -84.95380, 34.1460, -84.93300], "mph": 35, "url": EUH,
+         "label": "Euharlee Five Forks Road from Covered Bridge Road to Cottage Way posted 35 mph. " + EUH_PD},
+        {"names": r"^McCormick Road$", "bbox": [34.1480, -84.90500, 34.15660, -84.90100], "mph": 35, "url": EUH,
+         "label": "McCormick Road from Euharlee Road to Adams Chapel Road posted 35 mph. " + EUH_PD},
+    ],
+    access=dict(kind="city ordinance", url=EUH, label=EUH_CITE + " golf carts and low-speed vehicles",
+                applied="public/data/regions.json rule.golf_cart (25 mph) + research/regions/euharlee.json cart_only_bans + segment_speeds"),
+    enf=[src(EUH_CITE, EUH), src("O.C.G.A. 40-6-331", OCGA), src("O.C.G.A. 40-6-362", OCGA_LSV)],
+    unverified=["County roads that are not tagged CR or County Road in OpenStreetMap are not in the ban regex. State route refs are.",
+                "This box is drawn around the town, not its city limits, so it can include unincorporated Bartow County roads. Euharlee Code Sec. 22-61 defines a public street as a street owned and maintained by the city."],
     towns=[("euharlee", "Euharlee", 34.1465, -84.933)],
-    res=[("Euharlee's 2025 ordinance sets golf cart and LSV street rules.", "Euharlee golf cart ordinance 2025-03", EUH)])
+    res=[("Euharlee Code Chapter 22 Article III sets golf cart and LSV street rules.", "Euharlee Code Chapter 22 Article III", EUH)])
 
 STM = "https://cms3.revize.com/revize/stmarysnew/department/community_development/PTVs.20210419.v1.pdf"
 add(id="stmarys", name="St. Marys, GA", short="St. Marys", state="GA", slug="stmarys",
@@ -262,6 +273,7 @@ def cfg_entry(r):
     else: c["poly"] = rect(*r["bbox"])
     c["bans"] = r.get("bans", [])
     if r.get("cart_only"): c["cart_only_bans"] = r["cart_only"]
+    if r.get("segment_speeds"): c["segment_speeds"] = r["segment_speeds"]
     if r.get("designated"): c["designated_names"] = r["designated"]
     c["unverified"] = r.get("unverified", [])
     c["sources"] = [f'{x["label"]} {x["url"]}' for x in r["enf"]] + ["OpenStreetMap", "FHWA HPMS speed limits"]

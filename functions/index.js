@@ -1,6 +1,6 @@
 // "/" only: the landing page, except map-state links and returning "always open the map" users go straight to /map (302).
 // Bots never carry the cookie, so they always get the landing page. utm-only visits stay on the landing page.
-const MAP_PARAMS = ['r', 'veh', 'lat', 'lon', 'z', 'paid'];
+const MAP_PARAMS = ['r', 'veh', 'lat', 'lon', 'z', 'paid', 'upgrade'];
 export function target(url, cookie) {
   const u = new URL(url);
   const param = MAP_PARAMS.some(k => u.searchParams.has(k));

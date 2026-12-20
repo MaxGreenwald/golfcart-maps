@@ -1,0 +1,51 @@
+{
+ "poly": [
+  [
+   -117.965,
+   33.635
+  ],
+  [
+   -117.875,
+   33.635
+  ],
+  [
+   -117.875,
+   33.7
+  ],
+  [
+   -117.965,
+   33.7
+  ],
+  [
+   -117.965,
+   33.635
+  ]
+ ],
+ "bans": [],
+ "unverified": [
+  "Untagged residential, service and unclassified roads are assumed 25 mph. A road posted above the cap would show as legal until a sign or a DOT speed is added. A posted sign still wins.",
+  "This box is drawn around the town, not its city limits, so it can include unincorporated county roads. A county or town can still ban LSVs from a specific road."
+ ],
+ "sources": [
+  "CVC 21260 https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21260",
+  "CVC 21716 https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21716",
+  "OpenStreetMap",
+  "FHWA HPMS speed limits"
+ ],
+ "enforcement": {
+  "checked": "2026-12-16",
+  "result": "none_found",
+  "sources": [
+   {
+    "label": "CVC 21260",
+    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21260"
+   },
+   {
+    "label": "CVC 21716",
+    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21716"
+   }
+  ],
+  "note": "No town golf cart or LSV ordinance was found in the Dec 16 search. No town road ban for LSVs was found. Posted signs do not lift a ban. A golf cart street list that is not digitized stays red for plain golf carts."
+ },
+ "status": "Added (evolution dealers, 2026-12-16)"
+}

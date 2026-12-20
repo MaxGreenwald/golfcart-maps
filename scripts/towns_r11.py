@@ -68,14 +68,21 @@ prof("augusta", "PTVs only on streets Augusta designates: a downtown area and a 
      [("Can I drive a PTV on Walton Way in downtown {n}?", "No. Augusta bans PTVs on Walton Way, 15th Street, Gordon Highway, and several other downtown streets."),
       ("Can I drive a PTV on every downtown street?", "The ordinance allows streets inside the downtown boundary except the named bans. Those extra streets are not digitized, so this map keeps them red.")])
 
-prof("euharlee", "Yes, on city streets in the subdivisions. Golf carts may use public streets posted 25 mph or less. LSVs may use streets posted 35 mph or less. Neither may drive along a state or county highway except to cross.",
-     ("yes", "Public streets posted 25 mph or less", "25 mph", "Not state or county highways"),
-     ("yes", "Streets posted 35 mph or less", "35 mph", "Not state or county highways"),
-     [("Golf carts", "Public streets posted 25 mph or less; not on state or county highways except to cross", "Euharlee Ord. 2025-03", S.EUH),
-      ("LSVs", "Low-speed vehicles on streets posted 35 mph or less; not on state or county highways except to cross", "Euharlee Ord. 2025-03", S.EUH)],
-     [("Euharlee Road (GA 113)", "Cross only", True), ("State and county highways", "Cross only", True)],
-     [("Can I drive a golf cart on Euharlee Road?", "No. It is the state highway through town. Cross it at an intersection."),
-      ("Can I drive a golf cart at night in {n}?", "Only if the cart has working headlights and taillights. Otherwise, sunrise to sunset.")])
+prof("euharlee", "Yes, on city-owned streets posted 25 mph. LSVs may use streets posted 35 mph or less. Neither may drive along a state or county road except to cross at a designated intersection. Euharlee has no state highways inside city limits.",
+     ("yes", "City-owned streets posted 25 mph", "25 mph", "Not state or county roads"),
+     ("yes", "Streets posted 35 mph or less", "35 mph", "Not state or county roads"),
+     [("Golf carts", "City-owned streets posted 25 mph; not on state or county highways or roads except to cross at a designated intersection", "Euharlee Code Sec. 22-63(b)", S.EUH),
+      ("LSVs", "Low-speed vehicles on streets posted 35 mph or less; not on state or county highways or roads except to cross at a designated intersection", "Euharlee Code Sec. 22-63(b)", S.EUH),
+      ("Public street", "A street or roadway owned and maintained by the city", "Euharlee Code Sec. 22-61", S.EUH),
+      ("Registration", "Golf carts and LSVs must be registered with the city police department. The fee is $15.00", "Euharlee Code Sec. 22-62(c)", S.EUH),
+      ("Equipment", "Brakes, brake lights, a rear-view mirror, seat belts, a horn, and turn signals or hand signals", "Euharlee Code Sec. 22-63(e)", S.EUH)],
+     [("Euharlee Road", "County road; cross only at a designated intersection", True),
+      ("State and county highways or roads", "Cross only at designated intersections", True)],
+     [("Can I drive a golf cart on Euharlee Road?", "No. Euharlee Road is a county road. Euharlee Code Sec. 22-63(b)(2) bars golf carts and LSVs from state or county highways or roads except to cross at a designated intersection."),
+      ("Can I drive a golf cart at night in {n}?", "Only if the cart has working headlights and taillights. Otherwise, sunrise to sunset."),
+      ("Why do streets outside Euharlee city limits appear on the map?", "The map uses a rectangular coverage area that extends into surrounding unincorporated Bartow County. Euharlee's city golf cart ordinance applies only to city-owned streets inside Euharlee city limits."),
+      ("Can I cross a state highway in {n}?", "Euharlee has no state highways inside city limits. State or county roads may be crossed only at designated intersections under Euharlee Code Sec. 22-63(b)(2). O.C.G.A. 40-6-331(d)(1) also allows a golf cart to cross a state highway at a designated intersection.")])
+P["euharlee"]["last_checked"] = "2026-12-19"
 
 prof("stmarys", "Yes. In {n}, a PTV may use streets posted 35 mph or less, except Winding Road. State highways are for crossing, not driving along. LSVs follow the 35 mph state rule.",
      ("yes", "Streets posted 35 mph or less", "35 mph", "Not Winding Road or state highways"),

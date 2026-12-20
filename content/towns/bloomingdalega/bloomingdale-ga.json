@@ -1,0 +1,69 @@
+{
+ "slug": "bloomingdale-ga",
+ "region": "bloomingdalega",
+ "name": "Bloomingdale",
+ "state": "GA",
+ "question_title": "Can you drive a golf cart in Bloomingdale?",
+ "answer_short": "Street-legal LSVs yes. Plain golf carts are red on this map for now. In Bloomingdale, LSVs may use roads posted 35 mph or less. Georgia leaves golf carts to city and county ordinances, and Bloomingdale's rules are not drawn here yet.",
+ "golf_cart": {
+  "allowed": "limited",
+  "roads": "Only where the city or county allows",
+  "speed_line": "n/a",
+  "notes": "Not drawn on this map yet"
+ },
+ "lsv": {
+  "allowed": "yes",
+  "roads": "Roads posted 35 mph or less",
+  "speed_line": "35 mph",
+  "notes": "Registered and insured"
+ },
+ "rules": [
+  {
+   "topic": "LSV roads",
+   "rule": "LSVs on roads posted 35 mph or less",
+   "citation": "O.C.G.A. 40-6-362",
+   "source_url": "https://law.justia.com/codes/georgia/title-40/chapter-6/article-13/part-1/section-40-6-362/"
+  },
+  {
+   "topic": "Golf carts",
+   "rule": "Personal transportation vehicles only where a local ordinance allows them",
+   "citation": "O.C.G.A. 40-6-331",
+   "source_url": "https://law.justia.com/codes/georgia/title-40/chapter-6/article-13/part-1/section-40-6-331/"
+  }
+ ],
+ "banned_roads": [
+  {
+   "name": "Roads posted over 35 mph",
+   "rule": "LSVs cross only, at an intersection",
+   "crossings_ok": true
+  }
+ ],
+ "faq": [
+  {
+   "q": "Where can I drive my LSV in Bloomingdale?",
+   "a": "Roads posted 35 mph or less. Registered and insured. A town or county can still ban LSVs from a specific road, and posted signs win."
+  },
+  {
+   "q": "Can I drive a regular golf cart in Bloomingdale?",
+   "a": "No, not on this map yet. Georgia leaves golf carts to local ordinances, and the town's street rules are not drawn here. Cart paths tagged for golf carts still show."
+  },
+  {
+   "q": "Does this map cover all of Bloomingdale?",
+   "a": "No. It covers a box around Bloomingdale and the nearby streets. Roads outside the box are not drawn."
+  }
+ ],
+ "rental_shops": [],
+ "nearby": [],
+ "map_center": [
+  32.1243,
+  -81.2724
+ ],
+ "zoom": 15,
+ "published": "2026-12-16",
+ "last_checked": "2026-12-16",
+ "checked_by": "Golf Cart Maps",
+ "sources": [
+  "https://law.justia.com/codes/georgia/title-40/chapter-6/article-13/part-1/section-40-6-331/",
+  "https://law.justia.com/codes/georgia/title-40/chapter-6/article-13/part-1/section-40-6-362/"
+ ]
+}

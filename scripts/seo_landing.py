@@ -3,17 +3,17 @@
 import os, sys, glob, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from seo_common import *
+from site_videos import video_tag, video_ld
 
 FAQ = [
-    (POS.COST_Q, POS.COST_A),
-    ("Which towns does Golf Cart Maps cover?", "%(n)d beach and golf towns in %(s)d states, from San Diego to The Villages, 30A and Key West."),
+    ("Which towns does Golf Cart Maps cover?", "Beach and golf towns across the U.S., from San Diego to The Villages, 30A and Key West."),
     ("What is the difference between a golf cart and an LSV?", "An LSV is street-legal: VIN, plate, insurance, 20 to 25 mph top speed. Most states allow LSVs on roads posted 35 mph or less. Plain golf carts usually get fewer roads."),
     ("Where do the rules come from?", "State vehicle codes, local ordinances and posted speed limits. Each town page cites the law behind each rule."),
     ("Is there an LSV map app?", "Yes. Golf Cart Maps is an LSV map app as well as a golf cart map. Pick LSV and it shows the roads a street-legal low speed vehicle may use: roads %(lsv)s, minus roads a town or county bans. It plans routes on them and works in any web browser."),
     ("Where can I drive my LSV?", "Usually on public roads posted 35 mph or less, if the LSV is registered, plated and insured. A few places set a lower limit, and towns or counties can ban an LSV from specific roads. Pick your town on the map or open its page for the local rule and the law behind it."),
-    ("Is it Golf Cart Map or Golf Cart Maps?", "Both. Golf Cart Maps (https://golfcartmap.com/golf-cart-maps) is the golf cart map for %(n)d beach and golf towns, including the LSV map for street-legal low speed vehicles. People search golf cart map and golf cart maps; both are this site."),
+    ("Is it Golf Cart Map or Golf Cart Maps?", "Both. Golf Cart Maps (https://golfcartmap.com/golf-cart-maps) is the golf cart map for beach and golf towns across the U.S., including the LSV map for street-legal low speed vehicles. People search golf cart map and golf cart maps; both are this site."),
     ("Is it legal advice?", "No. Posted signs and local law always win."),
-    ("Is there an iPhone app with CarPlay?", "Yes. The iPhone app shows legal cart roads and routes on your phone and on your CarPlay dashboard screen. Download it on the App Store; the web map works in any browser."),
+    ("Is there an iPhone or Android app with CarPlay or Android Auto?", "Yes. The iPhone and Android apps show legal cart roads and routes on your phone and on your car's dashboard screen with Apple CarPlay or Android Auto. Download the iPhone app on the App Store or the Android app on Google Play; the web map works in any browser."),
 ]
 LCSS = (".appstore{display:inline-block;vertical-align:middle;line-height:0}.appstore img{display:block}"
         ".hero{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:center;margin-top:8px}"
@@ -31,7 +31,7 @@ LCSS = (".appstore{display:inline-block;vertical-align:middle;line-height:0}.app
         ".hero-visual{margin:0}.hero-visual img{width:100%;height:auto;border-radius:18px;box-shadow:0 12px 32px rgba(23,56,74,.18);border:1px solid #cfe5ea}"
         ".map-legend{display:flex;gap:14px;justify-content:center;margin-top:8px;font-size:13px;color:#5a7684}"
         ".map-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}"
-        ".stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0;padding:18px;background:#0b6e86;color:#fff;border-radius:16px;text-align:center}"
+        ".stats{display:grid;grid-template-columns:1fr;gap:10px;margin:22px 0;padding:18px;background:#0b6e86;color:#fff;border-radius:16px;text-align:center}"
         ".stats b{display:block;font-size:30px;line-height:1.1}.stats span{font-size:13px;opacity:.9}"
         ".how{margin:28px 0}.how h2{margin-top:0}.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:0;list-style:none;margin:14px 0 0}"
         ".how-grid li{background:#fff;border:1px solid #cfe5ea;border-radius:16px;padding:18px}"
@@ -44,9 +44,16 @@ LCSS = (".appstore{display:inline-block;vertical-align:middle;line-height:0}.app
         ".grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;padding:0;list-style:none}"
         ".grid li a{display:block;padding:10px 12px;border:1px solid #cfe5ea;border-radius:12px;text-decoration:none;font-weight:700;background:#fff}"
         ".grid li a small{display:block;font-weight:400;color:#5a7684}.towns{font-size:15px}"
+        ".promo{margin:30px 0;padding:22px;border-radius:18px;background:#0b3c50;color:#fff}.promo h2{color:#fff;margin:0 0 6px}.promo p{color:#cfe9ee;margin:0 0 14px}"
+        ".promo video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;background:#04202c}.promo .promo-links{margin:14px 0 0}.promo .promo-links a{color:#9fe7f0;font-weight:700}"
         ".band{padding:22px;border-radius:16px;margin:26px 0}.app{background:linear-gradient(135deg,#0b7d91,#0b6e86);color:#fff}.app .cta{background:#fff;color:#0b6e86}"
         "@media(max-width:860px){.hero{grid-template-columns:1fr}.hero h1{font-size:32px}.how-grid,.teasers,.stats{grid-template-columns:1fr 1fr}}"
-        "@media(max-width:600px){.hero h1{font-size:28px}.stats,.how-grid,.teasers{grid-template-columns:1fr}.stats b{font-size:24px}}")
+        "@media(max-width:600px){.hero h1{font-size:28px}.stats,.how-grid,.teasers{grid-template-columns:1fr}.stats b{font-size:24px}}"
+        "@media(max-width:768px){.hero,.hero-copy,.hero-visual,.find{min-width:0;max-width:100%}"
+        ".hero-copy .pill{display:inline-block;max-width:100%;white-space:normal;line-height:1.45;box-sizing:border-box;border-radius:14px}"
+        ".find{flex-wrap:nowrap;align-items:stretch}"
+        ".find input{min-width:0;flex:1 1 0;width:auto;box-sizing:border-box;padding:12px 10px}"
+        ".find button{flex:none;white-space:nowrap;box-sizing:border-box;padding:12px 14px}}")
 
 
 def stats():
@@ -64,8 +71,8 @@ def render():
     st, towns = stats()
     L = lsv_limits()
     faq = [(q, a % {"n": n, "s": ns, "lsv": lsv_line(L)} if "%(" in a else a) for q, a in FAQ]
-    title = f"Golf Cart Maps: golf cart map for {n} towns | LSV Map"
-    desc = f"Golf Cart Maps: golf cart map and LSV map app for {n} beach and golf towns, with the law behind each rule." + POS.LANDING_DESC_TAIL
+    title = "Golf Cart Maps: golf cart map for beach and golf towns | LSV Map"
+    desc = "Golf Cart Maps: golf cart map and LSV map app for beach and golf towns, with the law behind each rule."
     cta = lambda pos: f'<a class="cta" href="/map" target="_blank" rel="noopener" data-ev="cta_try_map_click" data-p=\'{{"position":"{pos}"}}\'>Open the map</a>'
     k = lambda x: f"{x:,}"
     grid = "".join(f'<li><a href="/{r["slug"]}" data-ev="region_link_click" data-p=\'{{"region":"{e(r["id"])}"}}\'>{e(r["name"])}<small>{e(STATES.get(r["state"], r["state"]))}</small></a></li>' for r in sorted(regs, key=lambda r: (STATES.get(r["state"], r["state"]), r["name"])))
@@ -73,9 +80,9 @@ def render():
     towns_json = json.dumps([{"name": r["name"], "slug": r["slug"], "id": r["id"], "state": STATES.get(r["state"], r["state"])} for r in sorted(regs, key=lambda r: r["name"])], ensure_ascii=False)
     body = f"""<section class="hero">
 <div class="hero-copy">
-<span class="pill">Free map · {n} beach &amp; golf towns · iPhone + CarPlay</span>
+<span class="pill">Golf cart &amp; LSV map · beach &amp; golf towns · iPhone + Android · CarPlay + Android Auto</span>
 <h1>Know which roads your golf cart can legally ride.</h1>
-<p class="sub">Green means go, red means skip. Pick your town, hop in the cart, and cruise the roads your city actually allows.</p>
+<p class="sub">The golf cart map for beach and golf towns. Green means go, red means skip. Pick your town, hop in the cart, and cruise the roads your city actually allows.</p>
 <form class="find" id="townFind" action="/map" method="get" role="search">
 <input type="search" id="townQ" name="q" placeholder="Find your town (Port Aransas, 30A, The Villages…)" autocomplete="off" aria-label="Find your town" aria-autocomplete="list" aria-controls="townList">
 <button type="submit">Find map</button>
@@ -83,44 +90,49 @@ def render():
 </form>
 <div class="hero-actions">{cta("hero")}
 <a class="cta-outline" href="{APPSTORE}" data-ev="app_store_click" data-p='{{"position":"hero_outline"}}'>Get it on iPhone</a></div>
-<p><a class="appstore" href="{APPSTORE}" data-ev="app_store_click" data-p='{{"position":"hero"}}'><img src="/download-on-the-app-store.svg" width="143" height="48" alt="Download on the App Store"></a></p>
-<p class="muted">Works in any browser. App Store live with Apple CarPlay.</p>
+<p>{store_badges("hero")}</p>
 <p><label><input type="checkbox" id="remember"> Always open the map when I visit</label></p>
-<p><a href="/golf-cart-maps">Golf cart maps by town</a> · <a href="/lsv">LSV map app</a></p>
+<p><a href="/golf-cart-maps">Golf cart maps by town</a> · <a href="/guides/">Golf cart guides</a> · <a href="/lsv">LSV map app</a> · <a href="/app">Golf Cart Maps app</a></p>
 </div>
 <figure class="hero-visual">
 <img src="/hero-map.jpg" width="900" height="506" alt="Golf cart map from Golf Cart Maps: legal golf cart and LSV roads in green, roads to avoid in red" loading="eager">
 <figcaption class="map-legend"><span><i style="background:#12a150"></i>Legal cart roads</span><span><i style="background:#e5484d"></i>Avoid</span></figcaption>
 </figure>
 </section>
-<div class="stats" role="list"><div role="listitem"><b>{k(st["road_mi"])}</b><span>road miles mapped</span></div><div role="listitem"><b>{n}</b><span>regions live</span></div><div role="listitem"><b>{ns}</b><span>states</span></div><div role="listitem"><b>{len(towns)}</b><span>town guides</span></div></div>
+<div class="stats" role="list"><div role="listitem"><b>{k(st["road_mi"])}</b><span>road miles mapped</span></div></div>
 <section class="how" id="how">
 <h2>How it works</h2>
 <ol class="how-grid">
-<li><span class="n">1</span><b>Pick your town</b>Search any of {n} beach and golf towns, from San Diego to The Villages.</li>
+<li><span class="n">1</span><b>Pick your town</b>Search for your beach or golf town, from San Diego to The Villages.</li>
 <li><span class="n">2</span><b>See green vs red</b>Legal golf cart and LSV roads light up green. Faster roads stay red.</li>
-<li><span class="n">3</span><b>Ride with CarPlay</b>Take the same map on your iPhone and on your cart's dashboard screen.</li>
+<li><span class="n">3</span><b>Ride with CarPlay &amp; Android Auto</b>Take the same map on your iPhone or Android phone and on your cart's dashboard screen.</li>
 </ol>
 </section>
+<section class="promo" id="shops-video" aria-labelledby="shopsVideoH">
+<h2 id="shopsVideoH">For rental shops and dealers</h2>
+<p>See how Golf Cart Map gives your renters and buyers a map of the legal cart roads, branded for your shop. 1 minute.</p>
+{video_tag("home")}
+<p class="promo-links"><a href="/for-rental-shops" data-ev="sales_click" data-p='{{"section":"home_video_shops"}}'>For rental shops</a> · <a href="/for-manufacturers" data-ev="partner_click" data-p='{{"section":"home_video_dealers"}}'>For manufacturers and dealers</a></p>
+</section>
 <section class="teasers" aria-label="Partners">
-<a class="shop" href="/for-rental-shops" data-ev="sales_click" data-p='{{"section":"home_teaser_shops"}}'><strong>For rental shops</strong><span>Hand every renter a free legal-roads map.</span><span class="muted"> Design partners get it at no cost.</span></a>
-<a class="mfg" href="/for-manufacturers" data-ev="partner_click" data-p='{{"section":"home_teaser_mfg"}}'><strong>For manufacturers</strong><span>CarPlay maps as a dealer add-on.</span><span class="muted"> Talk with Max about a pilot.</span></a>
+<a class="shop" href="/for-rental-shops" data-ev="sales_click" data-p='{{"section":"home_teaser_shops"}}'><strong>For rental shops</strong><span>Hand every renter a legal-roads map.</span></a>
+<a class="mfg" href="/for-manufacturers" data-ev="partner_click" data-p='{{"section":"home_teaser_mfg"}}'><strong>For manufacturers</strong><span>CarPlay and Android Auto maps as a dealer add-on.</span><span class="muted"> Talk with our team about a pilot.</span></a>
 </section>
 <!-- Trusted by: empty on purpose. Add partner names or logos only with that partner's written permission. -->
 <section id="lsv"><h2>LSV map: roads posted 35 mph or less</h2>
 <p>A street-legal golf cart is usually registered as an LSV (low speed vehicle): it has a VIN, plate and insurance and tops out at 25 mph. Pick LSV on the map and Golf Cart Maps becomes a low speed vehicle map, showing the roads an LSV may use in green: roads {e(lsv_line(L))}, unless a town or county bans LSVs from a road. Plain golf carts get their own, usually shorter, list.</p>
 <p><a href="/lsv">LSV map app: low speed vehicle map</a></p></section>
 <h2 id="regions">Where can I drive a golf cart?</h2>
-<p>Live in {n} regions, from San Diego to The Villages, 30A, Hilton Head and Hawaii.</p>
+<p>Live maps from San Diego to The Villages, 30A, Hilton Head and Hawaii.</p>
 <ul class="grid">{grid}</ul>
 <h3>Town guides</h3><p class="towns">{tl}</p>
-<section class="band app" id="iphone"><h2>iPhone app + CarPlay</h2>
-<p>Take Golf Cart Maps on the road. The native iPhone app works with Apple CarPlay, so legal cart roads and turn-by-turn routes show up right on your car's dashboard screen.</p>
-<p><a class="appstore" href="{APPSTORE}" data-ev="app_store_click" data-p='{{"position":"app_section"}}'><img src="/download-on-the-app-store.svg" width="161" height="54" alt="Download on the App Store"></a></p></section>
+<section class="band app" id="iphone"><h2>iPhone &amp; Android apps + CarPlay &amp; Android Auto</h2>
+<p>Take Golf Cart Maps on the road. The native iPhone and Android apps work with Apple CarPlay and Android Auto, so legal cart roads and turn-by-turn routes show up right on your car's dashboard screen.</p>
+<p>{store_badges("app_section", 161, 54)}</p></section>
 <h2>FAQ</h2>
 {''.join(f'<h3>{e(q)}</h3><p>{e(a)}</p>' for q, a in faq)}
 <p>{cta("footer")}</p>"""
-    ld = [org(), website(), software(), mobile_app(), faq_schema(faq)]
+    ld = [org(), website(), software(), mobile_app(), android_app(), faq_schema(faq), video_ld("home")]
     head = ("<script>if(window.Capacitor||/^(capacitor|ionic):/.test(location.protocol))location.replace('map.html'+location.search);"
             "else if(location.hash.length>1){document.cookie='gcm_rd=hash; Max-Age=60; Path=/';location.replace('/map'+location.search+location.hash)}"
             "else{try{if(localStorage.getItem('gcm_skip_landing')==='1'&&!/[?&]stay=1/.test(location.search)){document.cookie='gcm_rd=cookie; Max-Age=60; Path=/';location.replace('/map'+location.search)}}catch(_){}}</script>")
@@ -135,8 +147,8 @@ def render():
                "document.addEventListener('click',function(ev){if(!form.contains(ev.target)){list.hidden=true;list.style.display='none'}})})();</script>") % towns_json
     tail = ("<script>addEventListener('load',function(){var T=window.GCMTrack,c=document.getElementById('remember');try{c.checked=localStorage.getItem('gcm_skip_landing')==='1'}catch(_){}"
             "T&&T.track('landing_view',{});c.onchange=function(){try{if(c.checked){localStorage.setItem('gcm_skip_landing','1');document.cookie='gcm_skip=1; Max-Age=31536000; Path=/; SameSite=Lax'}else{localStorage.removeItem('gcm_skip_landing');document.cookie='gcm_skip=; Max-Age=0; Path=/'}}catch(_){}T&&T.track('remember_map_toggle',{on:c.checked})};"
-            "document.querySelectorAll('a.cta').forEach(function(a){a.addEventListener('click',function(){try{sessionStorage.setItem('gcm_from_landing','1')}catch(_){}})})})</script>")
-    return page(title, desc, "/", body, ld, head + "<style>" + LCSS + "</style>").replace("</body>", find_js + tail + "</body>")
+            "document.querySelectorAll('a.cta').forEach(function(a){a.addEventListener('click',function(){try{sessionStorage.setItem('gcm_from_landing','1')}catch(_){}})});document.querySelectorAll('video[data-ev]').forEach(function(v){v.addEventListener('play',function(){T&&T.track(v.dataset.ev,JSON.parse(v.dataset.p||'{}'))},{once:true})})}) </script>")
+    return page(title, desc, "/", body, ld, head + "<style>" + LCSS + "</style>", footer_status="").replace("</body>", find_js + tail + "</body>")
 
 if __name__ == "__main__":
     print(render()[:300])

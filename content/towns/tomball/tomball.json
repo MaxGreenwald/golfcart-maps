@@ -1,0 +1,106 @@
+{
+ "slug": "tomball",
+ "region": "tomball",
+ "name": "Tomball",
+ "state": "TX",
+ "question_title": "Can you drive a golf cart in Tomball?",
+ "answer_short": "Street-legal LSVs yes, under Texas law. In Tomball, a registered neighborhood electric vehicle may use roads posted 35 mph or less on this map. Plain golf carts use the same roads as LSVs on this map: roads posted 35 mph or less. Streets the town's code names as off limits are listed below. Posted signs win.",
+ "golf_cart": {
+  "allowed": "yes",
+  "roads": "Same roads as LSVs: roads posted 35 mph or less",
+  "speed_line": "35 mph",
+  "notes": "Texas treats golf carts and LSVs the same on this map"
+ },
+ "lsv": {
+  "allowed": "yes",
+  "roads": "Roads posted 35 mph or less",
+  "speed_line": "35 mph",
+  "notes": "Registered and insured; this map plans on 35 mph"
+ },
+ "rules": [
+  {
+   "topic": "LSV roads",
+   "rule": "A registered neighborhood electric vehicle may use a road posted 45 mph or less and may not travel faster than 35 mph. This map plans on 35 mph or less.",
+   "citation": "Tex. Transp. Code 551.303",
+   "source_url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.303"
+  },
+  {
+   "topic": "Golf carts",
+   "rule": "Outside a master-planned community or a beach, a golf cart may use a road posted 35 mph or less only in daytime within 5 miles of where it is parked on a golf trip, or where a city or eligible county authorizes it",
+   "citation": "Tex. Transp. Code 551.403 and 551.404",
+   "source_url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
+  },
+  {
+   "topic": "Local rules",
+   "rule": "Tomball Code Chapter 44, Article IX (Ord. 2022-03) allows golf carts on streets posted 35 mph or less, never on Tomball Parkway, SH 249, Main Street, FM 2978, Hufsmith-Kohrville Road or FM 2920 except to cross.",
+   "citation": "Tomball golf cart rules",
+   "source_url": "https://library.municode.com/TX/Tomball/codes/Code_of_Ordinances?nodeId=PTIICOOR_CH44TRVE"
+  }
+ ],
+ "banned_roads": [
+  {
+   "name": "Tomball Parkway",
+   "rule": "No golf carts, except to cross",
+   "crossings_ok": true
+  },
+  {
+   "name": "SH 249",
+   "rule": "No golf carts, except to cross",
+   "crossings_ok": true
+  },
+  {
+   "name": "Main Street",
+   "rule": "No golf carts, except to cross",
+   "crossings_ok": true
+  },
+  {
+   "name": "FM 2978",
+   "rule": "No golf carts, except to cross",
+   "crossings_ok": true
+  },
+  {
+   "name": "Hufsmith-Kohrville Road",
+   "rule": "No golf carts, except to cross",
+   "crossings_ok": true
+  },
+  {
+   "name": "FM 2920",
+   "rule": "No golf carts, except to cross",
+   "crossings_ok": true
+  },
+  {
+   "name": "Roads posted over 35 mph",
+   "rule": "LSVs cross only, at an intersection",
+   "crossings_ok": true
+  }
+ ],
+ "faq": [
+  {
+   "q": "Where can I drive my LSV in Tomball?",
+   "a": "Roads posted 35 mph or less. Registered and insured; this map plans on 35 mph. A town or county can still ban LSVs from a specific road, and posted signs win."
+  },
+  {
+   "q": "Can I drive a regular golf cart in Tomball?",
+   "a": "Yes. Plain golf carts use the same roads as LSVs on this map: roads posted 35 mph or less. The town's code also names streets where golf carts are not allowed, listed below. Posted signs win."
+  },
+  {
+   "q": "Does this map cover all of Tomball?",
+   "a": "No. It covers a box around Tomball and the nearby streets. Roads outside the box are not drawn."
+  }
+ ],
+ "rental_shops": [],
+ "nearby": [],
+ "map_center": [
+  30.0972,
+  -95.6161
+ ],
+ "zoom": 15,
+ "published": "2026-12-16",
+ "last_checked": "2026-12-16",
+ "checked_by": "Golf Cart Maps",
+ "sources": [
+  "https://library.municode.com/TX/Tomball/codes/Code_of_Ordinances?nodeId=PTIICOOR_CH44TRVE",
+  "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.303",
+  "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
+ ]
+}

@@ -6,7 +6,7 @@ import http.server, os, sys, urllib.parse
 
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8765
 DIR = sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "dist")
-MAP_PARAMS = {"r", "veh", "lat", "lon", "z", "paid"}
+MAP_PARAMS = {"r", "veh", "lat", "lon", "z", "paid", "upgrade"}
 
 
 class H(http.server.SimpleHTTPRequestHandler):
@@ -21,7 +21,10 @@ class H(http.server.SimpleHTTPRequestHandler):
         if p == "/map" or p.startswith("/map/"): p = "/map.html"
         elif p != "/" and "." not in p.rsplit("/", 1)[-1]:
             q = p.rstrip("/") + ".html"
+            idx = os.path.join(DIR, p.lstrip("/").rstrip("/"), "index.html")
             if os.path.isfile(os.path.join(DIR, q.lstrip("/"))): p = q
+            elif os.path.isfile(idx):
+                p = "/" + os.path.relpath(idx, DIR).replace(os.sep, "/")
         self.path = p + ("?" + u.query if u.query else "")
         return super().do_GET()
 

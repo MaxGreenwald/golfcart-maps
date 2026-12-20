@@ -6,7 +6,7 @@ const idx = { meta: { generated: '2026-10-30', segments: 9, ways: 3, tiles: ['1_
 
 test('filesFor lists index, tiles, rules and regions', () => {
   const f = O.filesFor('hhi', idx);
-  for (const u of ['/data/regions.json', '/data/rules.json', '/data/schema.json', '/data/hhi/index.json', '/data/hhi/tiles/1_2.json', '/data/hhi/tiles/3_4.json']) assert.ok(f.includes(u), u);
+  for (const u of ['/data/regions.json', '/data/rules.json', '/data/schema.json', '/data/hhi/index.json', '/data/hhi/golf.json', '/data/hhi/tiles/1_2.json', '/data/hhi/tiles/3_4.json']) assert.ok(f.includes(u), u);
   assert.throws(() => O.filesFor('../x', idx));
 });
 
@@ -26,7 +26,7 @@ test('download, network-first fallback, refresh on change, remove', async () => 
   const fetch = async u => { if (fail) throw new Error('offline'); if (u.endsWith('index.json')) return new Response(JSON.stringify(live)); if (u.endsWith('schema.json')) return new Response('{"schema":1}'); return new Response('[]'); };
   const api = O.create({ fetch, caches: fakeCaches(), base: 'https://golfcartmap.com/map' });
   const m = await api.download('hhi');
-  assert.equal(m.files, 8);
+  assert.equal(m.files, 9);
   assert.ok(api.isDownloaded('hhi'));
   const r = await api.fallback('/data/hhi/tiles/1_2.json');
   assert.equal(r.headers.get('X-GCM-Offline'), '1');

@@ -4,7 +4,7 @@
  "name": "Alys Beach",
  "state": "FL",
  "question_title": "Can I drive a golf cart in Alys Beach?",
- "answer_short": "In Alys Beach, street-legal LSVs yes; regular golf carts no. The Walton County Sheriff says golf carts are not permitted on any public road. Registered LSVs may use roads posted 35 mph or less, but not US 98 or the roads marked red on the sheriff's LSV map.",
+ "answer_short": "In Alys Beach, the community's own rules do not allow golf carts or LSVs on its streets. The Walton County Sheriff bars regular golf carts from all public roads. Registered LSVs may still use 30A and other public roads posted 35 mph or less, except US 98 and roads red on the sheriff's LSV map.",
  "golf_cart": {
   "allowed": "no",
   "roads": "Not on any public road",
@@ -12,8 +12,8 @@
   "notes": "Walton County Sheriff"
  },
  "lsv": {
-  "allowed": "yes",
-  "roads": "Roads posted 35 mph or less, except red roads on the sheriff's map",
+  "allowed": "limited",
+  "roads": "Not on Alys Beach community streets (community rule); 30A and other roads posted 35 mph or less, except red roads on the sheriff's map",
   "speed_line": "35 mph",
   "notes": "Cross US 98 only at a four-way intersection"
  },
@@ -47,6 +47,12 @@
    "rule": "LSVs on county-jurisdiction roads must display the county LSV safety sticker",
    "citation": "Walton County Sheriff LSV laws",
    "source_url": "https://waltonso.org/lsv/"
+  },
+  {
+   "topic": "Community rule",
+   "rule": "Golf carts and LSVs are no longer allowed at Alys Beach",
+   "citation": "Alys Beach new owner information",
+   "source_url": "https://www.readkong.com/page/new-owner-information-alys-beach-4426398"
   }
  ],
  "banned_roads": [
@@ -100,7 +106,7 @@
   },
   {
    "q": "Can I drive an LSV on Alys Beach streets?",
-   "a": "No. The Alys Beach town streets are red on the Walton County Sheriff's LSV map, so LSVs are prohibited there; 30A through town stays open."
+   "a": "No. Alys Beach's own community rules do not allow golf carts or LSVs on its streets, and those streets are also red on the Walton County Sheriff's LSV map. 30A stays open."
   }
  ],
  "rental_shops": [],
@@ -115,10 +121,11 @@
  ],
  "zoom": 15,
  "published": "2026-10-21",
- "last_checked": "2026-10-21",
+ "last_checked": "2026-12-04",
  "checked_by": "Golf Cart Maps",
  "sources": [
   "https://waltonso.org/lsv/",
-  "https://waltonso.org/wp-content/uploads/2022/10/lsv_map_102022.png"
+  "https://waltonso.org/wp-content/uploads/2022/10/lsv_map_102022.png",
+  "https://www.readkong.com/page/new-owner-information-alys-beach-4426398"
  ]
 }

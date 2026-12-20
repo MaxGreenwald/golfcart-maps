@@ -1,0 +1,62 @@
+{
+ "poly": [
+  [
+   -96.932,
+   33.136
+  ],
+  [
+   -96.842,
+   33.136
+  ],
+  [
+   -96.842,
+   33.216
+  ],
+  [
+   -96.932,
+   33.216
+  ],
+  [
+   -96.932,
+   33.136
+  ]
+ ],
+ "bans": [],
+ "unverified": [
+  "Little Elm's ordinance adds Chapter 98, Article VIII, operation of golf carts on public streets. Street lists that open roads to golf carts are not drawn yet.",
+  "Untagged residential, service and unclassified roads are assumed 25 mph. A road posted above the cap would show as legal until a sign or a DOT speed is added. A posted sign still wins.",
+  "This box is drawn around the town, not its city limits, so it can include unincorporated county roads. A county or town can still ban LSVs from a specific road."
+ ],
+ "sources": [
+  "Tex. Transp. Code 551.303 https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.303",
+  "Tex. Transp. Code 551.403 https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.403",
+  "Tex. Transp. Code 551.404 https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404",
+  "Little Elm local golf cart rules https://mcclibraryfunctions.azurewebsites.us/api/ordinanceDownload/13870/535713/pdf",
+  "OpenStreetMap",
+  "FHWA HPMS speed limits"
+ ],
+ "enforcement": {
+  "checked": "2026-12-16",
+  "result": "none_found",
+  "sources": [
+   {
+    "label": "Tex. Transp. Code 551.303",
+    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.303"
+   },
+   {
+    "label": "Tex. Transp. Code 551.403",
+    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.403"
+   },
+   {
+    "label": "Tex. Transp. Code 551.404",
+    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
+   },
+   {
+    "label": "Little Elm local golf cart rules",
+    "url": "https://mcclibraryfunctions.azurewebsites.us/api/ordinanceDownload/13870/535713/pdf"
+   }
+  ],
+  "note": "Little Elm's ordinance adds Chapter 98, Article VIII, operation of golf carts on public streets. No town road ban for LSVs was found. Posted signs do not lift a ban. A golf cart street list that is not digitized stays red for plain golf carts."
+ },
+ "status": "Added (evolution dealers, 2026-12-16)"
+}

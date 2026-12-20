@@ -174,7 +174,12 @@
     return { ll, along: pr.along, matched, off: pr.off, offCount, offRoute: offCount >= 2, arrived, idx, next, toNext, remaining,
       text: arrived ? route.steps[route.steps.length - 1].text : phrase(next, toNext) };
   }
-  const api = { OFF_ROUTE_M, MATCH_BACK_M, MATCH_AHEAD_M, ARRIVE_M, PAST_M, SURE_M, TURN_HEADING_DEG, passed, hav, bearing, turnType, buildSteps, project, status, fmtDist, phrase };
+  // 25 ft in any direction from where guidance started (or the first fix after that).
+  const ENGAGE_M = 25 * 0.3048;
+  function pastEngage(origin, ll) {
+    return !!(origin && ll && Number.isFinite(origin[0]) && Number.isFinite(ll[0]) && hav(origin, ll) > ENGAGE_M);
+  }
+  const api = { OFF_ROUTE_M, MATCH_BACK_M, MATCH_AHEAD_M, ARRIVE_M, ENGAGE_M, PAST_M, SURE_M, TURN_HEADING_DEG, passed, pastEngage, hav, bearing, turnType, buildSteps, project, status, fmtDist, phrase };
   if (typeof module === 'object' && module.exports) module.exports = api;
   root.GCMNav = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

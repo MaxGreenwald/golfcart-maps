@@ -16,15 +16,36 @@ The builders heal the clear cases themselves (islands.heal), so anything left ne
 
 Exit 1 if any region has more red islands or ring-code errors than research/validation_baseline.json allows
 (i.e. a new regression), or any same-road island that is not in the allowlist. Known, reviewed cases live in the baseline; lower it when data gets fixed. `--update-baseline` rewrites the baseline with today's counts (review the diff!).
-Also runs scripts/check_enforcement.py (every live region needs a local enforcement record) on full runs."""
-import json, os, sys, glob, math
+Also runs scripts/check_enforcement.py (every live region needs a local enforcement record) on full runs.
+Also checks public/data/<id>/golf.json and research/golf_policies.json: policy enum, lat/lon,
+and source_url plus checked_date whenever a policy is not unknown or a policy detail is set.
+
+Unknown region keys (including a misspelled rule key such as "rules") fail the run.
+The app reads region.rule; a typo falls back to the state default and can hide a town's own cap."""
+import datetime, json, os, sys, glob, math, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import islands as ISL
 import check_enforcement as CE
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 BASE = os.path.join(ROOT, "research", "validation_baseline.json")
 ALLOW = os.path.join(ROOT, "research", "red_island_allowlist.json")
-POSTED = set("tvmdrknq")   # tagged, verified, mapillary, designated, roundabout-/turn-lane-/same-road-inherited, sources-disagree
+POSTED = set("tvmdrknqs")   # tagged, verified, mapillary, street view, designated, roundabout-/turn-lane-/same-road-inherited, sources-disagree
 MAJOR_OK = ("motorway", "trunk")   # untagged freeways are legitimately red; ignore them
+
+# Keys a region may have in public/data/regions.json. The app reads "rule"
+# (optional per-town override). "rules" is a typo and is not read.
+REGION_KEYS = {
+    "id", "name", "short", "state", "center", "zoom", "bbox",
+    "cover", "slug", "beta", "rule", "hidden", "load_zoom",
+}
+
+def unknown_region_keys(regions):
+    """Return [(id, [unknown keys...]), ...] for region objects with keys the app does not read."""
+    out = []
+    for r in regions:
+        extra = sorted(set(r) - REGION_KEYS)
+        if extra:
+            out.append((r.get("id", "?"), extra))
+    return out
 
 def load(region):
     segs = []
@@ -75,10 +96,190 @@ def same_road(region, segs, allow):
         out.append(x)
     return out
 
+GOLF_POLICIES = {"allowed", "fleet_only", "private_members_only", "unknown"}
+GOLF_DETAILS = ("tire_rules", "trail_fee", "cart_parking_available")
+GOLF_COURSE_KEYS = {
+    "id", "name", "lat", "lon", "website", "phone",
+    "personal_cart_policy", "tire_rules", "trail_fee", "cart_parking_available",
+    "notes", "source_url", "checked_date",
+}
+GOLF_POLICY_KEYS = {
+    "personal_cart_policy", "tire_rules", "trail_fee", "cart_parking_available",
+    "notes", "source_url", "checked_date",
+}
+GOLF_ID = re.compile(r"^osm:[wrn][0-9]+$")
+
+
+def _num(value):
+    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
+
+
+def _filled(value):
+    return value is not None and value != ""
+
+
+def golf_fact_errors(label, obj, course):
+    """Problems for one course or one research/golf_policies.json entry."""
+    out = []
+    allowed_keys = GOLF_COURSE_KEYS if course else GOLF_POLICY_KEYS
+    extra = sorted(set(obj) - allowed_keys)
+    if extra:
+        out.append("%s: unknown key(s): %s" % (label, ", ".join(extra)))
+    policy = obj.get("personal_cart_policy")
+    if policy not in GOLF_POLICIES:
+        out.append("%s: personal_cart_policy must be one of %s" % (label, ", ".join(sorted(GOLF_POLICIES))))
+    for key in ("tire_rules", "trail_fee", "notes", "source_url", "checked_date"):
+        value = obj.get(key)
+        if value is not None and not isinstance(value, str):
+            out.append("%s: %s must be a string or null" % (label, key))
+    parking = obj.get("cart_parking_available", None)
+    if parking is not None and not isinstance(parking, bool):
+        out.append("%s: cart_parking_available must be true, false, or null" % label)
+    if course:
+        if not isinstance(obj.get("id"), str) or not GOLF_ID.match(obj.get("id") or ""):
+            out.append("%s: id must look like osm:w123" % label)
+        if not isinstance(obj.get("name"), str) or not obj.get("name", "").strip():
+            out.append("%s: name is required" % label)
+        lat, lon = obj.get("lat"), obj.get("lon")
+        if not _num(lat) or not _num(lon) or not (-90 <= lat <= 90 and -180 <= lon <= 180):
+            out.append("%s: lat/lon must be finite and on Earth" % label)
+        for key in ("website", "phone"):
+            value = obj.get(key)
+            if value is not None and not isinstance(value, str):
+                out.append("%s: %s must be a string or null" % (label, key))
+    needs_source = (policy != "unknown") or any(_filled(obj.get(key)) for key in GOLF_DETAILS)
+    source, checked = obj.get("source_url"), obj.get("checked_date")
+    pair = _filled(source) or _filled(checked)
+    if needs_source or pair:
+        if not (isinstance(source, str) and source.startswith(("http://", "https://"))):
+            out.append("%s: source_url must be an http(s) link" % label)
+        try:
+            datetime.date.fromisoformat(checked or "")
+        except (TypeError, ValueError):
+            out.append("%s: checked_date must be YYYY-MM-DD" % label)
+        else:
+            if datetime.date.fromisoformat(checked) > datetime.date.today():
+                out.append("%s: checked_date %s is in the future" % (label, checked))
+    return out
+
+
+def golf_problems(data_dir, policies_path, region_ids):
+    """Every region needs golf.json. A non-unknown policy, or any policy detail, needs a source and date."""
+    out = []
+    if not os.path.exists(policies_path):
+        out.append("missing %s" % policies_path)
+        policies = {}
+    else:
+        try:
+            with open(policies_path, encoding="utf-8") as fh:
+                policies = json.load(fh)
+        except (OSError, json.JSONDecodeError) as exc:
+            return ["%s: %s" % (policies_path, exc)]
+        if not isinstance(policies, dict):
+            return ["%s: must be an object keyed by course id" % policies_path]
+        for key, value in policies.items():
+            if not isinstance(key, str) or key.startswith("_"):
+                continue
+            label = "%s[%s]" % (os.path.basename(policies_path), key)
+            if not GOLF_ID.match(key):
+                out.append("%s: key must look like osm:w123" % label)
+            if not isinstance(value, dict):
+                out.append("%s: must be an object" % label)
+                continue
+            out.extend(golf_fact_errors(label, value, course=False))
+    for rid in region_ids:
+        path = os.path.join(data_dir, rid, "golf.json")
+        if not os.path.exists(path):
+            out.append("%s: missing public/data/%s/golf.json" % (rid, rid))
+            continue
+        try:
+            with open(path, encoding="utf-8") as fh:
+                doc = json.load(fh)
+        except (OSError, json.JSONDecodeError) as exc:
+            out.append("%s: %s" % (path, exc))
+            continue
+        if not isinstance(doc, dict):
+            out.append("%s: golf.json must be an object" % rid)
+            continue
+        if not isinstance(doc.get("source"), str) or not doc.get("source").strip():
+            out.append("%s: source is required" % rid)
+        try:
+            datetime.date.fromisoformat(doc.get("generated") or "")
+        except (TypeError, ValueError):
+            out.append("%s: generated must be YYYY-MM-DD" % rid)
+        courses = doc.get("courses")
+        if not isinstance(courses, list):
+            out.append("%s: courses must be a list" % rid)
+            continue
+        ids = []
+        for i, course in enumerate(courses):
+            label = "%s courses[%d]" % (rid, i)
+            if not isinstance(course, dict):
+                out.append("%s: must be an object" % label)
+                continue
+            out.extend(golf_fact_errors(label, course, course=True))
+            if isinstance(course.get("id"), str):
+                ids.append(course["id"])
+        dup = sorted({i for i in ids if ids.count(i) > 1})
+        if dup:
+            out.append("%s: duplicate course id(s): %s" % (rid, ", ".join(dup)))
+        maps_path = os.path.join(data_dir, rid, "golf_maps.json")
+        if os.path.exists(maps_path):
+            out.extend(golf_maps_problems(rid, maps_path, set(ids)))
+    return out
+
+
+def golf_maps_problems(rid, path, course_ids):
+    """Optional golf_maps.json: mapped course ids must exist, and geometry lists must be arrays."""
+    out = []
+    try:
+        with open(path, encoding="utf-8") as fh:
+            doc = json.load(fh)
+    except (OSError, json.JSONDecodeError) as exc:
+        return ["%s: %s" % (path, exc)]
+    if not isinstance(doc, dict):
+        return ["%s: golf_maps.json must be an object" % rid]
+    courses = doc.get("courses")
+    if not isinstance(courses, dict):
+        return ["%s: golf_maps.json courses must be an object" % rid]
+    mapped = doc.get("mapped")
+    if mapped is not None and not isinstance(mapped, list):
+        out.append("%s: golf_maps.json mapped must be a list" % rid)
+    for cid, feat in courses.items():
+        label = "%s golf_maps[%s]" % (rid, cid)
+        if cid not in course_ids:
+            out.append("%s: course id is not in golf.json" % label)
+        if not isinstance(feat, dict):
+            out.append("%s: must be an object" % label)
+            continue
+        holes = feat.get("holes") if "holes" in feat else feat.get("h")
+        if holes is not None and not isinstance(holes, list):
+            out.append("%s: holes must be a list" % label)
+            continue
+        for key in ("greens", "fairways", "paths", "g", "f", "p"):
+            if key in feat and not isinstance(feat.get(key), list):
+                out.append("%s: %s must be a list" % (label, key))
+        for hole in holes or []:
+            if isinstance(hole, dict):
+                if not isinstance(hole.get("n"), int) or not isinstance(hole.get("pts"), list):
+                    out.append("%s: hole needs n and pts" % label)
+                    break
+            elif not (isinstance(hole, list) and hole and isinstance(hole[0], int) and isinstance(hole[-1], list)):
+                out.append("%s: hole needs n and pts" % label)
+                break
+    return out
+
+
 def main(argv):
-    regions = [r["id"] for r in json.load(open(os.path.join(ROOT, "public", "data", "regions.json")))]
+    raw_regions = json.load(open(os.path.join(ROOT, "public", "data", "regions.json")))
+    regions = [r["id"] for r in raw_regions]
     only = [a for a in argv if not a.startswith("--")]
     if only: regions = [r for r in regions if r in only]
+    key_bad = unknown_region_keys(raw_regions)
+    if key_bad:
+        for rid, keys in key_bad:
+            hint = " (the app reads 'rule', not 'rules')" if "rules" in keys else ""
+            print(f"FAIL {rid:12} unknown region key(s): {', '.join(keys)}{hint}")
     base = json.load(open(BASE)) if os.path.exists(BASE) else {}
     bi, br = base.get("red_islands", {}), base.get("ring_code_errors", {})
     allow = json.load(open(ALLOW))["islands"] if os.path.exists(ALLOW) else []
@@ -111,13 +312,24 @@ def main(argv):
         print(json.dumps({r: len(sr) for r, sr in sr_all.items()}))
         json.dump([{"region": r, **{k: x[k] for k in ("name", "m", "hw", "codes", "mph_in", "mph_out", "kind", "at", "src")}, "status": (x["allow"] or {}).get("status", "NEW")} for r, x in rows],
                   open(os.path.join(ROOT, "research", "red_islands_report.json"), "w"), indent=1)
+    golf_ids = only if only else [r["id"] for r in raw_regions]
+    gerr = golf_problems(os.path.join(ROOT, "public", "data"), os.path.join(ROOT, "research", "golf_policies.json"), golf_ids)
+    for e in gerr:
+        print("FAIL golf", e)
+    if gerr:
+        bad.append("golf")
+    else:
+        print("ok   golf regions=%d" % len(golf_ids))
     if "--update-baseline" in argv:
         json.dump({**{k: v for k, v in base.items() if k not in ("red_islands", "ring_code_errors")}, "_note": base.get("_note", "Reviewed known cases. Fail = more than this. Lower when fixed; raise only after checking the listed islands."),
                    "red_islands": dict(sorted({**bi, **counts}.items())), "ring_code_errors": dict(sorted({**br, **{k: v for k, v in rcounts.items() if v}}.items()))},
                   open(BASE, "w"), indent=1); print("baseline written", BASE)
-        return 0
+        if not key_bad and not gerr:
+            return 0
     if not only:   # local-enforcement gate: every live region must record its sheriff/police/city source check
         if CE.main([a for a in argv if a == "--strict"]): bad.append("enforcement")
+    if key_bad:
+        bad.append("region_keys")
     print("RESULT", "ALL OK" if not bad else "FAIL " + ",".join(sorted(set(bad))))
     return 1 if bad else 0
 

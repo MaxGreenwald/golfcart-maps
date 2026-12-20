@@ -9,6 +9,9 @@ Output: `public/data/roads.json` (compact array format: [nameIdx, highway, mph|n
 Classification: OSM `maxspeed` (mph) when tagged; else residential/living_street/service/unclassified → 25 (inferred); tertiary → unknown; secondary and above → assumed >35 (forbidden).
 A short piece of a road can't be red on its own when the same road is posted ≤35 on both sides (scripts/islands.py; CI checks every region against research/red_island_allowlist.json).
 
+## New region
+After `scripts/build_region.py <id>` writes the roads, run `python3 scripts/build_golf.py <id>`. That writes `public/data/<id>/golf.json` (named OpenStreetMap courses that touch the region). Then run `python3 scripts/build_golf_maps.py <id>` to write `public/data/<id>/golf_maps.json` (OSM hole numbers, greens, fairways, and on-course cart paths). Refresh every town with `python3 scripts/build_golf_maps.py`. Then research personal-cart rules for each course from its public page: whether personally owned carts are allowed or the course is fleet carts only, tire-size limits, trail fee, and cart parking. Record a checked policy in `research/golf_policies.json` with `source_url` and `checked_date`. Leave the course `unknown` until that page is checked. Do not guess.
+
 ## Run locally
     cd public && python3 -m http.server 8000      # raw source; the service worker caches nothing here
     python3 scripts/build_web.py && (cd dist && python3 -m http.server 8000)   # exactly what gets deployed
@@ -23,7 +26,7 @@ The one deploy command (needs `CLOUDFLARE_API_TOKEN`):
 
     scripts/deploy_web.sh preview <branch>   # https://<branch>.golfcart-maps.pages.dev
     scripts/deploy_web.sh production --max-ok <Max chat or card id>
-        # https://golfcartmap.com — refuses unless HEAD equals origin/master
+        # https://golfcartmap.com. Refuses unless HEAD equals origin/master and the ref is on the deploy allowlist.
     scripts/deploy_worker.sh preview partner|analytics
     scripts/deploy_worker.sh production partner|analytics --max-ok <Max chat or card id>
 

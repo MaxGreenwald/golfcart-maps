@@ -1,19 +1,18 @@
 """Max, Oct 22: the black Download on the App Store badge, and never the word testflight on the page.
 The badge and the MobileApplication installUrl point at the live App Store listing (Nov 4 2026).
 The map page og:description still ends with "Free to use." (Max Oct 22)."""
-import os, re, sys, tempfile, unittest
+import os, re, sys, unittest
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
-import build_web as B, seo_common as C
+import gcm_built, seo_common as C
 URL = "https://apps.apple.com/us/app/golf-cart-maps/id6823958385"
 def strip_urls(t): return t.replace(URL, "")
 class AppStoreBadge(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.t = tempfile.TemporaryDirectory(); cls.out = os.path.join(cls.t.name, "w"); B.build(out=cls.out, native=False)
+        cls.out = gcm_built.web()
         cls.home = open(os.path.join(cls.out, "index.html")).read()
         cls.map = open(os.path.join(cls.out, "map.html")).read()
-    @classmethod
-    def tearDownClass(cls): cls.t.cleanup()
     def test_constant_is_the_live_listing(self):
         self.assertEqual(C.APPSTORE, URL)
         self.assertFalse(hasattr(C, "TESTFLIGHT"))
@@ -45,9 +44,9 @@ class AppStoreBadge(unittest.TestCase):
         self.assertIn(banner, self.map)
         self.assertEqual(C.APP_ID, "6823958385")
     def test_og_free_text_unchanged(self):
-        # Map page (public/index.html) keeps the standing og line. Landing keeps " Free to use."
+        # Map page (public/index.html) keeps the standing og line. Landing dropped " Free to use." (Max t826u).
         for frozen in re.findall(r'<meta (?:property="og:description"|name="twitter:description")[^>]*>', open(os.path.join(C.PUB, "index.html")).read()):
             self.assertIn(frozen, self.map)
             self.assertTrue(frozen.endswith('Free to use.">'))
-        self.assertRegex(self.home, r'<meta property="og:description" content="[^"]* Free to use\."')
+        self.assertNotRegex(re.search(r'<meta property="og:description" content="([^"]*)"', self.home).group(1), r"(?i)free")
 if __name__ == "__main__": unittest.main()

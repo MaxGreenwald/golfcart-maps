@@ -8,9 +8,11 @@
 #       -> https://golfcartmap.com
 #
 # Production calls the shared gate (scripts/prod_gate.sh) before any build or wrangler
-# call. The gate exits 1 when --max-ok is missing, the branch is not master,
+# call. The gate exits 1 when --max-ok is missing or not on the deploy allowlist
+# (GCM_DEPLOY_REFS, default /workspace/gcm/approvals/deploy_refs.json; relay-shaped
+# and reused one_time refs are refused), the branch is not master,
 # public/ functions/ lib/ are dirty, or HEAD is not origin/master
-# (an unpushed or local-only commit).
+# (an unpushed or local-only commit). --new-region-ok does not use that allowlist.
 #
 # After a production Pages upload, this runs scripts/verify_live against
 # https://golfcartmap.com and appends one line to $GCM_BOT_LOG
@@ -18,6 +20,9 @@
 # set GCM_BOT_LOG to a writable file there. Line format:
 #   YYYY-MM-DD HH:MM PT commit=<12 hex> max-ok=<ref> PASS|FAIL
 # verify_live FAIL still appends the line, then this script exits non-zero.
+# Before the build, production runs scripts/check_cloudflare_account.py and
+# scripts/check_playwright_chromium.py and exits 1 with no upload and no log line if
+# CLOUDFLARE_ACCOUNT_ID is unset or empty, or if Playwright Chromium cannot launch (verify_live needs it).
 #
 # Needs CLOUDFLARE_API_TOKEN in the environment. WRANGLER overrides the wrangler binary
 # (default: /workspace/.wr3/node_modules/.bin/wrangler, else npx wrangler@3).
@@ -72,8 +77,22 @@ done
 case "$mode" in
   production)
     # Before build, unit tests, or wrangler. Same gate the worker deploy uses.
-    bash scripts/prod_gate.sh --max-ok "$max_ok" --new-region-ok "$new_region_ok" --live-commit "$live_commit" --paths public functions lib \
+    bash scripts/prod_gate.sh --step web --max-ok "$max_ok" --new-region-ok "$new_region_ok" --live-commit "$live_commit" --paths public functions lib \
       --dirty-msg "uncommitted changes in public/ functions/ lib/; commit first"
+    # wrangler pages deploy needs CLOUDFLARE_ACCOUNT_ID. Check it is set (presence only, the value
+    # is never printed) before the build or any wrangler call, so a missing one stops here: no
+    # upload, no bot-log line, the one_time ref stays unused.
+    python3 scripts/check_cloudflare_account.py || {
+      echo "production deploy refused: CLOUDFLARE_ACCOUNT_ID missing; export CLOUDFLARE_ACCOUNT_ID, then deploy again" >&2
+      exit 1
+    }
+    # verify_live runs after the upload and needs Playwright Chromium. Check it now, before
+    # the build or any wrangler call, so a missing browser stops here: no upload, no bot-log
+    # line, the one_time ref stays unused (the gate check above does not record use).
+    python3 scripts/check_playwright_chromium.py || {
+      echo "production deploy refused: Playwright Chromium missing; run: python3 -m playwright install chromium, then deploy again" >&2
+      exit 1
+    }
     branch=master
     ;;
   preview)
@@ -105,6 +124,6 @@ if [ "$mode" = production ]; then
   rc=$?
   set -e
   if [ "$rc" -eq 0 ]; then status=PASS; else status=FAIL; fi
-  bash scripts/prod_gate.sh --append-log --max-ok "${max_ok:-new-region-ok:$new_region_ok}" --status "$status"
+  bash scripts/prod_gate.sh --append-log --step web --max-ok "${max_ok:-new-region-ok:$new_region_ok}" --status "$status"
   exit "$rc"
 fi

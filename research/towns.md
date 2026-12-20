@@ -34,7 +34,7 @@
 | 28 | Senoia | GA | Cart town | — | https://golfcarttowns.com/town/senoia-ga/ | N |
 | 29 | Conyers | GA | Cart ordinance | — | https://golfcarttowns.com/town/conyers-ga/ | N |
 | 30 | Augusta | GA | Cart ordinance | — | https://library.municode.com/ga/augusta-richmond_county/ordinances/code_of_ordinances?nodeId=1416145 | N |
-| 31 | Euharlee | GA | Cart ordinance | — | https://euharlee.com/wp-content/uploads/2024/04/Ordinance-2025-03-Golf-Cart-Amended-5-6-2025-1.pdf | N |
+| 31 | Euharlee | GA | Cart ordinance | n/a | https://library.municode.com/ga/euharlee/codes/code_of_ordinances?nodeId=PTIICOOR_CH22TRVE | N |
 | 32 | St. Marys | GA | Cart town | — | https://panethos.wordpress.com/2024/08/08/working-list-golf-cart-friendly-cities-and-towns/ | N |
 | 33 | Avalon (Catalina Island) | CA | Island | ~2,040 autoette permits (1,700 res + 170 biz + 125 rental + 45) | https://thecatalinaislander.com/council-looks-at-vehicle-code/ | N |
 | 34 | Put-in-Bay | OH | Lake island | rental cap 1,730 (865 village + 865 twp) | https://codelibrary.amlegal.com/codes/putinbay/latest/putinbay_oh/0-0-0-19871 | N |

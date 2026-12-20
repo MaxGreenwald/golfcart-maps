@@ -1,0 +1,76 @@
+{
+ "slug": "long-beach",
+ "region": "longbeach",
+ "name": "Long Beach",
+ "state": "CA",
+ "question_title": "Can you drive a golf cart in Long Beach?",
+ "answer_short": "Yes, with the California caps. In Long Beach, a golf cart may use a street posted 25 mph or less in a business or residence district, and a street-legal LSV may use a road posted 35 mph or less.",
+ "golf_cart": {
+  "allowed": "yes",
+  "roads": "Streets posted 25 mph or less",
+  "speed_line": "25 mph",
+  "notes": "Business or residence district"
+ },
+ "lsv": {
+  "allowed": "yes",
+  "roads": "Roads posted 35 mph or less",
+  "speed_line": "35 mph",
+  "notes": "Registered and insured"
+ },
+ "rules": [
+  {
+   "topic": "Golf carts",
+   "rule": "Golf carts on highways posted 25 mph or less in a business or residence district",
+   "citation": "CVC 21716",
+   "source_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21716"
+  },
+  {
+   "topic": "LSV roads",
+   "rule": "LSVs on roads posted 35 mph or less; they may cross faster roads at intersections",
+   "citation": "CVC 21260",
+   "source_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21260"
+  },
+  {
+   "topic": "Local rules",
+   "rule": "Long Beach Municipal Code Chapter 10.70 sets golf cart crossing zones.",
+   "citation": "Long Beach golf cart rules",
+   "source_url": "https://library.municode.com/ca/long_beach/codes/municipal_code?nodeId=TIT10VETR_CH10.70GOCACRZO"
+  }
+ ],
+ "banned_roads": [
+  {
+   "name": "Roads posted over 35 mph",
+   "rule": "LSVs cross only, at an intersection",
+   "crossings_ok": true
+  }
+ ],
+ "faq": [
+  {
+   "q": "Where can I drive my LSV in Long Beach?",
+   "a": "Roads posted 35 mph or less. Registered and insured. A town or county can still ban LSVs from a specific road, and posted signs win."
+  },
+  {
+   "q": "Can I take an LSV on a 40 mph road in Long Beach?",
+   "a": "No. California keeps LSVs on roads posted 35 mph or less. An LSV may cross a faster road at an intersection."
+  },
+  {
+   "q": "Does this map cover all of Long Beach?",
+   "a": "No. It covers a box around Long Beach and the nearby streets. Roads outside the box are not drawn."
+  }
+ ],
+ "rental_shops": [],
+ "nearby": [],
+ "map_center": [
+  33.8279,
+  -118.1669
+ ],
+ "zoom": 15,
+ "published": "2026-12-16",
+ "last_checked": "2026-12-16",
+ "checked_by": "Golf Cart Maps",
+ "sources": [
+  "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21260",
+  "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21716",
+  "https://library.municode.com/ca/long_beach/codes/municipal_code?nodeId=TIT10VETR_CH10.70GOCACRZO"
+ ]
+}

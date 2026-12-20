@@ -1,0 +1,43 @@
+{
+ "name": "Maravilla (South Walton Golf Cart Rentals shop map, Dec 4 2026, shop note: Cannot Rent)",
+ "source": "Google My Map mid=1MhmjGNBHnBapMGvZk_m8kWItwvVQySs, KML placemark \"Maravilla\"; untrusted shop data",
+ "geojson": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -86.392076,
+     30.379067
+    ],
+    [
+     -86.391008,
+     30.379003
+    ],
+    [
+     -86.391013,
+     30.380632
+    ],
+    [
+     -86.392569,
+     30.380997
+    ],
+    [
+     -86.392548,
+     30.380595
+    ],
+    [
+     -86.392086,
+     30.380229
+    ],
+    [
+     -86.39206,
+     30.379132
+    ],
+    [
+     -86.392076,
+     30.379067
+    ]
+   ]
+  ]
+ }
+}

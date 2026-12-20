@@ -43,6 +43,44 @@ class TownPages(unittest.TestCase):
             self.assertIn(f'href="/map/{t["region"]}?lat=', h)
             for n in t["nearby"]: self.assertTrue(os.path.exists(os.path.join(self.out, t["region"], n + ".html")), (t["slug"], n))
             self.assertIn(f"<loc>{C.SITE}/{t['region']}/{t['slug']}</loc>", self.sm)
+    def test_borrowed_local_sources(self):
+        # Gary GTM, Dec 17 2026: Weatherford and Largo linked another town's golf cart page, and Aledo's local rule
+        # carried a leftover Weatherford sentence. Pinellas Park's and Aledo's own guides keep their sources.
+        load = lambda reg, slug: json.load(open(os.path.join(T.TOWNS, reg, slug + ".json")))
+        aledo_url = "https://aledoledger.com/news/aledo-golf-cart-ordinance-what-the-adopted-rules-say-2026-o-24-bicycles-e-bikes-2026-o-25/"
+        pp_url = "https://www.pinellaspark.gov/847/Golf-Cart-Community"
+        wf = load("weatherford", "weatherford")
+        self.assertNotIn(aledo_url, wf["sources"]); self.assertFalse([r for r in wf["rules"] if "aledoledger" in r["source_url"]])
+        self.assertNotIn("Weatherford", " ".join(r["rule"] for r in wf["rules"]))
+        lg = load("pinellaspark", "largo")
+        self.assertNotIn(pp_url, lg["sources"]); self.assertFalse([r for r in lg["rules"] if "pinellaspark.gov" in r["source_url"]])
+        al = load("weatherford", "aledo")
+        al_loc = [r for r in al["rules"] if r["topic"] == "Local rules"]
+        self.assertEqual(len(al_loc), 1); self.assertNotIn("Weatherford", al_loc[0]["rule"])
+        self.assertIn("Aledo adopted a golf cart ordinance in 2026", al_loc[0]["rule"]); self.assertEqual(al_loc[0]["source_url"], aledo_url)
+        pp_loc = [r for r in load("pinellaspark", "pinellas-park")["rules"] if r["topic"] == "Local rules"]
+        self.assertEqual(len(pp_loc), 1); self.assertEqual(pp_loc[0]["source_url"], pp_url)
+        for t in (wf, lg):   # state statute rows stay
+            self.assertGreaterEqual(len(t["rules"]), 2, t["slug"])
+    def test_batch3_roads_to_avoid(self):
+        # Gary GTM, Dec 17 2026: "Roads to avoid" said "Roads posted over 35 mph" on batch 3 guides whose state LSV cap is
+        # lower, and said crossing at intersections is OK where the cited Idaho and Kentucky rules are narrower.
+        load = lambda reg, slug: json.load(open(os.path.join(T.TOWNS, reg, slug + ".json")))
+        caps = {"IL": (30, ["amboyil/amboy-il", "fairburyil/fairbury-il", "forsythil/forsyth-il", "fultonil/fulton-il", "glencarbon/glen-carbon", "mahomet/mahomet"]),
+                "PA": (25, ["hatfieldpa/hatfield-pa", "leola/leola", "longpond/long-pond"]),
+                "NJ": (25, ["bayvillenj/bayville-nj"])}
+        for st, (cap, guides) in caps.items():
+            for g in guides:
+                names = [b["name"] for b in load(*g.split("/"))["banned_roads"]]
+                self.assertIn(f"Roads posted over {cap} mph", names, g); self.assertNotIn("Roads posted over 35 mph", names, g)
+        cross = {"LSVs may not cross a highway posted over 45 mph": ["haydenid/hayden-id", "starid/star-id", "twinfalls/twin-falls"],
+                 "LSVs cross faster roads only at a signalized intersection": ["smithsgrove/smiths-grove"]}
+        for rule, guides in cross.items():
+            for g in guides:
+                rows = [b for b in load(*g.split("/"))["banned_roads"] if b["name"] == "Roads posted over 35 mph"]
+                self.assertEqual(len(rows), 1, g); self.assertEqual(rows[0]["rule"], rule, g); self.assertFalse(rows[0]["crossings_ok"], g)
+        for g in ["commercecity/commerce-city", "branson/branson"]:   # other batch 3 guides keep the 35 mph line
+            self.assertEqual(load(*g.split("/"))["banned_roads"], [{"name": "Roads posted over 35 mph", "rule": "LSVs cross only, at an intersection", "crossings_ok": True}], g)
     def test_live_http(self):
         base = os.environ.get("URL")
         if not base: self.skipTest("set URL to fetch pages over HTTP")

@@ -1,0 +1,67 @@
+{
+ "name": "Adagio Condos (South Walton Golf Cart Rentals shop map, Dec 4 2026, shop note: Golf Carts are not allowed on our property per Adagio HOA rules)",
+ "source": "Google My Map mid=1MhmjGNBHnBapMGvZk_m8kWItwvVQySs, KML placemark \"Adagio Condos\"; untrusted shop data",
+ "geojson": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -86.206288,
+     30.341339
+    ],
+    [
+     -86.206583,
+     30.341116
+    ],
+    [
+     -86.206883,
+     30.341177
+    ],
+    [
+     -86.207355,
+     30.340575
+    ],
+    [
+     -86.207447,
+     30.340024
+    ],
+    [
+     -86.20743,
+     30.339691
+    ],
+    [
+     -86.205848,
+     30.339269
+    ],
+    [
+     -86.205719,
+     30.339691
+    ],
+    [
+     -86.205902,
+     30.339825
+    ],
+    [
+     -86.205703,
+     30.340538
+    ],
+    [
+     -86.205885,
+     30.340964
+    ],
+    [
+     -86.206132,
+     30.340959
+    ],
+    [
+     -86.206036,
+     30.34113
+    ],
+    [
+     -86.206288,
+     30.341339
+    ]
+   ]
+  ]
+ }
+}
