@@ -140,6 +140,8 @@ jobs:
         run: node --test tests/anywhere.test.mjs
       - name: Local-first search (bias, distance rerank, far label)
         run: node --test tests/geosearch.test.mjs
+      - name: Searchable town picker (city, state, A-Z filter)
+        run: node --test tests/citypick.test.mjs
       - name: Saved places (Home, Favorite beach, favorites)
         run: node --test tests/places.test.mjs
       - name: Offline city download (node --test)
@@ -248,6 +250,9 @@ jobs:
       - name: "test_city_chip (city chip in the top row, A-Z, San Diego default, switching re-centers, back/forward)"
         if: matrix.shard == 'layout'
         run: python scripts/test_city_chip.py
+      - name: "test_city_picker (search by town or state, pick a filtered town, A-Z, Escape closes)"
+        if: matrix.shard == 'layout'
+        run: python scripts/test_city_picker.py
       - name: "test_regions (saved choice, Villages routes, Greenwich within 50 mi, far-away defaults to San Diego)"
         if: matrix.shard == 'layout'
         run: python scripts/test_regions.py
