@@ -84,6 +84,9 @@ test('the map probes LSV and risky before showing recovery buttons', () => {
   assert.equal(html.includes('\u2014') && html.includes('Risky mode lets a route'), false);
   assert.ok(html.indexOf('id="rnote"') < html.indexOf('id="whatRisky"'));
   assert.match(html, /id="riskyHelp"/);
-  assert.match(app, /500 ft/);
-  assert.match(app, /RULE\.max_posted\|\|35/);
+  const HELP = 'Risky mode lets a route use short stretches (up to 500 ft) on roads that likely do not allow carts. Use at your own risk, and always follow posted signs.';
+  assert.ok(html.includes(HELP));
+  assert.ok(app.includes(HELP));
+  assert.equal(html.includes('roads posted over 35 mph to bridge gaps'), false);
+  assert.equal(app.includes('bridge gaps between legal streets'), false);
 });
