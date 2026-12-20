@@ -201,6 +201,37 @@ test('topIidsByTown ranks the busiest install in a town and rejects a bad town',
   assert.throws(() => topIidsByTown(qOf(db), 7, NOW, { town: '../x' }), /bad town/);
 });
 
+test('guide conversion counts views and map, App Store, and Play clicks by source page', () => {
+  const OTHER = '99999999-9999-4999-8999-999999999999';
+  const db = dbWith([
+    { iid: REAL, event: 'guide_view', town: 'portaransas', props: { page: '/portaransas' } },
+    { iid: REAL, event: 'guide_view', town: 'portaransas', props: { page: '/portaransas' } },
+    { iid: OTHER, event: 'guide_view', town: 'portaransas', props: { page: '/portaransas/port-aransas' } },
+    { iid: REAL, event: 'guide_cta_click', town: 'portaransas', props: { page: '/portaransas', target: 'map', dest: '/map/portaransas' } },
+    { iid: REAL, event: 'guide_cta_click', town: 'portaransas', props: { page: '/portaransas', target: 'app_store', dest: '/us/app/golf-cart-maps/id6823958385' } },
+    { iid: OTHER, event: 'guide_cta_click', town: 'portaransas', props: { page: '/portaransas/port-aransas', target: 'play_store', dest: '/store/apps/details' } },
+    { iid: OTHER, event: 'guide_view', town: null, props: { page: '/guides/golf-cart-laws-by-state-2026' } },
+    { iid: OTHER, event: 'guide_cta_click', town: null, props: { page: '/guides/golf-cart-laws-by-state-2026', target: 'map', dest: '/map' } },
+    { iid: E2E, event: 'guide_view', props: { page: '/portaransas', internal: 'e2e' } },
+    { iid: E2E, event: 'guide_cta_click', props: { page: '/portaransas', target: 'map', internal: 'e2e' } },
+    { iid: DENY, event: 'guide_view', props: { page: '/sandiego' } },
+    { iid: SIM, event: 'guide_cta_click', props: { page: '/sandiego', target: 'map', internal: 'sim' } },
+  ]);
+  const guides = computeStats(qOf(db), 7, NOW, { extraIids: [DENY] }).guides;
+  const by = Object.fromEntries(guides.map(r => [r.page, r]));
+  assert.equal(by['/portaransas'].views, 2);
+  assert.equal(by['/portaransas'].clicks, 2);
+  assert.equal(by['/portaransas'].map, 1);
+  assert.equal(by['/portaransas'].app_store, 1);
+  assert.equal(by['/portaransas'].play_store, 0);
+  assert.equal(by['/portaransas'].view_installs, 1);
+  assert.equal(by['/portaransas/port-aransas'].views, 1);
+  assert.equal(by['/portaransas/port-aransas'].play_store, 1);
+  assert.equal(by['/guides/golf-cart-laws-by-state-2026'].views, 1);
+  assert.equal(by['/guides/golf-cart-laws-by-state-2026'].map, 1);
+  assert.equal(by['/sandiego'], undefined, 'internal and denylisted guide traffic stays out');
+});
+
 test('rowIsInternalSql stays under SQLite expression-tree depth 100', () => {
   const db = dbWith([{ iid: REAL, event: 'session' }]);
   const sig = rowIsInternalSql('props');

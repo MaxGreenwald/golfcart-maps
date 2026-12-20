@@ -52,6 +52,26 @@ class RouteFunnel(unittest.TestCase):
         self.assertNotIn("| searched |", md)
 
 
+class GuideConversion(unittest.TestCase):
+    BASE = {"weekly_active": 1, "weekly_active_route_users": 1, "days": 7, "totals": {}, "daily": []}
+
+    def test_section_lists_views_and_clicks_by_page(self):
+        s = dict(self.BASE, guides=[
+            {"page": "/portaransas", "views": 10, "clicks": 4, "map": 3, "app_store": 1, "play_store": 0},
+            {"page": "/guides/golf-cart-laws-by-state-2026", "views": 5, "clicks": 1, "map": 1, "app_store": 0, "play_store": 0},
+        ])
+        md = D.render(s, "production", "https://x/stats", "2026-12-20")
+        self.assertIn("## Guide conversion", md)
+        self.assertIn("| /portaransas | 10 | 4 | 3 | 1 | 0 | 30% |", md)
+        self.assertIn("| /guides/golf-cart-laws-by-state-2026 | 5 | 1 | 1 | 0 | 0 | 20% |", md)
+        self.assertNotIn("\u2014", md)
+
+    def test_older_worker_says_so(self):
+        md = D.render(self.BASE, "production", "https://x/stats", "2026-12-20")
+        self.assertIn("## Guide conversion", md)
+        self.assertIn("not available yet", md)
+
+
 class FailedSearches(unittest.TestCase):
     BASE = {"weekly_active": 1, "weekly_active_route_users": 1, "days": 7, "totals": {}, "daily": [],
             "towns": [{"town": "sd", "routes_searched": 30}]}

@@ -1,4 +1,4 @@
-// Charger layer ($10/yr). Golf Cart Map Unlimited ($1/month) covers routes and golf course pins. Roads stay visible.
+// Charger layer ($10/yr). Golf Cart Map Unlimited ($1/month) covers routes and full golf course details. Roads stay visible.
 // The iOS app never loads Stripe Checkout in the WebView. Map subscribe opens Safari.
 (function(){
 const K='gcm_chg_unlock',MK='gcm_map_unlock',EXT='https://golfcartmap.com/?upgrade=map';
@@ -12,7 +12,7 @@ const mapLoad=()=>{try{return JSON.parse(localStorage.getItem(MK))}catch(_){retu
 const mapSave=t=>{t.at=Date.now();if(!t.plan)t.plan='map';localStorage.setItem(MK,JSON.stringify(t));lockUI()};
 const mapUnlocked=()=>{const t=mapLoad();return !!(t&&t.token&&t.plan==='map'&&t.exp*1000>Date.now())};
 const iosRoute=()=>!!window.GCM_IOS;
-function lockUI(){const b=$('cChg');if(b)b.classList.toggle('locked',!unlocked());const g=$('cGolf');if(g)g.classList.toggle('locked',!mapOpen())}
+function lockUI(){const b=$('cChg');if(b)b.classList.toggle('locked',!unlocked())}
 async function api(p,o){try{const r=await fetch((window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()?'https://golfcartmap.com':'')+'/api/'+p,o);let j={};try{j=await r.json()}catch(_){}return{ok:r.ok,status:r.status,j}}catch(_){return{ok:false,status:0,j:{}}}}
 const post=b=>({method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});
 function close(){const s=$('paySheet');if(s)s.remove()}

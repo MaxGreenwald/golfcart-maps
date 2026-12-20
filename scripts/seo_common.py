@@ -106,6 +106,37 @@ def android_app():  # the Android app (Android Auto built in); no ratings until 
 
 DQ, SQ = chr(34), chr(39)  # quote characters for the data-ev and data-p attributes
 
+# First path segments that are site pages, not town guides. /guides/* is always a guide.
+GUIDE_RESERVED = {
+    "map", "golf-cart-maps", "lsv", "compare", "app", "privacy", "partner",
+    "for-rental-shops", "for-manufacturers", "road-coverage", "evolution",
+    "mfg", "video", "p", "s", "q", "cart", "data", "api", "_preview",
+}
+GUIDE_SLUG = re.compile(r"^[a-z0-9][a-z0-9-]{0,47}$")
+
+
+def is_guide_path(path):
+    """True for town guides (/<town>, /<town>/<area>) and /guides/* pages."""
+    if not path or path == "/":
+        return False
+    path = path.split("?", 1)[0].split("#", 1)[0].rstrip("/") or "/"
+    parts = [p for p in path.split("/") if p]
+    if not parts or not all(GUIDE_SLUG.match(p) for p in parts):
+        return False
+    if parts[0] == "guides":
+        return len(parts) <= 3
+    if parts[0] in GUIDE_RESERVED:
+        return False
+    return len(parts) in (1, 2)
+
+
+def guide_track_html(path):
+    """Body attribute and script tags for guide-page view/click tracking. Empty on other pages."""
+    if not is_guide_path(path):
+        return "", ""
+    clean = path.split("?", 1)[0].split("#", 1)[0].rstrip("/") or path
+    return ' data-gcm-guide="%s"' % e(clean), '<script defer src="/guide_track.js"></script>'
+
 def store_badges(position, w=143, h=48, play_w=None):
     """App Store and Google Play badges side by side (.stores row). play_w defaults to the same height at the Play badge ratio."""
     pw = play_w or round(h * 180 / 53.333)
@@ -181,6 +212,7 @@ def page(title, desc, path, body, ld, extra_head="", footer_status=None, og_type
         twitter = (f'<meta name="twitter:title" content="{e(title)}">'
                    f'<meta name="twitter:description" content="{e(desc)}">'
                    f'<meta name="twitter:image" content="{SITE}/og-v4.png">')
+    guide_attr, guide_js = guide_track_html(path)
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}">
@@ -191,13 +223,13 @@ def page(title, desc, path, body, ld, extra_head="", footer_status=None, og_type
 <meta name="theme-color" content="#e8f7f8"><meta name="apple-itunes-app" content="app-id={APP_ID}">{extra_head}
 <style>{CSS}</style>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
-</head><body>
+</head><body{guide_attr}>
 <header><a class="home" href="/">🏖️ {BRAND}</a><a class="nav-app nav-app-bar" href="{APPSTORE}" data-ev="app_store_click" data-p='{{"position":"nav"}}'>Get the App</a><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span class="nav-burger" aria-hidden="true"></span></button><nav id="site-nav" aria-label="Site"><a href="/map">Map</a><a href="/golf-cart-maps">Towns</a><a href="/guides/">Guides</a><a href="/for-rental-shops">For Rental Shops</a><a href="/for-manufacturers">For Manufacturers</a><a class="nav-app" href="{APPSTORE}" data-ev="app_store_click" data-p='{{"position":"nav"}}'>Get the App</a></nav></header>
 <main>
 {body}
 </main>
 <footer><p class="muted">{BRAND} (golfcartmap.com){POS.FOOTER_STATUS if footer_status is None else footer_status}. Not legal advice; posted signs and local law win. Updated {e(today())}. &copy; {LEGAL}. <a href="/guides/">Guides</a> · <a href="/privacy">Privacy</a> · <a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a> · <a href="{GOLF_CAR_OPTIONS}" target="_blank" rel="noopener">Golf Car Options</a> · Contact: <a href="mailto:{CONTACT}">{CONTACT}</a></p></footer>
-<script defer src="/track.js"></script><script>addEventListener('load',function(){{var T=window.GCMTrack;if(!T)return;document.addEventListener('click',function(ev){{var a=ev.target.closest&&ev.target.closest('a[data-ev]');if(a)T.track(a.dataset.ev,JSON.parse(a.dataset.p||'{{}}'))}})}})</script>
+<script defer src="/track.js"></script>{guide_js}<script>addEventListener('load',function(){{var T=window.GCMTrack;if(!T)return;document.addEventListener('click',function(ev){{var a=ev.target.closest&&ev.target.closest('a[data-ev]');if(a)T.track(a.dataset.ev,JSON.parse(a.dataset.p||'{{}}'))}})}})</script>
 <script defer src="/hubspot.js"></script>
 {NAV_JS}
 </body></html>
