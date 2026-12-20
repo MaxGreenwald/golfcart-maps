@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.matchimus.golfcartmaps",
+      "sha256_cert_fingerprints": [
+        "4C:96:A1:16:36:DF:F6:09:BF:BA:9D:07:B5:AB:94:AF:7C:4D:63:CD:A5:53:04:AD:4E:38:4F:D8:01:B2:E6:87"
+      ]
+    }
+  }
+]

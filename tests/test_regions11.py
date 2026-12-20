@@ -95,4 +95,42 @@ class Regions11(unittest.TestCase):
     def test_greenwich_lsv_cap_is_25_not_35(self):
         self.assertEqual(self.R["greenwich"]["state"], "CT")
         self.assertNotIn("rule", self.R["greenwich"])  # state profile is the cap; no looser region override
+    def test_euharlee_pd_speeds_and_citations(self):
+        # Lt. Chris Flowers, Euharlee PD, Dec 19 2026: three city stretches posted 35 mph.
+        stretches = [
+            (r"^Cliff Nelson Road$", [34.1510, -84.95910, 34.1550, -84.94490], 7),
+            (r"^Euharlee Five Forks Road( Southwest)?$", [34.1435, -84.95380, 34.1460, -84.93300], 8),
+            (r"^McCormick Road$", [34.1480, -84.90500, 34.15660, -84.90100], 3),
+        ]
+        cfg = J("research/regions/euharlee.json")
+        self.assertEqual(len(cfg["segment_speeds"]), 3)
+        for o, (pat, bb, n) in zip(cfg["segment_speeds"], stretches):
+            self.assertEqual(o["names"], pat)
+            self.assertEqual(o["bbox"], bb)
+            self.assertEqual(o["mph"], 35)
+            self.assertIn("Lt. Chris Flowers, Dec 19, 2026", o["label"])
+        ix = J("public/data/euharlee/index.json")
+        total = 0
+        for pat, bb, n in stretches:
+            # Count the PD 35 mph source-v segments. Tile midpoints can sit a few metres off the OSM midpoint the builder used.
+            hit = [s for nm, s in segs("euharlee") if re.search(pat, nm) and s[2] == 35 and s[3] == "v"]
+            self.assertEqual(len(hit), n, (pat, [(s[2], s[3]) for s in hit]))
+            total += len(hit)
+        self.assertEqual(total, 18)
+        self.assertEqual(ix["meta"]["stats"].get("segment_speeds"), 18)
+        euh_road = [s for nm, s in segs("euharlee") if re.search(r"^Euharlee Road", nm)]
+        self.assertTrue(euh_road)
+        self.assertTrue(all(len(s) > 9 and s[9] == 4 for s in euh_road))
+        live = [
+            json.dumps(J("research/regions/euharlee.json")),
+            json.dumps(next(r for r in J("public/data/regions.json") if r["id"] == "euharlee")),
+            json.dumps(J("content/region_resources.json")["euharlee"]),
+            json.dumps(J("content/towns/euharlee/euharlee.json")),
+            json.dumps(J("research/access_sources.json")["regions"]["euharlee"]),
+            json.dumps(ix),
+        ]
+        blob = "\n".join(live)
+        self.assertNotIn("Ordinance-2025-03-Golf-Cart-Amended-5-6-2025-1.pdf", blob)
+        self.assertNotIn("GA 113", blob)
+        self.assertIn("https://library.municode.com/ga/euharlee/codes/code_of_ordinances?nodeId=PTIICOOR_CH22TRVE", blob)
 if __name__ == "__main__": unittest.main()

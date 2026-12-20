@@ -1,4 +1,4 @@
-"""robots.txt names the AI crawlers; llms.txt is national, generated, never says beta/verified."""
+"""robots.txt names the AI crawlers; llms.txt is national, generated, never says beta/verified. Android named since Dec 19 2026 (Google Play + Android Auto)."""
 import os, re, sys, unittest
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 import gen_llms
@@ -13,7 +13,7 @@ class T(unittest.TestCase):
     def test_llms_current_and_clean(self):
         t = open(os.path.join(PUB, "llms.txt")).read()
         self.assertEqual(t, gen_llms.render(), "run scripts/gen_llms.py")
-        self.assertNotRegex(t, r"(?i)\bbeta\b|verified|android")
+        self.assertNotRegex(t, r"(?i)\bbeta\b|verified")  # guard-change: Android/Google Play now on the site (Max, Dec 19 2026, t827u/t828u)
         self.assertIn("free to use", t)
         for s in ["sandiego", "villages", "30a", "keywest"]: self.assertIn("https://golfcartmap.com/%s)" % s, t)
 if __name__ == "__main__": unittest.main()

@@ -14,13 +14,15 @@ Also written: Golf Cart Map, GolfCartMap (same site).
 - Battery range check for a trip, public EV chargers, and a way to report a wrong road.
 - Works in any web browser.
 
-## iPhone app + CarPlay
+## iPhone and Android apps + CarPlay and Android Auto
 - Native iPhone app with Apple CarPlay: legal cart roads and turn-by-turn routes on your car's dashboard screen.
 - Download the iPhone app: https://apps.apple.com/us/app/golf-cart-maps/id6823958385
+- Native Android app with Android Auto: the same legal cart roads and turn-by-turn routes on your Android phone and on your car's dashboard screen.
+- Download the Android app: https://play.google.com/store/apps/details?id=com.matchimus.golfcartmaps
 
 ## For rental shops and manufacturers
 - Rental shops: https://golfcartmap.com/for-rental-shops
-- Manufacturers and dealers (CarPlay pilot): https://golfcartmap.com/for-manufacturers
+- Manufacturers and dealers (CarPlay and Android Auto pilot): https://golfcartmap.com/for-manufacturers
 
 ## Contact
 - Sales, partners, manufacturers and OEMs: max@golfcartmap.com

@@ -1,6 +1,7 @@
 """Shared bits for the static SEO pages (region, town, compare, landing). Plain HTML, no map JS.
 Product name on these pages: "Golf Cart Maps" (Max, Oct 19). Never "beta" (Max Oct 22: say "Free to use"), never "verified".
-The word android is blocked on every page except /for-manufacturers, which may promise Android Auto (Max, Dec 15 2026)."""
+The word android was blocked on every page except /for-manufacturers (Max, Dec 15 2026) until Max asked for
+Google Play and Android Auto on the website (Dec 19 2026); pages may now name Android and Android Auto."""
 import html, json, os, re, subprocess, datetime
 import positioning as POS
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
@@ -13,10 +14,11 @@ CONTACT = "max@golfcartmap.com"
 SALES = "mailto:max@golfcartmap.com?subject=Golf%20Cart%20Maps%20sales%20inquiry"
 APPSTORE = "https://apps.apple.com/us/app/golf-cart-maps/id6823958385"  # live listing (Nov 4 2026). Badge href and schema installUrl. Never say testflight on the page.
 APP_ID = "6823958385"  # Apple Smart App Banner + App Store id
+PLAYSTORE = "https://play.google.com/store/apps/details?id=com.matchimus.golfcartmaps"  # Google Play listing (404 until Google approves it; Max, Dec 19 2026: link it now)
 LINKEDIN = "https://www.linkedin.com/company/golf-cart-maps"  # company page (Max, Nov 6 2026)
 GOLF_CAR_OPTIONS = "https://www.golfcaroptions.com"  # magazine linkback (Jodi at Golf Car Options, Dec 4 2026)
 STATES = {"CA":"California","FL":"Florida","GA":"Georgia","SC":"South Carolina","TX":"Texas","AL":"Alabama","AZ":"Arizona","OH":"Ohio","NC":"North Carolina","HI":"Hawaii","ME":"Maine","NJ":"New Jersey","DE":"Delaware","VA":"Virginia","CT":"Connecticut","MI":"Michigan","WI":"Wisconsin","RI":"Rhode Island","CO":"Colorado","ID":"Idaho","IL":"Illinois","IN":"Indiana","KS":"Kansas","KY":"Kentucky","LA":"Louisiana","MN":"Minnesota","MO":"Missouri","ND":"North Dakota","NE":"Nebraska","NH":"New Hampshire","NM":"New Mexico","NV":"Nevada","NY":"New York","OK":"Oklahoma","OR":"Oregon","PA":"Pennsylvania","SD":"South Dakota","UT":"Utah","WA":"Washington","MS":"Mississippi","TN":"Tennessee","AR":"Arkansas","MT":"Montana","WY":"Wyoming"}
-BANNED = re.compile(r"(?i)\bbeta\b|verified|android")  # guard-change: free allowed (Max Oct 22), beta banned
+BANNED = re.compile(r"(?i)\bbeta\b|verified")  # guard-change: android allowed on the site (Max, Dec 19 2026: Google Play + Android Auto)  # guard-change: free allowed (Max Oct 22), beta banned
 e = lambda s: html.escape(str(s), quote=True)
 
 def today():
@@ -91,10 +93,25 @@ def software():  # no offers block
             "keywords":"golf cart map, golf cart maps, LSV map, LSV map app, low speed vehicle map, street legal golf cart map",
             "applicationCategory":"NavigationApplication","operatingSystem":"iOS, Web","url":SITE+"/","publisher":{"@id":SITE+"/#org"}}
 
-def mobile_app():  # the iPhone app (CarPlay built in); no ratings until real App Store ratings exist
+def mobile_app():  # the iPhone app (CarPlay built in); no ratings until real App Store ratings exist.
+    # installUrl stays the App Store string (tests/test_app_store_badge.py); the Android app is its own node, android_app().
     return {"@context":"https://schema.org","@type":"MobileApplication","name":BRAND,"alternateName":ALT_NAMES,"operatingSystem":"iOS","applicationCategory":"NavigationApplication",
             "description":"Golf cart map of legal golf cart and LSV roads, with routes, for iPhone, with Apple CarPlay on your car's dashboard screen.",
             "installUrl":APPSTORE,"url":SITE+"/#iphone","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":SITE+"/#org"}}
+
+def android_app():  # the Android app (Android Auto built in); no ratings until real Google Play ratings exist
+    return {"@context":"https://schema.org","@type":"MobileApplication","name":BRAND,"alternateName":ALT_NAMES,"operatingSystem":"Android","applicationCategory":"NavigationApplication",
+            "description":"Golf cart map of legal golf cart and LSV roads, with routes, for Android, with Android Auto on your car's dashboard screen.",
+            "installUrl":PLAYSTORE,"url":SITE+"/#iphone","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":SITE+"/#org"}}
+
+DQ, SQ = chr(34), chr(39)  # quote characters for the data-ev and data-p attributes
+
+def store_badges(position, w=143, h=48, play_w=None):
+    """App Store and Google Play badges side by side (.stores row). play_w defaults to the same height at the Play badge ratio."""
+    pw = play_w or round(h * 180 / 53.333)
+    ev = lambda store: (' data-ev=%s%s%s data-p=%s%s%s' % (DQ, store, DQ, SQ, json.dumps({'position': position}, separators=(',', ':')), SQ)) if position else ''
+    return (f'<span class="stores"><a class="appstore" href="{APPSTORE}"{ev("app_store_click")}><img src="/download-on-the-app-store.svg" width="{w}" height="{h}" alt="Download on the App Store"></a>'
+            f'<a class="appstore playstore" href="{PLAYSTORE}"{ev("play_store_click")}><img src="/get-it-on-google-play.svg" width="{pw}" height="{h}" alt="Get it on Google Play"></a></span>')
 
 def faq_schema(faq):
     return {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q, a in faq]}
@@ -117,6 +134,10 @@ CSS = ("body{margin:0;font:17px/1.55 -apple-system,system-ui,Segoe UI,Roboto,san
        "h1{font-size:30px;line-height:1.2;margin:.4em 0}h2{margin-top:1.6em}a{color:#0b6e86}"
        ".cta{display:inline-block;background:#0b7d91;color:#fff;font-weight:800;padding:13px 22px;border-radius:28px;text-decoration:none;margin:8px 0}"
        "table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #dde9ec;padding:8px;text-align:left;vertical-align:top}"
+       ".stores{display:inline-flex;flex-wrap:wrap;gap:10px;align-items:center;vertical-align:middle;max-width:100%}"
+       ".appstore{display:inline-block;vertical-align:middle;line-height:0}.appstore img{display:block;max-width:100%;height:auto}"
+       "@media(max-width:600px){.stores{gap:8px}.stores .appstore img{height:40px;width:auto}}"
+       "@media(max-width:350px){.stores{gap:6px}.stores .appstore img{height:32px;width:auto}}"
        ".muted{color:#5a7684;font-size:14px}footer{border-top:1px solid #dde9ec;margin-top:40px}ul.cols{columns:2}"
        "@media(max-width:640px){nav a.nav-app{margin-left:0}}"
        "@media(max-width:768px){"
