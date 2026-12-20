@@ -106,6 +106,37 @@ def android_app():  # the Android app (Android Auto built in); no ratings until 
 
 DQ, SQ = chr(34), chr(39)  # quote characters for the data-ev and data-p attributes
 
+# First path segments that are site pages, not town guides. /guides/* is always a guide.
+GUIDE_RESERVED = {
+    "map", "golf-cart-maps", "lsv", "compare", "app", "privacy", "partner",
+    "for-rental-shops", "for-manufacturers", "road-coverage", "evolution",
+    "mfg", "video", "p", "s", "q", "cart", "data", "api", "_preview",
+}
+GUIDE_SLUG = re.compile(r"^[a-z0-9][a-z0-9-]{0,47}$")
+
+
+def is_guide_path(path):
+    """True for town guides (/<town>, /<town>/<area>) and /guides/* pages."""
+    if not path or path == "/":
+        return False
+    path = path.split("?", 1)[0].split("#", 1)[0].rstrip("/") or "/"
+    parts = [p for p in path.split("/") if p]
+    if not parts or not all(GUIDE_SLUG.match(p) for p in parts):
+        return False
+    if parts[0] == "guides":
+        return len(parts) <= 3
+    if parts[0] in GUIDE_RESERVED:
+        return False
+    return len(parts) in (1, 2)
+
+
+def guide_track_html(path):
+    """Body attribute and script tags for guide-page view/click tracking. Empty on other pages."""
+    if not is_guide_path(path):
+        return "", ""
+    clean = path.split("?", 1)[0].split("#", 1)[0].rstrip("/") or path
+    return ' data-gcm-guide="%s"' % e(clean), '<script defer src="/guide_track.js"></script>'
+
 def store_badges(position, w=143, h=48, play_w=None):
     """App Store and Google Play badges side by side (.stores row). play_w defaults to the same height at the Play badge ratio."""
     pw = play_w or round(h * 180 / 53.333)
@@ -134,11 +165,21 @@ CSS = ("body{margin:0;font:17px/1.55 -apple-system,system-ui,Segoe UI,Roboto,san
        "h1{font-size:30px;line-height:1.2;margin:.4em 0}h2{margin-top:1.6em}a{color:#0b6e86}"
        ".cta{display:inline-block;background:#0b7d91;color:#fff;font-weight:800;padding:13px 22px;border-radius:28px;text-decoration:none;margin:8px 0}"
        "table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #dde9ec;padding:8px;text-align:left;vertical-align:top}"
+       ".table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;margin:12px 0}"
+       ".table-wrap table{min-width:640px}"
        ".stores{display:inline-flex;flex-wrap:wrap;gap:10px;align-items:center;vertical-align:middle;max-width:100%}"
        ".appstore{display:inline-block;vertical-align:middle;line-height:0}.appstore img{display:block;max-width:100%;height:auto}"
        "@media(max-width:600px){.stores{gap:8px}.stores .appstore img{height:40px;width:auto}}"
        "@media(max-width:350px){.stores{gap:6px}.stores .appstore img{height:32px;width:auto}}"
        ".muted{color:#5a7684;font-size:14px}footer{border-top:1px solid #dde9ec;margin-top:40px}ul.cols{columns:2}"
+       ".guide-list{list-style:none;padding:0;margin:18px 0;display:grid;gap:12px}"
+       ".guide-list a.card{display:block;padding:16px 18px;border:1px solid #cfe5ea;border-radius:16px;text-decoration:none;background:#fff;color:inherit}"
+       ".guide-list a.card strong{display:block;font-size:19px;color:#0b6e86;margin-bottom:4px}"
+       ".guide-list .meta{color:#5a7684;font-size:14px;margin:0 0 6px}"
+       ".guide-empty{padding:18px;border:1px solid #cfe5ea;border-radius:16px;background:#fff}"
+       ".faq details{border:1px solid #cfe5ea;border-radius:12px;padding:10px 14px;margin:8px 0;background:#fff}"
+       ".faq summary{font-weight:800;cursor:pointer;color:#0b3d4d}"
+       ".links-block{padding:16px 18px;border:1px solid #cfe5ea;border-radius:16px;background:#fff;margin:22px 0}"
        "@media(max-width:640px){nav a.nav-app{margin-left:0}}"
        "@media(max-width:768px){"
        "header{flex-wrap:nowrap;gap:8px;padding:8px 12px;position:relative;z-index:20;background:#fff;border-bottom:1px solid #e3eef1}"
@@ -160,29 +201,35 @@ NAV_JS = ("<script>(function(){var b=document.querySelector('.nav-toggle'),n=doc
           "document.addEventListener('click',function(ev){if(!b.contains(ev.target)&&!n.contains(ev.target))set(false)});"
           "document.addEventListener('keydown',function(ev){if(ev.key==='Escape'||ev.key==='Esc')set(false)})})();</script>")
 
-def page(title, desc, path, body, ld, extra_head="", footer_status=None):
+def page(title, desc, path, body, ld, extra_head="", footer_status=None, og_type="website"):
     # Max, Dec 15 2026: /for-manufacturers may promise Android Auto. Other pages still block it.
     banned = re.compile(r"(?i)\bbeta\b|verified") if path == "/for-manufacturers" else BANNED
     for t in (title, desc, body, json.dumps(ld)):
         m = banned.search(re.sub(r"<[^>]+>", " ", t))
         if m: raise SystemExit(f"banned word {m.group(0)!r} in page {path}")
+    twitter = ""
+    if og_type == "article":
+        twitter = (f'<meta name="twitter:title" content="{e(title)}">'
+                   f'<meta name="twitter:description" content="{e(desc)}">'
+                   f'<meta name="twitter:image" content="{SITE}/og-v4.png">')
+    guide_attr, guide_js = guide_track_html(path)
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{SITE}{path}">
-<meta property="og:type" content="website"><meta property="og:site_name" content="{BRAND}"><meta property="og:url" content="{SITE}{path}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:image" content="{SITE}/og-v4.png">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="{e(og_type)}"><meta property="og:site_name" content="{BRAND}"><meta property="og:url" content="{SITE}{path}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:image" content="{SITE}/og-v4.png">
+<meta name="twitter:card" content="summary_large_image">{twitter}
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#e8f7f8"><meta name="apple-itunes-app" content="app-id={APP_ID}">{extra_head}
 <style>{CSS}</style>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
-</head><body>
-<header><a class="home" href="/">🏖️ {BRAND}</a><a class="nav-app nav-app-bar" href="{APPSTORE}" data-ev="app_store_click" data-p='{{"position":"nav"}}'>Get the App</a><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span class="nav-burger" aria-hidden="true"></span></button><nav id="site-nav" aria-label="Site"><a href="/map">Map</a><a href="/golf-cart-maps">Towns</a><a href="/for-rental-shops">For Rental Shops</a><a href="/for-manufacturers">For Manufacturers</a><a class="nav-app" href="{APPSTORE}" data-ev="app_store_click" data-p='{{"position":"nav"}}'>Get the App</a></nav></header>
+</head><body{guide_attr}>
+<header><a class="home" href="/">🏖️ {BRAND}</a><a class="nav-app nav-app-bar" href="{APPSTORE}" data-ev="app_store_click" data-p='{{"position":"nav"}}'>Get the App</a><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span class="nav-burger" aria-hidden="true"></span></button><nav id="site-nav" aria-label="Site"><a href="/map">Map</a><a href="/golf-cart-maps">Towns</a><a href="/guides/">Guides</a><a href="/for-rental-shops">For Rental Shops</a><a href="/for-manufacturers">For Manufacturers</a><a class="nav-app" href="{APPSTORE}" data-ev="app_store_click" data-p='{{"position":"nav"}}'>Get the App</a></nav></header>
 <main>
 {body}
 </main>
-<footer><p class="muted">{BRAND} (golfcartmap.com){POS.FOOTER_STATUS if footer_status is None else footer_status}. Not legal advice; posted signs and local law win. Updated {e(today())}. &copy; {LEGAL}. <a href="/privacy">Privacy</a> · <a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a> · <a href="{GOLF_CAR_OPTIONS}" target="_blank" rel="noopener">Golf Car Options</a> · Contact: <a href="mailto:{CONTACT}">{CONTACT}</a></p></footer>
-<script defer src="/track.js"></script><script>addEventListener('load',function(){{var T=window.GCMTrack;if(!T)return;document.addEventListener('click',function(ev){{var a=ev.target.closest&&ev.target.closest('a[data-ev]');if(a)T.track(a.dataset.ev,JSON.parse(a.dataset.p||'{{}}'))}})}})</script>
+<footer><p class="muted">{BRAND} (golfcartmap.com){POS.FOOTER_STATUS if footer_status is None else footer_status}. Not legal advice; posted signs and local law win. Updated {e(today())}. &copy; {LEGAL}. <a href="/guides/">Guides</a> · <a href="/privacy">Privacy</a> · <a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a> · <a href="{GOLF_CAR_OPTIONS}" target="_blank" rel="noopener">Golf Car Options</a> · Contact: <a href="mailto:{CONTACT}">{CONTACT}</a></p></footer>
+<script defer src="/track.js"></script>{guide_js}<script>addEventListener('load',function(){{var T=window.GCMTrack;if(!T)return;document.addEventListener('click',function(ev){{var a=ev.target.closest&&ev.target.closest('a[data-ev]');if(a)T.track(a.dataset.ev,JSON.parse(a.dataset.p||'{{}}'))}})}})</script>
 <script defer src="/hubspot.js"></script>
 {NAV_JS}
 </body></html>

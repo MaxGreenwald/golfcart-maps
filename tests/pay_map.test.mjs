@@ -248,7 +248,9 @@ test('the route gate counts only a drawn route, and the iOS app is not exempt', 
   assert.match(fresh, /golf course pins and their cart policies/);
   assert.match(pay, /function mapOpen\(\)\{return FREE_APP\|\|partnerOn\(\)\|\|mapUnlocked\(\)\}/); // guard-change: Android v1.3 is free (Max, Dec 19 2026)
   const showGolf = app.slice(app.indexOf('async function showGolf'), app.indexOf('window.showGolf'));
-  assert.match(showGolf, /!PAY\.mapOpen\(\)\)\{PAY\.mapSheet\(\);return\}/);
+  // guard-change: Golf courses toggle shows pins for free users; the $1/month sheet opens from a locked course card (Max t848u)
+  assert.doesNotMatch(showGolf, /PAY\.mapSheet\(\)/);
+  assert.match(app, /function golfUnlock\(\)\{if\(window\.PAY\)PAY\.mapSheet\(\)\}/);
   assert.doesNotMatch(showGolf, /PAY\.unlocked\(\)/);
   assert.doesNotMatch(showGolf, /PAY\.sheet\(\)/);
   assert.match(read('public/p.js'), /grantPartner\(localStorage, slug\)/);
@@ -295,7 +297,7 @@ test('Android native v1.3 is free and unlocked; web and iOS still enforce the 3-
     assert.equal(h.window.PAY.unlocked(), false, String(platform));
     assert.equal(h.window.PAY.blockRoute(), true, String(platform));
     assert.ok(h.els.paySheet, 'gate sheet opens on ' + platform);
-    assert.equal(h.els.cGolf.classList.contains('locked'), true);
+    assert.equal(h.els.cGolf.classList.contains('locked'), false, 'golf pins show by default since #208, no chip lock');
   }
   const d = bootPay({ platform: 'android', search: '?upgrade=map' });
   assert.equal(d.window.GCM_ANDROID, true);

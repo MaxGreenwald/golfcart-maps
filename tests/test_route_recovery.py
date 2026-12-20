@@ -1,0 +1,161 @@
+"""No legal route recovery buttons, and What's Risky copy vs the town rule badge.
+
+Golf cart Del Mar Plaza to Fletcher Cove fails until LSV mode. LSV Mission Hills
+to Bay Park fails until risky roads are on. Plaza to downtown stays failed, with
+only the report button. Settings keep #rnote with the vehicle rule, not under
+What's Risky.
+"""
+import os
+import unittest
+
+try:
+    from playwright.sync_api import sync_playwright
+except ImportError:
+    sync_playwright = None
+
+URL = os.environ.get("URL", "http://localhost:8765/map/")
+SHOTS = os.environ.get("SHOTS") or os.environ.get("SHOTS_DIR") or ""
+LSV_A, LSV_B = (32.9595, -117.2655), (32.9918, -117.2717)
+RISKY_A, RISKY_B = (32.75295, -117.18352), (32.78464, -117.2026)
+NONE_A, NONE_B = (32.9595, -117.2655), (32.7157, -117.1611)
+SINK = "window.GCM_TRACK_SINK=()=>{};try{Object.defineProperty(navigator,'webdriver',{configurable:true,get:()=>false})}catch(e){}"
+
+
+def shot(pg, name):
+    if SHOTS:
+        os.makedirs(SHOTS, exist_ok=True)
+        pg.screenshot(path=os.path.join(SHOTS, name))
+
+
+@unittest.skipIf(sync_playwright is None, "playwright not installed")
+class RouteRecovery(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.pw = sync_playwright().start()
+        cls.browser = cls.pw.chromium.launch()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.browser.close()
+        cls.pw.stop()
+
+    def open_map(self, width=390, height=844, veh=None):
+        ctx = self.browser.new_context(viewport={"width": width, "height": height}, service_workers="block")
+        pg = ctx.new_page()
+        pg.add_init_script(SINK)
+        url = URL
+        if veh:
+            url += ("&" if "?" in url else "?") + "veh=" + veh
+        pg.goto(url)
+        pg.wait_for_function("window.ready===true", timeout=120000)
+        return ctx, pg
+
+    def fail_route(self, pg, a, b):
+        pg.evaluate("testRoute(%s,%s)" % (list(a), list(b)))
+        pg.wait_for_function("() => /No legal route/.test(document.getElementById('title').textContent)", timeout=60000)
+
+    def test_golf_cart_fail_offers_lsv_and_click_shows_route(self):
+        ctx, pg = self.open_map(veh="golf_cart")
+        try:
+            self.assertEqual(pg.evaluate("MODE"), "golf_cart")
+            self.fail_route(pg, LSV_A, LSV_B)
+            pg.wait_for_selector("#tryLsv", timeout=30000)
+            self.assertIn("Try LSV mode", pg.inner_text("#tryLsv"))
+            self.assertEqual(pg.locator("#deadRpt").count(), 1)
+            self.assertIn("Is there a road we have wrong?", pg.inner_text("#deadRpt"))
+            self.assertNotIn("\u2014", pg.inner_text("#sub"))
+            shot(pg, "recovery-lsv-mobile.png")
+            pg.click("#tryLsv")
+            pg.wait_for_function("() => MODE==='lsv' && window.lastRoute && window.lastRoute.mi>0", timeout=120000)
+            self.assertNotIn("No legal route", pg.inner_text("#title"))
+            shot(pg, "recovery-lsv-route-mobile.png")
+        finally:
+            ctx.close()
+
+    def test_risky_fail_offers_allow_risky_and_click_shows_route(self):
+        ctx, pg = self.open_map()
+        try:
+            self.assertEqual(pg.evaluate("MODE"), "lsv")
+            self.fail_route(pg, RISKY_A, RISKY_B)
+            pg.wait_for_selector("#allowRisky", timeout=30000)
+            self.assertIn("Allow risky roads", pg.inner_text("#allowRisky"))
+            self.assertEqual(pg.locator("#tryLsv").count(), 0)
+            self.assertEqual(pg.locator("#deadRpt").count(), 1)
+            shot(pg, "recovery-risky-mobile.png")
+            pg.click("#allowRisky")
+            pg.wait_for_selector("#riskWarn", timeout=10000)
+            warn = pg.inner_text("#riskWarn")
+            self.assertIn("500 ft", warn)
+            self.assertIn("35 mph", warn)
+            self.assertIn("posted signs", warn)
+            self.assertNotIn("\u2014", warn)
+            pg.click("#riskWarn .rok")
+            pg.wait_for_function("() => risky===true && window.lastRoute && window.lastRoute.mi>0", timeout=60000)
+            self.assertTrue(pg.evaluate("document.getElementById('cRisk').classList.contains('on')"))
+            shot(pg, "recovery-risky-route-mobile.png")
+        finally:
+            ctx.close()
+
+    def test_unrecoverable_fail_keeps_report_and_hides_recovery(self):
+        ctx, pg = self.open_map(width=1280, height=800)
+        try:
+            self.fail_route(pg, NONE_A, NONE_B)
+            pg.wait_for_timeout(4000)
+            self.assertIn("No legal route", pg.inner_text("#title"))
+            self.assertEqual(pg.locator("#deadRpt").count(), 1)
+            self.assertEqual(pg.locator("#tryLsv").count(), 0)
+            self.assertEqual(pg.locator("#allowRisky").count(), 0)
+            shot(pg, "recovery-none-desktop.png")
+        finally:
+            ctx.close()
+
+    def test_whats_risky_is_separate_from_town_rule(self):
+        ctx, pg = self.open_map(width=1280, height=800)
+        try:
+            pg.evaluate("setMenu(true)")
+            pg.wait_for_timeout(400)
+            order = pg.evaluate("""() => {
+              const hint=document.getElementById('vehHint'), note=document.getElementById('rnote');
+              const wr=document.getElementById('whatRisky'), help=document.getElementById('riskyHelp');
+              return {
+                noteAfterHint: !!(hint && note && hint.compareDocumentPosition(note) & Node.DOCUMENT_POSITION_FOLLOWING),
+                riskyAfterNote: !!(note && wr && note.compareDocumentPosition(wr) & Node.DOCUMENT_POSITION_FOLLOWING),
+                helpAfterLink: !!(wr && help && wr.compareDocumentPosition(help) & Node.DOCUMENT_POSITION_FOLLOWING),
+                note: note && note.textContent, help: help && help.textContent
+              };
+            }""")
+            self.assertTrue(order["noteAfterHint"], order)
+            self.assertTrue(order["riskyAfterNote"], order)
+            self.assertTrue(order["helpAfterLink"], order)
+            self.assertTrue(order["note"].startswith("California, LSVs:"), order["note"])
+            self.assertIn("500 ft", order["help"])
+            self.assertIn("35 mph", order["help"])
+            self.assertNotIn("California, LSVs", order["help"])
+            self.assertNotIn("\u2014", order["help"])
+            shot(pg, "whats-risky-desktop.png")
+            pg.click("#whatRisky")
+            pg.wait_for_selector("#riskWarn", timeout=5000)
+            modal = pg.inner_text("#riskWarn")
+            self.assertIn("Risky mode", modal)
+            self.assertIn("500 ft", modal)
+            self.assertIn("35 mph", modal)
+            self.assertNotIn("California, LSVs: roads posted", modal)
+            pg.click("#riskWarn .rno")
+        finally:
+            ctx.close()
+
+        ctx, pg = self.open_map(width=390, height=844)
+        try:
+            pg.evaluate("setMenu(true)")
+            pg.wait_for_timeout(400)
+            pg.locator("#setPanel").scroll_into_view_if_needed()
+            shot(pg, "whats-risky-mobile.png")
+            help_txt = pg.inner_text("#riskyHelp")
+            self.assertIn("500 ft", help_txt)
+            self.assertTrue(pg.inner_text("#rnote").startswith("California, LSVs:"))
+        finally:
+            ctx.close()
+
+
+if __name__ == "__main__":
+    unittest.main()
