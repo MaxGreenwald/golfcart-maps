@@ -3,7 +3,7 @@
 
 /golf-cart-maps  plural query ("golf cart maps"). Self-canonical. Home stays canonical at /.
 /lsv             "LSV map app" / "low speed vehicle map". Self-canonical.
-/app             "golf cart map app" / the iPhone app. Self-canonical. Features only as the live App Store listing states them.
+/app             "golf cart map app" / the iPhone and Android apps. Self-canonical. iPhone features only as the live App Store listing states them.
 
 Neither page invents road rules: the town list and the 35 mph line come from regions.json and roadrule.js.
 """
@@ -124,7 +124,7 @@ def lsv_page():
 <ul>{markets}</ul>
 <h2>Golf cart vs LSV</h2>
 <p>The golf cart map and the LSV map are separate layers. An LSV is the street-legal vehicle. A plain golf cart is not, so most towns give it fewer roads. <a href="/">Golf Cart Maps</a> shows both, for beach and golf towns across the U.S.</p>
-<p><a class="appstore" href="{APPSTORE}"><img src="/download-on-the-app-store.svg" width="143" height="48" alt="Download on the App Store"></a> <small>iPhone app. The web map works in any browser.</small></p>
+<p>{store_badges(None)} <small>iPhone and Android apps. The web map works in any browser.</small></p>
 <h2>FAQ</h2>
 {''.join(f'<h3>{e(q)}</h3><p>{e(a)}</p>' for q, a in faq)}"""
     webpage = {"@context": "https://schema.org", "@type": "WebPage", "name": title,
@@ -135,29 +135,31 @@ def lsv_page():
 
 
 def app_page():
-    """/app: the iPhone app. Max t151s713 (Nov 16 2026). Feature lines match the live App Store listing
-    (id6823958385); no ratings, no device or screen claims the listing does not make."""
+    """/app: the iPhone and Android apps. Max t151s713 (Nov 16 2026). iPhone feature lines match the live App Store listing
+    (id6823958385); no ratings. Android and Google Play added Dec 19 2026 (Max t827u, t828u)."""
     regs = regions()
     n, ns = len(regs), len({r["state"] for r in regs})
-    title = f"Golf Cart Maps App for iPhone: golf cart map and LSV map | {BRAND}"
-    desc = (f"The {BRAND} iPhone app: a golf cart map and LSV map with legal roads in green, routes that stay on them, "
+    title = f"Golf Cart Maps App for iPhone and Android: golf cart map and LSV map | {BRAND}"
+    desc = (f"The {BRAND} iPhone and Android apps: a golf cart map and LSV map with legal roads in green, routes that stay on them, "
             "and a battery range check." + POS.LANDING_DESC_TAIL)
     faq = [
         ("Is there a golf cart map app?",
-         f"Yes. {BRAND} is a golf cart map app for iPhone, on the App Store. It colors every street: green for roads your golf cart or LSV may use, red for fast or banned roads."),
+         f"Yes. {BRAND} is a golf cart map app for iPhone, on the App Store, and for Android, on Google Play. It colors every street: green for roads your golf cart or LSV may use, red for fast or banned roads."),
         ("What does the Golf Cart Maps app do?",
          "It shows legal streets at a glance, plans routes that stay off fast and banned roads, starts a route from your location, checks battery range for a round trip, and lets you report a road that looks wrong."),
         ("Does the app work with a weak signal?",
          "Yes. Road data is built into the app, so the legal-street map and routing keep working with a weak signal."),
         ("Do I need the app?",
-         f"No. The web map at golfcartmap.com works in any browser and covers beach and golf towns across the U.S. The iPhone app puts the map on your phone, with road data built in."),
+         f"No. The web map at golfcartmap.com works in any browser and covers beach and golf towns across the U.S. The iPhone and Android apps put the map on your phone, with road data built in."),
+        ("Does the app work with CarPlay or Android Auto?",
+         "Yes. The iPhone app works with Apple CarPlay and the Android app works with Android Auto, so legal cart roads and turn-by-turn routes show on your car's dashboard screen."),
         ("Is it legal advice?", "No. Posted signs and local law always win."),
     ]
     body = f"""<nav aria-label="Breadcrumb" class="muted"><a href="/">Home</a> › App</nav>
-<h1>Golf Cart Maps app: the golf cart map for iPhone</h1>
-<p>{BRAND} is a golf cart map and LSV map app for iPhone. Green means a road your golf cart or street-legal LSV may use, red means skip it, and every route stays on legal streets and cart paths.</p>
-<p><a class="appstore" href="{APPSTORE}" data-ev="app_store_click" data-p='{{"position":"app_page"}}'><img src="/download-on-the-app-store.svg" width="161" height="54" alt="Download on the App Store"></a></p>
-<p><a class="cta" href="{APPSTORE}" data-ev="app_store_click" data-p='{{"position":"app_page_cta"}}'>Get the iPhone app</a> <a href="/map" data-ev="cta_try_map_click" data-p='{{"position":"app_page"}}'>Or open the web map</a></p>
+<h1>Golf Cart Maps app: the golf cart map for iPhone and Android</h1>
+<p>{BRAND} is a golf cart map and LSV map app for iPhone and Android. Green means a road your golf cart or street-legal LSV may use, red means skip it, and every route stays on legal streets and cart paths.</p>
+<p>{store_badges("app_page", 161, 54)}</p>
+<p><a class="cta" href="{APPSTORE}" data-ev="app_store_click" data-p='{{"position":"app_page_cta"}}'>Get the iPhone app</a> <a class="cta" href="{PLAYSTORE}" data-ev="play_store_click" data-p='{{"position":"app_page_cta"}}'>Get the Android app</a> <a href="/map" data-ev="cta_try_map_click" data-p='{{"position":"app_page"}}'>Or open the web map</a></p>
 <h2>What the app does</h2>
 <ul>
 <li>See legal streets at a glance: green for roads your cart or LSV may use under the local rule, red for fast roads, highways and roads where carts are not allowed.</li>
@@ -176,8 +178,8 @@ def app_page():
     webpage = {"@context": "https://schema.org", "@type": "WebPage", "name": title,
                "url": SITE + "/app", "isPartOf": {"@id": SITE + "/#website"}, "about": {"@id": SITE + "/#org"}}
     app = {"@context": "https://schema.org", "@type": "MobileApplication", "name": BRAND, "alternateName": ALT_NAMES,
-           "operatingSystem": "iOS", "applicationCategory": "NavigationApplication",
-           "description": "Golf cart map and LSV map for iPhone: legal golf cart and LSV roads in green, routes that stay on them, and a round-trip battery range check.",
+           "operatingSystem": "iOS, Android", "applicationCategory": "NavigationApplication",
+           "description": "Golf cart map and LSV map for iPhone and Android: legal golf cart and LSV roads in green, routes that stay on them, and a round-trip battery range check.",
            "installUrl": APPSTORE, "url": SITE + "/app", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
            "publisher": {"@id": SITE + "/#org"}}
     ld = [org(), website(), app, webpage, faq_schema(faq),

@@ -20,7 +20,7 @@ except ImportError:
 
 SHOTS = os.environ.get("SHOTS_DIR") or tempfile.mkdtemp(prefix="mobile-nav-")
 LINKS = ("Map", "Towns", "For Rental Shops", "For Manufacturers")
-PILL = "Golf cart & LSV map · beach & golf towns · iPhone + CarPlay"
+PILL = "Golf cart & LSV map · beach & golf towns · iPhone + Android · CarPlay + Android Auto"  # guard-change: Android/Google Play now on the site (Max, Dec 19 2026, t827u/t828u)
 
 
 def _metrics(page):
