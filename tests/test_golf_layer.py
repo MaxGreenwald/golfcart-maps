@@ -1,18 +1,25 @@
-"""Golf courses layer: default pins, one free sample course, teaser cards, and hole maps.
+"""Golf courses layer: default pins, one free sample course, teaser cards, and course maps.
 
 A free visitor sees golf course pins by default. The Golf courses toggle shows
 and hides those pins. One sample course per town opens the full card. Other
 courses open a locked teaser whose unlock button opens the $1/month sheet.
-A map subscriber or a partner visit sees full policy details and hole maps.
+A map subscriber or a partner visit sees full policy details and course maps.
 A charger-layer subscription does not unlock the other courses.
+View course map switches to satellite imagery, frames the course, and draws
+cart paths plus numbered holes without fairway or green polygon boxes.
 """
-import functools, http.server, json, os, socketserver, threading, unittest
+import functools, http.server, json, os, re, socketserver, threading, unittest
 try:
     from playwright.sync_api import sync_playwright
 except ImportError:
     sync_playwright = None
 
 PUB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "public")
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+PNG = bytes.fromhex(
+    "89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c489"
+    "0000000a49444154789c63000100000500010d0a2db40000000049454e44ae426082"
+)
 FIXTURE = {
     "source": "OpenStreetMap",
     "generated": "2026-12-18",
@@ -126,6 +133,7 @@ class GolfLayer(unittest.TestCase):
         pg.route("**/data/sd/golf_maps.json", golf_maps)
         pg.route("**/*hubspot*", lambda r: r.abort())
         pg.route("**/fonts.googleapis.com/**", lambda r: r.fulfill(status=200, body="", content_type="text/css"))
+        pg.route("**/server.arcgisonline.com/**", lambda r: r.fulfill(status=200, content_type="image/png", body=PNG))
         pg.goto("http://127.0.0.1:%d/?%s" % (self.srv.server_address[1], query))
         pg.wait_for_function("window.ready===true", timeout=60000)
         pg._golf_hits = hits
@@ -170,7 +178,8 @@ class GolfLayer(unittest.TestCase):
         self.assertIn("Personal carts allowed", sample)
         self.assertIn("10-inch tires only", sample)
         self.assertIn("$25", sample)
-        self.assertIn("View hole map", sample)
+        self.assertIn("View course map", sample)
+        self.assertNotIn("View hole map", sample)
         self.assertNotIn("Unlock all courses", sample)
         self.assertNotIn("beta", sample.lower())
         self.assertNotIn("verified", sample.lower())
@@ -316,15 +325,19 @@ class GolfLayer(unittest.TestCase):
         self.assertEqual(pg.locator("#paySheet").count(), 0)
 
     def test_hole_map_renders_for_sample_and_paid_courses(self):
+        # guard-change: course maps no longer draw fairway or green polygon boxes; satellite imagery shows the turf.
         pg = self.page(maps=True)
         self.wait_pins(pg)
         self.open_pin(pg, "osm:r1")
         pg.click(".gmap")
+        pg.wait_for_function("!document.querySelector('.leaflet-popup')", timeout=10000)
         pg.wait_for_function("document.querySelectorAll('.ghole').length>=2", timeout=10000)
         self.assertGreaterEqual(pg.locator(".ghole").count(), 2)
-        self.assertGreaterEqual(pg.locator(".gfairway").count(), 1)
-        self.assertGreaterEqual(pg.locator(".ggreen").count(), 1)
+        self.assertEqual(pg.locator(".gfairway").count(), 0)
+        self.assertEqual(pg.locator(".ggreen").count(), 0)
         self.assertGreaterEqual(pg.locator(".gpath").count(), 1)
+        self.assertTrue(pg.evaluate("document.body.classList.contains('gcm-sat')"))
+        self.assertGreaterEqual(pg.evaluate("map.getZoom()"), 16)
         labels = pg.locator(".ghole span").all_inner_texts()
         self.assertIn("1", labels)
         self.assertIn("2", labels)
@@ -343,3 +356,116 @@ class GolfLayer(unittest.TestCase):
         paid.evaluate("setSnap('collapsed'); map.setView([32.8002, -117.2485], 17); 0")
         paid.wait_for_function("document.querySelectorAll('.ghole').length>=1", timeout=10000)
         self.assertGreaterEqual(paid.locator(".gpath").count(), 1)
+        self.assertEqual(paid.locator(".gfairway").count(), 0)
+        self.assertEqual(paid.locator(".ggreen").count(), 0)
+
+    def tile_srcs(self, pg):
+        return pg.evaluate(
+            "() => [...document.querySelectorAll('.leaflet-tile-pane img')].map(i => i.src)"
+        )
+
+    def test_satellite_toggle_switches_street_and_imagery(self):
+        pg = self.page()
+        self.wait_pins(pg)
+        self.assertTrue(pg.locator("#sat").is_visible())
+        self.assertEqual(pg.locator("#sat").inner_text(), "Satellite")
+        self.assertEqual(pg.get_attribute("#sat", "aria-pressed"), "false")
+        street = self.tile_srcs(pg)
+        self.assertTrue(any("tile.openstreetmap.org" in src for src in street), street[:4])
+        loc = pg.locator("#loc").bounding_box()
+        sat = pg.locator("#sat").bounding_box()
+        chips = pg.locator("#chips").bounding_box()
+        self.assertIsNotNone(loc)
+        self.assertIsNotNone(sat)
+        self.assertLess(sat["y"] + sat["height"], loc["y"] + 1)
+        self.assertGreaterEqual(sat["x"], 0)
+        self.assertLessEqual(sat["x"] + sat["width"], pg.viewport_size["width"] + 1)
+        self.assertGreater(sat["y"], chips["y"] + chips["height"] - 1)
+        pg.click("#sat")
+        pg.wait_for_function("document.body.classList.contains('gcm-sat')")
+        self.assertEqual(pg.locator("#sat").inner_text(), "Map")
+        self.assertEqual(pg.get_attribute("#sat", "aria-pressed"), "true")
+        pg.wait_for_function(
+            "() => [...document.querySelectorAll('.leaflet-tile-pane img')].some(i => i.src.includes('server.arcgisonline.com'))",
+            timeout=10000,
+        )
+        pg.click("#sat")
+        pg.wait_for_function("!document.body.classList.contains('gcm-sat')")
+        self.assertEqual(pg.locator("#sat").inner_text(), "Satellite")
+        pg.wait_for_function(
+            "() => [...document.querySelectorAll('.leaflet-tile-pane img')].some(i => i.src.includes('tile.openstreetmap.org'))",
+            timeout=10000,
+        )
+
+    def test_view_course_map_frames_rancho_santa_fe_on_satellite(self):
+        ctx = self.browser.new_context(
+            **self.pw.devices["iPhone 13"],
+            geolocation={"latitude": 33.02549, "longitude": -117.2105},
+            permissions=["geolocation"],
+        )
+        self.addCleanup(ctx.close)
+        ctx.add_init_script(
+            "try{localStorage.setItem('gcm_map_unlock', JSON.stringify({token:'aa.bb', exp: Math.floor(Date.now()/1000)+86400, plan:'map', at: Date.now()}))}catch(e){}"
+        )
+        pg = ctx.new_page()
+        pg.route("**/*hubspot*", lambda r: r.abort())
+        pg.route("**/fonts.googleapis.com/**", lambda r: r.fulfill(status=200, body="", content_type="text/css"))
+        pg.route("**/server.arcgisonline.com/**", lambda r: r.fulfill(status=200, content_type="image/png", body=PNG))
+        pg.goto("http://127.0.0.1:%d/?r=sd" % self.srv.server_address[1])
+        pg.wait_for_function("window.ready===true", timeout=60000)
+        pg.wait_for_selector('.gpin[data-id="osm:w44501629"]', timeout=15000)
+        pg.evaluate("setSnap('collapsed'); map.closePopup(); map.setView([33.02549, -117.2105], 16); 0")
+        pg.locator('.leaflet-marker-icon:has(.gpin[data-id="osm:w44501629"])').click()
+        pg.wait_for_selector(".leaflet-popup-content .gmap")
+        card = pg.inner_text(".leaflet-popup-content")
+        self.assertIn("Rancho Santa Fe Golf Club", card)
+        self.assertIn("View course map", card)
+        pg.click(".gmap")
+        pg.wait_for_function("!document.querySelector('.leaflet-popup')", timeout=10000)
+        pg.wait_for_function("document.body.classList.contains('gcm-sat')", timeout=10000)
+        pg.wait_for_function("document.querySelectorAll('.gpath').length>=1", timeout=10000)
+        self.assertGreaterEqual(pg.evaluate("map.getZoom()"), 16)
+        self.assertLessEqual(pg.evaluate("map.getZoom()"), 17)
+        self.assertEqual(pg.locator(".gfairway").count(), 0)
+        self.assertEqual(pg.locator(".ggreen").count(), 0)
+        center = pg.evaluate("() => { const c = map.getCenter(); return [c.lat, c.lng] }")
+        self.assertAlmostEqual(center[0], 33.0256, delta=0.02)
+        self.assertAlmostEqual(center[1], -117.2097, delta=0.03)
+        shot = os.environ.get("SHOTS_DIR") or "/tmp"
+        os.makedirs(shot, exist_ok=True)
+        pg.screenshot(path=os.path.join(shot, "golf-rsf-course-map.png"))
+
+
+class GolfCourseViewSources(unittest.TestCase):
+    def test_satellite_tiles_and_course_map_copy(self):
+        def read(rel):
+            with open(os.path.join(ROOT, rel), encoding="utf-8") as fh:
+                return fh.read()
+
+        app = read("public/app.js")
+        html = read("public/index.html")
+        headers = read("public/_headers")
+        self.assertIn("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", app)
+        self.assertIn("Tiles © Esri", app)
+        self.assertIn("maxNativeZoom:19", app)
+        self.assertIn("View course map", app)
+        self.assertNotIn("View hole map", app)
+        self.assertNotIn("gfairway", app)
+        self.assertNotIn("ggreen", app)
+        self.assertIn('id="sat"', html)
+        self.assertIn("server.arcgisonline.com", headers)
+        self.assertNotIn("\u2014", "View course map Satellite Show satellite imagery Show street map")
+        self.assertNotRegex("View course map Satellite", r"(?i)\bbeta\b")
+        policies = []
+        for line in headers.splitlines():
+            s = line.strip()
+            if s.lower().startswith("content-security-policy:"):
+                policies.append(s.split(":", 1)[1].strip())
+        meta = re.search(r'http-equiv=["\']Content-Security-Policy["\'][^>]*content=["\']([^"\']+)', html, re.I)
+        if meta:
+            policies.append(meta.group(1))
+        for policy in policies:
+            self.assertTrue(
+                "server.arcgisonline.com" in policy or "img-src *" in policy or "img-src https:" in policy,
+                policy,
+            )

@@ -49,6 +49,44 @@
     };
   }
 
+  function addPts(box, pts) {
+    for (const p of pts || []) {
+      if (!p || p.length < 2) continue;
+      const lon = +p[0], lat = +p[1];
+      if (!Number.isFinite(lat) || !Number.isFinite(lon)) continue;
+      if (lat < box[0]) box[0] = lat;
+      if (lon < box[1]) box[1] = lon;
+      if (lat > box[2]) box[2] = lat;
+      if (lon > box[3]) box[3] = lon;
+    }
+  }
+
+  function courseBox(feat, course) {
+    const f = feat && (feat.holes || feat.paths || feat.greens || feat.fairways) ? feat : courseFeat(feat);
+    const raw = (f && (f.bbox || f.b)) || (feat && (feat.bbox || feat.b));
+    if (Array.isArray(raw) && raw.length === 4 && raw.every(n => Number.isFinite(+n))) {
+      const south = +raw[0], west = +raw[1], north = +raw[2], east = +raw[3];
+      if (south <= north && west <= east) return [south, west, north, east];
+    }
+    const box = [90, 180, -90, -180];
+    if (f) {
+      for (const h of f.holes || []) addPts(box, h.pts || h);
+      for (const ring of f.greens || []) addPts(box, ring);
+      for (const ring of f.fairways || []) addPts(box, ring);
+      for (const line of f.paths || []) addPts(box, line);
+    }
+    if (box[0] <= box[2] && box[1] <= box[3]) return box;
+    if (course && Number.isFinite(+course.lat) && Number.isFinite(+course.lon)) {
+      return [+course.lat - 0.008, +course.lon - 0.008, +course.lat + 0.008, +course.lon + 0.008];
+    }
+    return null;
+  }
+
+  function courseCenter(box) {
+    if (!box || box.length !== 4) return null;
+    return [(+box[0] + +box[2]) / 2, (+box[1] + +box[3]) / 2];
+  }
+
   function sampleId(courses, mapped) {
     const list = (courses || []).filter(c => c && c.id);
     if (!list.length) return null;
@@ -74,7 +112,7 @@
     try { return !!(root.PAY && root.PAY.mapOpen && root.PAY.mapOpen()); } catch (_) { return false; }
   }
 
-  const api = { confirmed, mappedIds, hasGeometry, sampleId, courseOpen, mapOpenNow, ringPts, holeInfo, courseFeat };
+  const api = { confirmed, mappedIds, hasGeometry, sampleId, courseOpen, mapOpenNow, ringPts, holeInfo, courseFeat, courseBox, courseCenter };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.GCMGolf = api;
 })(typeof window !== 'undefined' ? window : globalThis);

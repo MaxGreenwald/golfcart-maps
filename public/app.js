@@ -17,8 +17,14 @@ function trackRoute(ok,mi,reason){const k=(to&&to.ll?to.ll.lat.toFixed(4)+','+to
  track('route_searched',ok?{ok:true,risky:!!risky,mode,mi:mi!=null&&isFinite(mi)?Math.round(mi*2)/2:undefined}:{ok:false,risky:!!risky,mode,reason:reason||'no_legal_route'},window._trackOpts);
  if(!ok){const cell=p=>p&&isFinite(p.lat)&&isFinite(p.lng)?(Math.round(p.lat*100)/100).toFixed(2)+','+(Math.round(p.lng*100)/100).toFixed(2):undefined; // failed search: town + start/end rounded to 0.01 degree (about 0.7 mi), never exact points
   track('route_failed',{from:cell(start),to:cell(end),reason:reason||'no_legal_route',mode,risky:!!risky},window._trackOpts)}}
-const map=L.map('map',{preferCanvas:true,zoomControl:false,attributionControl:true}).setView([32.8565,-117.2555],15);
-L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(map);
+const map=L.map('map',{preferCanvas:true,zoomControl:false,attributionControl:true,maxZoom:20}).setView([32.8565,-117.2555],15);
+const streetL=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'});
+const satL=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxNativeZoom:19,maxZoom:20,attribution:'Tiles © Esri'});
+streetL.addTo(map);
+let basemap='street';
+function setBasemap(kind){const sat=kind==='sat';if(sat){if(map.hasLayer(streetL))map.removeLayer(streetL);if(!map.hasLayer(satL))satL.addTo(map)}else{if(map.hasLayer(satL))map.removeLayer(satL);if(!map.hasLayer(streetL))streetL.addTo(map)}basemap=sat?'sat':'street';document.body.classList.toggle('gcm-sat',sat);const b=$('sat');if(b){b.textContent=sat?'Map':'Satellite';b.title=sat?'Show street map':'Show satellite imagery';b.setAttribute('aria-label',sat?'Show street map':'Show satellite imagery');b.setAttribute('aria-pressed',sat?'true':'false')}if(layer){shown={};layer.clearLayers();refresh()}}
+function toggleBasemap(){setBasemap(basemap==='sat'?'street':'sat')}
+window.setBasemap=setBasemap;window.toggleBasemap=toggleBasemap;
 const renderer=L.canvas({tolerance:8});
 // Active route is NOT on the road canvas. refresh() appends road tiles after the
 // route on pan/zoom (including focusStart's flyTo), and that canvas paints in
@@ -93,7 +99,8 @@ window.verOf=verOf;
 function confLine(s){const v=verOf(s);if(v){const src=VER.src[v[1]]||[];return `<br><span class="conf hi">✅ Verified: 2 sources agree (${src[1]||'official + independent'}) · last verified ${fmtDate(src[0]||VER.date)}</span>`}
  const lvl=s[3]==='v'||s[3]==='m'||s[3]==='s'||s[3]==='t'||s[3]==='o'||s[3]==='c'||s[3]==='d'?['med','Medium: one source']:['lo',s[2]!=null&&s[2]!==99?`Low. No posted limit found, so we assume ${s[2]} mph. Check signs.`:'Low. No posted limit found. Check signs.'];return `<br><span class="conf ${lvl[0]}">Confidence: ${lvl[1]}</span>`}
 // sd-verified-badge:end
-function mkLine(s){const c0=cls(s),c=s[3]==='c'?2:unk(s)?1:c0;const adv=advOf(s);const pl=L.polyline(s[7].map(p=>[p[1],p[0]]),adv?{color:'#f08c00',weight:4.2,dashArray:'8 6',renderer}:{...STY[c],renderer});
+function roadStyle(c){const s=STY[c];if(!document.body.classList.contains('gcm-sat'))return s;return{color:s.color,weight:(s.weight||3)+1.3,opacity:1,dashArray:s.dashArray}}
+function mkLine(s){const c0=cls(s),c=s[3]==='c'?2:unk(s)?1:c0;const adv=advOf(s);const pl=L.polyline(s[7].map(p=>[p[1],p[0]]),adv?{color:'#f08c00',weight:5.2,dashArray:'8 6',renderer}:{...roadStyle(c),renderer});
  pl.on('click',e=>{L.DomEvent.stopPropagation(e);if(active){setPt(e.latlng);return}const sp=s[2];window._pll=e.latlng;
   L.popup(popOpts()).setLatLng(e.latlng).setContent(`<b>${D.names[s[0]]||'(unnamed road)'}</b><br>${s[1].replace('_',' ')} · ${sp==null||sp==99?'no limit recorded':sp+' mph'}${s[9]===3?' 🚦 marked cart crossing':s[9]===2?' ✅ cart-allowed (local ordinance)':''}${s[9]===4&&D.sources&&D.sources[s[10]]?`<br>🚫 No golf carts (LSVs OK): <a href="${D.sources[s[10]][0]}" target="_blank" rel="noopener">${D.sources[s[10]][1]}</a>`:''}${s[3]==='c'?' 🛺 cart path':s[3]==='d'?' ✅ designated cart road':s[3]==='t'?' (OSM)':s[3]==='o'?' 🗺️ OpenStreetMap, matches nearby sign':s[3]==='v'?' '+srcKind(s):s[3]==='m'?' 📷 posted sign (Mapillary)':s[3]==='s'?' 📷 posted sign (Street View)':s[3]==='r'?' ⭕ roundabout (no limit of its own; uses its connecting roads)':s[3]==='k'?' ↪️ turn lane (no limit of its own; uses its connecting roads)':s[3]==='n'?' ↔️ same road posted on both sides':s[3]==='q'?' ⚠️ sources disagree':' (assumed)'}${(s[3]==='v'||s[3]==='m'||s[3]==='s')&&D.sources&&D.sources[s[8]]?`<br><a href="${D.sources[s[8]][0]}" target="_blank" rel="noopener">Source: ${D.sources[s[8]][1]}</a>`:''}${s[3]==='c'&&D.sources&&D.sources[s[8]]?`<br><a href="${D.sources[s[8]][0]}" target="_blank" rel="noopener">Source: ${D.sources[s[8]][1]}</a>`:''}${s[3]==='n'&&D.sources&&D.sources[s[8]]?`<br>${D.sources[s[8]][1]}`:''}${confLine(s)}${adv?`<br><span class="advw">⚠️ ${advText(adv)}</span>`:''}${REG.rule&&REG.rule.url?`<br><a href="${REG.rule.url}" target="_blank" rel="noopener">Local cap ≤${REG.rule.max_posted} mph: ${REG.rule.cite}</a>`:''}<br><b style="color:${c===3?'#e5484d':'#12a150'}">${unk(s)?'OK for '+modeName()+' (no posted limit found, check signs)':c===3?GCMRule.why(s,RULE,OTHER,D.sources&&D.sources[s[8]]):'OK for '+modeName()+(OTHER&&GCMRule.cls(s,OTHER)===3?` <span class="vnote">(not for ${GCMRule.vname(OTHER)}: ${OTHER.not_street_legal?'not street-legal here':OTHER.designated_only&&s[2]<=OTHER.max_posted?'designated roads only':'only roads ≤'+OTHER.max_posted+' mph'})</span>`:'')}</b><br>Segment length: ${(s._len??len(s[7]))<160?ft(s._len??len(s[7])):mi(s._len??len(s[7]))}<div style="display:flex;gap:6px;margin-top:6px"><button class="pbtn" onclick="popSet('from')">Start here</button><button class="pbtn" onclick="popSet('to')">Go here</button></div><button class="pbtn rpt" onclick="reportRoad()">🚩 Report this road</button>`).openOn(map);window._rseg={road:D.names[s[0]]||'(unnamed road)',hw:s[1],seg:s[5]!=null&&s[6]!=null&&REG?REG.id+':'+s[5]+'-'+s[6]:null,sp:sp==null||sp==99?'none recorded':sp+' mph',src:{t:'OSM tag',v:srcKind(s).replace(/^\S+ /,''),m:'Mapillary sign',s:'Street View sign',c:'cart path',d:'designated cart road',r:'roundabout, limit from connecting roads',k:'turn lane, limit from connecting roads',n:'same road posted on both sides',q:'sources disagree'}[s[3]]||'assumed',status:c===3?'Avoid':unk(s)?'No posted limit found, check signs':'OK for '+modeName(),ll:e.latlng}});return pl}
 // Snap + A* live in router.js (one graph search for the map and for /p experience lines).
@@ -220,7 +227,7 @@ async function loadGeneral(ll,keepView){if(REG&&REG.general&&D)return;if(!keepVi
  cityOther(true);legalChips(false);setRule();if(/^\/map\/./.test(location.pathname))try{history.replaceState(null,'','/map/'+location.search+location.hash)}catch(_){}  // no town slug for a general area
  $('sub').textContent=GCMAnywhere.BANNER;if(!keepView)map.setView(ll,r.zoom);
  const lc=$('lgCart');if(lc)lc.style.display='none';$('dmeta').textContent='Data: OpenStreetMap roads (no speed data for this area yet).';VER=null;
- D={meta:{general:true,tiles:[],tileSize:0.1,generated:''},names:[''],sources:[],segs:[],tileSet:new Set()};readyRes();CHG=null;if(chgOn)showChg(true);GOLF=null;GOLFMAPS=null;if(golfOn)showGolf(true);
+ D={meta:{general:true,tiles:[],tileSize:0.1,generated:''},names:[''],sources:[],segs:[],tileSet:new Set()};readyRes();CHG=null;if(chgOn)showChg(true);GOLF=null;GOLFMAPS=null;golfFocus=null;if(golfOn)showGolf(true);
  sync();window.ready=true;track('town_viewed',{how:window._regHow||'auto'},window._trackOpts);window._regHow=null}
 window.loadGeneral=loadGeneral;
 // Legal only / Risky mean nothing without speed data, so a general area hides them.
@@ -308,7 +315,7 @@ function locate(p0){p0=p0&&p0.coords?p0:null;if(!navigator.geolocation){$('sub')
  const err=e=>{$('showloc').textContent='📍 Show my location';$('sub').textContent=e.code===1?'Location is blocked. Turn it on in Settings › Safari › Location.':'Couldn’t find you: '+e.message};
  if(watching){if(p0){first=true;ok(p0);return}navigator.geolocation.getCurrentPosition(p=>{first=true;ok(p)},err,{enableHighAccuracy:true});return}
  watching=true;navigator.geolocation.watchPosition(ok,err,{enableHighAccuracy:true,maximumAge:0});if(p0)ok(p0)}  // maximumAge 0: never a cached fix, so turns are judged on where you are now (t451u)
-$('loc').onclick=locate;$('showloc').onclick=locate;$('useme').onmousedown=e=>e.preventDefault();$('useme').onclick=()=>{$('sugg').style.display='none';if(myLL)setField(active||'from',{me:true});else{active=null;locate()}};window.fakeLocate=(lat,lng)=>{myLL=L.latLng(lat,lng);if(!me){me=meMarker(myLL)}setField('from',{me:true})};
+$('loc').onclick=locate;if($('sat'))$('sat').onclick=toggleBasemap;$('showloc').onclick=locate;$('useme').onmousedown=e=>e.preventDefault();$('useme').onclick=()=>{$('sugg').style.display='none';if(myLL)setField(active||'from',{me:true});else{active=null;locate()}};window.fakeLocate=(lat,lng)=>{myLL=L.latLng(lat,lng);if(!me){me=meMarker(myLL)}setField('from',{me:true})};
 // ---- fast search: local index (instant) + Photon autocomplete + Nominatim fallback ----
 const qcache=new Map();let POIS=[],nameAt=null,qseq=0,tmr;
 
@@ -406,7 +413,7 @@ async function loadRegion(id,keepView){const r=REGIONS.find(x=>x.id===id)||REGIO
  if(!keepView)map.setView(r.center,r.zoom);
  fetch(BASE+'pois.json').then(x=>x.ok?x.json():[]).then(j=>{if(REG===r)POIS=j}).catch(()=>{});
  const j=await (await fetch(BASE+'index.json')).json();if(REG!==r)return;$('lgCart').style.display=j.meta.stats&&j.meta.stats.cartpath?'':'none';D={...j,segs:[],tileSet:new Set(j.meta.tiles)};readyRes();
- CHG=null;if(chgOn)showChg(true);GOLF=null;GOLFMAPS=null;if(golfOn)showGolf(true);$('dmeta').textContent=`Data: OSM ${j.meta.generated}.`;/* sd-verified-badge:start */VER=null;if(r.id==='sd')fetch(BASE+'verified.json').then(x=>x.ok?x.json():null).then(v=>{if(REG!==r||!v)return;VER=v;$('dmeta').textContent=`Data: OSM ${j.meta.generated}. Verified by 2 sources: ${Math.round(v.accuracy.share_by_length*100)}% of top-route roads, last verified ${fmtDate(v.date)}.`}).catch(()=>{});/* sd-verified-badge:end */draw();if(!keepView)clearR();else sync();await onMove();if(!window._mapOpenSent){window._mapOpenSent=1;try{const q=new URLSearchParams(location.search),ck=(document.cookie.match(/(?:^|; )gcm_rd=([a-z]+)/)||[])[1];let src=q.get('src')==='qr'?'qr':sessionStorage.getItem('gcm_from_landing')?'landing':/^\/(map\/)?[a-z0-9]+\/?$/.test(location.pathname)&&location.pathname!=='/map'?'share':'direct';sessionStorage.removeItem('gcm_from_landing');if(ck){track('redirect_to_map',{reason:ck});document.cookie='gcm_rd=; Max-Age=0; path=/'}track('map_open',{src,shop:q.get('shop')||undefined})}catch(_){}}window.ready=true;track('town_viewed',{how:window._regHow||'default'},window._trackOpts);window._regHow=null}
+ CHG=null;if(chgOn)showChg(true);GOLF=null;GOLFMAPS=null;golfFocus=null;if(golfOn)showGolf(true);$('dmeta').textContent=`Data: OSM ${j.meta.generated}.`;/* sd-verified-badge:start */VER=null;if(r.id==='sd')fetch(BASE+'verified.json').then(x=>x.ok?x.json():null).then(v=>{if(REG!==r||!v)return;VER=v;$('dmeta').textContent=`Data: OSM ${j.meta.generated}. Verified by 2 sources: ${Math.round(v.accuracy.share_by_length*100)}% of top-route roads, last verified ${fmtDate(v.date)}.`}).catch(()=>{});/* sd-verified-badge:end */draw();if(!keepView)clearR();else sync();await onMove();if(!window._mapOpenSent){window._mapOpenSent=1;try{const q=new URLSearchParams(location.search),ck=(document.cookie.match(/(?:^|; )gcm_rd=([a-z]+)/)||[])[1];let src=q.get('src')==='qr'?'qr':sessionStorage.getItem('gcm_from_landing')?'landing':/^\/(map\/)?[a-z0-9]+\/?$/.test(location.pathname)&&location.pathname!=='/map'?'share':'direct';sessionStorage.removeItem('gcm_from_landing');if(ck){track('redirect_to_map',{reason:ck});document.cookie='gcm_rd=; Max-Age=0; path=/'}track('map_open',{src,shop:q.get('shop')||undefined})}catch(_){}}window.ready=true;track('town_viewed',{how:window._regHow||'default'},window._trackOpts);window._regHow=null}
 window.loadRegion=loadRegion;
 // ---- Report a road: form -> POST /api/road-report (gcm-reports review queue). The email draft is only the fallback if the post fails ----
 const APPV='mr-2026.10.13',RPT_TO='max@golfcartmap.com';
@@ -466,9 +473,11 @@ function chgPop(c){return `<div class="cpop"><b>${esc(c.name)}</b><br>${esc(c.ad
 async function showChg(on){if(on&&window.PAY&&!PAY.unlocked()){PAY.sheet();return}chgOn=on;$('cChg').classList.toggle('on',on);if(chgL){map.removeLayer(chgL);chgL=null}if(!on)return;const list=await chargers();if(!chgOn)return;
  chgL=L.layerGroup(list.map(c=>tapMarker(L.marker([c.lat,c.lon],{icon:L.divIcon({className:'tapm',html:'<div class="chg">🔌</div>',iconSize:[44,44],iconAnchor:[22,22]})}).bindPopup(chgPop(c),{autoPanPaddingTopLeft:L.point(10,DESK()?20:240)})))).addTo(map)}
 window.showChg=showChg;
-let GOLF=null,GOLFR=null,golfOn=true,golfL=null,GOLFMAPS=null,GOLFMAPSR=null,golfMapL=null,golfSample=null;
+let GOLF=null,GOLFR=null,golfOn=true,golfL=null,GOLFMAPS=null,GOLFMAPSR=null,golfMapL=null,golfSample=null,golfFocus=null;
 const GOLF_FLAG='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M6 2h2v20H6zm2 1h11l-2.4 4.2L19 12H8z"/></svg>';
-const GOLFMAP_ZOOM=15;
+const GOLFMAP_ZOOM=14;
+const GOLFMAP_VIEW_ZOOM=16;
+const GOLFMAP_VIEW_MAX=17;
 function golfTone(p){return p==='allowed'?'ok':p==='fleet_only'?'fleet':'unk'}
 function golfBadge(p){return p==='allowed'?'Personal carts allowed':p==='fleet_only'?'Fleet carts only':p==='private_members_only'?'Private / members only':'Policy not confirmed, call the course'}
 function golfPaid(){return !window.PAY||PAY.mapOpen()}
@@ -489,7 +498,7 @@ function golfPop(c){const open=golfOpen(c),sample=!golfPaid()&&c.id===golfSample
  if(c.website&&/^https?:\/\//i.test(c.website))links.push(`<a href="${esc(c.website)}" target="_blank" rel="noopener">Website</a>`);
  if(links.length)bits.push('<br>'+links.join(' · '));
  if(c.source_url&&/^https?:\/\//i.test(c.source_url))bits.push(`<div class="cn">Source: <a href="${esc(c.source_url)}" target="_blank" rel="noopener">course page</a>${c.checked_date?', checked '+esc(fmtDate(c.checked_date)):''}.</div>`);
- bits.push('<button type="button" class="pbtn gmap">View hole map</button>');
+ bits.push('<button type="button" class="pbtn gmap">View course map</button>');
  bits.push('<button type="button" class="pbtn gdir">Directions</button></div>');return bits.join('')}
 function goGolf(c){map.closePopup();const ll=L.latLng(+c.lat,+c.lon);if(!from||(from.ll&&from.ll.distanceTo(ll)<20)){if(myLL)from={me:true};else{from=null;locate()}}setField('to',{ll,label:c.name})}
 function golfUnlock(){if(window.PAY)PAY.mapSheet()}
@@ -497,20 +506,28 @@ function golfLatLngs(pts){return (pts||[]).map(p=>[p[1],p[0]])}
 function golfHoleAt(h){const pts=h.pts||[];if(!pts.length)return null;const mid=pts[Math.floor(pts.length/2)];return [mid[1],mid[0]]}
 function clearGolfMaps(){if(golfMapL){map.removeLayer(golfMapL);golfMapL=null}}
 const golfDraw=L.svg({padding:0.4});
-function golfFeatBox(feat,c){const box=feat&&(feat.bbox||feat.b);if(box&&box.length===4)return box;return [+c.lat-0.008,+c.lon-0.008,+c.lat+0.008,+c.lon+0.008]}
+function golfFeatBox(feat,c){return GCMGolf.courseBox(feat,c)||[+c.lat-0.008,+c.lon-0.008,+c.lat+0.008,+c.lon+0.008]}
 function golfInView(box){const b=map.getBounds();return !(box[2]<b.getSouth()||box[0]>b.getNorth()||box[3]<b.getWest()||box[1]>b.getEast())}
-async function paintGolfMaps(){if(!golfOn){clearGolfMaps();return}if(map.getZoom()<GOLFMAP_ZOOM){clearGolfMaps();return}const list=await golfCourses();const maps=await golfMaps();if(!golfOn||map.getZoom()<GOLFMAP_ZOOM)return;clearGolfMaps();
+function golfMinZoom(){return golfFocus?13:GOLFMAP_ZOOM}
+function golfPad(){const T=$('top'),S=$('sheet');const tb=T?Math.ceil(T.getBoundingClientRect().bottom)+8:28;let left=24,right=56,top=Math.max(24,tb),bot=28;if(S){const r=S.getBoundingClientRect();if(DESK())left=Math.max(24,Math.ceil(r.right)+12);else bot=Math.max(28,Math.ceil(innerHeight-r.top)+12)}
+ const maxX=Math.max(16,Math.floor((innerWidth-80)/2)),maxY=Math.max(16,Math.floor((innerHeight-80)/2));return{tl:[Math.min(left,maxX),Math.min(top,maxY)],br:[Math.min(right,maxX),Math.min(bot,maxY)]}}
+function golfPanToVisible(ll){const pad=golfPad(),size=map.getSize();const vis=L.point(pad.tl[0]+(size.x-pad.tl[0]-pad.br[0])/2,pad.tl[1]+(size.y-pad.tl[1]-pad.br[1])/2);const mid=size.divideBy(2);const dest=map.latLngToContainerPoint(ll).subtract(vis.subtract(mid));map.panTo(map.containerPointToLatLng(dest),{animate:false})}
+async function paintGolfMaps(){if(!golfOn){clearGolfMaps();return}if(map.getZoom()<golfMinZoom()){clearGolfMaps();return}const list=await golfCourses();const maps=await golfMaps();if(!golfOn||map.getZoom()<golfMinZoom())return;clearGolfMaps();
  const layers=[];for(const c of list){if(!golfOpen(c))continue;const raw=maps.courses&&maps.courses[c.id];if(!GCMGolf.hasGeometry(raw))continue;const feat=GCMGolf.courseFeat(raw);if(!golfInView(golfFeatBox(feat,c)))continue;
-  for(const ring of feat.fairways||[])layers.push(L.polygon(golfLatLngs(ring),{renderer:golfDraw,className:'gfairway',color:'#7dbe6a',weight:1,fillColor:'#b7e0a4',fillOpacity:.28,interactive:false}));
-  for(const ring of feat.greens||[])layers.push(L.polygon(golfLatLngs(ring),{renderer:golfDraw,className:'ggreen',color:'#2f8f4e',weight:1.2,fillColor:'#3cb86a',fillOpacity:.45,interactive:false}));
-  for(const line of feat.paths||[])layers.push(L.polyline(golfLatLngs(line),{renderer:golfDraw,className:'gpath',color:'#0b9fb3',weight:2.4,opacity:.85,interactive:false}));
-  for(const h of feat.holes||[]){const ll=golfHoleAt(h);if(!ll)continue;layers.push(L.marker(ll,{interactive:false,keyboard:false,icon:L.divIcon({className:'ghole',html:'<span>'+esc(String(h.n))+'</span>',iconSize:[22,22],iconAnchor:[11,11]})}))}}
+  for(const line of feat.paths||[]){const ll=golfLatLngs(line);layers.push(L.polyline(ll,{renderer:golfDraw,className:'gpath-case',color:'#ffffff',weight:6.2,opacity:.95,interactive:false,lineCap:'round',lineJoin:'round'}));layers.push(L.polyline(ll,{renderer:golfDraw,className:'gpath',color:'#00d4ea',weight:3.2,opacity:1,interactive:false,lineCap:'round',lineJoin:'round'}))}
+  for(const h of feat.holes||[]){const ll=golfHoleAt(h);if(!ll)continue;layers.push(L.marker(ll,{interactive:false,keyboard:false,icon:L.divIcon({className:'ghole',html:'<span>'+esc(String(h.n))+'</span>',iconSize:[26,26],iconAnchor:[13,13]})}))}}
  golfMapL=L.layerGroup(layers).addTo(map)}
-async function viewGolfMap(c){map.closePopup();await golfMaps();const feat=GCMGolf.courseFeat(GOLFMAPS&&GOLFMAPS.courses&&GOLFMAPS.courses[c.id]);const box=golfFeatBox(feat,c);map.fitBounds([[box[0],box[1]],[box[2],box[3]]],{maxZoom:17,padding:[28,28]});await paintGolfMaps()}
+async function viewGolfMap(c){map.closePopup();golfFocus=c&&c.id||null;setBasemap('sat');if(!DESK())try{setSnap('collapsed')}catch(_){}
+
+ await golfMaps();const feat=GCMGolf.courseFeat(GOLFMAPS&&GOLFMAPS.courses&&GOLFMAPS.courses[c.id]);const box=golfFeatBox(feat,c);const pad=golfPad();
+ map.fitBounds([[box[0],box[1]],[box[2],box[3]]],{maxZoom:GOLFMAP_VIEW_MAX,paddingTopLeft:pad.tl,paddingBottomRight:pad.br,animate:false});
+ if(map.getZoom()<GOLFMAP_VIEW_ZOOM){const mid=GCMGolf.courseCenter(box)||[+c.lat,+c.lon];map.setView(mid,GOLFMAP_VIEW_ZOOM,{animate:false});golfPanToVisible(L.latLng(mid[0],mid[1]))}
+ else if(map.getZoom()>GOLFMAP_VIEW_MAX)map.setZoom(GOLFMAP_VIEW_MAX,{animate:false});
+ await paintGolfMaps()}
 function golfPinClass(c){const paid=golfPaid();if(!paid)return 'gpin soft'+(c.id===golfSample?' sample':'');return 'gpin '+golfTone(c.personal_cart_policy)}
-async function showGolf(on){golfOn=on;const b=$('cGolf');if(b){b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')}if(golfL){map.removeLayer(golfL);golfL=null}if(!on){clearGolfMaps();return}const list=await golfCourses();if(!golfOn)return;
+async function showGolf(on){golfOn=on;const b=$('cGolf');if(b){b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')}if(golfL){map.removeLayer(golfL);golfL=null}if(!on){golfFocus=null;clearGolfMaps();return}const list=await golfCourses();if(!golfOn)return;
  golfL=L.layerGroup(list.filter(c=>Number.isFinite(+c.lat)&&Number.isFinite(+c.lon)).map(c=>{const m=L.marker([+c.lat,+c.lon],{icon:L.divIcon({className:'tapm',html:'<div class="'+golfPinClass(c)+'" data-id="'+esc(c.id)+'">'+GOLF_FLAG+'</div>',iconSize:[44,44],iconAnchor:[22,22]})});
-  m.bindPopup(()=>golfPop(c),{autoPanPaddingTopLeft:L.point(10,DESK()?20:240),maxWidth:280});m.on('popupopen',e=>{const root=e.popup.getElement();if(!root)return;const dir=root.querySelector('.gdir');if(dir)dir.onclick=()=>goGolf(c);const un=root.querySelector('.gunlock');if(un)un.onclick=()=>{map.closePopup();golfUnlock()};const vm=root.querySelector('.gmap');if(vm)vm.onclick=()=>viewGolfMap(c);if(golfOpen(c))golfMaps().then(()=>paintGolfMaps())});return tapMarker(m)})).addTo(map);paintGolfMaps()}
+  m.bindPopup(()=>golfPop(c),{autoPanPaddingTopLeft:L.point(10,DESK()?20:240),maxWidth:280});m.on('popupopen',e=>{const root=e.popup.getElement();if(!root)return;L.DomEvent.disableClickPropagation(root);const dir=root.querySelector('.gdir');if(dir)dir.onclick=ev=>{L.DomEvent.stop(ev);goGolf(c)};const un=root.querySelector('.gunlock');if(un)un.onclick=ev=>{L.DomEvent.stop(ev);map.closePopup();golfUnlock()};const vm=root.querySelector('.gmap');if(vm)vm.onclick=ev=>{L.DomEvent.stop(ev);viewGolfMap(c)};if(golfOpen(c))golfMaps().then(()=>paintGolfMaps())});return tapMarker(m)})).addTo(map);paintGolfMaps()}
 window.showGolf=showGolf;window.goGolf=goGolf;window.viewGolfMap=viewGolfMap;window.paintGolfMaps=paintGolfMaps;
 map.on('zoomend moveend',()=>{if(golfOn)paintGolfMaps()});
 function popOpts(){const T=document.getElementById('top'),S=document.getElementById('sheet'),H=innerHeight,W=innerWidth;const tb=T?T.getBoundingClientRect().bottom:0;let left=10,bot=10;const WD=matchMedia(window.WIDE_MQ||'(min-width:900px)').matches;if(S){const r=S.getBoundingClientRect();if(WD)left=Math.max(10,r.right+10);else bot=Math.max(10,H-r.top+10)}return{autoPan:true,autoPanPaddingTopLeft:L.point(left,WD?10:tb+12),autoPanPaddingBottomRight:L.point(10,bot),maxWidth:Math.min(300,W-40)}}window.popOpts=popOpts;function fitCity(){const s=$('city');if(!s||s.selectedIndex<0)return;const r=(typeof REGIONS!=='undefined'&&REGIONS||[]).find(x=>x.id===s.value);$('cityLbl').textContent=r?r.short:s.options[s.selectedIndex].text}window.fitCity=fitCity;addEventListener('resize',fitCity);document.fonts&&document.fonts.ready.then(fitCity);function setMenu(o){if(!o)return;try{setSnap('full')}catch(_){}setTimeout(()=>$('setPanel').scrollIntoView({block:'nearest'}),50)}window.setMenu=setMenu;$('whatRisky').onclick=e=>{e.preventDefault();setMenu(false);riskyWarn()};$('cChg').onclick=()=>showChg(!chgOn);$('cGolf').onclick=()=>showGolf(!golfOn);
@@ -565,7 +582,7 @@ function sizeSheet(){sheet.style.height=DESK()?'':Math.round(vh()*0.85)+'px'}
 function snaps(){const H=sheet.offsetHeight,c=Math.max(0,H-shead.offsetHeight-6);if(DESK())return{full:0,half:0,collapsed:c};return{full:0,half:Math.max(0,H-vh()*0.35),collapsed:c}}
 let curY=0;
 function place(y){curY=y;sheet.style.transform=`translate3d(0,${y}px,0)`;const vis=sheet.offsetHeight-y;
- $('loc').style.bottom=DESK()?'24px':(vis+14)+'px';$('chev').textContent=snap==='collapsed'?'⌃':'⌄'}
+ const locBot=DESK()?24:(vis+14);$('loc').style.bottom=locBot+'px';if($('sat'))$('sat').style.bottom=(locBot+62)+'px';$('chev').textContent=snap==='collapsed'?'⌃':'⌄'}
 function setSnap(n){snap=n;place(snaps()[n])}
 window.setSnap=setSnap;window.getSnap=()=>snap;
 const ORDER=['collapsed','half','full'];
