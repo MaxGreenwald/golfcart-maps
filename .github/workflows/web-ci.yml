@@ -32,6 +32,8 @@ jobs:
         run: python scripts/check_no_agent_chatter.py
       - name: Analytics schema / PII guard (node --test)
         run: node --test tests/analytics.test.mjs
+      - name: Guide page CTA click tracking (node --test)
+        run: node --test tests/guide_track.test.mjs
       - name: Road reports (schema, /api/road-report, the reports Worker's limits and spam guards, export) and failed-search stats
         run: node --test tests/reports.test.mjs tests/roadreport_client.test.mjs tests/failed_searches.test.mjs
       - name: HubSpot tracking loader once on public pages (node --test)
