@@ -5,7 +5,7 @@ Priority: overrides/bans > cart paths (OSM golf_cart tags) > Mapillary (2+ signs
 Output: public/data/<id>/{index.json,pois.json,tiles/*.json}; same segment format as San Diego, plus
 src 'c' = cart path, 'd' = OSM-designated golf cart road (golf_cart=yes|designated on a road).
 
-New region, after this build: python3 scripts/build_golf.py <id>. Then check each course's
+New region, after this build: python3 scripts/build_golf.py <id> and python3 scripts/build_golf_maps.py <id>. Then check each course's
 public page for personal-cart rules (allowed vs fleet carts only, tire-size limits, trail fee,
 cart parking) and record them in research/golf_policies.json with source_url and checked_date.
 Leave personal_cart_policy unknown until that page is checked. Do not guess."""
