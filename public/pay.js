@@ -1,16 +1,19 @@
 // Charger layer ($10/yr). Golf Cart Map Unlimited ($1/month) covers routes and golf course pins. Roads stay visible.
 // The iOS app never loads Stripe Checkout in the WebView. Map subscribe opens Safari.
 // The Android app never loads Stripe Checkout in the WebView. Map subscribe opens the external browser.
+// v1.3 on Google Play is free (Max, Dec 19 2026): the Android app has no paywall, route limit, locks or restore.
+// Billing returns in v1.4. Web and iOS keep the 3-route gate.
 (function(){
 const K='gcm_chg_unlock',MK='gcm_map_unlock',EXT='https://golfcartmap.com/?upgrade=map';
 const $=id=>document.getElementById(id);
 const IOS=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()&&window.Capacitor.getPlatform()==='ios');
 const ANDROID=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()&&window.Capacitor.getPlatform()==='android');
 const STORE=IOS||ANDROID;
+const FREE_APP=ANDROID; // Android native v1.3: everything unlocked, no purchase UI
 const RL=()=>window.GCMRouteLimit;
 const load=()=>{try{return JSON.parse(localStorage.getItem(K))}catch(_){return null}};
 const save=t=>{t.at=Date.now();localStorage.setItem(K,JSON.stringify(t))};
-const unlocked=()=>{const t=load();return !!(t&&t.token&&t.exp*1000>Date.now())};
+const unlocked=()=>{if(FREE_APP)return true;const t=load();return !!(t&&t.token&&t.exp*1000>Date.now())};
 const mapLoad=()=>{try{return JSON.parse(localStorage.getItem(MK))}catch(_){return null}};
 const mapSave=t=>{t.at=Date.now();if(!t.plan)t.plan='map';localStorage.setItem(MK,JSON.stringify(t));lockUI()};
 const mapUnlocked=()=>{const t=mapLoad();return !!(t&&t.token&&t.plan==='map'&&t.exp*1000>Date.now())};
@@ -25,7 +28,7 @@ function partnerOn(){
   if(window.gcmPartnerShop)return true;
   try{const L=RL();if(!L)return false;if(L.partnerExempt(location))return true;if(L.partnerPass(localStorage))return true}catch(_){}
   return false}
-function mapOpen(){return partnerOn()||mapUnlocked()}
+function mapOpen(){return FREE_APP||partnerOn()||mapUnlocked()}
 function paintLeft(){const el=$('routeLeft'),L=RL();if(!el||!L)return;
   if(mapOpen()){el.hidden=true;el.textContent='';return}
   const t=L.copy(L.used(localStorage));el.hidden=!t;el.textContent=t}
@@ -48,7 +51,7 @@ function wireMap(){
     const r=await api('restore',post({email:e,plan:'map'}));
     if(r.ok&&r.j.token&&r.j.plan==='map'){mapSave(r.j);paintLeft();close();mapThanks()}
     else mapMsg(r.status===404?'No active subscription found for that email.':'Could not check right now. Try again later.')}}
-function mapSheet(){close();const store=storeRoute();
+function mapSheet(){close();if(FREE_APP)return;const store=storeRoute();
   const d=document.createElement('div');d.id='paySheet';
   const buy=store
     ?'<a class="pbtn" id="payMapExt" href="'+EXT+'" target="_blank" rel="noopener noreferrer">Subscribe on golfcartmap.com ($1/month)</a>'
@@ -80,6 +83,7 @@ async function afterCheckout(){const q=new URLSearchParams(location.search),id=q
  else if(hint==='map'){mapSheet();mapMsg('We could not confirm that payment yet. Try Restore subscription in a minute.')}
  else{sheet();msg('We could not confirm that payment yet. Try Restore purchase in a minute.')}}
 function fromUpgrade(){const q=new URLSearchParams(location.search);if(q.get('upgrade')!=='map')return;
+ if(FREE_APP)return;
  q.delete('upgrade');const s=q.toString();history.replaceState(null,'',location.pathname+(s?'?'+s:'')+location.hash);
  if(mapUnlocked()){mapThanks();return}mapSheet()}
 async function refreshOne(loadFn,saveFn,drop,plan){const t=loadFn();if(!t||!t.token)return;if(Date.now()-(t.at||0)<7*864e5&&t.exp*1000>Date.now())return;

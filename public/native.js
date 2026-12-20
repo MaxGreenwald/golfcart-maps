@@ -5,7 +5,8 @@
 // Google Play rules for the Android build:
 //  - Stripe Checkout never runs inside the WebView. Map subscribe opens https://golfcartmap.com/?upgrade=map
 //    in the external browser (GCMExternalLinks, with a Browser plugin fallback). Restore stays in-app by email.
-//  - The $10/yr charger layer stays hidden, matching iOS.
+//  - v1.3 is free on Google Play (no route limit, no locks, no upgrade or restore UI); billing comes in v1.4.
+//    The charger layer is shown unlocked. The Venmo tip link stays hidden.
 // Native features: share sheet (@capacitor/share) and haptics (@capacitor/haptics).
 (function(){
 const C=window.Capacitor,NATIVE=!!(C&&C.isNativePlatform&&C.isNativePlatform()),IOS=NATIVE&&C.getPlatform&&C.getPlatform()==='ios',ANDROID=NATIVE&&C.getPlatform&&C.getPlatform()==='android';

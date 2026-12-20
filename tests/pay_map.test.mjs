@@ -246,7 +246,7 @@ test('the route gate counts only a drawn route, and the iOS app is not exempt', 
   assert.equal(/\bbeta\b/i.test(fresh), false);
   assert.equal(/verified/i.test(fresh), false);
   assert.match(fresh, /golf course pins and their cart policies/);
-  assert.match(pay, /function mapOpen\(\)\{return partnerOn\(\)\|\|mapUnlocked\(\)\}/);
+  assert.match(pay, /function mapOpen\(\)\{return FREE_APP\|\|partnerOn\(\)\|\|mapUnlocked\(\)\}/); // guard-change: Android v1.3 is free (Max, Dec 19 2026)
   const showGolf = app.slice(app.indexOf('async function showGolf'), app.indexOf('window.showGolf'));
   assert.match(showGolf, /!PAY\.mapOpen\(\)\)\{PAY\.mapSheet\(\);return\}/);
   assert.doesNotMatch(showGolf, /PAY\.unlocked\(\)/);
@@ -256,4 +256,61 @@ test('the route gate counts only a drawn route, and the iOS app is not exempt', 
   assert.doesNotMatch(read('public/p.html'), /pay\.js/);
   assert.match(read('public/index.html'), /src="routelimit\.js"><\/script><script src="pay\.js"/);
   assert.match(read('public/index.html'), /Free to use\./);
+});
+
+// Android v1.3 on Google Play is free (Max, Dec 19 2026): run the real native.js + pay.js in a stub DOM.
+import vm from 'node:vm';
+function bootPay({ platform = null, search = '' } = {}) {
+  const els = {};
+  const mk = (id) => ({ id, hidden: false, textContent: '', innerHTML: '', classList: { s: new Set(), toggle(c, on) { on ? this.s.add(c) : this.s.delete(c); }, add(c) { this.s.add(c); }, contains(c) { return this.s.has(c); } }, setAttribute() {}, querySelector() { return { onclick: null }; }, remove() { delete els[id]; } });
+  for (const id of ['cChg', 'cGolf', 'routeLeft']) els[id] = mk(id);
+  const listeners = {};
+  const store = new Map();
+  const document = {
+    documentElement: mk('html'),
+    body: { appendChild(d) { els[d.id] = d; } },
+    getElementById: (id) => els[id] || null,
+    createElement: () => { const d = mk('new'); d.remove = () => { delete els[d.id]; }; return d; },
+    addEventListener: (t, f) => { (listeners[t] ||= []).push(f); },
+  };
+  const localStorage = { getItem: k => (store.has(k) ? store.get(k) : null), setItem: (k, v) => store.set(k, String(v)), removeItem: k => store.delete(k) };
+  const window = { localStorage, location: { search, pathname: '/map', hash: '' } };
+  if (platform) window.Capacitor = { isNativePlatform: () => true, getPlatform: () => platform };
+  window.window = window;
+  const ctx = vm.createContext({ window, document, localStorage, location: window.location, history: { replaceState() {} }, URLSearchParams, setTimeout, Date, JSON, Promise, Math, Number, console, fetch: async () => ({ ok: false, status: 0, json: async () => ({}) }) });
+  window.GCMRouteLimit = Limit;
+  vm.runInContext(read('public/native.js'), ctx);
+  vm.runInContext(read('public/pay.js'), ctx);
+  for (const f of listeners.DOMContentLoaded || []) f();
+  return { window, els, store, ls: localStorage };
+}
+
+test('Android native v1.3 is free and unlocked; web and iOS still enforce the 3-route gate', () => {
+  const a = { lat: 28.90951, lng: -81.97451 };
+  for (const platform of [null, 'web', 'ios']) {
+    const h = bootPay({ platform });
+    for (let i = 0; i < 3; i++) { assert.equal(h.window.PAY.blockRoute(), false, String(platform)); Limit.note(h.ls, { lat: a.lat + i / 100, lng: a.lng }, a); }
+    assert.equal(h.window.PAY.uses(), 3);
+    assert.equal(h.window.PAY.mapOpen(), false, String(platform));
+    assert.equal(h.window.PAY.unlocked(), false, String(platform));
+    assert.equal(h.window.PAY.blockRoute(), true, String(platform));
+    assert.ok(h.els.paySheet, 'gate sheet opens on ' + platform);
+    assert.equal(h.els.cGolf.classList.contains('locked'), true);
+  }
+  const d = bootPay({ platform: 'android', search: '?upgrade=map' });
+  assert.equal(d.window.GCM_ANDROID, true);
+  for (let i = 0; i < 6; i++) { assert.equal(d.window.PAY.blockRoute(), false); d.window.PAY.noteRoute({ lat: a.lat + i / 100, lng: a.lng }, a); }
+  assert.equal(d.window.PAY.uses(), 0, 'Android never counts free routes');
+  assert.equal(d.window.PAY.mapOpen(), true);
+  assert.equal(d.window.PAY.unlocked(), true, 'chargers unlocked on Android');
+  d.window.PAY.mapSheet();
+  d.window.PAY.sheet();
+  assert.equal(d.els.paySheet, undefined, 'no upgrade, restore or charger sheet on Android');
+  assert.equal(d.els.payThanks, undefined, 'no ?upgrade=map handling on Android');
+  assert.equal(d.els.routeLeft.hidden, true);
+  assert.equal(d.els.routeLeft.textContent, '');
+  assert.equal(d.els.cGolf.classList.contains('locked'), false);
+  assert.equal(d.els.cChg.classList.contains('locked'), false);
+  const html = read('public/index.html');
+  assert.doesNotMatch(html, /\.android-app #cChg/);
 });
