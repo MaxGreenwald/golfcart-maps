@@ -140,6 +140,8 @@ jobs:
         run: node --test tests/anywhere.test.mjs
       - name: Local-first search (bias, distance rerank, far label)
         run: node --test tests/geosearch.test.mjs
+      - name: No-legal-route recovery pairs (LSV, risky, unrecoverable)
+        run: node --test tests/route_recovery.test.mjs
       - name: Saved places (Home, Favorite beach, favorites)
         run: node --test tests/places.test.mjs
       - name: Offline city download (node --test)
@@ -231,6 +233,9 @@ jobs:
       - name: "test_road_report (Report this road posts to /api/road-report, dead-end prompt prefilled, route_failed event; mocked, nothing sent)"
         if: matrix.shard == 'layout'
         run: python scripts/test_road_report.py
+      - name: No legal route recovery buttons and What's Risky copy
+        if: matrix.shard == 'map'
+        run: python -m unittest tests.test_route_recovery -v
       - name: "test_delmar_warning (Del Mar ordinance stretches LSV-legal at 30/30/35 with a caution note, Max t687u; expired Nov 19 warning never returns)"
         if: matrix.shard == 'map'
         run: python scripts/test_delmar_warning.py
