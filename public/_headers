@@ -49,6 +49,10 @@
   Content-Type: application/json
   Cache-Control: public, max-age=3600
 
+/.well-known/assetlinks.json
+  Content-Type: application/json
+  Cache-Control: public, max-age=3600
+
 # /evolution dealer locator demo is unlisted (Max t718u, Dec 16 2026): keep it out of search results.
 /evolution
   X-Robots-Tag: noindex, nofollow

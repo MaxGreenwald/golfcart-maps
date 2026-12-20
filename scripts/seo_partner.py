@@ -232,8 +232,8 @@ def manufacturers_page():
         f"<li><b>{e(STATES.get(code, code))}</b></li>" for code, names in ranked
     )
     title = "For manufacturers and dealers | Golf Cart Maps"
-    desc = ("Put legal-road maps on every cart. Apple CarPlay is live. Touchscreen and Android Auto "
-            "ship with your brand. Talk with Max about a dealer pilot.")
+    desc = ("Put legal-road maps on every cart. Apple CarPlay and Android Auto are live. Touchscreen "
+            "integration ships with your brand. Talk with Max about a dealer pilot.")
     def ctas(pos):
         return (
             f'<a class="cta" href="{MFG_BOOK}" target="_blank" rel="noopener" '
@@ -260,7 +260,7 @@ def manufacturers_page():
 <section class="sec" id="displays">
 <p class="num">01</p>
 <h2>Touchscreen, Apple CarPlay, and Android Auto</h2>
-<p>Apple CarPlay is live in the iPhone app. A buyer sees Golf Cart Maps on the home screen, previews the trip, and follows turn-by-turn guidance that stays on legal cart roads.</p>
+<p>Apple CarPlay is live in the iPhone app, and Android Auto is live in the Android app. A buyer sees Golf Cart Maps on the home screen, previews the trip, and follows turn-by-turn guidance that stays on legal cart roads.</p>
 <div class="shots">
 <figure>
 <img src="/mfg/carplay-home.webp" width="396" height="235" alt="Apple CarPlay home screen with the Golf Cart Maps icon">
@@ -275,11 +275,11 @@ def manufacturers_page():
 <figcaption>Turn by turn. The next maneuver on the dashboard.</figcaption>
 </figure>
 </div>
-<p>Touchscreen integration and Android Auto are part of what we deliver with you. We build them for the displays on your carts. That work happens with the manufacturer. The CarPlay screens above are the live app.</p>
+<p>Touchscreen integration is part of what we deliver with you. We build it for the displays on your carts. That work happens with the manufacturer. The CarPlay screens above are the live app, and Android Auto shows the same screens in Android cars.</p>
 <ul class="offer">
 <li><b>Apple CarPlay</b>Live in the iPhone app today. Home screen, trip preview, and turn-by-turn on the dashboard.</li>
 <li><b>Touchscreen</b>The same legal-road map and routes, integrated with your in-vehicle display.</li>
-<li><b>Android Auto</b>Delivered with you, for the carts and phones you choose, alongside CarPlay and the touchscreen.</li>
+<li><b>Android Auto</b>Live in the Android app, alongside CarPlay. Home screen, trip preview, and turn-by-turn on the dashboard.</li>
 </ul>
 </section>
 <section class="sec" id="brand">
@@ -368,7 +368,7 @@ def manufacturers_page():
 <ul>
 <li>Legal-road maps and routes for golf carts and LSVs, with the law behind each town.</li>
 <li>Your name on the map, the route, and the screen.</li>
-<li>Apple CarPlay, live today, plus touchscreen and Android Auto delivered with you.</li>
+<li>Apple CarPlay and Android Auto, live today, plus touchscreen integration delivered with you.</li>
 <li>Pins for your dealers and service shops.</li>
 </ul></div>
 </div>
@@ -377,7 +377,7 @@ def manufacturers_page():
 <section class="sec" id="pilot">
 <p class="num">07</p>
 <h2>A dealer pilot with selected dealers</h2>
-<p>Start with dealers you choose. We set up navigation under your brand in their towns, with their pins on the map, on CarPlay, and on the touchscreen and Android Auto work we do with you.</p>
+<p>Start with dealers you choose. We set up navigation under your brand in their towns, with their pins on the map, on CarPlay and Android Auto, and on the touchscreen work we do with you.</p>
 <ol class="steps">
 <li><b>1. Intro call</b>Book a call with Max. Bring the displays and the dealers you want to start with.</li>
 <li><b>2. Pick the towns</b>We prepare your brand, the maps those dealers need, and the pins from your list.</li>
