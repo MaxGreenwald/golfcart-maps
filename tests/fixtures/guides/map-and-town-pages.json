@@ -1,0 +1,38 @@
+{
+  "slug": "map-and-town-pages",
+  "title": "How to use the Golf Cart Maps town pages",
+  "seo_title": "How to use Golf Cart Maps town pages",
+  "description": "A short fixture guide that links the live map and a live town page. Used only in tests.",
+  "summary": "Open a town page, then open the live map for that town. Posted signs win.",
+  "category": "How to use the map",
+  "published": "2026-12-20",
+  "updated": "2026-12-20",
+  "reading_minutes": 3,
+  "sections": [
+    {
+      "heading": "Start with a town page",
+      "paragraphs": [
+        "Each town page names the local rule and links to the live map for that town.",
+        "This fixture does not state a speed limit or a statute. It only checks the guide layout."
+      ],
+      "bullets": [
+        "Open the town page.",
+        "Open the live map.",
+        "Follow posted signs."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is this guide legal advice?",
+      "a": "No. Posted signs and local law win."
+    },
+    {
+      "q": "Where do I open the live map?",
+      "a": "Use the map link on this page, or open the San Diego map from the town links."
+    }
+  ],
+  "towns": ["sandiego/pacific-beach"],
+  "regions": ["sandiego"],
+  "maps": ["sd"]
+}
