@@ -20,6 +20,7 @@ class PartnerPages(unittest.TestCase):
         for html in (self.home, self.shops, self.mfg):
             self.assertIn(">Map</a>", html)
             self.assertIn(">Towns</a>", html)
+            self.assertIn(">Guides</a>", html)
             self.assertIn(">For Rental Shops</a>", html)
             self.assertIn(">For Manufacturers</a>", html)
             self.assertIn(">Get the App</a>", html)

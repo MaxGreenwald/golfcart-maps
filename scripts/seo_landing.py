@@ -92,7 +92,7 @@ def render():
 <a class="cta-outline" href="{APPSTORE}" data-ev="app_store_click" data-p='{{"position":"hero_outline"}}'>Get it on iPhone</a></div>
 <p>{store_badges("hero")}</p>
 <p><label><input type="checkbox" id="remember"> Always open the map when I visit</label></p>
-<p><a href="/golf-cart-maps">Golf cart maps by town</a> · <a href="/lsv">LSV map app</a> · <a href="/app">Golf Cart Maps app</a></p>
+<p><a href="/golf-cart-maps">Golf cart maps by town</a> · <a href="/guides/">Golf cart guides</a> · <a href="/lsv">LSV map app</a> · <a href="/app">Golf Cart Maps app</a></p>
 </div>
 <figure class="hero-visual">
 <img src="/hero-map.jpg" width="900" height="506" alt="Golf cart map from Golf Cart Maps: legal golf cart and LSV roads in green, roads to avoid in red" loading="eager">
