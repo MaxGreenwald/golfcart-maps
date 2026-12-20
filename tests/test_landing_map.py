@@ -24,7 +24,7 @@ class Landing(unittest.TestCase):
         self.assertEqual({x["@type"] for x in ld}, {"Organization", "WebSite", "SoftwareApplication", "MobileApplication", "FAQPage", "VideoObject"})
         self.assertNotIn("offers", [x for x in ld if x["@type"] == "SoftwareApplication"][0])
         for q in [x for x in ld if x["@type"] == "FAQPage"][0]["mainEntity"]: self.assertIn(C.e(q["acceptedAnswer"]["text"]), h)
-        self.assertNotRegex(re.sub(r"<[^>]+>", " ", h), r"(?i)\bbeta\b|verified|android")
+        self.assertNotRegex(re.sub(r"<[^>]+>", " ", h), r"(?i)\bbeta\b|verified")  # guard-change: Android/Google Play now on the site (Max, Dec 19 2026, t827u/t828u)
         for r in C.regions(): self.assertIn(f'href="/{r["slug"]}"', h)
         self.assertIn("window.Capacitor", h)  # native app never shows the landing page
     def test_sw_shell_is_map(self):

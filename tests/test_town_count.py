@@ -25,10 +25,11 @@ COUNT = re.compile(
     r'|"numberOfItems"',
     re.I)
 # Road and speed-limit phrases that carry a number but are not coverage counts.
-NOT_A_COUNT = re.compile(r"mph|state (?:law|highway|road|route|park)|by Golf Cart Maps|State (?:Rd|Hwy|Rte|St)\b", re.I)
+NOT_A_COUNT = re.compile(r"mph|state (?:law|highway|road|route|park)|by Golf Cart Maps|State (?:Rd|Hwy|Rte|St)\b|\b(?:19|20)\d{2}\b", re.I)
 
 PUBLIC = ["index.html", "golf-cart-maps.html", "lsv.html", "app.html", "compare.html",
-          "for-rental-shops.html", "for-manufacturers.html", "llms.txt", "map.html"]
+          "for-rental-shops.html", "for-manufacturers.html", "llms.txt", "map.html",
+          "guides/index.html"]
 
 
 def hits(text):
@@ -51,6 +52,7 @@ class NoPublicCounts(unittest.TestCase):
         # Every generated region page and town guide, plus the committed llms.txt.
         files += glob.glob(os.path.join(self.out, "*.html"))
         files += glob.glob(os.path.join(self.out, "*", "*.html"))
+        files += glob.glob(os.path.join(self.out, "*", "*", "*.html"))
         files = [f for f in sorted(set(files)) if os.path.isfile(f) and "/road-coverage/" not in f]
         files.append(os.path.join(ROOT, "public", "llms.txt"))
         return files
@@ -74,7 +76,7 @@ class NoPublicCounts(unittest.TestCase):
     def test_generators_do_not_format_a_count(self):
         # The generators themselves must not interpolate a region, state, or guide count.
         bad = []
-        for name in ("seo_landing.py", "seo_hubs.py", "seo_partner.py", "seo_compare.py", "gen_llms.py", "seo_common.py"):
+        for name in ("seo_landing.py", "seo_hubs.py", "seo_partner.py", "seo_compare.py", "gen_llms.py", "seo_common.py", "seo_guides.py"):
             with open(os.path.join(ROOT, "scripts", name), encoding="utf-8") as fh:
                 src = fh.read()
             for pat in (r"\{n\}", r"\{ns\}", r"\{guides\}", r"%\(n\)d", r"%\(s\)d", r"%d of our %d", r"numberOfItems"):
@@ -88,7 +90,8 @@ class NoPublicCounts(unittest.TestCase):
                   "<b>299</b><span>town guides</span>", "Live in 249 regions", "Search any of 249 beach and golf towns",
                   '"numberOfItems": 249'):
             self.assertTrue(hits(s), s)
-        for s in ("roads posted 35 mph or less", "AL 182, a state highway", "Rules last checked 2026-12-16 by Golf Cart Maps"):
+        for s in ("roads posted 35 mph or less", "AL 182, a state highway", "Rules last checked 2026-12-16 by Golf Cart Maps",
+                  "This guide compares the 2026 rules in the states where golf carts are most common"):
             self.assertEqual(hits(s), [], s)
 
 

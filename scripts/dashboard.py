@@ -93,6 +93,31 @@ def funnel_section(s):
             ""]
 
 
+def guide_section(s):
+    """Guide views and CTA clicks by source page. Missing on an older Worker."""
+    rows = s.get("guides")
+    if rows is None:
+        return ["## Guide conversion", "", "_not available yet (the analytics Worker has no guide conversion stats)_", ""]
+    shown = []
+    for r in rows:
+        views = r.get("views") or 0
+        mapped = r.get("map") or 0
+        shown.append({
+            "page": r.get("page") or "",
+            "views": views,
+            "clicks": r.get("clicks") or 0,
+            "map": mapped,
+            "app_store": r.get("app_store") or 0,
+            "play_store": r.get("play_store") or 0,
+            "map_rate": pct(mapped, views),
+        })
+    return ["## Guide conversion", "",
+            "Town guide and /guides pages: views, then clicks into the live map, the App Store, or Google Play, by source page.",
+            "",
+            table(shown, [("page", "page"), ("views", "views"), ("clicks", "clicks"), ("map", "map"),
+                          ("App Store", "app_store"), ("Google Play", "play_store"), ("map / views", "map_rate")])]
+
+
 def exclude_line(s):
     """Kept for callers/tests. Headline numbers are filtered permanently (EXCLUDE_IIDS);
     do not print an Unfiltered caveat."""
@@ -122,6 +147,7 @@ def render(s, env, base, today, failed=False):
            "## Towns", "",
            table(s.get("towns"), [("town", "town"), ("installs", "installs"), ("views", "views"), ("routes searched", "routes_searched"),
                                   ("completed", "routes_completed"), ("road reports", "road_reports")]),
+           *guide_section(s),
            "## Platforms", "",
            table(s.get("platforms"), [("platform", "platform"), ("PWA", "pwa"), ("installs", "installs"), ("sessions", "sessions")]),
            "## Acquisition (sessions by UTM)", "",

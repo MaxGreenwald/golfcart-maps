@@ -269,7 +269,7 @@ def main():
              "rules": [{"topic": a, "rule": b, "citation": c, "source_url": d} for a, b, c, d in p["rules"]],
              "banned_roads": [{"name": a, "rule": b, "crossings_ok": c} for a, b, c in p["banned"]],
              "faq": faq, "rental_shops": [], "nearby": nearby(i), "map_center": [lat, lng], "zoom": 15,
-             "published": p.get("day", DAY), "last_checked": p.get("day", DAY), "checked_by": "Golf Cart Maps", "sources": p["sources"]}
+             "published": p.get("day", DAY), "last_checked": p.get("last_checked", p.get("day", DAY)), "checked_by": "Golf Cart Maps", "sources": p["sources"]}
         d = os.path.join(out, reg); os.makedirs(d, exist_ok=True)
         if RID[reg] in REVO.RID.values() and hasattr(REVO, "fix_town"): t = REVO.fix_town(t)   # per-town fixes for the Dec 16 dealer regions
         fp = os.path.join(d, slug + ".json")   # keep hand-added local_resources (followed links) on regenerate

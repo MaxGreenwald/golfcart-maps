@@ -6,7 +6,7 @@
 //   npm install --prefix /tmp/mf miniflare@3 esbuild@0.17   (once)
 //   NODE_PATH=/tmp/mf/node_modules node scripts/analytics_rows_read.mjs [--events 15000] [--check]
 //
-// --check exits 1 unless: /stats matches the old payload (the route funnel is extra), a 7-day /stats reads
+// --check exits 1 unless: /stats matches the old payload (the route funnel and guide conversion table are extra), a 7-day /stats reads
 // at most 1/10 of what it used to, and adding old history (outside every window) does not
 // change what /stats reads.
 import { createRequire } from 'node:module';
@@ -49,12 +49,12 @@ for (const [label, extraOld] of [['recent', 0], ['plus_old_history', N]]) {
 const strip = b => { const c = JSON.parse(JSON.stringify(b)); delete c.generated; return c; };
 // /shop-stats gained shop-dashboard fields the old Worker never returned. Keep only the old shape
 // (same keys, same array lengths) so every field the old Worker returned must still match exactly.
-// /stats gained a route funnel. Drop that one key; every other field must still match.
+// /stats gained a route funnel and a guide conversion table. Drop those keys; every other field must still match.
 const onto = (a, b) => Array.isArray(b) ? (Array.isArray(a) && a.length === b.length ? b.map((x, i) => onto(a[i], x)) : a)
   : b && typeof b === 'object' ? (a && typeof a === 'object' ? Object.fromEntries(Object.keys(b).map(k => [k, onto(a[k], b[k])])) : a) : a;
 const shape = (p, after, before) => {
   if (p.startsWith('/shop-stats')) return onto(after, before);
-  if (p.startsWith('/stats')) { const c = JSON.parse(JSON.stringify(after)); delete c.funnel; return c; }
+  if (p.startsWith('/stats')) { const c = JSON.parse(JSON.stringify(after)); delete c.funnel; delete c.guides; return c; }
   return after;
 };
 const r = result.recent, o = result.plus_old_history;

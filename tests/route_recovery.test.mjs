@@ -1,0 +1,92 @@
+// No-legal-route recovery: only offer LSV or risky roads when that search actually finds a path.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+
+const require = createRequire(import.meta.url);
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+const R = require('../public/router.js');
+const Rule = require('../public/roadrule.js');
+const regions = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/data/regions.json'), 'utf8'));
+const rules = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/data/rules.json'), 'utf8'));
+const region = regions.find(r => r.id === 'sd');
+
+async function load(veh) {
+  const rule = Rule.modeRule(rules, region, veh);
+  const cls = s => Rule.cls(s, rule);
+  const unk = () => false;
+  const o = { cls, unk, rule, risky: false, G: R.G };
+  const index = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/data/sd/index.json'), 'utf8'));
+  const D = { meta: index.meta, names: index.names || [], segs: [] };
+  const buckets = {};
+  const net = R.create();
+  const loaded = new Set();
+  async function ensure(south, west, north, east) {
+    const ks = R.tilesIn(index.meta, south, west, north, east).filter(k => !loaded.has(k));
+    for (const k of ks) {
+      const p = path.join(ROOT, 'public/data/sd/tiles', k + '.json');
+      if (!fs.existsSync(p)) continue;
+      const segs = JSON.parse(fs.readFileSync(p, 'utf8'));
+      loaded.add(k);
+      const from = D.segs.length;
+      D.segs.push(...segs);
+      R.bucketize(buckets, D.segs, from);
+      net.build(D, from, o);
+    }
+  }
+  async function trip(a, b, risky) {
+    const pad = 0.04;
+    await ensure(Math.min(a.lat, b.lat) - pad, Math.min(a.lon, b.lon) - pad, Math.max(a.lat, b.lat) + pad, Math.max(a.lon, b.lon) + pad);
+    return R.routePair(net, D, buckets, a, b, { ...o, risky: !!risky });
+  }
+  return { trip };
+}
+const ok = leg => !!(leg && leg.reason === 'ok' && leg.points && leg.points.length > 1 && !leg.dashed);
+
+const LSV_PAIR = [{ lat: 32.9595, lon: -117.2655 }, { lat: 32.9918, lon: -117.2717 }];
+const RISKY_PAIR = [{ lat: 32.75295, lon: -117.18352 }, { lat: 32.78464, lon: -117.2026 }];
+const NONE_PAIR = [{ lat: 32.9595, lon: -117.2655 }, { lat: 32.7157, lon: -117.1611 }];
+
+test('golf cart fails Del Mar Plaza to Fletcher Cove, LSV finds a route', { timeout: 30000 }, async () => {
+  const cart = await load('golf_cart');
+  const lsv = await load('lsv');
+  assert.equal(ok(await cart.trip(...LSV_PAIR, false)), false);
+  assert.equal(ok(await lsv.trip(...LSV_PAIR, false)), true);
+});
+
+test('LSV fails Mission Hills to Bay Park until risky roads are on', { timeout: 30000 }, async () => {
+  const lsv = await load('lsv');
+  assert.equal(ok(await lsv.trip(...RISKY_PAIR, false)), false);
+  assert.equal(ok(await lsv.trip(...RISKY_PAIR, true)), true);
+});
+
+test('Del Mar Plaza to downtown San Diego stays unroutable in LSV, cart, and risky', { timeout: 30000 }, async () => {
+  const cart = await load('golf_cart');
+  const lsv = await load('lsv');
+  for (const api of [cart, lsv]) {
+    assert.equal(ok(await api.trip(...NONE_PAIR, false)), false);
+    assert.equal(ok(await api.trip(...NONE_PAIR, true)), false);
+  }
+});
+
+test('the map probes LSV and risky before showing recovery buttons', () => {
+  const app = fs.readFileSync(path.join(ROOT, 'public/app.js'), 'utf8');
+  const html = fs.readFileSync(path.join(ROOT, 'public/index.html'), 'utf8');
+  assert.match(app, /offerRouteRecovery\(gen\)/);
+  assert.match(app, /id="tryLsv">Try LSV mode/);
+  assert.match(app, /id="allowRisky">Allow risky roads/);
+  assert.match(app, /id="deadRpt"/);
+  assert.match(app, /pathExists\(GCMRule\.modeRule\(RULES,REG,'lsv'\)/);
+  assert.equal(/Try LSV mode[\s\S]{0,80}\u2014/.test(app), false);
+  assert.equal(html.includes('\u2014') && html.includes('Risky mode lets a route'), false);
+  assert.ok(html.indexOf('id="rnote"') < html.indexOf('id="whatRisky"'));
+  assert.match(html, /id="riskyHelp"/);
+  const HELP = 'Risky mode lets a route use short stretches (up to 500 ft) on roads that likely do not allow carts. Use at your own risk, and always follow posted signs.';
+  assert.ok(html.includes(HELP));
+  assert.ok(app.includes(HELP));
+  assert.equal(html.includes('roads posted over 35 mph to bridge gaps'), false);
+  assert.equal(app.includes('bridge gaps between legal streets'), false);
+});

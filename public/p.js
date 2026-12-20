@@ -1620,7 +1620,7 @@ async function boot() {
 }
 
 // "Open in the app": trade the saved grant for a 10-minute single-use token, then open the app with it.
-// If the app isn't installed the page stays put, so after a moment we offer the App Store instead.
+// If the app isn't installed the page stays put, so after a moment we offer the App Store instead (Google Play on Android).
 function addAppButton() {
   if (!AL.wantsAppButton(window)) return;
   let grant = '';
@@ -1640,7 +1640,12 @@ function addAppButton() {
       const j = await r.json();
       if (!r.ok || !j.token) throw new Error(j.error || 'Could not open the app');
       const t = setTimeout(() => {
-        if (document.visibilityState === 'visible') note.innerHTML = `Don’t have the app? <a href="${AL.APP_STORE}">Get it on the App Store</a>, then tap this button again.`;
+        if (document.visibilityState === 'visible') {
+          const android = /Android/i.test(navigator.userAgent || '');
+          const store = android && AL.PLAY_STORE ? AL.PLAY_STORE : AL.APP_STORE;
+          const label = android && AL.PLAY_STORE ? 'Get it on Google Play' : 'Get it on the App Store';
+          note.innerHTML = `Don’t have the app? <a href="${store}">${label}</a>, then tap this button again.`;
+        }
       }, 1800);
       document.addEventListener('visibilitychange', () => clearTimeout(t), { once: true });
       location.href = AL.handoffUrl(slug, j.token);

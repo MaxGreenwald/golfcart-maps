@@ -73,12 +73,13 @@ function routeEnds(g, risky) {
 }
 
 function stretchFeet(g, parts) {
-  const mask = GCMRouter.riskyMask(g.D.segs, parts, g.rule, g.cls);
+  const segs = g.net.routeSegs(g.D);
+  const mask = GCMRouter.riskyMask(segs, parts, g.rule, g.cls);
   const out = [];
   let cur = null;
   parts.forEach(([si], i) => {
     if (!mask[i]) { cur = null; return; }
-    const L = g.D.segs[si]._len;
+    const L = segs[si]._len;
     if (!cur) { cur = { len: 0 }; out.push(cur); }
     cur.len += L;
   });
@@ -288,21 +289,22 @@ test('Greenwich screenshot route drops the 37 ft jog and keeps 242 and 92', { ti
   const B = net.nearest(D, buckets, { lat: 41.0339, lng: -73.628 }, near);
   const parts = net.astar(A[0], B[0], { risky: true, rule, riskyMax: GCMRouter.RISKY_MAX });
   assert.ok(parts && parts.length);
-  const mask = GCMRouter.riskyMask(D.segs, parts, rule, cls);
+  const segs = net.routeSegs(D);
+  const mask = GCMRouter.riskyMask(segs, parts, rule, cls);
   const stretches = [];
   let cur = null;
   parts.forEach(([si], i) => {
-    const s = D.segs[si];
+    const s = segs[si];
     if (!mask[i]) { cur = null; return; }
     if (!cur) { cur = { len: 0, name: D.names[s[0]] }; stretches.push(cur); }
     cur.len += s._len;
   });
   const got = stretches.map(s => [GCMRouter.shownFeet(s.len), s.name]);
   assert.deepEqual(got, [[242, 'Glenville Road'], [92, 'Lake Avenue']]);
-  const putnam = parts.filter(([si]) => D.names[D.segs[si][0]] === 'West Putnam Avenue' && cls(D.segs[si]) === 3);
+  const putnam = parts.filter(([si]) => D.names[segs[si][0]] === 'West Putnam Avenue' && cls(segs[si]) === 3);
   assert.equal(putnam.length, 1);
-  assert.equal(GCMRouter.shownFeet(D.segs[putnam[0][0]]._len), 37);
-  assert.equal(GCMRouter.explicitBan(D.segs[putnam[0][0]], rule), false);
+  assert.equal(GCMRouter.shownFeet(segs[putnam[0][0]]._len), 37);
+  assert.equal(GCMRouter.explicitBan(segs[putnam[0][0]], rule), false);
   assert.equal(mask[parts.findIndex(([si]) => si === putnam[0][0])], false);
 
   const banned = D.segs.filter(s => D.names[s[0]] === 'I 95');

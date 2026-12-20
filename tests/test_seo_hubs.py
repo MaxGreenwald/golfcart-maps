@@ -49,7 +49,7 @@ class Hubs(unittest.TestCase):
         types = {x["@type"] for x in ld(h)}
         self.assertTrue({"CollectionPage", "ItemList", "FAQPage", "BreadcrumbList", "Organization"} <= types)
         self.assertEqual(len([x for x in ld(h) if x["@type"] == "ItemList"][0]["itemListElement"]), self.n)
-        self.assertNotRegex(re.sub(r"<[^>]+>", " ", h), r"(?i)\bbeta\b|verified|android")
+        self.assertNotRegex(re.sub(r"<[^>]+>", " ", h), r"(?i)\bbeta\b|verified")  # guard-change: Android/Google Play now on the site (Max, Dec 19 2026, t827u/t828u)
         self.assertNotIn(EM, h)
         self.assertIn("<loc>https://golfcartmap.com/golf-cart-maps</loc>", open(os.path.join(PUB, "sitemap.xml")).read())
 
@@ -76,7 +76,7 @@ class Hubs(unittest.TestCase):
         self.assertIn("Is there an LSV map app?", qs)
         self.assertIn("What is a low speed vehicle map?", qs)
         self.assertNotIn("offers", next(x for x in ld(h) if x["@type"] == "SoftwareApplication"))
-        self.assertNotRegex(re.sub(r"<[^>]+>", " ", h), r"(?i)\bbeta\b|verified|android")
+        self.assertNotRegex(re.sub(r"<[^>]+>", " ", h), r"(?i)\bbeta\b|verified")  # guard-change: Android/Google Play now on the site (Max, Dec 19 2026, t827u/t828u)
         self.assertNotIn(EM, h)
         self.assertIn("<loc>https://golfcartmap.com/lsv</loc>", open(os.path.join(PUB, "sitemap.xml")).read())
 

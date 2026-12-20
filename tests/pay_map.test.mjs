@@ -1,4 +1,4 @@
-// Map subscription ($1/month) vs the charger layer ($10/yr): price selection, tokens, restore, and the device route counter.
+// Map subscription ($1/month) unlocks routes, golf, and chargers: price selection, tokens, restore, and the device route counter.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
@@ -46,17 +46,18 @@ function chargerSub(over = {}) {
   return { id: 'sub_chg', status: 'active', current_period_end: EXP(), metadata: { plan: 'charger' }, items: { data: [{ price: { id: 'price_charger_env', lookup_key: CHARGER_LOOKUP, product: 'prod_charger' } }] }, ...over };
 }
 
-test('map price ignores STRIPE_PRICE_ID; lookup wins, then STRIPE_MAP_PRICE_ID, then the live price', () => {
+test('every checkout uses the $1/month map price; lookup wins, then STRIPE_MAP_PRICE_ID, then the live price', () => {
   const env = { STRIPE_PRICE_ID: 'price_charger_env', STRIPE_MAP_PRICE_ID: 'price_map_env' };
   assert.equal(priceIdFor(env, 'map', 'price_lookup'), 'price_lookup');
   assert.equal(priceIdFor(env, 'map', ''), 'price_map_env');
   assert.equal(priceIdFor({ STRIPE_PRICE_ID: 'price_charger_env' }, 'map', ''), MAP_PRICE_ID);
-  assert.equal(priceIdFor(env, 'charger', 'price_lookup'), 'price_charger_env');
-  assert.equal(priceIdFor({}, 'charger', 'price_lookup'), 'price_lookup');
-  assert.equal(priceIdFor({}, 'charger', ''), '');
+  assert.equal(priceIdFor(env, 'charger', 'price_lookup'), 'price_lookup');
+  assert.equal(priceIdFor(env, 'charger', ''), 'price_map_env');
+  assert.equal(priceIdFor({}, 'charger', ''), MAP_PRICE_ID);
   assert.equal(checkoutPlan({ plan: 'map' }), 'map');
-  assert.equal(checkoutPlan({}), 'charger');
-  assert.equal(checkoutPlan(null), 'charger');
+  assert.equal(checkoutPlan({ plan: 'charger' }), 'map');
+  assert.equal(checkoutPlan({}), 'map');
+  assert.equal(checkoutPlan(null), 'map');
   assert.equal(priceFromLookup({ data: [{ id: 'price_a' }] }), 'price_a');
   assert.equal(priceFromLookup({ data: [] }), '');
 });
@@ -113,26 +114,28 @@ test('map checkout falls back when lookup is empty or down, still not the charge
   }
 });
 
-test('charger checkout still prefers STRIPE_PRICE_ID and an empty body stays the charger plan', async () => {
-  const seen = installFetch((u) => {
-    if (u.pathname.endsWith('/prices')) {
-      assert.equal(u.searchParams.get('lookup_keys[]'), CHARGER_LOOKUP);
-      return { json: { data: [{ id: 'price_charger_lookup' }] } };
-    }
-    return { json: { url: 'https://checkout.stripe.com/c/pay/cs_test_chg' } };
-  });
-  try {
-    const res = await checkout({ request: post('https://golfcartmap.com/api/checkout'), env: envBase });
-    assert.equal(res.status, 200);
-    const form = new URLSearchParams(seen.calls.find(c => c.path.endsWith('/checkout/sessions')).body);
-    assert.equal(form.get('line_items[0][price]'), 'price_charger_env');
-    assert.equal(form.get('subscription_data[metadata][plan]'), 'charger');
-    assert.match(form.get('success_url'), /\/map\?paid=\{CHECKOUT_SESSION_ID\}$/);
-    assert.equal((await res.json()).url.includes('cs_test_chg'), true);
-  } finally { seen.restore(); }
+test('charger and empty checkout bodies still use map_unlimited_monthly', async () => {
+  for (const body of [{ plan: 'charger' }, {}, null]) {
+    const seen = installFetch((u) => {
+      if (u.pathname.endsWith('/prices')) {
+        assert.equal(u.searchParams.get('lookup_keys[]'), MAP_LOOKUP);
+        return { json: { data: [{ id: 'price_from_lookup' }] } };
+      }
+      return { json: { url: 'https://checkout.stripe.com/c/pay/cs_test_map' } };
+    });
+    try {
+      const res = await checkout({ request: post('https://golfcartmap.com/api/checkout', body), env: envBase });
+      assert.equal(res.status, 200);
+      const form = new URLSearchParams(seen.calls.find(c => c.path.endsWith('/checkout/sessions')).body);
+      assert.equal(form.get('line_items[0][price]'), 'price_from_lookup');
+      assert.notEqual(form.get('line_items[0][price]'), 'price_charger_env');
+      assert.equal(form.get('subscription_data[metadata][plan]'), 'map');
+      assert.match(form.get('success_url'), /\/map\?paid=\{CHECKOUT_SESSION_ID\}&plan=map$/);
+    } finally { seen.restore(); }
+  }
 });
 
-test('verify and refresh stamp the plan; restore by email returns only that plan', async () => {
+test('verify and refresh stamp the plan; restore by email prefers the $1/month plan', async () => {
   const both = [mapSub(), chargerSub()];
   const seen = installFetch((u) => {
     if (u.pathname.endsWith('/customers')) return { json: { data: [{ id: 'cus_1' }] } };
@@ -171,8 +174,8 @@ test('verify and refresh stamp the plan; restore by email returns only that plan
     const mapBody = await mapOnly.json();
     assert.equal(mapBody.plan, 'map');
     assert.equal((await check(envBase, mapBody.token)).sub, 'sub_map');
-    const chgOnly = await restore({ request: post('https://golfcartmap.com/api/restore', { email: 'a@b.co' }), env: envBase });
-    assert.equal((await check(envBase, (await chgOnly.json()).token)).sub, 'sub_chg');
+    const either = await restore({ request: post('https://golfcartmap.com/api/restore', { email: 'a@b.co' }), env: envBase });
+    assert.equal((await check(envBase, (await either.json()).token)).sub, 'sub_map');
     const badEmail = await restore({ request: post('https://golfcartmap.com/api/restore', { email: 'nope', plan: 'map' }), env: envBase });
     assert.equal(badEmail.status, 400);
     const minted = await tokenFor(envBase, mapSub());
@@ -188,6 +191,19 @@ test('verify and refresh stamp the plan; restore by email returns only that plan
     const tampered = minted.token.slice(0, -1) + (minted.token.endsWith('a') ? 'b' : 'a');
     assert.equal(await check(envBase, tampered), null);
   } finally { again.restore(); }
+
+  const chargerOnly = installFetch((u) => {
+    if (u.pathname.endsWith('/customers')) return { json: { data: [{ id: 'cus_1' }] } };
+    if (u.pathname.endsWith('/subscriptions')) return { json: { data: [chargerSub()] } };
+    return { status: 404, json: { error: { message: 'missing' } } };
+  });
+  try {
+    const leftover = await restore({ request: post('https://golfcartmap.com/api/restore', { email: 'a@b.co', plan: 'map' }), env: envBase });
+    assert.equal(leftover.status, 200);
+    const body = await leftover.json();
+    assert.equal(body.plan, 'charger');
+    assert.equal((await check(envBase, body.token)).sub, 'sub_chg');
+  } finally { chargerOnly.restore(); }
 });
 
 test('home page ?upgrade=map opens the map', () => {
@@ -241,14 +257,19 @@ test('the route gate counts only a drawn route, and the iOS app is not exempt', 
   assert.match(pay, /Subscribe on golfcartmap.com \(\$1\/month\)/);
   assert.match(pay, /Upgrade for \$1\/month/);
   assert.match(pay, /function sheet\(\)\{close\(\);if\(IOS\)return;/);
+  assert.doesNotMatch(pay, /\$10\/year|\$10\/yr|charger_map_yearly|Renews yearly/);
+  assert.match(pay, /if\(mapUnlocked\(\)\)return true/);
   const fresh = pay.slice(pay.indexOf('function mapSheet'), pay.indexOf('function blockRoute'));
   assert.equal(fresh.includes('\u2014'), false);
   assert.equal(/\bbeta\b/i.test(fresh), false);
   assert.equal(/verified/i.test(fresh), false);
   assert.match(fresh, /golf course pins and their cart policies/);
+  assert.match(fresh, /public EV chargers/);
   assert.match(pay, /function mapOpen\(\)\{return partnerOn\(\)\|\|mapUnlocked\(\)\}/);
   const showGolf = app.slice(app.indexOf('async function showGolf'), app.indexOf('window.showGolf'));
-  assert.match(showGolf, /!PAY\.mapOpen\(\)\)\{PAY\.mapSheet\(\);return\}/);
+  // guard-change: Golf courses toggle shows pins for free users; the $1/month sheet opens from a locked course card (Max t848u)
+  assert.doesNotMatch(showGolf, /PAY\.mapSheet\(\)/);
+  assert.match(app, /function golfUnlock\(\)\{if\(window\.PAY\)PAY\.mapSheet\(\)\}/);
   assert.doesNotMatch(showGolf, /PAY\.unlocked\(\)/);
   assert.doesNotMatch(showGolf, /PAY\.sheet\(\)/);
   assert.match(read('public/p.js'), /grantPartner\(localStorage, slug\)/);

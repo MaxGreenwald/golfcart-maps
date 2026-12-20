@@ -223,6 +223,50 @@ def golf_problems(data_dir, policies_path, region_ids):
         dup = sorted({i for i in ids if ids.count(i) > 1})
         if dup:
             out.append("%s: duplicate course id(s): %s" % (rid, ", ".join(dup)))
+        maps_path = os.path.join(data_dir, rid, "golf_maps.json")
+        if os.path.exists(maps_path):
+            out.extend(golf_maps_problems(rid, maps_path, set(ids)))
+    return out
+
+
+def golf_maps_problems(rid, path, course_ids):
+    """Optional golf_maps.json: mapped course ids must exist, and geometry lists must be arrays."""
+    out = []
+    try:
+        with open(path, encoding="utf-8") as fh:
+            doc = json.load(fh)
+    except (OSError, json.JSONDecodeError) as exc:
+        return ["%s: %s" % (path, exc)]
+    if not isinstance(doc, dict):
+        return ["%s: golf_maps.json must be an object" % rid]
+    courses = doc.get("courses")
+    if not isinstance(courses, dict):
+        return ["%s: golf_maps.json courses must be an object" % rid]
+    mapped = doc.get("mapped")
+    if mapped is not None and not isinstance(mapped, list):
+        out.append("%s: golf_maps.json mapped must be a list" % rid)
+    for cid, feat in courses.items():
+        label = "%s golf_maps[%s]" % (rid, cid)
+        if cid not in course_ids:
+            out.append("%s: course id is not in golf.json" % label)
+        if not isinstance(feat, dict):
+            out.append("%s: must be an object" % label)
+            continue
+        holes = feat.get("holes") if "holes" in feat else feat.get("h")
+        if holes is not None and not isinstance(holes, list):
+            out.append("%s: holes must be a list" % label)
+            continue
+        for key in ("greens", "fairways", "paths", "g", "f", "p"):
+            if key in feat and not isinstance(feat.get(key), list):
+                out.append("%s: %s must be a list" % (label, key))
+        for hole in holes or []:
+            if isinstance(hole, dict):
+                if not isinstance(hole.get("n"), int) or not isinstance(hole.get("pts"), list):
+                    out.append("%s: hole needs n and pts" % label)
+                    break
+            elif not (isinstance(hole, list) and hole and isinstance(hole[0], int) and isinstance(hole[-1], list)):
+                out.append("%s: hole needs n and pts" % label)
+                break
     return out
 
 
