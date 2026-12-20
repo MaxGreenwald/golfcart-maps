@@ -2,7 +2,7 @@
 """Partner invite pages: /for-rental-shops and /for-manufacturers (Max via Gary, Nov 6 2026).
 
 Rental shops: no booking link and no dollar prices.
-Manufacturers: Max's booking link is on the page (Dec 15, 2026), beside the email CTA.
+Manufacturers: the team's booking link is on the page (Dec 15, 2026), beside the email CTA.
 No dollar prices and no manufacturer names.
 """
 import glob, os, sys
@@ -233,13 +233,13 @@ def manufacturers_page():
     )
     title = "For manufacturers and dealers | Golf Cart Maps"
     desc = ("Put legal-road maps on every cart. Apple CarPlay and Android Auto are live. Touchscreen "
-            "integration ships with your brand. Talk with Max about a dealer pilot.")
+            "integration ships with your brand. Talk with our team about a dealer pilot.")
     def ctas(pos):
         return (
             f'<a class="cta" href="{MFG_BOOK}" target="_blank" rel="noopener" '
-            f'data-ev="partner_click" data-p=\'{{"section":"{pos}"}}\'>Book a call with Max</a>'
+            f'data-ev="partner_click" data-p=\'{{"section":"{pos}"}}\'>Book a call</a>'
             f'<a class="cta ghost" href="{MFG_MAIL}" data-ev="partner_click" '
-            f'data-p=\'{{"section":"{pos}_email"}}\'>Talk with Max about a pilot</a>'
+            f'data-p=\'{{"section":"{pos}_email"}}\'>Talk with our team about a pilot</a>'
         )
     body = f"""<nav aria-label="Breadcrumb" class="muted"><a href="/">Home</a> › For Manufacturers</nav>
 <section class="hero">
@@ -372,16 +372,16 @@ def manufacturers_page():
 <li>Pins for your dealers and service shops.</li>
 </ul></div>
 </div>
-<p>A dealer pilot comes first, with dealers you select. After the pilot, you and Max choose the next step together.</p>
+<p>A dealer pilot comes first, with dealers you select. After the pilot, you and our team choose the next step together.</p>
 </section>
 <section class="sec" id="pilot">
 <p class="num">07</p>
 <h2>A dealer pilot with selected dealers</h2>
 <p>Start with dealers you choose. We set up navigation under your brand in their towns, with their pins on the map, on CarPlay and Android Auto, and on the touchscreen work we do with you.</p>
 <ol class="steps">
-<li><b>1. Intro call</b>Book a call with Max. Bring the displays and the dealers you want to start with.</li>
+<li><b>1. Intro call</b>Book a call with the team. Bring the displays and the dealers you want to start with.</li>
 <li><b>2. Pick the towns</b>We prepare your brand, the maps those dealers need, and the pins from your list.</li>
-<li><b>3. Run the pilot</b>Selected dealers try it with buyers. You and Max review what you learned and decide what comes next.</li>
+<li><b>3. Run the pilot</b>Selected dealers try it with buyers. You and our team review what you learned and decide what comes next.</li>
 </ol>
 <div class="cta-row">{ctas("manufacturers_footer")}</div>
 <p class="muted">Or email <a href="mailto:{CONTACT}">{CONTACT}</a>.</p>

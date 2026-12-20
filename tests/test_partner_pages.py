@@ -42,8 +42,9 @@ class PartnerPages(unittest.TestCase):
     def test_manufacturers_page(self):
         h = self.mfg
         self.assertIn("Put legal-road maps on every cart", h)
-        self.assertIn("Talk with Max about a pilot", h)
-        self.assertIn("Book a call with Max", h)
+        self.assertIn("Talk with our team about a pilot", h)
+        self.assertIn(">Book a call</a>", h)
+        self.assertNotRegex(h, r"(?i)(with|and) max\b")   # no first-name booking or contact copy
         self.assertIn("CarPlay", h)
         self.assertIn("Android Auto", h)
         self.assertIn("touchscreen", h.lower())
