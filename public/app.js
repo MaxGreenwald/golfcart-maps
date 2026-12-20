@@ -135,8 +135,8 @@ function summarize(parts,H){let dist=0,stretches=[],cur=null,line=[];const legs=
  // Heading-aware reroute: the stretch from you to the corner ahead comes first ("Continue on X").
  if(H){const s=D.segs[H.si];dist+=H.stubLen;legs.push({p:H.stub,f:false,s,len:H.stubLen,u:unk(s),a:advOf(s)})}
  // Short faster-road runs are legal (blue line, no warning). The cutoff is SHORT_LEGAL_FT in router.js.
- const mask=GCMRouter.riskyMask(D.segs,parts,RULE,cls);
- for(let i=0;i<parts.length;i++){const [si,rev]=parts[i];const s=D.segs[si];let p=s[7];if(rev)p=p.slice().reverse();dist+=s._len;const f=!!mask[i];
+ const segs=roadNet.routeSegs(D);const mask=GCMRouter.riskyMask(segs,parts,RULE,cls);
+ for(let i=0;i<parts.length;i++){const [si,rev]=parts[i];const s=segs[si];let p=s[7];if(rev)p=p.slice().reverse();dist+=s._len;const f=!!mask[i];
   legs.push({p,f,s,u:!f&&unk(s),a:f?null:advOf(s)});
   if(f){if(!cur){cur={len:0,name:D.names[s[0]]||'unnamed road',sp:s[2],p:[]};stretches.push(cur)}cur.len+=s._len;cur.p.push(...p)}else cur=null}
  // turn-by-turn by street name
