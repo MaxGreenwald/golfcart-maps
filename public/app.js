@@ -11,10 +11,12 @@ function gcmRouteCounted(){return !!(_rtKey&&_doneKey===_rtKey)}
 function gcmRouteCount(){if(_rtKey)_doneKey=_rtKey}
 function gcmNoteArrival(){if(_rtKey&&_doneKey===_rtKey)return false;if(_rtKey)_doneKey=_rtKey;const mi=window.lastRoute&&window.lastRoute.mi;track('route_completed',mi!=null&&isFinite(+mi)?{mi:Math.round(+mi*2)/2}:{},window._trackOpts);return true}
 window.gcmBeginNav=gcmBeginNav;window.gcmEndNav=gcmEndNav;window.gcmEngageArmed=gcmEngageArmed;window.gcmNoteEngage=gcmNoteEngage;window.gcmRouteCounted=gcmRouteCounted;window.gcmRouteCount=gcmRouteCount;window.gcmNoteArrival=gcmNoteArrival;
-function trackRoute(ok,mi,reason){const k=(to&&to.ll?to.ll.lat.toFixed(4)+','+to.ll.lng.toFixed(4):'')+'|'+risky;const now=Date.now();if(k===_rtKey&&now-_rtAt<600000)return;_rtKey=k;_rtAt=now;try{window.GCMQrAttrib&&window.GCMQrAttrib.routedHere&&window.GCMQrAttrib.routedHere()}catch(_){}
- track('route_searched',ok?{ok:true,risky:!!risky,mi:mi!=null&&isFinite(mi)?Math.round(mi*2)/2:undefined}:{ok:false,risky:!!risky,reason:reason||'no_legal_route'},window._trackOpts);
+function trackMode(){return MODE==='golf_cart'?'cart':'lsv'}
+function trackRoute(ok,mi,reason){const k=(to&&to.ll?to.ll.lat.toFixed(4)+','+to.ll.lng.toFixed(4):'')+'|'+risky+'|'+MODE;const now=Date.now();if(k===_rtKey&&now-_rtAt<600000)return;_rtKey=k;_rtAt=now;try{window.GCMQrAttrib&&window.GCMQrAttrib.routedHere&&window.GCMQrAttrib.routedHere()}catch(_){}
+ const mode=trackMode();
+ track('route_searched',ok?{ok:true,risky:!!risky,mode,mi:mi!=null&&isFinite(mi)?Math.round(mi*2)/2:undefined}:{ok:false,risky:!!risky,mode,reason:reason||'no_legal_route'},window._trackOpts);
  if(!ok){const cell=p=>p&&isFinite(p.lat)&&isFinite(p.lng)?(Math.round(p.lat*100)/100).toFixed(2)+','+(Math.round(p.lng*100)/100).toFixed(2):undefined; // failed search: town + start/end rounded to 0.01 degree (about 0.7 mi), never exact points
-  track('route_failed',{from:cell(start),to:cell(end),reason:reason||'no_legal_route'},window._trackOpts)}}
+  track('route_failed',{from:cell(start),to:cell(end),reason:reason||'no_legal_route',mode,risky:!!risky},window._trackOpts)}}
 const map=L.map('map',{preferCanvas:true,zoomControl:false,attributionControl:true}).setView([32.8565,-117.2555],15);
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(map);
 const renderer=L.canvas({tolerance:8});
@@ -140,8 +142,36 @@ async function route(){if(window.PAY&&PAY.blockRoute(start,end))return null;cons
  if(routeHeading!=null&&b!=null){H=GCMRouter.aheadStart(D,buckets,start,routeHeading,{cls:cls,G:G});if(H){for(const y of [b,b2]){const got=await step(H.node,y,H.backSeg);if(got==='stale')return null;if(got!=='next')break}if(!parts)H=null}}routeHeading=null;
  if(!parts&&a!=null&&b!=null&&stat.reason!=='timeout'&&stat.reason!=='budget'){for(const [x,y] of [[a,b],[a2,b],[a,b2],[a2,b2]]){const got=await step(x,y,null);if(got==='stale')return null;if(got!=='next')break}}
  if(gen!==routeGen)return null;$('acts').style.display='flex';
- if(!parts){liveNavSet(null);const stopped=stat.reason==='timeout'||stat.reason==='budget';const why=a==null||b==null?'no_road_nearby':stopped?'other':'no_legal_route';trackRoute(false,null,why);const copy=a==null||b==null?'No road near one of those points. Try a pin closer to a street.':GCMRule.routeStop(RULE,{risky:!!risky,reason:stopped?'timeout':'none'});window._routeFail=copy;$('title').innerHTML=stopped?'⏱ Search stopped':'🚫 No legal route';$('sub').innerHTML=copy;if(why==='no_legal_route'){$('sub').insertAdjacentHTML('beforeend','<br><button type="button" class="chip" id="deadRpt">🚩 Is there a road we have wrong?</button>');$('deadRpt').onclick=deadEndReport}$('steps').innerHTML='';$('range').style.display='none';setSnap('half');return null}
+ if(!parts){liveNavSet(null);const stopped=stat.reason==='timeout'||stat.reason==='budget';const why=a==null||b==null?'no_road_nearby':stopped?'other':'no_legal_route';trackRoute(false,null,why);const copy=a==null||b==null?'No road near one of those points. Try a pin closer to a street.':GCMRule.routeStop(RULE,{risky:!!risky,reason:stopped?'timeout':'none'});window._routeFail=copy;$('title').innerHTML=stopped?'⏱ Search stopped':'🚫 No legal route';$('sub').innerHTML=copy;if(why==='no_legal_route'){$('sub').insertAdjacentHTML('beforeend','<br><button type="button" class="chip" id="deadRpt">🚩 Is there a road we have wrong?</button>');$('deadRpt').onclick=deadEndReport;offerRouteRecovery(gen)}$('steps').innerHTML='';$('range').style.display='none';setSnap('half');return null}
  const r=summarize(parts,H);r.ahead=!!H;return showRoute(r,gen,{a,b,a2,b2,da,db,deadline,stateLeft})}
+// Probe a vehicle rule and risky flag on the loaded roads. A different vehicle
+// rebuilds a temporary graph so the live map graph stays on the current mode.
+async function pathExists(rule,rk){if(!D||!start||!end||!rule)return false;const opts=GCMRouter.graphOpts(rule,REG&&REG.id,window.LENIENT);const same=rule.veh===RULE.veh&&+rule.max_posted===+RULE.max_posted&&!!rule.designated_only===!!RULE.designated_only&&!!rule.not_street_legal===!!RULE.not_street_legal;let net=roadNet;if(!same){net=GCMRouter.create();net.build(D,0,opts)}
+ const near={cls:opts.cls,G:G};const A=net.nearest(D,buckets,start,near),B=net.nearest(D,buckets,end,near);if(A[0]==null||B[0]==null)return false;
+ const deadline=Date.now()+GCMRouter.ROUTE_BUDGET_MS;let left=GCMRouter.ROUTE_STATE_BUDGET;
+ for(const [x,y] of [[A[0],B[0]],[A[2],B[0]],[A[0],B[2]],[A[2],B[2]]]){if(x==null||y==null)continue;const stat={};const parts=await net.astarAsync(x,y,{risky:!!rk,rule,riskyMax:RISKY_MAX,deadline,stateBudget:left,stat});left=Math.max(0,left-(stat.expanded||0));if(parts&&parts.length)return true;if(stat.reason==='timeout'||stat.reason==='budget')return false}
+ return false}
+function paintRisky(on){risky=!!on;$('cRisk').classList.toggle('on',risky);$('cNorm').classList.toggle('on',!risky);const lr=$('lgRisk');if(lr)lr.style.display=risky?'':'none';if(window.GCM_IOS){try{localStorage.setItem('gcm-risky',risky?'1':'0')}catch(_){}}}
+function applyRiskyRecover(){const needLsv=!!window._recoverNeedLsv;const go=()=>{try{localStorage.setItem('gcm-risky-ack','1')}catch(_){}
+  if(needLsv&&MODE!=='lsv'){paintRisky(true);setVeh('lsv');return}setRisky(true)};
+ let ack=null;try{ack=localStorage.getItem('gcm-risky-ack')}catch(_){}if(ack||risky)go();else riskyWarn(go)}
+async function offerRouteRecovery(gen){if(gen!==routeGen||!REG||REG.general||!start||!end)return;window._recoverNeedLsv=false;
+ const wantLsv=MODE==='golf_cart',wantRisky=!risky;let lsvOk=false,riskyOk=false,combo=false;
+ try{
+  if(wantLsv)lsvOk=await pathExists(GCMRule.modeRule(RULES,REG,'lsv'),risky);if(gen!==routeGen)return;
+  if(wantRisky)riskyOk=await pathExists(RULE,true);if(gen!==routeGen)return;
+  if(wantLsv&&wantRisky&&!lsvOk&&!riskyOk){combo=await pathExists(GCMRule.modeRule(RULES,REG,'lsv'),true);if(gen!==routeGen)return}
+ }catch(_){return}
+ if(gen!==routeGen||!$('deadRpt'))return;
+ const bits=[];
+ if(lsvOk)bits.push('<button type="button" class="chip" id="tryLsv">Try LSV mode</button>');
+ if(riskyOk||combo)bits.push('<button type="button" class="chip" id="allowRisky">Allow risky roads</button>');
+ if(!bits.length)return;
+ window._recoverNeedLsv=!!combo&&!riskyOk;
+ const note=lsvOk&&(riskyOk||combo)?'A route is available in LSV mode, or with risky roads.':lsvOk?'A route is available in LSV mode.':combo?'A route is available in LSV mode with risky roads.':'A route is available with risky roads.';
+ $('deadRpt').insertAdjacentHTML('beforebegin','<div id="recover"><p id="recoverNote">'+note+'</p>'+bits.join('')+'</div>');
+ if($('tryLsv'))$('tryLsv').onclick=()=>setVeh('lsv');
+ if($('allowRisky'))$('allowRisky').onclick=applyRiskyRecover}
 // Draw a found route: line, title, summary, range, steps, live nav. x.general: a route from general road data (anywhere.js).
 async function showRoute(r,gen,x){const {a,b,a2,b2,da,db,deadline,stateLeft}=x;trackRoute(true,r.dist/1609.34);routeG=L.layerGroup().addTo(map);
  const all=[];r.legs.forEach(l=>all.push(...l.p));const ll=all.map(p=>[p[1],p[0]]);
@@ -262,7 +292,7 @@ function setRisky(v){risky=!!v;$('cRisk').classList.toggle('on',risky);$('cNorm'
 window.setRisky=setRisky;
 // iPhone app: Risky starts on. It was hidden only for App Store review. A saved Legal only choice ('0') stays off. The website stays Legal only.
 if(window.GCM_IOS){let s=null;try{s=localStorage.getItem('gcm-risky')}catch(_){}setRisky(s!=='0')}
-$('cNorm').onclick=()=>setRisky(false);function riskyWarn(onOK){const old=document.getElementById('riskWarn');if(old)old.remove();const d=document.createElement('div');d.id='riskWarn';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.innerHTML='<div class="rbk"></div><div class="rcard"><h3>⚠️ Risky mode</h3><p>Risky routes can use short stretches (up to 500 ft) of roads posted over '+(RULE.max_posted||35)+' mph to connect legal streets. Driving a golf cart or LSV on those roads may be illegal and unsafe. Use at your own risk, and always follow posted signs.</p><button class="rok">Turn on Risky</button><button class="rno">Cancel</button></div>';document.body.appendChild(d);const close=()=>d.remove();d.querySelector('.rbk').onclick=close;d.querySelector('.rno').onclick=close;d.querySelector('.rok').onclick=()=>{try{localStorage.setItem('gcm-risky-ack','1')}catch(_){}close();setRisky(true)};d.querySelector('.rok').focus()}window.riskyWarn=riskyWarn;
+$('cNorm').onclick=()=>setRisky(false);function riskyHelpText(){return 'Risky mode lets a route use short stretches (up to 500 ft) of roads posted over '+(RULE.max_posted||35)+' mph to bridge gaps between legal streets. Use at your own risk, and always follow posted signs.'}function riskyWarn(onOK){const old=document.getElementById('riskWarn');if(old)old.remove();const d=document.createElement('div');d.id='riskWarn';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.innerHTML='<div class="rbk"></div><div class="rcard"><h3>⚠️ Risky mode</h3><p>'+riskyHelpText()+' Driving a golf cart or LSV on those faster roads may be illegal and unsafe.</p><button class="rok">Turn on Risky</button><button class="rno">Cancel</button></div>';document.body.appendChild(d);const close=()=>d.remove();d.querySelector('.rbk').onclick=close;d.querySelector('.rno').onclick=close;d.querySelector('.rok').onclick=()=>{try{localStorage.setItem('gcm-risky-ack','1')}catch(_){}close();(typeof onOK==='function'?onOK:()=>setRisky(true))()};d.querySelector('.rok').focus()}window.riskyWarn=riskyWarn;window.riskyHelpText=riskyHelpText;
 $('vehCart').onchange=e=>setVeh(e.target.checked?'golf_cart':'lsv');
 $('cRisk').onclick=()=>{let ack=null;try{ack=localStorage.getItem('gcm-risky-ack')}catch(_){}if(ack||risky)setRisky(true);else riskyWarn()};
 
@@ -358,7 +388,7 @@ const modeName=()=>GCMRule.vname(RULE);  // 'golf carts' or 'LSVs' (RULE.who ove
 let OTHER=null;  // rule for the other vehicle type, so popups can say 'OK for LSVs'
 function ruleNotes(){const n=[];if(RULE.note)n.push(RULE.note);if(RULE.radius_mi)n.push(`stay within ${RULE.radius_mi} mi of where the cart is registered`);if(RULE.daylight_only)n.push('daylight only');return n.length?' · '+n.join(' · '):''}
 function setRule(){if(REG&&REG.general)RULES[REG.state]=GCMAnywhere.RULES;const st=RULES[REG.state]||RULES.CA;RULE=GCMRule.modeRule(RULES,REG,MODE);OTHER=GCMRule.modeRule(RULES,REG,MODE==='lsv'?'golf_cart':'lsv');vehUI();
- $('rnote').textContent=`${st.name}, ${modeName()}: `+(RULE.not_street_legal?'cart paths only':RULE.designated_only?`cart paths + designated roads${RULE.assume?' (local streets, not yet confirmed)':''}`:`roads posted ≤${RULE.max_posted} mph`)+ruleNotes()+(REG&&REG.beta?' · Local road rules are still being checked':'');if(REG&&REG.general)$('rnote').textContent=GCMAnywhere.BANNER;$('rnote').title=RULE.cite||'';const lg=$('lgOk');if(lg)lg.textContent=RULE.not_street_legal?'No roads (carts not street-legal)':RULE.designated_only?'Designated ≤'+RULE.max_posted:'Posted ≤'+RULE.max_posted;const ln=$('lgNo');if(ln)ln.textContent=RULE.not_street_legal?'Roads: avoid':GCMRule.nextBand(RULE.max_posted)+'+ mph / major: avoid'}
+ $('rnote').textContent=`${st.name}, ${modeName()}: `+(RULE.not_street_legal?'cart paths only':RULE.designated_only?`cart paths + designated roads${RULE.assume?' (local streets, not yet confirmed)':''}`:`roads posted ≤${RULE.max_posted} mph`)+ruleNotes()+(REG&&REG.beta?' · Local road rules are still being checked':'');if(REG&&REG.general)$('rnote').textContent=GCMAnywhere.BANNER;$('rnote').title=RULE.cite||'';const rh=$('riskyHelp');if(rh)rh.textContent=riskyHelpText();const lg=$('lgOk');if(lg)lg.textContent=RULE.not_street_legal?'No roads (carts not street-legal)':RULE.designated_only?'Designated ≤'+RULE.max_posted:'Posted ≤'+RULE.max_posted;const ln=$('lgNo');if(ln)ln.textContent=RULE.not_street_legal?'Roads: avoid':GCMRule.nextBand(RULE.max_posted)+'+ mph / major: avoid'}
 function vehUI(){const b=$('vehCart');if(!b)return;b.checked=MODE==='golf_cart';
  const lsv=MODE==='lsv'?RULE:OTHER;
  const title=$('vehTitle');if(title)title.textContent=GCMRule.modeTitle(REG,RULES);
@@ -546,7 +576,7 @@ function de(y){if(!drag)return;const d=y-drag.y0,v=d/Math.max(1,Date.now()-drag.
  if(!moved){setSnap(ORDER[(ORDER.indexOf(snap)+1)%3]);return}
  const S=snaps();let best=Object.keys(S).reduce((a,b)=>Math.abs(S[a]-curY)<Math.abs(S[b]-curY)?a:b);
  if(best===snap&&Math.abs(v)>0.3){const i=ORDER.indexOf(snap)+(v>0?-1:1);best=ORDER[Math.max(0,Math.min(2,i))]}setSnap(best)}
-const isBtn=e=>e.target.closest&&e.target.closest('#chev,#tileRetry,#anyRetry,#deadRpt');  // Retry buttons and the dead-end report button in the header must stay tappable on touch
+const isBtn=e=>e.target.closest&&e.target.closest('#chev,#tileRetry,#anyRetry,#deadRpt,#tryLsv,#allowRisky');  // Retry, dead-end report, and no-route recovery buttons in the header must stay tappable on touch
 if(window.PointerEvent){
  shead.addEventListener('pointerdown',e=>{if(isBtn(e))return;e.preventDefault();try{shead.setPointerCapture(e.pointerId)}catch(_){}ds(e.clientY,e.pointerId)},{passive:false});
  shead.addEventListener('pointermove',e=>{if(drag){e.preventDefault();dm(e.clientY)}},{passive:false});

@@ -64,7 +64,7 @@ with sync_playwright() as p:
     ck("dead-end prompt is one tap: 'Is there a road we have wrong?'", pg.locator("#deadRpt").count() == 1 and "Is there a road we have wrong?" in pg.inner_text("#deadRpt"))
     shot(pg, "dead-end")
     fe = [x for x in pg.evaluate("window.__gcmSent") if x["e"] == "route_failed"]
-    ck("route_failed event: town, rounded start/end, reason", len(fe) == 1 and fe[0]["t"] == "sd" and fe[0]["p"] == {"from": "32.96,-117.27", "to": "32.72,-117.16", "reason": "no_legal_route"}, fe)
+    ck("route_failed event: town, rounded start/end, reason", len(fe) == 1 and fe[0]["t"] == "sd" and fe[0]["p"].get("from") == "32.96,-117.27" and fe[0]["p"].get("to") == "32.72,-117.16" and fe[0]["p"].get("reason") == "no_legal_route" and fe[0]["p"].get("mode") == "lsv" and fe[0]["p"].get("risky") is False, fe)
     ck("route_failed has nothing finer than 0.01 degree", not re.search(r"32\.9595|117\.2655|32\.7157|117\.1611", json.dumps(fe)))
     pg.locator("#deadRpt").click()
     ck("prompt opens the report form", pg.is_visible("#rpt") and pg.is_visible("#rpPtsRow"))

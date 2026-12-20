@@ -33,9 +33,9 @@ test('unknown events are dropped', () => {
 });
 
 test('only allowlisted props survive; PII never does', () => {
-  const r = sanitize({ ...base, e: 'route_searched', p: { ok: true, risky: false, mi: 2.44, reason: 'other',
+  const r = sanitize({ ...base, e: 'route_searched', p: { ok: true, risky: false, mode: 'lsv', mi: 2.44, reason: 'other',
     email: 'max@example.com', lat: 32.96, lon: -117.27, name: 'Max', phone: '867-5309', from: 'Del Mar Plaza', q: 'my house' } });
-  assert.deepEqual(r.props, { ok: true, risky: false, mi: 2.5, reason: 'other' });
+  assert.deepEqual(r.props, { ok: true, risky: false, mode: 'lsv', mi: 2.5, reason: 'other' });
   const s = JSON.stringify(r);
   for (const bad of ['@', '32.96', '-117.27', 'Max', '867', 'Plaza', 'house']) assert.ok(!s.includes(bad), `leaked ${bad}`);
 });
@@ -167,8 +167,10 @@ test('every data-ev used by the site generators is on the allowlist', async () =
 });
 
 test('route_failed keeps only the reason and start/end cells on a 0.01 degree grid', () => {
-  const r = sanitize({ ...base, e: 'route_failed', p: { from: '32.96,-117.27', to: '32.72,-117.16', reason: 'no_legal_route', lat: 32.9595, name: 'Max' } });
-  assert.deepEqual(r.props, { from: '32.96,-117.27', to: '32.72,-117.16', reason: 'no_legal_route' });
+  const r = sanitize({ ...base, e: 'route_failed', p: { from: '32.96,-117.27', to: '32.72,-117.16', reason: 'no_legal_route', mode: 'cart', risky: false, lat: 32.9595, name: 'Max' } });
+  assert.deepEqual(r.props, { from: '32.96,-117.27', to: '32.72,-117.16', reason: 'no_legal_route', mode: 'cart', risky: false });
+  assert.equal(sanitize({ ...base, e: 'route_failed', p: { mode: 'golf_cart' } }).props.mode, undefined);
+  assert.equal(sanitize({ ...base, e: 'route_searched', p: { mode: 'lsv' } }).props.mode, 'lsv');
   // anything more precise than the grid, or not a cell at all, is dropped rather than rounded here
   for (const bad of ['32.9595,-117.2655', '32.96,-117.2655', '32.96', 'Del Mar Plaza', '999.00,-117.27', '32.96,-181.00', '32.96, -117.27', 5, null])
     assert.ok(!('from' in sanitize({ ...base, e: 'route_failed', p: { from: bad } }).props), String(bad));
