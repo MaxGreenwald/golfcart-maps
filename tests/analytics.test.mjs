@@ -122,9 +122,44 @@ test('App Store badge event is accepted (and legacy testflight_click still count
   }
 });
 
+test('Google Play badge event is accepted', () => {
+  const r = sanitize({ v: 1, e: 'play_store_click', pl: 'web', i: 'abcdefgh12', s: 'abcdefgh34', p: { position: 'app_section' } });
+  assert.ok(r); assert.equal(r.event, 'play_store_click'); assert.equal(r.props.position, 'app_section');
+});
+
+test('guide view and CTA click keep a normalized path and drop query, coordinates, and PII', () => {
+  const view = sanitize({ ...base, e: 'guide_view', p: { page: '/PortAransas/?utm_source=nextdoor', email: 'a@b.c' } });
+  assert.equal(view.event, 'guide_view');
+  assert.deepEqual(view.props, { page: '/portaransas' });
+  const area = sanitize({ ...base, e: 'guide_view', p: { page: '/portaransas/port-aransas' } });
+  assert.equal(area.props.page, '/portaransas/port-aransas');
+  const essay = sanitize({ ...base, e: 'guide_view', p: { page: '/guides/golf-cart-laws-by-state-2026' } });
+  assert.equal(essay.props.page, '/guides/golf-cart-laws-by-state-2026');
+  const click = sanitize({ ...base, e: 'guide_cta_click', t: 'sd', p: {
+    page: '/sandiego/la-jolla', target: 'map', region: 'sandiego',
+    dest: '/map/sandiego?lat=32.96&lon=-117.27', lat: 32.96, lon: -117.27, email: 'max@example.com', name: 'Max',
+  } });
+  assert.deepEqual(click.props, { page: '/sandiego/la-jolla', target: 'map', region: 'sandiego', dest: '/map/sandiego' });
+  const store = sanitize({ ...base, e: 'guide_cta_click', p: {
+    page: '/guides/golf-cart-laws-by-state-2026', target: 'app_store',
+    dest: 'https://apps.apple.com/us/app/golf-cart-maps/id6823958385?uo=4',
+  } });
+  assert.equal(store.props.dest, '/us/app/golf-cart-maps/id6823958385');
+  assert.equal(store.props.target, 'app_store');
+  const play = sanitize({ ...base, e: 'guide_cta_click', p: { page: '/portaransas', target: 'play_store', dest: 'https://play.google.com/store/apps/details?id=com.matchimus.golfcartmaps' } });
+  assert.equal(play.props.dest, '/store/apps/details');
+  const leaked = JSON.stringify(click) + JSON.stringify(store) + JSON.stringify(play);
+  for (const bad of ['32.96', '-117.27', '@', 'Max', 'utm_source', 'uo=4', 'com.matchimus']) assert.ok(!leaked.includes(bad), `leaked ${bad}`);
+  assert.equal(sanitize({ ...base, e: 'guide_view', p: { page: '/map' } }).props.page, undefined);
+  assert.equal(sanitize({ ...base, e: 'guide_view', p: { page: '/privacy' } }).props.page, undefined);
+  assert.equal(sanitize({ ...base, e: 'guide_cta_click', p: { page: '/portaransas', target: 'email' } }).props.target, undefined);
+  assert.equal(sanitize({ ...base, e: 'guide_cta_click', p: { dest: '/map/sandiego?lat=32.9595' } }).props.dest, '/map/sandiego');
+});
+
 test('every data-ev used by the site generators is on the allowlist', async () => {
   const fs = await import('node:fs');
-  const files = ['scripts/seo_landing.py', 'scripts/seo_common.py', 'public/app.js', 'public/carplay.js'];
+  const files = ['scripts/seo_landing.py', 'scripts/seo_common.py', 'scripts/seo_pages.py', 'scripts/seo_towns.py',
+    'scripts/seo_compare.py', 'scripts/seo_hubs.py', 'public/app.js', 'public/carplay.js'];
   for (const f of files) {
     if (!fs.existsSync(f)) continue;
     for (const m of fs.readFileSync(f, 'utf8').matchAll(/data-ev=["'\\]*([a-z_]+)/g)) assert.ok(EVENTS[m[1]], `${f}: ${m[1]} not in EVENTS`);

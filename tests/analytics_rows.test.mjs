@@ -62,8 +62,8 @@ function both(rows) {
   return { a, b };
 }
 const strip = s => { const c = plain(s); delete c.generated; return c; };
-// The 4-step funnel is new. Every field the old /stats SQL returned must still match it.
-const legacyView = s => { const c = strip(s); delete c.funnel; return c; };
+// The 4-step funnel and guide conversion table are new. Every field the old /stats SQL returned must still match it.
+const legacyView = s => { const c = strip(s); delete c.funnel; delete c.guides; return c; };
 
 test('/stats is identical to the old read-time SQL for 1, 7, 30 and 400 days', () => {
   const { a, b } = both(synth(4000));
@@ -157,7 +157,7 @@ test('no /stats or /shop-stats statement walks every stored event or re-runs the
   const { a } = both(synth(4000));
   a.db.exec('ANALYZE');
   for (const [name, run, count] of [
-    ['/stats', q => computeStats(q, 30, NOW), 11], // 10 + the day-bounded route funnel
+    ['/stats', q => computeStats(q, 30, NOW), 12], // 10 + the day-bounded route funnel + guide conversion
     ['/shop-stats', q => computeShopStats(q, { shop: 'beachmode', days: 30, now: NOW }), 8],   // 5 + dashboard weekly and stops + partner stops
   ]) {
     const r = recorder(a.db);
