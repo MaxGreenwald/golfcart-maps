@@ -163,7 +163,8 @@ window.GCMCarPlay={
   if(window.GCMRemind&&now-cpNudgeAt>60000){cpNudgeAt=now;refreshCpNudge(+f.lat,+f.lon).catch(()=>{})}
   if(!say&&!remindMuted()){const n=cpNudge.find(x=>!cpNudgeSaid.has(x.id));if(n){cpNudgeSaid.add(n.id);say=n.text}}
   return navOut(st,rr,say)},
- navEnd(){cpNav=null;cpPlan=null;cpLive=false;cpStarted=false;if(window.gcmEndNav&&!(window.gcmFollow&&window.gcmFollow.state().navigating))window.gcmEndNav();return {ok:true}},
+ navEnd(){cpNav=null;cpPlan=null;cpLive=false;cpStarted=false;if(window.GCMNavFx&&GCMNavFx.stopAudio)try{GCMNavFx.stopAudio()}catch(_){}
+  if(window.gcmEndNav&&!(window.gcmFollow&&window.gcmFollow.state().navigating))window.gcmEndNav();return {ok:true}},
  guiding(){return !!cpNav},
  // legal-road overlay for the visible CarPlay map. Returns up to `max` polylines: ok (green) + avoid (red).
  async overlay(s,w,n,e,max){await ready();await regionFor((s+n)/2,(w+e)/2);await ensure(s,w,n,e);max=max||1500;const ok=[],bad=[];
