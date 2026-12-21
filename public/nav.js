@@ -35,6 +35,15 @@
     return { type: 'sharp', mod: 'sharp ' + side };
   }
   const COMPASS = ['north', 'northeast', 'east', 'southeast', 'south', 'southwest', 'west', 'northwest'];
+  // Normalize pure-numeric GIS path IDs (e.g. Peachtree City "1510", "1401") to "Cart path"
+  // while preserving real numbered highways like "US 1", "SR 5A", "GA 74", or "Highway 54 West".
+  function cleanName(raw) {
+    const s = (raw || '').trim();
+    if (!s) return '';
+    if (/^\d+$/.test(s) || /^cart\s*path$/i.test(s)) return 'Cart path';
+    return s;
+  }
+  const isPathName = n => !n || n === 'Cart path';
   // runs: [{name, points:[[lat,lon],...]}]; dest: label of the stop.
   // opts.continuing: a reroute while driving that starts the way you are going, so the first step reads
   // "Continue on X" instead of a compass "Head ..." (Max t433u).
@@ -43,10 +52,11 @@
     const merged = [];
     for (const r of runs || []) {
       if (!r.points || !r.points.length) continue;
+      const nm = cleanName(r.name);
       const g = merged[merged.length - 1];
-      if (g && g.name === r.name) g.points.push(...r.points); else merged.push({ name: r.name, points: r.points.slice() });
+      if (g && g.name === nm) g.points.push(...r.points); else merged.push({ name: nm, points: r.points.slice() });
     }
-    const groups = splitReversals(merged);
+    const groups = splitPathBends(splitReversals(merged));
     const starts = [];
     for (const g of groups) {
       starts.push(pts.length ? pts.length - 1 : 0);
@@ -69,12 +79,15 @@
       const delta = ((bout - bin + 540) % 360) - 180;
       const uturn = Math.abs(delta) >= 150;
       const t = uturn ? { type: 'uturn', mod: 'uturn' } : turnType(delta);
-      const name = groups[k].name;
-      // An unnamed connector straight ahead is not worth a prompt.
-      if (t.type === 'straight' && (!name || !groups[k - 1].name)) continue;
+      const name = groups[k].name, prevName = groups[k - 1].name;
+      // An unnamed connector or consecutive cart-path segment straight ahead is not worth a prompt.
+      if (t.type === 'straight' && (!name || !prevName || (name === 'Cart path' && prevName === 'Cart path'))) continue;
+      const samePath = name === prevName && isPathName(name);
       const verb = t.type === 'uturn' ? 'Make a U-turn onto' : t.type === 'straight' ? 'Continue onto' : `Turn ${t.mod} onto`;
-      steps.push({ kind: t.type === 'uturn' ? 'uturn' : t.type === 'straight' ? 'continue' : 'turn', mod: t.mod, name, at: cum[i], ll: pts[i], outBrg: bout, inBrg: bin, turn: uturn ? (delta < 0 ? -180 : 180) : Math.round(delta),
-        text: t.type === 'uturn' ? (name ? `Make a U-turn onto ${name}` : 'Make a U-turn') : name ? `${verb} ${name}` : `Turn ${t.mod}` });
+      const text = t.type === 'uturn'
+        ? (name && !samePath ? `Make a U-turn onto ${name}` : 'Make a U-turn')
+        : (name && !samePath ? `${verb} ${name}` : `Turn ${t.mod}`);
+      steps.push({ kind: t.type === 'uturn' ? 'uturn' : t.type === 'straight' ? 'continue' : 'turn', mod: t.mod, name, at: cum[i], ll: pts[i], outBrg: bout, inBrg: bin, turn: uturn ? (delta < 0 ? -180 : 180) : Math.round(delta), text });
     }
     const total = cum[cum.length - 1];
     steps.push({ kind: 'arrive', mod: 'arrive', name: dest || '', at: total, ll: pts[pts.length - 1],
@@ -147,6 +160,47 @@
     }
     return out;
   }
+  // Sharp bends (>=50 deg) inside a merged Cart path or unnamed run would otherwise be swallowed
+  // because the path name did not change. Split at the bend peak so buildSteps emits a turn prompt.
+  const PATH_BEND_DEG = 50, PATH_BEND_SPACING_M = 40;
+  function splitPathBends(groups) {
+    const out = [];
+    for (const g of groups) {
+      if (!isPathName(g.name) || g.points.length < 3) { out.push(g); continue; }
+      const p = g.points;
+      const cum = [0];
+      for (let i = 1; i < p.length; i++) cum.push(cum[i - 1] + hav(p[i - 1], p[i]));
+      const splits = [];
+      let lastSplitAt = -Infinity;
+      for (let i = 1; i < p.length - 1; i++) {
+        if (cum[i] < 15 || cum[p.length - 1] - cum[i] < 15) continue;
+        if (cum[i] - lastSplitAt < PATH_BEND_SPACING_M) continue;
+        const bin = bearing(probe(p, i, -1, 15), p[i]);
+        const bout = bearing(p[i], probe(p, i, 1, 15));
+        const delta = Math.abs(((bout - bin + 540) % 360) - 180);
+        if (delta < PATH_BEND_DEG || delta >= 150) continue;
+        // Pick the sharpest vertex within a local 15 m window so the split lands on the corner.
+        let bestI = i, bestD = delta;
+        for (let j = i + 1; j < p.length - 1 && cum[j] - cum[i] <= 15; j++) {
+          const dj = Math.abs(((bearing(p[j], probe(p, j, 1, 15)) - bearing(probe(p, j, -1, 15), p[j]) + 540) % 360) - 180);
+          if (dj > bestD && dj < 150) { bestD = dj; bestI = j; }
+        }
+        splits.push(bestI);
+        lastSplitAt = cum[bestI];
+        i = bestI;
+      }
+      if (!splits.length) { out.push(g); continue; }
+      let start = 0;
+      for (const idx of splits) {
+        const chunk = p.slice(start, idx + 1);
+        if (chunk.length >= 2) out.push({ name: g.name, points: chunk });
+        start = idx;
+      }
+      const rest = p.slice(start);
+      if (rest.length >= 2) out.push({ name: g.name, points: rest });
+    }
+    return out;
+  }
   // fix: {course, speed} from the GPS (optional). Before t451u a step counted as done 8 m BEFORE its turn.
   function passed(s, along, fix) {
     if (along < s.at + PAST_M) return false;
@@ -179,7 +233,7 @@
   function pastEngage(origin, ll) {
     return !!(origin && ll && Number.isFinite(origin[0]) && Number.isFinite(ll[0]) && hav(origin, ll) > ENGAGE_M);
   }
-  const api = { OFF_ROUTE_M, MATCH_BACK_M, MATCH_AHEAD_M, ARRIVE_M, ENGAGE_M, PAST_M, SURE_M, TURN_HEADING_DEG, passed, pastEngage, hav, bearing, turnType, buildSteps, project, status, fmtDist, phrase };
+  const api = { OFF_ROUTE_M, MATCH_BACK_M, MATCH_AHEAD_M, ARRIVE_M, ENGAGE_M, PAST_M, SURE_M, TURN_HEADING_DEG, cleanName, passed, pastEngage, hav, bearing, turnType, buildSteps, project, status, fmtDist, phrase };
   if (typeof module === 'object' && module.exports) module.exports = api;
   root.GCMNav = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

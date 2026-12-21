@@ -89,8 +89,48 @@
   function create() {
     let nodes = {}, adj = {}, fast = new Set(), fnode = new Set(), cnode = new Set();
     let links = [];
+    let compId = new Map(), compSize = [];
     function reset() {
       nodes = {}; adj = {}; fast = new Set(); fnode = new Set(); cnode = new Set(); links = [];
+      compId = new Map(); compSize = [];
+    }
+    // Label undirected legal (kind 0) connected components in O(V+E) so nearest() can avoid tiny islands.
+    function labelComponents(D, o) {
+      compId = new Map();
+      compSize = [];
+      const cls = o.cls;
+      const uAdj = new Map();
+      const addU = (a, b) => {
+        let la = uAdj.get(a); if (!la) { la = []; uAdj.set(a, la); } la.push(b);
+        let lb = uAdj.get(b); if (!lb) { lb = []; uAdj.set(b, lb); } lb.push(a);
+      };
+      const segs = D.segs || [];
+      for (let i = 0; i < segs.length; i++) {
+        const s = segs[i];
+        if (!s || cls(s) === 3) continue;
+        addU(s[5], s[6]);
+      }
+      for (let i = 0; i < links.length; i++) {
+        const s = links[i];
+        addU(s[5], s[6]);
+      }
+      for (const n of uAdj.keys()) {
+        if (compId.has(n)) continue;
+        const cid = compSize.length;
+        const q = [n];
+        compId.set(n, cid);
+        let head = 0;
+        while (head < q.length) {
+          const u = q[head++];
+          const nb = uAdj.get(u);
+          if (!nb) continue;
+          for (let j = 0; j < nb.length; j++) {
+            const v = nb[j];
+            if (!compId.has(v)) { compId.set(v, cid); q.push(v); }
+          }
+        }
+        compSize.push(q.length);
+      }
     }
     function dropLinkEdges() {
       for (const s of links) {
@@ -232,21 +272,26 @@
         if (s[4] <= 0) (adj[b] || (adj[b] = [])).push([a, s._len * wmul, i, true, kind, geo]);
       }
       relinkCartPaths(D, o);
+      labelComponents(D, o);
     }
-    // Snap to the nearest allowed segment. Returns [node, meters, otherNode], same as app.js nearest.
+    // Snap to the nearest allowed segment. Returns [node, meters, fallbackNode].
+    // Fallback node prefers a different, larger legal connected component within snap range,
+    // and tiny isolated service-road islands are down-ranked when a main network road is nearby.
     function nearest(D, buckets, ll, o) {
       const cls = o.cls, Gv = o.G || G;
       const q = [ll.lng, ll.lat], kx = Math.cos(ll.lat * Math.PI / 180);
-      let best = null, bd = 1e18;
       const bx = Math.floor(q[0] / Gv), by = Math.floor(q[1] / Gv);
       const cand = [];
       for (let x = bx - 1; x <= bx + 1; x++)
         for (let y = by - 1; y <= by + 1; y++)
           (buckets[x + ',' + y] || []).forEach(i => cand.push(i));
+      let best = null;
+      const hits = [];
       for (const i of cand) {
         const s = D.segs[i];
-        if (cls(s) === 3) continue;
+        if (!s || cls(s) === 3) continue;
         const p = s[7];
+        let sd = 1e18;
         for (let j = 1; j < p.length; j++) {
           const ax = (p[j - 1][0] - q[0]) * kx, ay = p[j - 1][1] - q[1];
           const bx_ = (p[j][0] - q[0]) * kx, by_ = p[j][1] - q[1];
@@ -254,15 +299,40 @@
           let t = L2 ? -(ax * dx + ay * dy) / L2 : 0;
           t = Math.max(0, Math.min(1, t));
           const ex = ax + t * dx, ey = ay + t * dy, d = ex * ex + ey * ey;
-          if (d < bd) {
-            bd = d;
-            const da = hav(q, p[0]), db = hav(q, p[p.length - 1]);
-            best = [da <= db ? s[5] : s[6], da <= db ? s[6] : s[5]];
-          }
+          if (d < sd) sd = d;
         }
+        if (sd >= 1e18) continue;
+        const da = hav(q, p[0]), db = hav(q, p[p.length - 1]);
+        const n1 = da <= db ? s[5] : s[6], n2 = da <= db ? s[6] : s[5];
+        const cid = compId.has(n1) ? compId.get(n1) : -1;
+        const csize = cid >= 0 ? compSize[cid] : 0;
+        const hit = { n1, n2, d: sd, m: Math.sqrt(sd) * 111320, cid, csize, svc: s[1] === 'service' };
+        hits.push(hit);
+        if (!best || sd < best.d) best = hit;
       }
       if (!best) return [null, 1e9];
-      return [best[0], Math.sqrt(bd) * 111320, best[1]];
+      // Down-rank a tiny isolated service-only island when a much larger connected road is right beside it.
+      let primary = best;
+      if (best.svc && best.csize > 0 && best.csize <= 25) {
+        const promoMaxM = Math.min(150, best.m + 35);
+        let promo = null;
+        for (const h of hits) {
+          if (h.cid !== best.cid && h.csize >= 50 && h.csize > best.csize * 3 && h.m <= promoMaxM) {
+            if (!promo || h.d < promo.d) promo = h;
+          }
+        }
+        if (promo) primary = promo;
+      }
+      // Fallback snap: pick the closest node in a different, larger legal component within a tight local snap margin
+      // (e.g. parking-lot island next to a main street), never jumping across a wide faster-road barrier.
+      let alt = null;
+      const altMaxM = Math.min(160, primary.m + 40);
+      for (const h of hits) {
+        if (h.cid >= 0 && h.cid !== primary.cid && h.csize > primary.csize && h.m <= altMaxM) {
+          if (!alt || (h.csize >= 50 && alt.csize < 50) || (h.csize >= 50 === alt.csize >= 50 && h.d < alt.d)) alt = h;
+        }
+      }
+      return [primary.n1, primary.m, alt ? alt.n1 : primary.n2];
     }
     // A* over (node, risky-run metres, faster-run length). A faster-road run at or
     // under SHORT_LEGAL_FT is a normal edge, including in Legal-only mode. Crossing
