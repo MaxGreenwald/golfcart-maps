@@ -279,7 +279,7 @@ function sync(){start=P(from);end=P(to);mk.forEach(m=>map.removeLayer(m));mk=[];
  if(routeG&&!(start&&end)){map.removeLayer(routeG);routeG=null;liveNavSet(null);$('steps').innerHTML='';$('range').style.display='none'}
  if(!(from||to)){$('title').innerHTML='🏖️ Golf Cart Maps';$('sub').innerHTML=REG&&REG.general?esc(GCMAnywhere.BANNER):'Tap a road to see its speed limit and length, or plan a route above.'}
  else if(!(start&&end)){$('title').innerHTML=from?'📍 Start set':'🏖️ Destination set';$('sub').textContent=from?'Now pick where you’re headed.':'Now pick a start, or hit 📍 to start from you.'}}
-function setField(f,pt){if(f==='from')from=pt;else to=pt;active=null;sync();if(start&&end)route();else if(P(pt)&&!covers(P(pt)))fitArea([P(pt)]);window.state=st()}
+function setField(f,pt){if(f==='from')from=pt;else to=pt;active=null;sync();if(to&&window.gcmJoyride)window.gcmJoyride.end();if(start&&end)route();else if(P(pt)&&!covers(P(pt)))fitArea([P(pt)]);window.state=st()}
 const st=()=>({from:from&&{label:$('qf').value,me:!!from.me,lat:P(from)&&P(from).lat},to:to&&{label:$('q').value,me:!!to.me,lat:P(to)&&P(to).lat},routed:!!routeG});
 window.getState=st;
 // a tap places a point: focused field first, else the first empty field. Returns false if nothing to fill.
@@ -287,7 +287,7 @@ const inPoly=(x,y,P)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){co
 const inMX=ll=>(REG&&REG.id==='sd'&&ll.lat<32.5343+(ll.lng+117.1235)*0.0367-0.0002)||!!(D&&D.meta.poly&&!inPoly(ll.lng,ll.lat,D.meta.poly));window.inMX=inMX;
 function setPt(ll,label){if(saveSlot&&!label){finishSave({name:lbl(ll),lat:ll.lat,lon:ll.lng});return true}if(!covers(ll)&&!GCMAnywhere.inUS(ll.lat,ll.lng)){$('help').textContent='⚠️ '+outMsg(ll);return true}const f=active||(!from?'from':!to?'to':null);if(!f)return false;setField(f,{ll,label:label||lbl(ll)});return true}
 function clearField(f){if(f==='from')from=null;else to=null;active=f;sync();window.state=st()}
-function clearR(){from=to=null;active=null;if(routeG)map.removeLayer(routeG);routeG=null;liveNavSet(null);$('steps').innerHTML='';$('range').style.display='none';map.closePopup();sync();window.state=st()}
+function clearR(){from=to=null;active=null;if(routeG)map.removeLayer(routeG);routeG=null;liveNavSet(null);$('steps').innerHTML='';$('range').style.display='none';map.closePopup();sync();window.state=st();if(window.gcmJoyride)window.gcmJoyride.refresh()}
 window.resetRoute=clearR;
 map.on('click',e=>{if(!setPt(e.latlng))map.closePopup()});
 // long-press (mobile) / right-click: report here
@@ -315,13 +315,13 @@ function locate(p0){p0=p0&&p0.coords?p0:null;if(!navigator.geolocation){$('sub')
  const ok=p=>{myLL=L.latLng(p.coords.latitude,p.coords.longitude);const acc=p.coords.accuracy;
   if(!meAcc)meAcc=L.circle(myLL,{radius:acc,color:'#1d6fe0',weight:1,fillColor:'#1d6fe0',fillOpacity:.12,interactive:false,renderer}).addTo(map);else meAcc.setLatLng(myLL).setRadius(acc);
   if(!me)me=meMarker(myLL);else me.setLatLng(myLL)
-  liveNavFix(p.coords);if(navOn()){first=false;if(!(from&&from.me)&&!(to&&to.me))return;sync();return}
+  liveNavFix(p.coords);if(window.gcmJoyride)window.gcmJoyride.fix(p.coords);if(navOn()){first=false;if(!(from&&from.me)&&!(to&&to.me))return;sync();return}
   try{const cpOn=window.GCMCarPlay&&GCMCarPlay.guiding&&GCMCarPlay.guiding();if(!cpOn&&routeG&&end&&_rtKey&&myLL.distanceTo(end)>150)_wasFar=_rtKey;if(!cpOn&&routeG&&end&&_rtKey&&_wasFar===_rtKey&&_doneKey!==_rtKey&&myLL.distanceTo(end)<40)gcmNoteArrival()}catch(_){}
   if(first){first=false;const here=myLL;fitArea([here,to&&!to.me?P(to):null]).then(a=>{if(a==='out')$('help').textContent='⚠️ '+outMsg(here)});map.setView(myLL,16);$('showloc').style.display='none';if(to&&to.me){sync();if(start&&end)route()}else setField('from',{me:true})}else if((from&&from.me)||(to&&to.me)){sync()}};
  const err=e=>{$('showloc').textContent='📍 Show my location';$('sub').textContent=e.code===1?'Location is blocked. Turn it on in Settings › Safari › Location.':'Couldn’t find you: '+e.message};
  if(watching){if(p0){first=true;ok(p0);return}navigator.geolocation.getCurrentPosition(p=>{first=true;ok(p)},err,{enableHighAccuracy:true});return}
  watching=true;navigator.geolocation.watchPosition(ok,err,{enableHighAccuracy:true,maximumAge:0});if(p0)ok(p0)}  // maximumAge 0: never a cached fix, so turns are judged on where you are now (t451u)
-$('loc').onclick=locate;if($('sat'))$('sat').onclick=toggleBasemap;$('showloc').onclick=locate;$('useme').onmousedown=e=>e.preventDefault();$('useme').onclick=()=>{$('sugg').style.display='none';if(myLL)setField(active||'from',{me:true});else{active=null;locate()}};window.fakeLocate=(lat,lng)=>{myLL=L.latLng(lat,lng);if(!me){me=meMarker(myLL)}setField('from',{me:true})};
+$('loc').onclick=locate;if($('sat'))$('sat').onclick=toggleBasemap;$('showloc').onclick=locate;$('useme').onmousedown=e=>e.preventDefault();$('useme').onclick=()=>{$('sugg').style.display='none';if(myLL)setField(active||'from',{me:true});else{active=null;locate()}};window.fakeLocate=(lat,lng)=>{myLL=L.latLng(lat,lng);if(!me){me=meMarker(myLL)}setField('from',{me:true});if(window.gcmJoyride)window.gcmJoyride.fix({latitude:lat,longitude:lng})};
 // ---- fast search: local index (instant) + Photon autocomplete + Nominatim fallback ----
 const qcache=new Map();let POIS=[],nameAt=null,qseq=0,tmr;
 
@@ -415,7 +415,7 @@ function resetData(){roadLoadGen++;roadNet.reset();resetRouteWorker();tileFailed
 async function loadRegion(id,keepView){const r=REGIONS.find(x=>x.id===id)||REGIONS[0];if(REG&&REG.id===r.id&&D)return;if(!keepView)clearR();resetData();REG=r;BASE='data/'+r.id+'/';window.REG=r;
  try{localStorage.setItem('gcm-region',r.id)}catch(_){}cityOther(false);legalChips(true);$('city').value=r.id;fitCity();setRule();$('sub').textContent='Loading roads…';
  if(!keepView)map.setView(r.center,r.zoom);
- fetch(BASE+'pois.json').then(x=>x.ok?x.json():[]).then(j=>{if(REG===r)POIS=j}).catch(()=>{});
+ fetch(BASE+'pois.json').then(x=>x.ok?x.json():[]).then(j=>{if(REG===r){POIS=j;if(window.gcmJoyride)window.gcmJoyride.refresh()}}).catch(()=>{});
  const j=await (await fetch(BASE+'index.json')).json();if(REG!==r)return;$('lgCart').style.display=j.meta.stats&&j.meta.stats.cartpath?'':'none';D={...j,segs:[],tileSet:new Set(j.meta.tiles)};readyRes();
  CHG=null;if(chgOn)showChg(true);GOLF=null;GOLFMAPS=null;golfFocus=null;if(golfOn)showGolf(true);$('dmeta').textContent='';/* sd-verified-badge:start */VER=null;if(r.id==='sd')fetch(BASE+'verified.json').then(x=>x.ok?x.json():null).then(v=>{if(REG!==r||!v)return;VER=v;$('dmeta').textContent=`Verified by 2 sources: ${Math.round(v.accuracy.share_by_length*100)}% of top-route roads, last verified ${fmtDate(v.date)}.`}).catch(()=>{});/* sd-verified-badge:end */draw();if(!keepView)clearR();else sync();await onMove();if(!window._mapOpenSent){window._mapOpenSent=1;try{const q=new URLSearchParams(location.search),ck=(document.cookie.match(/(?:^|; )gcm_rd=([a-z]+)/)||[])[1];let src=q.get('src')==='qr'?'qr':sessionStorage.getItem('gcm_from_landing')?'landing':/^\/(map\/)?[a-z0-9]+\/?$/.test(location.pathname)&&location.pathname!=='/map'?'share':'direct';sessionStorage.removeItem('gcm_from_landing');if(ck){track('redirect_to_map',{reason:ck});document.cookie='gcm_rd=; Max-Age=0; path=/'}track('map_open',{src,shop:q.get('shop')||undefined})}catch(_){}}window.ready=true;track('town_viewed',{how:window._regHow||'default'},window._trackOpts);window._regHow=null}window.loadRegion=loadRegion;
 // ---- Report a road: form -> POST /api/road-report (gcm-reports review queue). The email draft is only the fallback if the post fails ----
@@ -585,7 +585,7 @@ function sizeSheet(){sheet.style.height=DESK()?'':Math.round(vh()*0.85)+'px'}
 function snaps(){const H=sheet.offsetHeight,c=Math.max(0,H-shead.offsetHeight-6);if(DESK())return{full:0,half:0,collapsed:c};return{full:0,half:Math.max(0,H-vh()*0.35),collapsed:c}}
 let curY=0;
 function place(y){curY=y;sheet.style.transform=`translate3d(0,${y}px,0)`;const vis=sheet.offsetHeight-y;
- const locBot=DESK()?24:(vis+14);$('loc').style.bottom=locBot+'px';if($('sat'))$('sat').style.bottom=(locBot+62)+'px';$('chev').textContent=snap==='collapsed'?'⌃':'⌄'}
+ const locBot=DESK()?24:(vis+14);$('loc').style.bottom=locBot+'px';if($('sat'))$('sat').style.bottom=(locBot+62)+'px';if(window.gcmJoyride)window.gcmJoyride.place();$('chev').textContent=snap==='collapsed'?'⌃':'⌄'}
 function setSnap(n){snap=n;place(snaps()[n])}
 window.setSnap=setSnap;window.getSnap=()=>snap;
 const ORDER=['collapsed','half','full'];
@@ -596,7 +596,7 @@ function de(y){if(!drag)return;const d=y-drag.y0,v=d/Math.max(1,Date.now()-drag.
  if(!moved){setSnap(ORDER[(ORDER.indexOf(snap)+1)%3]);return}
  const S=snaps();let best=Object.keys(S).reduce((a,b)=>Math.abs(S[a]-curY)<Math.abs(S[b]-curY)?a:b);
  if(best===snap&&Math.abs(v)>0.3){const i=ORDER.indexOf(snap)+(v>0?-1:1);best=ORDER[Math.max(0,Math.min(2,i))]}setSnap(best)}
-const isBtn=e=>e.target.closest&&e.target.closest('#chev,#tileRetry,#anyRetry,#deadRpt,#tryLsv,#allowRisky');  // Retry, dead-end report, and no-route recovery buttons in the header must stay tappable on touch
+const isBtn=e=>e.target.closest&&e.target.closest('#chev,#joyPill,#tileRetry,#anyRetry,#deadRpt,#tryLsv,#allowRisky');  // header buttons must stay tappable without cycling the sheet
 if(window.PointerEvent){
  shead.addEventListener('pointerdown',e=>{if(isBtn(e))return;e.preventDefault();try{shead.setPointerCapture(e.pointerId)}catch(_){}ds(e.clientY,e.pointerId)},{passive:false});
  shead.addEventListener('pointermove',e=>{if(drag){e.preventDefault();dm(e.clientY)}},{passive:false});
@@ -627,6 +627,7 @@ function navStepsFor(r,dest){const runs=r.legs.map(l=>({name:D.names[l.s[0]]||''
 function liveNavSet(r){liveSteps=null;navPlan.reset();window._liveNav=null;
  if(r){liveSteps=navStepsFor(r,($('q').value||'').trim()||'your destination');window._liveNav=liveSteps}
  if(follow)follow.preview(!!liveSteps);if(!liveSteps&&$('mapNav'))$('mapNav').classList.remove('show');
+ if(r&&window.gcmJoyride)window.gcmJoyride.end();
  if(liveSteps&&navOn()&&myLL)liveNavFix({latitude:myLL.lat,longitude:myLL.lng})}
 // Max t446u: only the road still ahead stays blue; the part you drove disappears.
 function navTrim(along){const p=along>0&&liveSteps?GCMNavFx.trim(liveSteps.pts,along):routeFull;if(p&&p.length>1)routeLines.forEach(l=>l.setLatLngs(p))}
@@ -639,9 +640,11 @@ async function liveReroute(ll,course){window._navRerouting=true;routeHeading=Num
  try{if(!(from&&from.me)){from={me:true}}sync();await route()}finally{window._navRerouting=false}if(myLL)liveNavFix({latitude:myLL.lat,longitude:myLL.lng})}
 const follow=GCMFollow.controller({map,getRoute:()=>liveSteps,reroute:liveReroute,say:navSay,
  canStart:()=>!!liveSteps,
- onStart:()=>{if(GCMNavFx.unlockAudio)GCMNavFx.unlockAudio();liveSaid='';navPlan.reset();GCMNavFx.resetTrip();if(navFlag)navFlag.remove();const fl=end||(liveSteps&&liveSteps.pts[liveSteps.pts.length-1]);navFlag=fl?GCMNavFx.flag(L,map,fl):null;if(!watching)locate();setSnap('collapsed');navBar().classList.add('show');$('mapNavT').textContent=liveSteps.steps[0].text;$('mapNavS').textContent='';navSay(liveSteps.steps[0].text);if(myLL)liveNavFix({latitude:myLL.lat,longitude:myLL.lng})},
+ onStart:()=>{if(window.gcmJoyride)window.gcmJoyride.end();if(GCMNavFx.unlockAudio)GCMNavFx.unlockAudio();liveSaid='';navPlan.reset();GCMNavFx.resetTrip();if(navFlag)navFlag.remove();const fl=end||(liveSteps&&liveSteps.pts[liveSteps.pts.length-1]);navFlag=fl?GCMNavFx.flag(L,map,fl):null;if(!watching)locate();setSnap('collapsed');navBar().classList.add('show');$('mapNavT').textContent=liveSteps.steps[0].text;$('mapNavS').textContent='';navSay(liveSteps.steps[0].text);if(myLL)liveNavFix({latitude:myLL.lat,longitude:myLL.lng})},
  onEnd:()=>{if(navFlag){navFlag.remove();navFlag=null}navTrim(0);if($('mapNav'))$('mapNav').classList.remove('show');navVoice.stop();if(GCMNavFx.stopAudio)GCMNavFx.stopAudio();if(GCMNavFx.dismiss)GCMNavFx.dismiss();setSnap('half')}});
 window.gcmFollow=follow;
+window.gcmJoyride=window.GCMJoyride&&GCMJoyride.attach({map,L,getPos:()=>myLL,getPois:()=>POIS,getGolf:()=>GOLF,hasDest:()=>!!(to||routeG||navOn()),locate:()=>{if(!watching)locate()},routeHere:(lat,lon,name)=>{map.closePopup();const ll=L.latLng(lat,lon);if(!from||(from.ll&&from.ll.distanceTo(ll)<20)){if(myLL)from={me:true};else{from=null;locate()}}setField('to',{ll,label:name})},followPaint:()=>follow&&follow.paintHeading(),tapMarker});
+if(window.gcmJoyride)window.gcmJoyride.place();
 // Tap a step to zoom to where it starts; this pauses follow until Recenter.
 $('steps').addEventListener('click',e=>{const d=e.target.closest('.st[data-ll]');if(!d)return;const [a,b]=d.dataset.ll.split(',').map(Number);follow.pause();map.setView([a,b],18)});
 // ---- Download a city for offline (public/offline.js). Online the map still fetches live data first. ----

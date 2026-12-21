@@ -132,6 +132,8 @@ jobs:
         run: node --test tests/nav.test.mjs
       - name: Live navigation (off-route timer, reroute debounce, heading)
         run: node --test tests/navfollow.test.mjs
+      - name: Joyride nearby spots and cruise helpers
+        run: node --test tests/joyride.test.mjs
       - name: One nav engine for phone and CarPlay (AGENTS.md rule 35)
         run: python scripts/check_nav_single_source.py && node --test tests/nav_shared.test.mjs
       - name: Calle del Oro wrong-way reroute on real San Diego roads
@@ -423,6 +425,9 @@ jobs:
       - name: Map icon setting (Settings > Your map icon)
         if: matrix.shard == 'nav'
         run: python -m unittest tests.test_map_icon -v
+      - name: Joyride mode (start, cart, sparkles, nearby spots, exit on route)
+        if: matrix.shard == 'nav'
+        run: python -m unittest tests.test_joyride -v
       - name: "test_foldable (iPhone Duo folded/unfolded sizes; fold and unfold mid-navigation keeps the route and follow)"
         if: matrix.shard == 'nav'
         run: python -m unittest tests.test_foldable -v
