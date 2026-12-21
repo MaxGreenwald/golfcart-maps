@@ -318,7 +318,7 @@ body.gcm-navigating #navCtl #navRecenter{border:2px solid #d6e2ee}
     if (!file || file.dataset.wired) return; file.dataset.wired = '1';
     const show = (msg, err) => {
       prev.innerHTML = iconHtml(); reset.hidden = !hasCustomIcon();
-      sub.textContent = msg || (hasCustomIcon() ? 'Your photo. Shows while you navigate.' : 'Default cart. Shows while you navigate.');
+      sub.textContent = msg || (hasCustomIcon() ? 'Your photo. Shows while you navigate or Joyride.' : 'Default cart. Shows while you navigate or Joyride.');
       sub.classList.toggle('err', !!err);
     };
     file.addEventListener('change', async () => {
