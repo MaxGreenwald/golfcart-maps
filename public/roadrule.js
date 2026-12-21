@@ -82,10 +82,6 @@ function switchName(R){if(!R||R.veh==='lsv')return 'Street-legal LSV';
  if(n===25)return 'Under 25 mph roads only';
  if(n>0)return 'Under '+n+' mph roads only';
  return 'Plain golf cart rules'}
-// One line under the switch. The 35 mph sentence is only for a town whose LSV cap is 35 or higher.
-function lsvHint(R,cartLaw,reg,rules){const n=R&&+R.max_posted;if(n>0&&sameRule(reg,rules))return 'Here golf carts and LSVs follow the same rule: roads posted '+n+' mph or less. This switch changes nothing here.';if(n>0&&cartsShareLsv(R,cartLaw))return 'Here golf carts and LSVs may both use roads posted '+n+' mph or less. Leave this off unless you want 25 mph roads only.';if(n>=35)return 'Most street-legal LSVs can use 35 mph roads';
- if(n>0)return 'Street-legal LSVs here use roads posted '+n+' mph or under';
- return ''}
 // Shown when a search finds nothing or stops. Names the setting that is on, so a
 // correct red road does not look like stale data. reason: 'none' | 'timeout' | 'budget'.
 function routeStop(R,o){o=o||{};const mode=switchName(R);
@@ -95,6 +91,6 @@ function routeStop(R,o){o=o||{};const mode=switchName(R);
  if(o.risky)return head+' Even short stretches of faster roads (up to 500 ft) don’t connect these points.'+lsv;
  if(R.veh==='golf_cart')return head+lsv;
  return head+' Try ⚠️ Risky to see short stretches of faster roads.'}
-const api={DEFAULT_VEH,GOLF_CART_MODE_MAX,MODE_VERSION,MODE_TITLE,modeTitle,sameRule,modeRule,storedMode,modeSub,noRoute,routeStop,switchName,lsvHint,VEHICLES,VNAME,ruleFor,cls,desig,why,vname,nextBand};
+const api={DEFAULT_VEH,GOLF_CART_MODE_MAX,MODE_VERSION,MODE_TITLE,modeTitle,sameRule,modeRule,storedMode,modeSub,noRoute,routeStop,switchName,VEHICLES,VNAME,ruleFor,cls,desig,why,vname,nextBand};
 if(typeof module==='object'&&module.exports)module.exports=api;else root.GCMRule=api;
 })(typeof window!=='undefined'?window:globalThis);

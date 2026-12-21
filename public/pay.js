@@ -1,4 +1,4 @@
-// Charger layer ($10/yr). Golf Cart Map Unlimited ($1/month) covers routes and full golf course details. Roads stay visible.
+// Golf Cart Map Unlimited ($1/month) unlocks routes, golf course details, and chargers. Roads stay visible.
 // The iOS app never loads Stripe Checkout in the WebView. Map subscribe opens Safari.
 // The Android app never loads Stripe Checkout in the WebView. Map subscribe opens the external browser.
 // v1.3 on Google Play is free (Max, Dec 19 2026): the Android app has no paywall, route limit, locks or restore.
@@ -13,10 +13,10 @@ const FREE_APP=ANDROID; // Android native v1.3: everything unlocked, no purchase
 const RL=()=>window.GCMRouteLimit;
 const load=()=>{try{return JSON.parse(localStorage.getItem(K))}catch(_){return null}};
 const save=t=>{t.at=Date.now();localStorage.setItem(K,JSON.stringify(t))};
-const unlocked=()=>{if(FREE_APP)return true;const t=load();return !!(t&&t.token&&t.exp*1000>Date.now())};
 const mapLoad=()=>{try{return JSON.parse(localStorage.getItem(MK))}catch(_){return null}};
 const mapSave=t=>{t.at=Date.now();if(!t.plan)t.plan='map';localStorage.setItem(MK,JSON.stringify(t));lockUI()};
 const mapUnlocked=()=>{const t=mapLoad();return !!(t&&t.token&&t.plan==='map'&&t.exp*1000>Date.now())};
+const unlocked=()=>{if(FREE_APP)return true;if(mapUnlocked())return true;const t=load();return !!(t&&t.token&&t.exp*1000>Date.now())};
 const storeRoute=()=>!!(window.GCM_IOS||window.GCM_ANDROID||STORE);
 function lockUI(){const b=$('cChg');if(b)b.classList.toggle('locked',!unlocked())}
 async function api(p,o){try{const r=await fetch((window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()?'https://golfcartmap.com':'')+'/api/'+p,o);let j={};try{j=await r.json()}catch(_){}return{ok:r.ok,status:r.status,j}}catch(_){return{ok:false,status:0,j:{}}}}
@@ -43,6 +43,10 @@ function openOutside(ev){if(ev)ev.preventDefault();
   // it opens the same https URL in the system browser. iOS keeps the Browser plugin / Safari path.
   if(ANDROID&&window.gcmPlug){window.gcmPlug('GCMExternalLinks','openUpgrade',{url:EXT}).then(()=>{},browser);return}
   browser()}
+function applyUnlock(j){
+  if(j&&j.plan==='map'){mapSave(Object.assign({plan:'map'},j));paintLeft();return 'map'}
+  if(j&&j.token){save(j);lockUI();return 'charger'}
+  return ''}
 function wireMap(){
   const ext=$('payMapExt');if(ext)ext.onclick=openOutside;
   const sub=$('payMapSub');if(sub)sub.onclick=async()=>{mapMsg('Opening checkout…');const r=await api('checkout',post({plan:'map'}));if(r.ok&&r.j.url)location.href=r.j.url;else mapMsg('Checkout is unavailable right now. Try again later.')};
@@ -57,23 +61,24 @@ function mapSheet(){close();if(FREE_APP)return;const store=storeRoute();
     ?'<a class="pbtn" id="payMapExt" href="'+EXT+'" target="_blank" rel="noopener noreferrer">Subscribe on golfcartmap.com ($1/month)</a>'
     :'<button class="pbtn" id="payMapSub" type="button">Upgrade for $1/month</button>';
   const lead=store
-    ?'Checkout happens on golfcartmap.com. $1/month, cancel anytime. After you subscribe, come back to the app and tap Restore subscription with that email. Unlimited routes unlock right away. Golf course pins and their cart policies are included.'
-    :'$1/month, cancel anytime. Unlimited routes, plus golf course pins and their cart policies.';
+    ?'Checkout happens on golfcartmap.com. $1/month, cancel anytime. After you subscribe, come back to the app and tap Restore subscription with that email. Unlimited routes unlock right away. Golf course pins and their cart policies are included. Public EV chargers are included too.'
+    :'$1/month, cancel anytime. Unlimited routes, plus golf course pins and their cart policies, and public EV chargers.';
   d.innerHTML='<div class="pbk"></div><div class="pcard" role="dialog" aria-label="Unlimited Golf Cart Routing"><button class="px" type="button" aria-label="Close">✕</button><h3>Unlimited Golf Cart Routing</h3><p>'+lead+'</p>'+buy+'<details id="payMapRest"><summary>Restore subscription</summary><input id="payMapEmail" type="email" placeholder="Email used at checkout" autocomplete="email"><button class="pbtn2" id="payMapRestBtn" type="button">Restore</button></details><div id="payMapMsg" class="pmsg"></div>'+(store?'':'<div class="pfine">Secure checkout by Stripe.</div>')+'</div>';
   document.body.appendChild(d);d.querySelector('.pbk').onclick=close;d.querySelector('.px').onclick=close;wireMap()}
 function blockRoute(){if(mapOpen()||window._navRerouting)return false;const L=RL();if(!L)return false;if(L.used(localStorage)>=L.FREE){mapSheet();return true}return false}
 function noteRoute(a,b){try{const L=RL();if(!L)return;if(mapOpen()||window._navRerouting){paintLeft();return}L.note(localStorage,a,b);paintLeft()}catch(_){}}
-function sheet(){close();if(IOS)return;if(ANDROID)return; // Native stores hide the $10/yr charger layer (iOS 3.1.1, Play checkout policy)
+function sheet(){close();if(IOS)return;if(ANDROID)return; // Native stores hide the old yearly charger layer (iOS 3.1.1, Play checkout policy)
 const d=document.createElement('div');d.id='paySheet';d.innerHTML=`<div class="pbk"></div><div class="pcard" role="dialog" aria-label="Charging stations">
-<button class="px" aria-label="Close">✕</button><h3>🔌 Charging stations${IOS||ANDROID?'':', $10/year'}</h3>
-<p>See public EV chargers near your route, with plug types, hours and price.</p>
-${IOS||ANDROID?'':'<button class="pbtn" id="paySub">Subscribe</button>'}
+<button class="px" aria-label="Close">✕</button><h3>🔌 Charging stations</h3>
+<p>See public EV chargers near your route, with plug types, hours and price. $1/month, cancel anytime. Unlimited routes and golf course pins and their cart policies are included.</p>
+${IOS?'':'<button class="pbtn" id="paySub">Upgrade for $1/month</button>'}
 <details id="payRest"><summary>Restore purchase</summary><input id="payEmail" type="email" placeholder="Email used at checkout" autocomplete="email"><button class="pbtn2" id="payRestBtn">Restore</button></details>
-<div id="payMsg" class="pmsg"></div>${IOS||ANDROID?'':'<div class="pfine">Renews yearly. Cancel anytime. Secure checkout by Stripe.</div>'}</div>`;
+<div id="payMsg" class="pmsg"></div>${IOS?'':'<div class="pfine">Cancel anytime. Secure checkout by Stripe.</div>'}</div>`;
 document.body.appendChild(d);d.querySelector('.pbk').onclick=close;d.querySelector('.px').onclick=close;
-if(!(IOS||ANDROID))$('paySub').onclick=async()=>{msg('Opening checkout…');const r=await api('checkout',{method:'POST'});if(r.ok&&r.j.url)location.href=r.j.url;else msg('Checkout is unavailable right now. Try again later.')};
+if(!IOS)$('paySub').onclick=async()=>{msg('Opening checkout…');const r=await api('checkout',post({plan:'map'}));if(r.ok&&r.j.url)location.href=r.j.url;else msg('Checkout is unavailable right now. Try again later.')};
 $('payRestBtn').onclick=async()=>{const e=$('payEmail').value.trim();if(!e)return msg('Enter your email.');msg('Checking…');
- const r=await api('restore',post({email:e}));if(r.ok&&r.j.token){save(r.j);lockUI();close();window.showChg&&window.showChg(true)}
+ const r=await api('restore',post({email:e,plan:'map'}));
+ if(r.ok&&r.j.token){const plan=applyUnlock(r.j);close();if(plan==='map')mapThanks();window.showChg&&window.showChg(true)}
  else msg(r.status===404?'No active subscription found for that email.':'Could not check right now. Try again later.')}}
 async function afterCheckout(){const q=new URLSearchParams(location.search),id=q.get('paid');const hint=q.get('plan')==='map'?'map':'charger';if(!id)return;
  history.replaceState(null,'',location.pathname+location.hash);if(id==='cancel')return;
