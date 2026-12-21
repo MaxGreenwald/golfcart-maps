@@ -191,3 +191,53 @@ test('native engine: posts to the gcmvoice handler, done when native reports the
   e.cancel();
   assert.deepEqual(posts[1], { stop: true });
 });
+
+// Parked off-street (garage / driveway): the snapped route starts on the street >30 m away.
+// Sitting still must not reroute; driving off-route still must.
+globalThis.GCMNav = N2;
+const HOLD_ROUTE = N2.buildSteps([{ name: 'El Paseo Grande', points: [[32.8, -117.25], [32.8036, -117.25]] }], 'Lory Terrace');
+const PARKED = [32.8, -117.24952]; // ~45 m east of the start
+function feed(engine, ll, speed, t, heading) {
+  engine.fix({ latitude: ll[0], longitude: ll[1], heading: heading == null ? null : heading, speed }, t);
+  return engine.offCheck(t);
+}
+
+test('parked off-street: stationary fixes never reroute', () => {
+  assert.equal(F.C.REROUTE_HOLD_M, 20);
+  const e = F.engine(HOLD_ROUTE);
+  let fires = 0;
+  for (let t = 0; t <= 25000; t += 1000) if (feed(e, PARKED, 0, t)) fires++;
+  assert.equal(fires, 0, '0 mph in the garage must not reroute');
+  const drift = F.engine(HOLD_ROUTE);
+  fires = 0;
+  for (let t = 0; t <= 25000; t += 1000) {
+    const jitter = [PARKED[0] + ((t / 1000) % 2 ? 0.00004 : -0.00003), PARKED[1]];
+    if (feed(drift, jitter, 0, t)) fires++;
+  }
+  assert.equal(fires, 0, 'GPS jitter while parked must not reroute');
+  const unknown = F.engine(HOLD_ROUTE);
+  fires = 0;
+  for (let t = 0; t <= 25000; t += 1000) if (feed(unknown, PARKED, null, t)) fires++;
+  assert.equal(fires, 0, 'unknown speed and no displacement must not reroute');
+});
+
+test('parked then drive off-route: reroute once moving, not while sitting', () => {
+  const e = F.engine(HOLD_ROUTE);
+  for (let t = 0; t <= 8000; t += 1000) assert.equal(feed(e, PARKED, 0, t), false);
+  // Pull out the wrong way, east, ~4 m/s.
+  let fired = -1;
+  for (let i = 1; i <= 20; i++) {
+    const ll = [PARKED[0], PARKED[1] + i * 4 / (111320 * Math.cos(32.8 * Math.PI / 180))];
+    if (feed(e, ll, 4, 8000 + i * 1000, 90)) { fired = i; break; }
+  }
+  assert.ok(fired > 0 && fired <= 12, 'moving off-route still reroutes, at step ' + fired);
+});
+
+test('a jump off route with unknown speed still reroutes (live-nav teleport)', () => {
+  const e = F.engine(HOLD_ROUTE);
+  feed(e, [32.8, -117.25], null, 0);
+  const off = [32.8015, -117.2485];
+  let fires = 0;
+  for (let t = 1000; t <= 8000; t += 1000) if (feed(e, off, null, t)) fires++;
+  assert.equal(fires, 1, 'meaningful displacement still reroutes once');
+});
