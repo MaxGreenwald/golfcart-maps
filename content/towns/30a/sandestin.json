@@ -4,7 +4,7 @@
  "name": "Sandestin",
  "state": "FL",
  "question_title": "Can I drive a golf cart in Sandestin?",
- "answer_short": "In Sandestin, street-legal LSVs yes; regular golf carts no. The Walton County Sheriff says golf carts are not permitted on any public road. Registered LSVs may use roads posted 35 mph or less, but not US 98 or the roads marked red on the sheriff's LSV map.",
+ "answer_short": "In Sandestin, outside rental carts and LSVs are not allowed on resort property; owners' carts must follow the Sandestin Owners Association's rules. The Walton County Sheriff bars regular golf carts from all public roads. Registered LSVs may use public roads posted 35 mph or less, except US 98 and red roads on the sheriff's map.",
  "golf_cart": {
   "allowed": "no",
   "roads": "Not on any public road",
@@ -12,10 +12,10 @@
   "notes": "Walton County Sheriff"
  },
  "lsv": {
-  "allowed": "yes",
+  "allowed": "limited",
   "roads": "Roads posted 35 mph or less, except red roads on the sheriff's map",
   "speed_line": "35 mph",
-  "notes": "Cross US 98 only at a four-way intersection"
+  "notes": "Sandestin property: no outside rental carts; owners follow the association's golf cart policy"
  },
  "rules": [
   {
@@ -47,6 +47,12 @@
    "rule": "LSVs on county-jurisdiction roads must display the county LSV safety sticker",
    "citation": "Walton County Sheriff LSV laws",
    "source_url": "https://waltonso.org/lsv/"
+  },
+  {
+   "topic": "Sandestin",
+   "rule": "Rental golf carts are prohibited on Sandestin property, except for no more than 12 carts owned by Baytowne Marina",
+   "citation": "Sandestin Owners Association golf cart policy (rev. Jan 2026)",
+   "source_url": "https://www.sandestinowners.com/download/12/security/5909/golf-cart-policy-rev22_app-1-22-2026"
   }
  ],
  "banned_roads": [
@@ -97,6 +103,10 @@
   {
    "q": "Where do I get the LSV safety sticker?",
    "a": "The Walton County Sheriff's Office hands it out at its Santa Rosa Beach administration office, 133 Sheriff Drive, weekdays 8 am to 5 pm."
+  },
+  {
+   "q": "Can I bring a rental cart or LSV into Sandestin?",
+   "a": "No. The Sandestin Owners Association prohibits rental golf carts on the property, except a small Baytowne Marina fleet. Owners' carts must follow the association's golf cart policy."
   }
  ],
  "rental_shops": [],
@@ -118,10 +128,11 @@
  ],
  "zoom": 15,
  "published": "2026-10-21",
- "last_checked": "2026-10-21",
+ "last_checked": "2026-12-04",
  "checked_by": "Golf Cart Maps",
  "sources": [
   "https://waltonso.org/lsv/",
-  "https://waltonso.org/wp-content/uploads/2022/10/lsv_map_102022.png"
+  "https://waltonso.org/wp-content/uploads/2022/10/lsv_map_102022.png",
+  "https://www.sandestinowners.com/download/12/security/5909/golf-cart-policy-rev22_app-1-22-2026"
  ]
 }

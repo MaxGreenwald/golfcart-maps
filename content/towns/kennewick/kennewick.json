@@ -1,0 +1,74 @@
+{
+ "slug": "kennewick",
+ "region": "kennewick",
+ "name": "Kennewick",
+ "state": "WA",
+ "question_title": "Can you drive a golf cart in Kennewick?",
+ "answer_short": "Street-legal LSVs yes. Plain golf carts are red here until town rules are drawn. In Kennewick, LSVs may use roads posted 35 mph or less. Washington keeps them off state highways posted over 30 mph, so numbered routes stay red. Washington allows plain golf carts only inside a golf cart zone a city or county has created.",
+ "golf_cart": {
+  "allowed": "limited",
+  "roads": "Only where the town or county allows",
+  "speed_line": "n/a",
+  "notes": "Not drawn on this map yet"
+ },
+ "lsv": {
+  "allowed": "yes",
+  "roads": "Roads posted 35 mph or less",
+  "speed_line": "35 mph",
+  "notes": "Registered and insured"
+ },
+ "rules": [
+  {
+   "topic": "LSV roads",
+   "rule": "Neighborhood electric vehicles on roads posted 35 mph or less, but not on state highways where they are posted over 30 mph",
+   "citation": "RCW 46.61.725",
+   "source_url": "https://app.leg.wa.gov/RCW/default.aspx?cite=46.61.725"
+  },
+  {
+   "topic": "Golf carts",
+   "rule": "Golf carts only inside a golf cart zone a city or county creates, on streets posted 25 mph or less",
+   "citation": "RCW 46.08.175",
+   "source_url": "https://app.leg.wa.gov/RCW/default.aspx?cite=46.08.175"
+  }
+ ],
+ "banned_roads": [
+  {
+   "name": "Numbered state and US routes",
+   "rule": "No LSVs where posted over 30 mph; this map keeps the whole route red",
+   "crossings_ok": true
+  },
+  {
+   "name": "Roads posted over 35 mph",
+   "rule": "LSVs cross only, at an intersection",
+   "crossings_ok": true
+  }
+ ],
+ "faq": [
+  {
+   "q": "Where can I drive my LSV in Kennewick?",
+   "a": "Roads posted 35 mph or less. Registered and insured. A town or county can still ban LSVs from a specific road, and posted signs win."
+  },
+  {
+   "q": "Can I drive a regular golf cart in Kennewick?",
+   "a": "No, not on this map yet. Washington allows plain golf carts only inside a golf cart zone a city or county has created. The town's own rules are not drawn here. Cart paths tagged for golf carts still show."
+  },
+  {
+   "q": "Does this map cover all of Kennewick?",
+   "a": "No. It covers a box around Kennewick and the nearby streets. Roads outside the box are not drawn."
+  }
+ ],
+ "rental_shops": [],
+ "nearby": [],
+ "map_center": [
+  46.2091,
+  -119.1419
+ ],
+ "zoom": 15,
+ "published": "2026-12-16",
+ "last_checked": "2026-12-16",
+ "checked_by": "Golf Cart Maps",
+ "sources": [
+  "https://app.leg.wa.gov/RCW/default.aspx?cite=46.08.175",
+  "https://app.leg.wa.gov/RCW/default.aspx?cite=46.61.725"
+ ]
+}

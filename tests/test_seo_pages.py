@@ -20,12 +20,23 @@ class T(unittest.TestCase):
         sd = self.pages["sandiego"]; self.assertIn("Roads posted 35 mph or less", sd); self.assertIn("CVC 21260", sd)
         self.assertIn("Not allowed on public roads here", self.pages["kailua"])  # HI: plain carts not street-legal
         for g in C.regions():
-            self.assertIn("posted %d mph" % R[g["id"]]["lsv"]["max_posted"], self.pages[g["slug"]])
+            lsv = R[g["id"]]["lsv"]
+            page = self.pages[g["slug"]]
+            if lsv.get("not_street_legal") or not lsv.get("max_posted"):
+                self.assertIn("Not allowed on public roads here", page, g["id"])
+            elif lsv.get("no_posted_cap"):
+                self.assertIn("No posted-speed cap", page, g["id"])
+            elif lsv.get("public_band"):
+                self.assertIn(lsv["public_band"], page, g["id"])
+            else:
+                self.assertIn("posted %d mph" % lsv["max_posted"], page, g["id"])
     def test_schema(self):
         for slug, h in self.pages.items():
             ld = json.loads(self.grab(r'<script type="application/ld\+json">(.*?)</script>', h))
             types = {x["@type"] for x in ld}
-            self.assertEqual(types, {"Organization", "WebSite", "SoftwareApplication", "FAQPage", "BreadcrumbList"})
+            base = {"Organization", "WebSite", "SoftwareApplication", "FAQPage", "BreadcrumbList"}
+            self.assertTrue(base <= types, slug)
+            self.assertLessEqual(types - base, {"VideoObject"}, slug)
             app = [x for x in ld if x["@type"] == "SoftwareApplication"][0]
             self.assertNotIn("offers", app); self.assertEqual(app["name"], "Golf Cart Maps")
             faq = [x for x in ld if x["@type"] == "FAQPage"][0]

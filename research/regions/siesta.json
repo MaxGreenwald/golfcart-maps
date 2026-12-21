@@ -1,44 +1,68 @@
 {
- "unverified": [
-  "City of Sarasota and Sarasota County have not designated Siesta Key / south Sarasota public streets for golf carts; app applies the state LSV rule (posted <=35) for street-legal LSV carts."
- ],
- "bans": [
-  {
-   "names": "^US ?41|Tamiami",
-   "url": "https://www.flsenate.gov/Laws/Statutes/2026/0316.2122",
-   "label": "US 41 / Tamiami: typically 45+ mph, not LSV"
-  }
- ],
- "sources": [
-  "F.S. 316.212 / 316.2122",
-  "FLHSMV low-speed vehicles https://www.flhsmv.gov/safety-center/consumer-education/low-speed-vehicles/",
-  "City of Sarasota: no golf cart street designations found (county sidewalk designation near North Port / Warm Mineral Springs is outside this map)"
- ],
- "enforcement": {
-  "checked": "2026-10-25",
-  "result": "bans_pending",
-  "sources": [
-   {
-    "label": "Sarasota County BCC minutes: Res. 2014-150 bars LSVs on Midnight Pass Rd, Vista Hermosa Cir to Sanderling Rd",
-    "url": "https://sarasotacounty.granicus.com/MinutesViewer.php?clip_id=2789&view_id=37"
-   },
-   {
-    "label": "F.S. 316.212",
-    "url": "https://www.flsenate.gov/Laws/Statutes/2026/0316.212"
-   },
-   {
-    "label": "F.S. 316.2122 LSV",
-    "url": "https://www.flsenate.gov/Laws/Statutes/2026/0316.2122"
-   },
-   {
-    "label": "FLHSMV LSV page",
-    "url": "https://www.flhsmv.gov/safety-center/consumer-education/low-speed-vehicles/"
-   }
+  "unverified": [
+    "City of Sarasota and Sarasota County have not designated Siesta Key / south Sarasota public streets for golf carts; app applies the state LSV rule (posted <=35) for street-legal LSV carts."
   ],
-  "note": "US 41 ban applied; Midnight Pass LSV ban not applied. Bintelli Sarasota store (7006 S Tamiami Trail) is inside this region's bbox. Golf Cart Maps regions research refresh for Bintelli SWFL (Oct 25 2026) updated the US 41 citation and sources. Posted signs never lift a ban.",
-  "missing": [
-   "Midnight Pass Road: Res. 2014-150 bans LSVs from Vista Hermosa Cir to Sanderling Rd (the stretch cut from 40 to 35 mph); we show ~4.3 mi of Midnight Pass Rd (posted 35 and assumed 25) as OK for LSVs. The banned stretch is inside that; endpoints still need a location check."
+  "bans": [
+    {
+      "names": "^US ?41|Tamiami",
+      "url": "https://www.flsenate.gov/Laws/Statutes/2026/0316.2122",
+      "label": "US 41 / Tamiami: typically 45+ mph, not LSV"
+    },
+    {
+      "names": "^Midnight Pass Road$",
+      "per_segment": true,
+      "bbox": [
+        27.2428,
+        -82.533,
+        27.2481,
+        -82.528
+      ],
+      "url": "https://sarasotacounty.granicus.com/MinutesViewer.php?clip_id=2789&view_id=37",
+      "label": "Sarasota County Res. 2014-150 (BCC minutes, Aug 2014): low-speed vehicles prohibited on Midnight Pass Road from Vista Hermosa Circle to Sanderling Road"
+    }
+  ],
+  "sources": [
+    "F.S. 316.212 / 316.2122",
+    "FLHSMV low-speed vehicles https://www.flhsmv.gov/safety-center/consumer-education/low-speed-vehicles/",
+    "City of Sarasota: no golf cart street designations found (county sidewalk designation near North Port / Warm Mineral Springs is outside this map)",
+    "Sarasota County BCC minutes, Res. 2014-149 and 2014-150 (Midnight Pass Road) https://sarasotacounty.granicus.com/MinutesViewer.php?clip_id=2789&view_id=37",
+    "Sarasota County Street GIS, field speedlimit, https://ags3.scgov.net/server/rest/services/Hosted/Street/FeatureServer/0 (extract research/siesta_sarasota_gis/street_speed_extract.json)"
+  ],
+  "enforcement": {
+    "checked": "2026-12-01",
+    "result": "bans_applied",
+    "sources": [
+      {
+        "label": "Sarasota County BCC minutes (Aug 2014): Res. 2014-150 prohibits low-speed vehicles on Midnight Pass Road from Vista Hermosa Circle to Sanderling Road; Res. 2014-149 lowers the same stretch 40 to 35 mph",
+        "url": "https://sarasotacounty.granicus.com/MinutesViewer.php?clip_id=2789&view_id=37"
+      },
+      {
+        "label": "F.S. 316.212",
+        "url": "https://www.flsenate.gov/Laws/Statutes/2026/0316.212"
+      },
+      {
+        "label": "F.S. 316.2122 LSV",
+        "url": "https://www.flsenate.gov/Laws/Statutes/2026/0316.2122"
+      },
+      {
+        "label": "FLHSMV LSV page",
+        "url": "https://www.flhsmv.gov/safety-center/consumer-education/low-speed-vehicles/"
+      },
+      {
+        "label": "Sarasota County GIS Street centerlines (field speedlimit)",
+        "url": "https://ags3.scgov.net/server/rest/services/Hosted/Street/FeatureServer/0"
+      }
+    ],
+    "note": "US 41 ban applied. Midnight Pass Road LSV ban applied (Res. 2014-150), between the county's Sanderling Rd junction (27.24286, -82.52843) and the Vista Hermosa Cir junction (27.24804, -82.53216), about 0.4 mi, read from the Street layer. Posted speeds on non-local roads now come from the Sarasota County Street layer (research/siesta_sarasota_gis). Bintelli Sarasota store (7006 S Tamiami Trail) is inside this region's bbox. Posted signs never lift a ban."
+  },
+  "status": "Live (regions15); research refresh bintelli-swfl-maps 2026-10-25; Midnight Pass ban and Sarasota County Street GIS speeds 2026-12-01",
+  "gis_lines": [
+    {
+      "extract": "research/siesta_sarasota_gis/street_speed_extract.json",
+      "url": "https://ags3.scgov.net/server/rest/services/Hosted/Street/FeatureServer/0",
+      "name": "Sarasota County GIS Street centerlines (field speedlimit, queried 2026-12-01)",
+      "name_field": "full_name",
+      "speed_field": "speedlimit"
+    }
   ]
- },
- "status": "Live (regions15); research refresh bintelli-swfl-maps 2026-10-25"
 }

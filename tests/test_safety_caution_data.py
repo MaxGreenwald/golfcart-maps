@@ -23,7 +23,15 @@ class SafetyCaution(unittest.TestCase):
         return [s for s in self.segs if self.idx["names"][s[0]] == name]
 
     def test_every_caution_matches_data(self):
-        self.assertEqual(len(self.cau), 4)
+        # Exact list, not just a count: the 4 original SD cautions plus the 3 Del Mar ordinance stretches (Max t687u, Dec 9 2026).
+        self.assertEqual(sorted(src for src, _ in self.cau), sorted([
+            "La Jolla Blvd (Loring St - Colima St: posted 35",
+            "Mission Blvd (Santa Clara Pl - Loring St: posted 30",
+            "Mission Bl (San Fernando Pl - Santa Clara Pl)",
+            "Lomas Santa Fe Dr (at Hwy 101:",
+            "Camino del Mar (Via de la Valle - San Dieguito Bridge",
+            "Jimmy Durante Blvd (Fairgrounds Gate 2 - San Dieguito Dr",
+            "Via de la Valle (Camino del Mar - Jimmy Durante Blvd"]))
         for src, text in self.cau:
             hits = [s for s in self.segs if src in self.lab(s)]
             self.assertTrue(hits, f"no segment carries caution label {src!r}")

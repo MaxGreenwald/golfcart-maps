@@ -25,11 +25,11 @@ class Hubs(unittest.TestCase):
         title = re.search(r"<title>(.*?)</title>", h).group(1)
         h1 = re.search(r"<h1>(.*?)</h1>", h).group(1)
         desc = re.search(r'<meta name="description" content="([^"]*)"', h).group(1)
-        self.assertEqual(title, f"Golf Cart Maps: golf cart map for {self.n} towns | LSV Map")
+        self.assertEqual(title, "Golf Cart Maps: golf cart map for beach and golf towns | LSV Map")
         self.assertEqual(h1, "Know which roads your golf cart can legally ride.")
         self.assertIn("Golf Cart Maps", desc)
         self.assertIn("golf cart map", desc)
-        self.assertIn("Free to use", desc)
+        self.assertNotRegex(h, r"(?i)\bfree\b")   # Max t826u: no "free" on the homepage
         self.assertIn('href="/golf-cart-maps"', h)
         self.assertIn('href="/lsv"', h)
         self.assertIn('<link rel="canonical" href="https://golfcartmap.com/">', h)
@@ -40,7 +40,7 @@ class Hubs(unittest.TestCase):
         h = self.maps
         self.assertIn('<link rel="canonical" href="https://golfcartmap.com/golf-cart-maps">', h)
         self.assertNotIn('href="https://golfcartmap.com/"', re.search(r'<link rel="canonical"[^>]*>', h).group(0))
-        self.assertIn(f"<h1>Golf cart maps for {self.n} towns</h1>", h)
+        self.assertIn("<h1>Golf cart maps by town</h1>", h)
         self.assertIn("golf cart map", h.lower())
         for slug in ("hiltonhead", "villages", "gulfshores", "naples"):
             self.assertIn(f'href="/{slug}"', h)
@@ -49,7 +49,7 @@ class Hubs(unittest.TestCase):
         types = {x["@type"] for x in ld(h)}
         self.assertTrue({"CollectionPage", "ItemList", "FAQPage", "BreadcrumbList", "Organization"} <= types)
         self.assertEqual(len([x for x in ld(h) if x["@type"] == "ItemList"][0]["itemListElement"]), self.n)
-        self.assertNotRegex(re.sub(r"<[^>]+>", " ", h), r"(?i)\bbeta\b|verified|android")
+        self.assertNotRegex(re.sub(r"<[^>]+>", " ", h), r"(?i)\bbeta\b|verified")  # guard-change: Android/Google Play now on the site (Max, Dec 19 2026, t827u/t828u)
         self.assertNotIn(EM, h)
         self.assertIn("<loc>https://golfcartmap.com/golf-cart-maps</loc>", open(os.path.join(PUB, "sitemap.xml")).read())
 
@@ -62,10 +62,12 @@ class Hubs(unittest.TestCase):
         self.assertIn('<link rel="canonical" href="https://golfcartmap.com/lsv">', h)
         self.assertIn("35 mph or less in", h)
         Lims = C.lsv_limits()
-        self.assertIn("35 mph or less in %d of our %d regions" % (Lims["n35"], Lims["n"]), re.sub(r"<[^>]+>", " ", h))
-        for mp, gs in Lims["other"].items():
-            for g in gs:
-                self.assertIn(C.e(g["name"]), h)
+        self.assertIn("35 mph or less in most regions", re.sub(r"<[^>]+>", " ", h))
+        named = [g for gs in Lims["other"].values() for g in gs]
+        named += Lims.get("closed", []) + Lims.get("nocap", [])
+        named += [g for gs in Lims.get("bands", {}).values() for g in gs]
+        for g in named:
+            self.assertIn(C.e(g["name"]), h)
         self.assertIn('href="/map?veh=lsv"', h)
         for slug, rid in (("hiltonhead", "hhi"), ("villages", "villages"), ("gulfshores", "gulfshores"), ("naples", "naples")):
             self.assertIn(f'href="/map?r={rid}&amp;veh=lsv"', h)
@@ -74,7 +76,7 @@ class Hubs(unittest.TestCase):
         self.assertIn("Is there an LSV map app?", qs)
         self.assertIn("What is a low speed vehicle map?", qs)
         self.assertNotIn("offers", next(x for x in ld(h) if x["@type"] == "SoftwareApplication"))
-        self.assertNotRegex(re.sub(r"<[^>]+>", " ", h), r"(?i)\bbeta\b|verified|android")
+        self.assertNotRegex(re.sub(r"<[^>]+>", " ", h), r"(?i)\bbeta\b|verified")  # guard-change: Android/Google Play now on the site (Max, Dec 19 2026, t827u/t828u)
         self.assertNotIn(EM, h)
         self.assertIn("<loc>https://golfcartmap.com/lsv</loc>", open(os.path.join(PUB, "sitemap.xml")).read())
 

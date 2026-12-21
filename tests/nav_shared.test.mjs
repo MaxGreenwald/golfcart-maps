@@ -90,6 +90,67 @@ test('wrong way back along the same road: phone and CarPlay reroute on the same 
   assert.equal(ph.slice(0, 40).some(x => x.reroute), false, 'following the road does not reroute');
 });
 
+test('parked off-street: phone and CarPlay never reroute or repeat Rerouting while sitting still', async () => {
+  const route = N.buildSteps([{ name: 'El Paseo Grande', points: [at(0, 0), at(0, 400)] }], 'Lory Terrace');
+  const parked = { lat: at(45, 0)[0], lon: at(45, 0)[1] };
+  const still = n => Array.from({ length: n }, (_, t) => ({ lat: parked.lat, lon: parked.lon, course: -1, speed: 0, t: t * 1000 }));
+  const fixes = still(25);
+  const ph = phone(route, fixes);
+  assert.equal(ph.some(x => x.reroute), false, 'phone engine must not reroute while parked');
+  assert.equal(ph.filter(x => x.say === 'Rerouting').length, 0);
+
+  const cp = carplay(route);
+  await cp.plan({ lat: parked.lat, lon: parked.lon }, { lat: 0, lon: 0 }, 'lsv', false, null, 'Lory Terrace');
+  const start = cp.navStart();
+  assert.equal(start.ok, true);
+  const carSays = start.say ? [start.say] : [];
+  let carReroutes = 0;
+  for (const f of fixes) {
+    const out = cp.navFix(f);
+    if (out.say) carSays.push(out.say);
+    if (out.reroute) {
+      carReroutes++;
+      // Native CarPlay plans again and calls navStart, which rebuilds the engine and returns the first step.
+      await cp.plan({ lat: f.lat, lon: f.lon }, { lat: 0, lon: 0 }, 'lsv', false, null, 'Lory Terrace');
+      const again = cp.navStart();
+      if (again.say) carSays.push(again.say);
+    }
+  }
+  assert.equal(carReroutes, 0, 'CarPlay must not reroute while parked');
+  assert.equal(carSays.filter(s => s === 'Rerouting').length, 0);
+  const first = start.say;
+  assert.equal(carSays.filter(s => s === first).length, 1, 'first instruction is not re-announced on a loop: ' + JSON.stringify(carSays));
+});
+
+test('parked off-street then drive away: phone and CarPlay reroute once moving', async () => {
+  const route = N.buildSteps([{ name: 'El Paseo Grande', points: [at(0, 0), at(0, 400)] }], 'Lory Terrace');
+  const parked = at(45, 0);
+  const fixes = [];
+  for (let t = 0; t <= 8; t++) fixes.push({ lat: parked[0], lon: parked[1], course: -1, speed: 0, t: t * 1000 });
+  for (let i = 1; i <= 16; i++) fixes.push({ lat: parked[0], lon: parked[1] + i * 4 * dLon, course: 90, speed: 4, t: (8 + i) * 1000 });
+  const ph = phone(route, fixes);
+  assert.equal(ph.slice(0, 9).some(x => x.reroute), false, 'still parked: no reroute');
+  const phoneFire = ph.findIndex(x => x.reroute);
+  assert.ok(phoneFire >= 9 && phoneFire <= 20, 'phone rerouted after pulling out, fix ' + phoneFire);
+
+  const cp = carplay(route);
+  await cp.plan({ lat: parked[0], lon: parked[1] }, { lat: 0, lon: 0 }, 'lsv', false, null, 'Lory Terrace');
+  cp.navStart();
+  const car = [];
+  for (const f of fixes) {
+    const out = cp.navFix(f);
+    car.push(out);
+    if (out.reroute) {
+      await cp.plan({ lat: f.lat, lon: f.lon }, { lat: 0, lon: 0 }, 'lsv', false, f.course, 'Lory Terrace');
+      cp.navStart();
+    }
+  }
+  const carFire = car.findIndex(x => x.reroute);
+  assert.equal(car.slice(0, 9).some(x => x.reroute), false);
+  assert.equal(carFire, phoneFire, 'CarPlay reroutes on the same fix as the phone');
+  assert.equal(car[carFire].say, 'Rerouting');
+});
+
 test('driving the looping route correctly never reroutes and reaches the end on both paths', async () => {
   const route = N.buildSteps(RUNS, 'x');
   const fixes = []; let t = 0;

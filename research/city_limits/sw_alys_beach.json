@@ -1,0 +1,51 @@
+{
+ "name": "Alys Beach (South Walton Golf Cart Rentals shop map, Dec 4 2026, shop note: Cannot rent)",
+ "source": "Google My Map mid=1MhmjGNBHnBapMGvZk_m8kWItwvVQySs, KML placemark \"Alys Beach\"; untrusted shop data",
+ "geojson": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -86.032043,
+     30.28571
+    ],
+    [
+     -86.033223,
+     30.285135
+    ],
+    [
+     -86.033233,
+     30.284116
+    ],
+    [
+     -86.029468,
+     30.282569
+    ],
+    [
+     -86.025187,
+     30.28092
+    ],
+    [
+     -86.024983,
+     30.283431
+    ],
+    [
+     -86.024929,
+     30.286062
+    ],
+    [
+     -86.025519,
+     30.287878
+    ],
+    [
+     -86.029317,
+     30.289091
+    ],
+    [
+     -86.032043,
+     30.28571
+    ]
+   ]
+  ]
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "poly": [
+  [
+   -97.269,
+   37.623
+  ],
+  [
+   -97.179,
+   37.623
+  ],
+  [
+   -97.179,
+   37.703
+  ],
+  [
+   -97.269,
+   37.703
+  ],
+  [
+   -97.269,
+   37.623
+  ]
+ ],
+ "bans": [],
+ "unverified": [
+  "Untagged residential, service and unclassified roads are assumed 25 mph. A road posted above the cap would show as legal until a sign or a DOT speed is added. A posted sign still wins.",
+  "This box is drawn around the town, not its city limits, so it can include unincorporated county roads. A county or town can still ban LSVs from a specific road.",
+  "Kansas lets LSVs use roads posted up to 40 mph (K.S.A. 8-15,101). This map plans on 35 mph or less."
+ ],
+ "sources": [
+  "K.S.A. 8-15,101 https://www.ksrevisor.gov/statutes/chapters/ch08/008_015_0101.html",
+  "K.S.A. 8-15,108 https://www.ksrevisor.gov/statutes/chapters/ch08/008_015_0108.html",
+  "OpenStreetMap",
+  "FHWA HPMS speed limits"
+ ],
+ "enforcement": {
+  "checked": "2026-12-16",
+  "result": "none_found",
+  "sources": [
+   {
+    "label": "K.S.A. 8-15,101",
+    "url": "https://www.ksrevisor.gov/statutes/chapters/ch08/008_015_0101.html"
+   },
+   {
+    "label": "K.S.A. 8-15,108",
+    "url": "https://www.ksrevisor.gov/statutes/chapters/ch08/008_015_0108.html"
+   }
+  ],
+  "note": "Batch 3 (Dec 16 2026): web search results (titles and snippets) were screened for a town LSV road ban, and none showed; town codes were not read in full. A town golf cart ordinance may exist; plain golf carts stay red here until its street list is drawn. No town road ban for LSVs was found. Posted signs do not lift a ban. A golf cart street list that is not digitized stays red for plain golf carts."
+ },
+ "status": "Added (evolution dealers, 2026-12-16)"
+}

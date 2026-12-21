@@ -1,0 +1,749 @@
+{
+  "_note": "Personal-cart policy by course id (osm:w, osm:r, or osm:n). A policy other than unknown, or any tire rule, trail fee, or cart-parking fact, needs source_url and checked_date from a public course page. Do not guess. Unlisted courses stay unknown.",
+  "osm:n10143661565": {
+    "personal_cart_policy": "fleet_only",
+    "source_url": "https://mosscreek-hiltonhead.com/files/MCOA%20Rules%20and%20Regulations%202026%206.26.26.pdf",
+    "checked_date": "2026-12-20",
+    "notes": "The Moss Creek Owners Association rules say privately owned golf carts are not permitted in Moss Creek, and private carts are not allowed at Moss Creek."
+  },
+  "osm:r11862829": {
+    "personal_cart_policy": "fleet_only",
+    "source_url": "https://www.lakewoodranchgolf.com/Files/Library/LWR-RulesRegulations.pdf",
+    "checked_date": "2026-12-18",
+    "notes": "Privately owned carts may not be used on the golf course or practice facilities. Members may lease a cart from the club."
+  },
+  "osm:r12697463": {
+    "personal_cart_policy": "allowed",
+    "source_url": "https://www.scshca.com/golf/",
+    "checked_date": "2026-12-20",
+    "notes": "The Sun City Shadow Hills community association golf page says golf cart owners pay a trail fee and receive an eight dollar credit on green fees per round."
+  },
+  "osm:r12744338": {
+    "personal_cart_policy": "allowed",
+    "source_url": "https://www.playsunwillows.com/annual-passes/membership-rates",
+    "checked_date": "2026-12-18",
+    "trail_fee": "$11 per round when trailered in, or $439 a year",
+    "notes": "Personal carts are allowed. A cart trailered in is $11 per round. The annual trail fee for personal cart use is $439."
+  },
+  "osm:r12871377": {
+    "personal_cart_policy": "allowed",
+    "source_url": "https://www.scshca.com/golf/",
+    "checked_date": "2026-12-20",
+    "notes": "The Sun City Shadow Hills community association golf page says golf cart owners pay a trail fee and receive an eight dollar credit on green fees per round."
+  },
+  "osm:r13114506": {
+    "personal_cart_policy": "fleet_only",
+    "source_url": "https://www.palmettodunes.com/faqs",
+    "checked_date": "2026-12-18",
+    "notes": "Private golf carts are prohibited in the resort. The resort provides carts for golf."
+  },
+  "osm:r13115398": {
+    "personal_cart_policy": "fleet_only",
+    "source_url": "https://www.palmettodunes.com/faqs",
+    "checked_date": "2026-12-18",
+    "notes": "Private golf carts are prohibited in the resort. The resort provides carts for golf."
+  },
+  "osm:r13116136": {
+    "personal_cart_policy": "fleet_only",
+    "source_url": "https://www.palmettodunes.com/faqs",
+    "checked_date": "2026-12-18",
+    "notes": "Private golf carts are prohibited in the resort. The resort provides carts for golf."
+  },
+  "osm:r13170336": {
+    "personal_cart_policy": "private_members_only",
+    "source_url": "https://www.spanishwellsclub.com/membership",
+    "checked_date": "2026-12-20",
+    "notes": "The membership page lists a private cart fee.",
+    "trail_fee": "$14 for 9 holes or $20 for 18 holes, private cart fee"
+  },
+  "osm:r14531198": {
+    "personal_cart_policy": "private_members_only",
+    "source_url": "https://andalusiacc.com/wp-content/uploads/ACC-Memb-Brochure_2026_Res.pdf",
+    "checked_date": "2026-12-20",
+    "notes": "The 2026 resident membership brochure lists an annual trail fee for a private cart.",
+    "trail_fee": "$650 per cart a year for a private cart"
+  },
+  "osm:r15683093": {
+    "personal_cart_policy": "allowed",
+    "source_url": "https://suncityhiltonhead.org/ResourceCenter/Download/46134~3387018",
+    "checked_date": "2026-12-20",
+    "notes": "The Sun City Hilton Head community rules allow a resident's privately owned golf cart on the golf courses when the driver is golfing. Privately owned carts used on the golf courses must be registered with the Association.",
+    "tire_rules": "Knobby tires are prohibited. Tire width must be at least 8 inches. Carts used on the golf course need approved tires and a sand bottle."
+  },
+  "osm:r15694805": {
+    "personal_cart_policy": "allowed",
+    "source_url": "https://suncityhiltonhead.org/ResourceCenter/Download/46134~3387018",
+    "checked_date": "2026-12-20",
+    "notes": "The Sun City Hilton Head community rules allow a resident's privately owned golf cart on the golf courses when the driver is golfing. Privately owned carts used on the golf courses must be registered with the Association.",
+    "tire_rules": "Knobby tires are prohibited. Tire width must be at least 8 inches. Carts used on the golf course need approved tires and a sand bottle."
+  },
+  "osm:r15700840": {
+    "personal_cart_policy": "allowed",
+    "source_url": "https://suncityhiltonhead.org/ResourceCenter/Download/46134~3387018",
+    "checked_date": "2026-12-20",
+    "notes": "The Sun City Hilton Head community rules allow a resident's privately owned golf cart on the golf courses when the driver is golfing. Privately owned carts used on the golf courses must be registered with the Association.",
+    "tire_rules": "Knobby tires are prohibited. Tire width must be at least 8 inches. Carts used on the golf course need approved tires and a sand bottle."
+  },
+  "osm:r15879002": {
+    "personal_cart_policy": "fleet_only",
+    "source_url": "https://mosscreek-hiltonhead.com/files/MCOA%20Rules%20and%20Regulations%202026%206.26.26.pdf",
+    "checked_date": "2026-12-20",
+    "notes": "The Moss Creek Owners Association rules say privately owned golf carts are not permitted in Moss Creek, and private carts are not allowed at Moss Creek."
+  },
+  "osm:r15990693": {
+    "personal_cart_policy": "fleet_only",
+    "source_url": "https://mosscreek-hiltonhead.com/files/MCOA%20Rules%20and%20Regulations%202026%206.26.26.pdf",
+    "checked_date": "2026-12-20",
+    "notes": "The Moss Creek Owners Association rules say privately owned golf carts are not permitted in Moss Creek, and private carts are not allowed at Moss Creek."
+  },
+  "osm:r16660693": {
+    "personal_cart_policy": "allowed",
+    "source_url": "https://www.golfthevillages.com/golf-in-the-villages/golfinginthevillages.pdf",
+    "checked_date": "2026-12-18",
+    "tire_rules": "Golf-course tires at least 8 inches wide, with a rounded tread no deeper than 1/4 inch and pressure at or below 28 psi. A car without those tires is not allowed on a championship course. On an executive course it may be used on the path only.",
+    "notes": "Golfers may use their own golf cars. On a fairway the car must be under 1,500 lb and able to switch to turf speed."
+  },
+  "osm:r16660790": {
+    "personal_cart_policy": "allowed",
+    "source_url": "https://www.golfthevillages.com/golf-in-the-villages/golfinginthevillages.pdf",
+    "checked_date": "2026-12-18",
+    "tire_rules": "Golf-course tires at least 8 inches wide, with a rounded tread no deeper than 1/4 inch and pressure at or below 28 psi. A car without those tires is not allowed on a championship course. On an executive course it may be used on the path only.",
+    "notes": "Golfers may use their own golf cars. On a fairway the car must be under 1,500 lb and able to switch to turf speed."
+  },
+  "osm:r16660850": {
+    "personal_cart_policy": "allowed",
+    "source_url": "https://www.golfthevillages.com/golf-in-the-villages/golfinginthevillages.pdf",
+    "checked_date": "2026-12-18",
+    "tire_rules": "Golf-course tires at least 8 inches wide, with a rounded tread no deeper than 1/4 inch and pressure at or below 28 psi. A car without those tires is not allowed on a championship course. On an executive course it may be used on the path only.",
+    "notes": "Golfers may use their own golf cars. On a fairway the car must be under 1,500 lb and able to switch to turf speed."
+  },
+  "osm:r17432587": {
+    "personal_cart_policy": "fleet_only",
+    "source_url": "https://longcoveclub.com/wp-content/uploads/2026/07/LCC-Rules-and-Regulations-Updated-June-2026.pdf",
+    "checked_date": "2026-12-20",
+    "notes": "The use of privately owned golf carts on the golf course is not permitted. Private carts are allowed on club roads."
+  },
+  "osm:r18364355": {
+    "personal_cart_policy": "allowed",
+    "source_url": "https://www.golfthevillages.com/golf-in-the-villages/golfinginthevillages.pdf",
+    "checked_date": "2026-12-18",
+    "tire_rules": "Golf-course tires at least 8 inches wide, with a rounded tread no deeper than 1/4 inch and pressure at or below 28 psi. A car without those tires is not allowed on a championship course. On an executive course it may be used on the path only.",
+    "notes": "Golfers may use their own golf cars. On a fairway the car must be under 1,500 lb and able to switch to turf speed."
+  },
+  "osm:r19213045": {
+    "personal_cart_policy": "private_members_only",
+    "source_url": "https://www.pgawest.com/club/scripts/view/view_insert.asp?GRP=0&pg=section&IID=280622&APP=82",
+    "checked_date": "2026-12-20",
+    "notes": "The PGA WEST private golf car registration page says every privately owned golf car used on its courses must be registered with the Golf Shop, and members who use their own golf cars must submit proof of liability insurance. The page covers the private courses."
+  },
+  "osm:r19215983": {
+    "personal_cart_policy": "allowed",
+    "source_url": "https://www.motorcoachcountryclub.com/golf/",
+    "checked_date": "2026-12-20",
+    "notes": "The course is for owners and registered guests, who may walk, use a pull cart, or drive their own golf cart. There are no cart rentals."
+  },
+  "osm:r19216074": {
+    "personal_cart_policy": "fleet_only",
+    "source_url": "https://www.silverrock.org/course-policies/",
+    "checked_date": "2026-12-18",
+    "notes": "Only SilverRock Resort carts are allowed on the golf course. Private carts are not permitted."
+  },
+  "osm:r21023941": {
+    "personal_cart_policy": "private_members_only",
+    "source_url": "https://www.eldoradocc.org/Files/Library/2021-2022ECCRULES.PDF",
+    "checked_date": "2026-12-20",
+    "notes": "Members who own a golf cart are charged an annual fee set by the Board, and no member may loan their golf cart to another member for golf course use. A guest may not bring their own cart."
+  },
+  "osm:r21187204": {
+    "personal_cart_policy": "allowed",
+    "source_url": "https://www.golfthevillages.com/golf-in-the-villages/golfinginthevillages.pdf",
+    "checked_date": "2026-12-18",
+    "tire_rules": "Golf-course tires at least 8 inches wide, with a rounded tread no deeper than 1/4 inch and pressure at or below 28 psi. A car without those tires is not allowed on a championship course. On an executive course it may be used on the path only.",
+    "notes": "Golfers may use their own golf cars. On a fairway the car must be under 1,500 lb and able to switch to turf speed."
+  },
+  "osm:r21318950": {
+    "personal_cart_policy": "private_members_only",
+    "source_url": "https://www.hamptonhallclubsc.com/files/HHC%20Golfers%20Guide.pdf",
+    "checked_date": "2026-12-20",
+    "notes": "Members may opt into the annual trail plan to use their private golf carts instead of paying individual cart fees. All golf carts must meet Hampton Hall's guidelines.",
+    "trail_fee": "$1,800 a year trail fee for a privately owned cart, or $2,520 for a stored cart trail fee"
+  },
+  "osm:r21320526": {
+    "personal_cart_policy": "fleet_only",
+    "source_url": "https://www.desertwillow.com/faqs-policies/",
+    "checked_date": "2026-12-18",
+    "notes": "Only Desert Willow carts are permitted on the course. Private golf carts are not allowed."
+  },
+  "osm:r21360494": {
+    "personal_cart_policy": "fleet_only",
+    "source_url": "https://golfterralago.com/test-annual-passes",
+    "checked_date": "2026-12-20",
+    "notes": "No personal carts allowed."
+  },
+  "osm:r22532667": {
+    "personal_cart_policy": "allowed",
+    "source_url": "https://www.golfthevillages.com/golf-in-the-villages/golfinginthevillages.pdf",
+    "checked_date": "2026-12-18",
+    "tire_rules": "Golf-course tires at least 8 inches wide, with a rounded tread no deeper than 1/4 inch and pressure at or below 28 psi. A car without those tires is not allowed on a championship course. On an executive course it may be used on the path only.",
+    "notes": "Golfers may use their own golf cars. On a fairway the car must be under 1,500 lb and able to switch to turf speed."
+  },
+  "osm:r22532668": {
+    "personal_cart_policy": "allowed",
+    "source_url": "https://www.golfthevillages.com/golf-in-the-villages/golfinginthevillages.pdf",
+    "checked_date": "2026-12-18",
+    "tire_rules": "Golf-course tires at least 8 inches wide, with a rounded tread no deeper than 1/4 inch and pressure at or below 28 psi. A car without those tires is not allowed on a championship course. On an executive course it may be used on the path only.",
+    "notes": "Golfers may use their own golf cars. On a fairway the car must be under 1,500 lb and able to switch to turf speed."
+  },
+  "osm:r22532669": {
+    "personal_cart_policy": "allowed",
+    "source_url": "https://www.golfthevillages.com/golf-in-the-villages/golfinginthevillages.pdf",
+    "checked_date": "2026-12-18",
+    "tire_rules": "Golf-course tires at least 8 inches wide, with a rounded tread no deeper than 1/4 inch and pressure at or below 28 psi. A car without those tires is not allowed on a championship course. On an executive course it may be used on the path only.",
+    "notes": "Golfers may use their own golf cars. On a fairway the car must be under 1,500 lb and able to switch to turf speed."
+  },
+  "osm:r2281947": {
+    "personal_cart_policy": "allowed",
+    "source_url": "https://suncitywest.com/wp-content/uploads/2024/02/CartPolicyFDMarch12026.pdf",
+    "checked_date": "2026-12-18",
+    "tire_rules": "Tires at least 8 inches wide with a smooth or turf-friendly tread. No off-road or knobby tires. No more than 4 seats.",
+    "notes": "Privately owned carts are permitted on all seven Sun City West courses when they meet the tire and seat rules."
+  },
+  "osm:r2283246": {
+    "personal_cart_policy": "allowed",
+    "source_url": "https://suncitywest.com/wp-content/uploads/2024/02/CartPolicyFDMarch12026.pdf",
+    "checked_date": "2026-12-18",
+    "tire_rules": "Tires at least 8 inches wide with a smooth or turf-friendly tread. No off-road or knobby tires. No more than 4 seats.",
+    "notes": "Privately owned carts are permitted on all seven Sun City West courses when they meet the tire and seat rules."
+  },
+  "osm:r2284277": {
+    "personal_cart_policy": "allowed",
+    "source_url": "https://suncitywest.com/wp-content/uploads/2024/02/CartPolicyFDMarch12026.pdf",
+    "checked_date": "2026-12-18",
+    "tire_rules": "Tires at least 8 inches wide with a smooth or turf-friendly tread. No off-road or knobby tires. No more than 4 seats.",
+    "notes": "Privately owned carts are permitted on all seven Sun City West courses when they meet the tire and seat rules."
+  },
+  "osm:r22931641": {
+    "personal_cart_policy": "allowed",
+    "source_url": "https://www.golfthevillages.com/golf-in-the-villages/golfinginthevillages.pdf",
+    "checked_date": "2026-12-18",
+    "tire_rules": "Golf-course tires at least 8 inches wide, with a rounded tread no deeper than 1/4 inch and pressure at or below 28 psi. A car without those tires is not allowed on a championship course. On an executive course it may be used on the path only.",
+    "notes": "Golfers may use their own golf cars. On a fairway the car must be under 1,500 lb and able to switch to turf speed."
+  },
+  "osm:r23125107": {
+    "personal_cart_policy": "allowed",
+    "source_url": "https://www.golfthevillages.com/golf-in-the-villages/golfinginthevillages.pdf",
+    "checked_date": "2026-12-18",
+    "tire_rules": "Golf-course tires at least 8 inches wide, with a rounded tread no deeper than 1/4 inch and pressure at or below 28 psi. A car without those tires is not allowed on a championship course. On an executive course it may be used on the path only.",
+    "notes": "Golfers may use their own golf cars. On a fairway the car must be under 1,500 lb and able to switch to turf speed."
+  },
+  "osm:r2351495": {
+    "personal_cart_policy": "allowed",
+    "source_url": "https://suncitywest.com/wp-content/uploads/2024/02/CartPolicyFDMarch12026.pdf",
+    "checked_date": "2026-12-18",
+    "tire_rules": "Tires at least 8 inches wide with a smooth or turf-friendly tread. No off-road or knobby tires. No more than 4 seats.",
+    "notes": "Privately owned carts are permitted on all seven Sun City West courses when they meet the tire and seat rules."
+  },
+  "osm:r2641831": {
+    "personal_cart_policy": "private_members_only",
+    "source_url": "https://peninsulagolfclub.com/wp-content/uploads/2023/05/Peninsula-Membership-Brochure.pdf",
+    "checked_date": "2026-12-20",
+    "notes": "The membership brochure lists an annual trail plan for a privately owned cart, per family. The brochure is from 2023.",
+    "trail_fee": "$1,800 a year for a privately owned cart, per family (2023 brochure)"
+  },
+  "osm:r326323": {
+    "personal_cart_policy": "private_members_only",
+    "source_url": "https://rancholaquinta.com/getmedia/317cca1b-105f-49b8-868a-5783cca7ff00/RLQ_BookMarked_Club_Rules_Regulations_9-1-2013.aspx",
+    "checked_date": "2026-12-20",
+    "notes": "Privately owned golf carts may be used only by residents of Rancho La Quinta, and must be approved by the Club each year. The club rules document is dated 2013 and is still hosted on the club site."
+  },
+  "osm:r3390860": {
+    "personal_cart_policy": "allowed",
+    "source_url": "https://www.golfthevillages.com/golf-in-the-villages/golfinginthevillages.pdf",
+    "checked_date": "2026-12-18",
+    "tire_rules": "Golf-course tires at least 8 inches wide, with a rounded tread no deeper than 1/4 inch and pressure at or below 28 psi. A car without those tires is not allowed on a championship course. On an executive course it may be used on the path only.",
+    "notes": "Golfers may use their own golf cars. On a fairway the car must be under 1,500 lb and able to switch to turf speed."
+  },
+  "osm:r3390861": {
+    "personal_cart_policy": "allowed",
+    "source_url": "https://www.golfthevillages.com/golf-in-the-villages/golfinginthevillages.pdf",
+    "checked_date": "2026-12-18",
+    "tire_rules": "Golf-course tires at least 8 inches wide, with a rounded tread no deeper than 1/4 inch and pressure at or below 28 psi. A car without those tires is not allowed on a championship course. On an executive course it may be used on the path only.",
+    "notes": "Golfers may use their own golf cars. On a fairway the car must be under 1,500 lb and able to switch to turf speed."
+  },
+  "osm:r3390864": {
+    "personal_cart_policy": "allowed",
+    "source_url": "https://www.golfthevillages.com/golf-in-the-villages/golfinginthevillages.pdf",
+    "checked_date": "2026-12-18",
+    "tire_rules": "Golf-course tires at least 8 inches wide, with a rounded tread no deeper than 1/4 inch and pressure at or below 28 psi. A car without those tires is not allowed on a championship course. On an executive course it may be used on the path only.",
+    "notes": "Golfers may use their own golf cars. On a fairway the car must be under 1,500 lb and able to switch to turf speed."
+  },
+  "osm:r3390865": {
+    "personal_cart_policy": "allowed",
+    "source_url": "https://www.golfthevillages.com/golf-in-the-villages/golfinginthevillages.pdf",
+    "checked_date": "2026-12-18",
+    "tire_rules": "Golf-course tires at least 8 inches wide, with a rounded tread no deeper than 1/4 inch and pressure at or below 28 psi. A car without those tires is not allowed on a championship course. On an executive course it may be used on the path only.",
+    "notes": "Golfers may use their own golf cars. On a fairway the car must be under 1,500 lb and able to switch to turf speed."
+  },
+  "osm:r3390876": {
+    "personal_cart_policy": "allowed",
+    "source_url": "https://www.golfthevillages.com/golf-in-the-villages/golfinginthevillages.pdf",
+    "checked_date": "2026-12-18",
+    "tire_rules": "Golf-course tires at least 8 inches wide, with a rounded tread no deeper than 1/4 inch and pressure at or below 28 psi. A car without those tires is not allowed on a championship course. On an executive course it may be used on the path only.",
+    "notes": "Golfers may use their own golf cars. On a fairway the car must be under 1,500 lb and able to switch to turf speed."
+  },
+  "osm:r3390889": {
+    "personal_cart_policy": "allowed",
+    "source_url": "https://www.golfthevillages.com/golf-in-the-villages/golfinginthevillages.pdf",
+    "checked_date": "2026-12-18",
+    "tire_rules": "Golf-course tires at least 8 inches wide, with a rounded tread no deeper than 1/4 inch and pressure at or below 28 psi. A car without those tires is not allowed on a championship course. On an executive course it may be used on the path only.",
+    "notes": "Golfers may use their own golf cars. On a fairway the car must be under 1,500 lb and able to switch to turf speed."
+  },
+  "osm:r3525023": {
+    "personal_cart_policy": "allowed",
+    "source_url": "https://suncitywest.com/wp-content/uploads/2024/02/CartPolicyFDMarch12026.pdf",
+    "checked_date": "2026-12-18",
+    "tire_rules": "Tires at least 8 inches wide with a smooth or turf-friendly tread. No off-road or knobby tires. No more than 4 seats.",
+    "notes": "Privately owned carts are permitted on all seven Sun City West courses when they meet the tire and seat rules."
+  },
+  "osm:r3581087": {
+    "personal_cart_policy": "private_members_only",
+    "source_url": "https://www.pgawest.com/club/scripts/view/view_insert.asp?GRP=0&pg=section&IID=280622&APP=82",
+    "checked_date": "2026-12-20",
+    "notes": "The PGA WEST private golf car registration page says every privately owned golf car used on its courses must be registered with the Golf Shop, and members who use their own golf cars must submit proof of liability insurance. The page covers the private courses."
+  },
+  "osm:r4017588": {
+    "personal_cart_policy": "private_members_only",
+    "source_url": "https://www.cypresscreekgolfclub.com/wp-content/uploads/sites/8773/2024/05/CypressCreekMembershipPlan-Rules-Regulations.pdf",
+    "checked_date": "2026-12-18",
+    "notes": "Only club cars are permitted, unless a member has signed and licensed a personal golf car with the club."
+  },
+  "osm:r4018291": {
+    "personal_cart_policy": "private_members_only",
+    "source_url": "https://www.taragcc.com/images/documents/Prospective-Owner-Info-2024_Updated.pdf",
+    "checked_date": "2026-12-20",
+    "notes": "Private carts are permitted with prior approval by the PGA Professional."
+  },
+  "osm:r4022390": {
+    "personal_cart_policy": "private_members_only",
+    "source_url": "https://www.vanderbiltcountryclub.com/Files/Library/2027AllNeighborhoodFeesFINAL.pdf",
+    "checked_date": "2026-12-20",
+    "notes": "The 2027 fee sheet lists a private golf cart fee, and the trail fee covers cart fee costs for members who have a private golf cart. Members must be able to store their golf cart in an attached garage.",
+    "trail_fee": "$2,300 a year private golf cart fee"
+  },
+  "osm:r4022913": {
+    "personal_cart_policy": "fleet_only",
+    "source_url": "https://www.laplayaclub.com/files/55699361_v%202_Rules%2021-03.pdf",
+    "checked_date": "2026-12-20",
+    "notes": "Privately owned golf carts are not permitted."
+  },
+  "osm:r4032159": {
+    "personal_cart_policy": "allowed",
+    "source_url": "https://crosscreekfl.com/general-golf-info/",
+    "checked_date": "2026-12-18",
+    "notes": "Personal carts are accepted. The green fee is not reduced when you bring one."
+  },
+  "osm:r4670758": {
+    "personal_cart_policy": "fleet_only",
+    "source_url": "https://www.nhgcc.com/getmedia/73919d58-935a-4c68-8edc-4a43278b4534/4_Rules_and_Regulations_06_18_26_REM_rev.aspx",
+    "checked_date": "2026-12-20",
+    "notes": "No personal golf carts are permitted on the golf course at any time."
+  },
+  "osm:r4681937": {
+    "personal_cart_policy": "allowed",
+    "source_url": "https://www.golfthevillages.com/golf-in-the-villages/golfinginthevillages.pdf",
+    "checked_date": "2026-12-18",
+    "tire_rules": "Golf-course tires at least 8 inches wide, with a rounded tread no deeper than 1/4 inch and pressure at or below 28 psi. A car without those tires is not allowed on a championship course. On an executive course it may be used on the path only.",
+    "notes": "Golfers may use their own golf cars. On a fairway the car must be under 1,500 lb and able to switch to turf speed."
+  },
+  "osm:r4682014": {
+    "personal_cart_policy": "allowed",
+    "source_url": "https://www.golfthevillages.com/golf-in-the-villages/golfinginthevillages.pdf",
+    "checked_date": "2026-12-18",
+    "tire_rules": "Golf-course tires at least 8 inches wide, with a rounded tread no deeper than 1/4 inch and pressure at or below 28 psi. A car without those tires is not allowed on a championship course. On an executive course it may be used on the path only.",
+    "notes": "Golfers may use their own golf cars. On a fairway the car must be under 1,500 lb and able to switch to turf speed."
+  },
+  "osm:r4682040": {
+    "personal_cart_policy": "allowed",
+    "source_url": "https://www.golfthevillages.com/golf-in-the-villages/golfinginthevillages.pdf",
+    "checked_date": "2026-12-18",
+    "tire_rules": "Golf-course tires at least 8 inches wide, with a rounded tread no deeper than 1/4 inch and pressure at or below 28 psi. A car without those tires is not allowed on a championship course. On an executive course it may be used on the path only.",
+    "notes": "Golfers may use their own golf cars. On a fairway the car must be under 1,500 lb and able to switch to turf speed."
+  },
+  "osm:r4682042": {
+    "personal_cart_policy": "allowed",
+    "source_url": "https://www.golfthevillages.com/golf-in-the-villages/golfinginthevillages.pdf",
+    "checked_date": "2026-12-18",
+    "tire_rules": "Golf-course tires at least 8 inches wide, with a rounded tread no deeper than 1/4 inch and pressure at or below 28 psi. A car without those tires is not allowed on a championship course. On an executive course it may be used on the path only.",
+    "notes": "Golfers may use their own golf cars. On a fairway the car must be under 1,500 lb and able to switch to turf speed."
+  },
+  "osm:r4682063": {
+    "personal_cart_policy": "allowed",
+    "source_url": "https://www.golfthevillages.com/golf-in-the-villages/golfinginthevillages.pdf",
+    "checked_date": "2026-12-18",
+    "tire_rules": "Golf-course tires at least 8 inches wide, with a rounded tread no deeper than 1/4 inch and pressure at or below 28 psi. A car without those tires is not allowed on a championship course. On an executive course it may be used on the path only.",
+    "notes": "Golfers may use their own golf cars. On a fairway the car must be under 1,500 lb and able to switch to turf speed."
+  },
+  "osm:r4682065": {
+    "personal_cart_policy": "allowed",
+    "source_url": "https://www.golfthevillages.com/golf-in-the-villages/golfinginthevillages.pdf",
+    "checked_date": "2026-12-18",
+    "tire_rules": "Golf-course tires at least 8 inches wide, with a rounded tread no deeper than 1/4 inch and pressure at or below 28 psi. A car without those tires is not allowed on a championship course. On an executive course it may be used on the path only.",
+    "notes": "Golfers may use their own golf cars. On a fairway the car must be under 1,500 lb and able to switch to turf speed."
+  },
+  "osm:r4682070": {
+    "personal_cart_policy": "allowed",
+    "source_url": "https://www.golfthevillages.com/golf-in-the-villages/golfinginthevillages.pdf",
+    "checked_date": "2026-12-18",
+    "tire_rules": "Golf-course tires at least 8 inches wide, with a rounded tread no deeper than 1/4 inch and pressure at or below 28 psi. A car without those tires is not allowed on a championship course. On an executive course it may be used on the path only.",
+    "notes": "Golfers may use their own golf cars. On a fairway the car must be under 1,500 lb and able to switch to turf speed."
+  },
+  "osm:r4682185": {
+    "personal_cart_policy": "allowed",
+    "source_url": "https://www.golfthevillages.com/golf-in-the-villages/golfinginthevillages.pdf",
+    "checked_date": "2026-12-18",
+    "tire_rules": "Golf-course tires at least 8 inches wide, with a rounded tread no deeper than 1/4 inch and pressure at or below 28 psi. A car without those tires is not allowed on a championship course. On an executive course it may be used on the path only.",
+    "notes": "Golfers may use their own golf cars. On a fairway the car must be under 1,500 lb and able to switch to turf speed."
+  },
+  "osm:r5450253": {
+    "personal_cart_policy": "fleet_only",
+    "source_url": "https://cypresswoodsgolf.com/getmedia/91c6f9e0-afb0-4702-b489-bf0ab352537d/Rules_Regulations_April_2026.aspx",
+    "checked_date": "2026-12-20",
+    "notes": "Personal golf cart use is prohibited on the golf course."
+  },
+  "osm:r5450289": {
+    "personal_cart_policy": "private_members_only",
+    "source_url": "https://www.oldecypress.com/about-us",
+    "checked_date": "2026-12-20",
+    "notes": "Members can own their own golf cart and use it on the course. Members who use their own cart pay the annual cart plan fee."
+  },
+  "osm:r5450295": {
+    "personal_cart_policy": "private_members_only",
+    "source_url": "https://thestrandclub.com/golf-membership",
+    "checked_date": "2026-12-20",
+    "notes": "Residents may own their own golf cart and pay trail fees when playing."
+  },
+  "osm:r5454167": {
+    "personal_cart_policy": "private_members_only",
+    "source_url": "https://www.napleslakesfl.com/Files/Library/2021COMPLETEINFORMATIONPACKET.PDF",
+    "checked_date": "2026-12-20",
+    "notes": "Private golf carts are allowed. Owners who pay the annual trail fee for a private golf cart can play golf at no additional charge.",
+    "trail_fee": "Annual trail fee for a private golf cart (amount not listed)"
+  },
+  "osm:r5454409": {
+    "personal_cart_policy": "fleet_only",
+    "source_url": "https://cdn.cybergolf.com/images/1316/TPC-Treviso-Bay-Rules-and-Regulations.pdf",
+    "checked_date": "2026-12-20",
+    "notes": "No personal golf carts are permitted on the golf course at any time."
+  },
+  "osm:r5462396": {
+    "personal_cart_policy": "private_members_only",
+    "source_url": "https://tiburongolf.com/membership-plans/",
+    "checked_date": "2026-12-20",
+    "notes": "The club offers a Private Cart Option. The cart must have iPar GPS, be a green 2005 or newer Club Car or a green 2010 or newer Yamaha, and be approved by club management before it is used on the course.",
+    "trail_fee": "$1,444 for the Private Cart Option"
+  },
+  "osm:r6894046": {
+    "personal_cart_policy": "private_members_only",
+    "source_url": "https://palmettohallhhi.com/wp-content/uploads/2023/11/Golf-Cart-Policy-v5.pdf",
+    "checked_date": "2026-12-20",
+    "notes": "The Palmetto Hall POA golf cart policy, approved by the POA and Palmetto Hall Golf Club, covers golf carts used on the golf course, and golf members must register their golf cart with Palmetto Hall Golf Club for a club decal."
+  },
+  "osm:r6894047": {
+    "personal_cart_policy": "private_members_only",
+    "source_url": "https://palmettohallhhi.com/wp-content/uploads/2023/11/Golf-Cart-Policy-v5.pdf",
+    "checked_date": "2026-12-20",
+    "notes": "The Palmetto Hall POA golf cart policy, approved by the POA and Palmetto Hall Golf Club, covers golf carts used on the golf course, and golf members must register their golf cart with Palmetto Hall Golf Club for a club decal."
+  },
+  "osm:r7497293": {
+    "personal_cart_policy": "private_members_only",
+    "source_url": "https://www.indianridgecc.com/files/Equity-Golf-Membership1.pdf",
+    "checked_date": "2026-12-20",
+    "notes": "The equity golf membership sheet lists an annual trail fee for a member owned golf cart.",
+    "trail_fee": "$850 a year for a member owned golf cart"
+  },
+  "osm:w131075484": {
+    "personal_cart_policy": "fleet_only",
+    "source_url": "https://www.eaglecreekcc.org/_filelib/FileCabinet/Resources/2022-2023_Rules_Regulations_and_Policies.pdf",
+    "checked_date": "2026-12-20",
+    "notes": "Privately owned golf carts are not permitted on the golf course or at the practice facilities at any time."
+  },
+  "osm:w1512669083": {
+    "personal_cart_policy": "private_members_only",
+    "source_url": "https://www.sandestin.com/burnt-pine-golf-country-club",
+    "checked_date": "2026-12-20",
+    "notes": "Sandestin owners can choose a personal golf cart trail fee as part of Burnt Pine membership."
+  },
+  "osm:w1586322637": {
+    "personal_cart_policy": "allowed",
+    "source_url": "https://www.golfthevillages.com/golf-in-the-villages/golfinginthevillages.pdf",
+    "checked_date": "2026-12-18",
+    "tire_rules": "Golf-course tires at least 8 inches wide, with a rounded tread no deeper than 1/4 inch and pressure at or below 28 psi. A car without those tires is not allowed on a championship course. On an executive course it may be used on the path only.",
+    "notes": "Golfers may use their own golf cars. On a fairway the car must be under 1,500 lb and able to switch to turf speed."
+  },
+  "osm:w1594972600": {
+    "personal_cart_policy": "allowed",
+    "source_url": "https://www.golfthevillages.com/golf-in-the-villages/golfinginthevillages.pdf",
+    "checked_date": "2026-12-18",
+    "tire_rules": "Golf-course tires at least 8 inches wide, with a rounded tread no deeper than 1/4 inch and pressure at or below 28 psi. A car without those tires is not allowed on a championship course. On an executive course it may be used on the path only.",
+    "notes": "Golfers may use their own golf cars. On a fairway the car must be under 1,500 lb and able to switch to turf speed."
+  },
+  "osm:w1595219318": {
+    "personal_cart_policy": "allowed",
+    "source_url": "https://www.golfthevillages.com/golf-in-the-villages/golfinginthevillages.pdf",
+    "checked_date": "2026-12-18",
+    "tire_rules": "Golf-course tires at least 8 inches wide, with a rounded tread no deeper than 1/4 inch and pressure at or below 28 psi. A car without those tires is not allowed on a championship course. On an executive course it may be used on the path only.",
+    "notes": "Golfers may use their own golf cars. On a fairway the car must be under 1,500 lb and able to switch to turf speed."
+  },
+  "osm:w1595387227": {
+    "personal_cart_policy": "allowed",
+    "source_url": "https://www.golfthevillages.com/golf-in-the-villages/golfinginthevillages.pdf",
+    "checked_date": "2026-12-18",
+    "tire_rules": "Golf-course tires at least 8 inches wide, with a rounded tread no deeper than 1/4 inch and pressure at or below 28 psi. A car without those tires is not allowed on a championship course. On an executive course it may be used on the path only.",
+    "notes": "Golfers may use their own golf cars. On a fairway the car must be under 1,500 lb and able to switch to turf speed."
+  },
+  "osm:w1595387818": {
+    "personal_cart_policy": "allowed",
+    "source_url": "https://www.golfthevillages.com/golf-in-the-villages/golfinginthevillages.pdf",
+    "checked_date": "2026-12-18",
+    "tire_rules": "Golf-course tires at least 8 inches wide, with a rounded tread no deeper than 1/4 inch and pressure at or below 28 psi. A car without those tires is not allowed on a championship course. On an executive course it may be used on the path only.",
+    "notes": "Golfers may use their own golf cars. On a fairway the car must be under 1,500 lb and able to switch to turf speed."
+  },
+  "osm:w170824673": {
+    "personal_cart_policy": "allowed",
+    "source_url": "https://suncitywest.com/wp-content/uploads/2024/02/CartPolicyFDMarch12026.pdf",
+    "checked_date": "2026-12-18",
+    "tire_rules": "Tires at least 8 inches wide with a smooth or turf-friendly tread. No off-road or knobby tires. No more than 4 seats.",
+    "notes": "Privately owned carts are permitted on all seven Sun City West courses when they meet the tire and seat rules."
+  },
+  "osm:w170942746": {
+    "personal_cart_policy": "allowed",
+    "source_url": "https://suncitywest.com/wp-content/uploads/2024/02/CartPolicyFDMarch12026.pdf",
+    "checked_date": "2026-12-18",
+    "tire_rules": "Tires at least 8 inches wide with a smooth or turf-friendly tread. No off-road or knobby tires. No more than 4 seats.",
+    "notes": "Privately owned carts are permitted on all seven Sun City West courses when they meet the tire and seat rules."
+  },
+  "osm:w243361319": {
+    "personal_cart_policy": "fleet_only",
+    "source_url": "https://www.bearcreekaz.com/bear-course-rates/",
+    "checked_date": "2026-12-18",
+    "notes": "Personal golf carts are not permitted on the Bear Course or the Cub Course."
+  },
+  "osm:w252837825": {
+    "personal_cart_policy": "allowed",
+    "source_url": "https://www.golfthevillages.com/golf-in-the-villages/golfinginthevillages.pdf",
+    "checked_date": "2026-12-18",
+    "tire_rules": "Golf-course tires at least 8 inches wide, with a rounded tread no deeper than 1/4 inch and pressure at or below 28 psi. A car without those tires is not allowed on a championship course. On an executive course it may be used on the path only.",
+    "notes": "Golfers may use their own golf cars. On a fairway the car must be under 1,500 lb and able to switch to turf speed."
+  },
+  "osm:w252837836": {
+    "personal_cart_policy": "allowed",
+    "source_url": "https://www.golfthevillages.com/golf-in-the-villages/golfinginthevillages.pdf",
+    "checked_date": "2026-12-18",
+    "tire_rules": "Golf-course tires at least 8 inches wide, with a rounded tread no deeper than 1/4 inch and pressure at or below 28 psi. A car without those tires is not allowed on a championship course. On an executive course it may be used on the path only.",
+    "notes": "Golfers may use their own golf cars. On a fairway the car must be under 1,500 lb and able to switch to turf speed."
+  },
+  "osm:w252837837": {
+    "personal_cart_policy": "allowed",
+    "source_url": "https://www.golfthevillages.com/golf-in-the-villages/golfinginthevillages.pdf",
+    "checked_date": "2026-12-18",
+    "tire_rules": "Golf-course tires at least 8 inches wide, with a rounded tread no deeper than 1/4 inch and pressure at or below 28 psi. A car without those tires is not allowed on a championship course. On an executive course it may be used on the path only.",
+    "notes": "Golfers may use their own golf cars. On a fairway the car must be under 1,500 lb and able to switch to turf speed."
+  },
+  "osm:w252838102": {
+    "personal_cart_policy": "allowed",
+    "source_url": "https://www.golfthevillages.com/golf-in-the-villages/golfinginthevillages.pdf",
+    "checked_date": "2026-12-18",
+    "tire_rules": "Golf-course tires at least 8 inches wide, with a rounded tread no deeper than 1/4 inch and pressure at or below 28 psi. A car without those tires is not allowed on a championship course. On an executive course it may be used on the path only.",
+    "notes": "Golfers may use their own golf cars. On a fairway the car must be under 1,500 lb and able to switch to turf speed."
+  },
+  "osm:w252838104": {
+    "personal_cart_policy": "allowed",
+    "source_url": "https://www.golfthevillages.com/golf-in-the-villages/golfinginthevillages.pdf",
+    "checked_date": "2026-12-18",
+    "tire_rules": "Golf-course tires at least 8 inches wide, with a rounded tread no deeper than 1/4 inch and pressure at or below 28 psi. A car without those tires is not allowed on a championship course. On an executive course it may be used on the path only.",
+    "notes": "Golfers may use their own golf cars. On a fairway the car must be under 1,500 lb and able to switch to turf speed."
+  },
+  "osm:w252838106": {
+    "personal_cart_policy": "allowed",
+    "source_url": "https://www.golfthevillages.com/golf-in-the-villages/golfinginthevillages.pdf",
+    "checked_date": "2026-12-18",
+    "tire_rules": "Golf-course tires at least 8 inches wide, with a rounded tread no deeper than 1/4 inch and pressure at or below 28 psi. A car without those tires is not allowed on a championship course. On an executive course it may be used on the path only.",
+    "notes": "Golfers may use their own golf cars. On a fairway the car must be under 1,500 lb and able to switch to turf speed."
+  },
+  "osm:w252838107": {
+    "personal_cart_policy": "allowed",
+    "source_url": "https://www.golfthevillages.com/golf-in-the-villages/golfinginthevillages.pdf",
+    "checked_date": "2026-12-18",
+    "tire_rules": "Golf-course tires at least 8 inches wide, with a rounded tread no deeper than 1/4 inch and pressure at or below 28 psi. A car without those tires is not allowed on a championship course. On an executive course it may be used on the path only.",
+    "notes": "Golfers may use their own golf cars. On a fairway the car must be under 1,500 lb and able to switch to turf speed."
+  },
+  "osm:w252838512": {
+    "personal_cart_policy": "allowed",
+    "source_url": "https://www.golfthevillages.com/golf-in-the-villages/golfinginthevillages.pdf",
+    "checked_date": "2026-12-18",
+    "tire_rules": "Golf-course tires at least 8 inches wide, with a rounded tread no deeper than 1/4 inch and pressure at or below 28 psi. A car without those tires is not allowed on a championship course. On an executive course it may be used on the path only.",
+    "notes": "Golfers may use their own golf cars. On a fairway the car must be under 1,500 lb and able to switch to turf speed."
+  },
+  "osm:w296578169": {
+    "personal_cart_policy": "private_members_only",
+    "source_url": "https://www.haydenlakecc.com/Golf/Golf_Course_Policies",
+    "checked_date": "2026-12-18",
+    "tire_rules": "Turf tires required. No lug tires. No gas carts.",
+    "notes": "Members may own and operate their own carts after registering each cart and paying the club's fees.",
+    "cart_parking_available": true
+  },
+  "osm:w317702144": {
+    "personal_cart_policy": "allowed",
+    "source_url": "https://www.golfthevillages.com/golf-in-the-villages/golfinginthevillages.pdf",
+    "checked_date": "2026-12-18",
+    "tire_rules": "Golf-course tires at least 8 inches wide, with a rounded tread no deeper than 1/4 inch and pressure at or below 28 psi. A car without those tires is not allowed on a championship course. On an executive course it may be used on the path only.",
+    "notes": "Golfers may use their own golf cars. On a fairway the car must be under 1,500 lb and able to switch to turf speed."
+  },
+  "osm:w317702203": {
+    "personal_cart_policy": "allowed",
+    "source_url": "https://www.golfthevillages.com/golf-in-the-villages/golfinginthevillages.pdf",
+    "checked_date": "2026-12-18",
+    "tire_rules": "Golf-course tires at least 8 inches wide, with a rounded tread no deeper than 1/4 inch and pressure at or below 28 psi. A car without those tires is not allowed on a championship course. On an executive course it may be used on the path only.",
+    "notes": "Golfers may use their own golf cars. On a fairway the car must be under 1,500 lb and able to switch to turf speed."
+  },
+  "osm:w318753240": {
+    "personal_cart_policy": "allowed",
+    "source_url": "https://www.golfthevillages.com/golf-in-the-villages/golfinginthevillages.pdf",
+    "checked_date": "2026-12-18",
+    "tire_rules": "Golf-course tires at least 8 inches wide, with a rounded tread no deeper than 1/4 inch and pressure at or below 28 psi. A car without those tires is not allowed on a championship course. On an executive course it may be used on the path only.",
+    "notes": "Golfers may use their own golf cars. On a fairway the car must be under 1,500 lb and able to switch to turf speed."
+  },
+  "osm:w331220882": {
+    "personal_cart_policy": "allowed",
+    "source_url": "https://www.golfthevillages.com/golf-in-the-villages/golfinginthevillages.pdf",
+    "checked_date": "2026-12-18",
+    "tire_rules": "Golf-course tires at least 8 inches wide, with a rounded tread no deeper than 1/4 inch and pressure at or below 28 psi. A car without those tires is not allowed on a championship course. On an executive course it may be used on the path only.",
+    "notes": "Golfers may use their own golf cars. On a fairway the car must be under 1,500 lb and able to switch to turf speed."
+  },
+  "osm:w331326486": {
+    "personal_cart_policy": "allowed",
+    "source_url": "https://www.golfthevillages.com/golf-in-the-villages/golfinginthevillages.pdf",
+    "checked_date": "2026-12-18",
+    "tire_rules": "Golf-course tires at least 8 inches wide, with a rounded tread no deeper than 1/4 inch and pressure at or below 28 psi. A car without those tires is not allowed on a championship course. On an executive course it may be used on the path only.",
+    "notes": "Golfers may use their own golf cars. On a fairway the car must be under 1,500 lb and able to switch to turf speed."
+  },
+  "osm:w331455652": {
+    "personal_cart_policy": "allowed",
+    "source_url": "https://www.golfthevillages.com/golf-in-the-villages/golfinginthevillages.pdf",
+    "checked_date": "2026-12-18",
+    "tire_rules": "Golf-course tires at least 8 inches wide, with a rounded tread no deeper than 1/4 inch and pressure at or below 28 psi. A car without those tires is not allowed on a championship course. On an executive course it may be used on the path only.",
+    "notes": "Golfers may use their own golf cars. On a fairway the car must be under 1,500 lb and able to switch to turf speed."
+  },
+  "osm:w333436101": {
+    "personal_cart_policy": "allowed",
+    "source_url": "https://www.golfthevillages.com/golf-in-the-villages/golfinginthevillages.pdf",
+    "checked_date": "2026-12-18",
+    "tire_rules": "Golf-course tires at least 8 inches wide, with a rounded tread no deeper than 1/4 inch and pressure at or below 28 psi. A car without those tires is not allowed on a championship course. On an executive course it may be used on the path only.",
+    "notes": "Golfers may use their own golf cars. On a fairway the car must be under 1,500 lb and able to switch to turf speed."
+  },
+  "osm:w333443938": {
+    "personal_cart_policy": "allowed",
+    "source_url": "https://www.golfthevillages.com/golf-in-the-villages/golfinginthevillages.pdf",
+    "checked_date": "2026-12-18",
+    "tire_rules": "Golf-course tires at least 8 inches wide, with a rounded tread no deeper than 1/4 inch and pressure at or below 28 psi. A car without those tires is not allowed on a championship course. On an executive course it may be used on the path only.",
+    "notes": "Golfers may use their own golf cars. On a fairway the car must be under 1,500 lb and able to switch to turf speed."
+  },
+  "osm:w333449589": {
+    "personal_cart_policy": "allowed",
+    "source_url": "https://www.golfthevillages.com/golf-in-the-villages/golfinginthevillages.pdf",
+    "checked_date": "2026-12-18",
+    "tire_rules": "Golf-course tires at least 8 inches wide, with a rounded tread no deeper than 1/4 inch and pressure at or below 28 psi. A car without those tires is not allowed on a championship course. On an executive course it may be used on the path only.",
+    "notes": "Golfers may use their own golf cars. On a fairway the car must be under 1,500 lb and able to switch to turf speed."
+  },
+  "osm:w333449593": {
+    "personal_cart_policy": "allowed",
+    "source_url": "https://www.golfthevillages.com/golf-in-the-villages/golfinginthevillages.pdf",
+    "checked_date": "2026-12-18",
+    "tire_rules": "Golf-course tires at least 8 inches wide, with a rounded tread no deeper than 1/4 inch and pressure at or below 28 psi. A car without those tires is not allowed on a championship course. On an executive course it may be used on the path only.",
+    "notes": "Golfers may use their own golf cars. On a fairway the car must be under 1,500 lb and able to switch to turf speed."
+  },
+  "osm:w333461345": {
+    "personal_cart_policy": "allowed",
+    "source_url": "https://www.golfthevillages.com/golf-in-the-villages/golfinginthevillages.pdf",
+    "checked_date": "2026-12-18",
+    "tire_rules": "Golf-course tires at least 8 inches wide, with a rounded tread no deeper than 1/4 inch and pressure at or below 28 psi. A car without those tires is not allowed on a championship course. On an executive course it may be used on the path only.",
+    "notes": "Golfers may use their own golf cars. On a fairway the car must be under 1,500 lb and able to switch to turf speed."
+  },
+  "osm:w367588080": {
+    "personal_cart_policy": "allowed",
+    "source_url": "https://www.golfthevillages.com/golf-in-the-villages/golfinginthevillages.pdf",
+    "checked_date": "2026-12-18",
+    "tire_rules": "Golf-course tires at least 8 inches wide, with a rounded tread no deeper than 1/4 inch and pressure at or below 28 psi. A car without those tires is not allowed on a championship course. On an executive course it may be used on the path only.",
+    "notes": "Golfers may use their own golf cars. On a fairway the car must be under 1,500 lb and able to switch to turf speed."
+  },
+  "osm:w374903934": {
+    "personal_cart_policy": "allowed",
+    "source_url": "https://www.golfthevillages.com/golf-in-the-villages/golfinginthevillages.pdf",
+    "checked_date": "2026-12-18",
+    "tire_rules": "Golf-course tires at least 8 inches wide, with a rounded tread no deeper than 1/4 inch and pressure at or below 28 psi. A car without those tires is not allowed on a championship course. On an executive course it may be used on the path only.",
+    "notes": "Golfers may use their own golf cars. On a fairway the car must be under 1,500 lb and able to switch to turf speed."
+  },
+  "osm:w44501629": {
+    "personal_cart_policy": "private_members_only",
+    "source_url": "https://www.rsfassociation.org/Files/Library/GOLFCLUBRULESAPPROVED04.01.21.PDF",
+    "checked_date": "2026-12-20",
+    "notes": "Private carts must be registered with the Golf Club before they are allowed on any part of the golf course. Registration needs approval, the annual cart trail fee, proof of liability insurance, and a signed waiver.",
+    "tire_rules": "Turf type tires with no knobs. Electric battery only. Ground clearance at least 4.5 inches."
+  },
+  "osm:w461577312": {
+    "personal_cart_policy": "fleet_only",
+    "source_url": "https://www.lakewoodranchgolf.com/Files/Library/LWR-RulesRegulations.pdf",
+    "checked_date": "2026-12-18",
+    "notes": "Privately owned carts may not be used on the golf course or practice facilities. Members may lease a cart from the club."
+  },
+  "osm:w461579183": {
+    "personal_cart_policy": "fleet_only",
+    "source_url": "https://www.lakewoodranchgolf.com/Files/Library/LWR-RulesRegulations.pdf",
+    "checked_date": "2026-12-18",
+    "notes": "Privately owned carts may not be used on the golf course or practice facilities. Members may lease a cart from the club."
+  },
+  "osm:w467784856": {
+    "personal_cart_policy": "allowed",
+    "source_url": "https://summervillecountryclub.com/membership/policies/",
+    "checked_date": "2026-12-18",
+    "notes": "Private carts are welcome. Full cart or green fees are due at check-in."
+  },
+  "osm:w480438374": {
+    "personal_cart_policy": "fleet_only",
+    "source_url": "https://www.lakewoodranchgolf.com/Files/Library/LWR-RulesRegulations.pdf",
+    "checked_date": "2026-12-18",
+    "notes": "Privately owned carts may not be used on the golf course or practice facilities. Members may lease a cart from the club."
+  },
+  "osm:w817950159": {
+    "personal_cart_policy": "allowed",
+    "source_url": "https://www.golfthevillages.com/golf-in-the-villages/golfinginthevillages.pdf",
+    "checked_date": "2026-12-18",
+    "tire_rules": "Golf-course tires at least 8 inches wide, with a rounded tread no deeper than 1/4 inch and pressure at or below 28 psi. A car without those tires is not allowed on a championship course. On an executive course it may be used on the path only.",
+    "notes": "Golfers may use their own golf cars. On a fairway the car must be under 1,500 lb and able to switch to turf speed."
+  },
+  "osm:w817957462": {
+    "personal_cart_policy": "allowed",
+    "source_url": "https://www.golfthevillages.com/golf-in-the-villages/golfinginthevillages.pdf",
+    "checked_date": "2026-12-18",
+    "tire_rules": "Golf-course tires at least 8 inches wide, with a rounded tread no deeper than 1/4 inch and pressure at or below 28 psi. A car without those tires is not allowed on a championship course. On an executive course it may be used on the path only.",
+    "notes": "Golfers may use their own golf cars. On a fairway the car must be under 1,500 lb and able to switch to turf speed."
+  },
+  "osm:w845209861": {
+    "personal_cart_policy": "fleet_only",
+    "source_url": "https://img1.wsimg.com/blobby/go/d2faa7f2-ca62-45f3-a86c-e792c4629e57/downloads/FAQs_for_Membership.pdf?ver=1714739301229",
+    "checked_date": "2026-12-20",
+    "notes": "Personal golf carts are not permitted on the golf course. They may be driven in the community and to the clubhouse, but a Lakewood National golf cart must be rented for the golf course."
+  },
+  "osm:w869755183": {
+    "personal_cart_policy": "fleet_only",
+    "source_url": "https://www.lakewoodranchgolf.com/Files/Library/LWR-RulesRegulations.pdf",
+    "checked_date": "2026-12-18",
+    "notes": "Privately owned carts may not be used on the golf course or practice facilities. Members may lease a cart from the club."
+  },
+  "osm:w91776833": {
+    "personal_cart_policy": "fleet_only",
+    "source_url": "https://www.ameliarivergolf.com/wp-content/uploads/sites/8063/2026/03/Member-Rules-Regulations-2026-1.pdf",
+    "checked_date": "2026-12-20",
+    "notes": "Privately owned golf carts are not permitted on the golf course or at the practice facilities at any time."
+  }
+}

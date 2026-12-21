@@ -1,0 +1,31 @@
+{
+ "name": "Prominence (South Walton Golf Cart Rentals shop map, Dec 4 2026, shop note: Exclusive vendor agreement w/ 30a Gulf Carts. Cannot Rent to this community)",
+ "source": "Google My Map mid=1MhmjGNBHnBapMGvZk_m8kWItwvVQySs, KML placemark \"Prominence\"; untrusted shop data",
+ "geojson": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -86.067244,
+     30.305312
+    ],
+    [
+     -86.067341,
+     30.29792
+    ],
+    [
+     -86.062824,
+     30.297827
+    ],
+    [
+     -86.062802,
+     30.305145
+    ],
+    [
+     -86.067244,
+     30.305312
+    ]
+   ]
+  ]
+ }
+}

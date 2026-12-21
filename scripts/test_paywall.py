@@ -10,7 +10,7 @@ with sync_playwright() as p:
   assert 'locked' in pg.get_attribute('#cChg','class');pg.screenshot(path=S+'1_locked_chip.png')
   pg.evaluate('setMenu(true)');pg.click('#cChg');pg.wait_for_selector('#paySheet');pg.screenshot(path=S+'2_sheet.png')
   assert not chg,'charger data loaded while locked'
-  txt=pg.inner_text('#paySheet');assert '$10/year' in txt and 'free' not in txt.lower()
+  txt=pg.inner_text('#paySheet');assert '$1/month' in txt and '$10/year' not in txt and '$10/yr' not in txt and 'free' not in txt.lower()
   pg.click('#paySub');pg.wait_for_url(re.compile('checkout.stripe.com'),timeout=30000);pg.wait_for_timeout(4000)
   pg.fill('#email',EM)
   pg.screenshot(path=S+'3a_checkout_open.png')

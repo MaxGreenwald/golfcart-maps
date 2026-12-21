@@ -11,6 +11,7 @@
     REROUTE_MOVING_MS: 1.5, // at or above this GPS speed a reroute starts the way you are driving (Max t433u)
     OFF_ROUTE_MS: 5000,    // ...for this long before a reroute
     REROUTE_COOLDOWN_MS: 10000, // at most one reroute per this window, so it can't loop
+    REROUTE_HOLD_M: 20,    // parked / GPS jitter: wait until the cart leaves this radius or starts driving
     MIN_SPEED_MS: 0.8,     // GPS course is trusted only above ~1.8 mph
     FOLLOW_ZOOM: 17,       // driving zoom
     FOLLOW_Y: 0.68,        // the dot sits a bit below the middle of the map
@@ -131,7 +132,7 @@
   function setMuted(m, fromNative) {
     muted = !!m;
     try { localStorage.setItem(MUTE_KEY, muted ? '1' : '0'); } catch (_) {}
-    if (muted) voices.forEach(v => v.stop());
+    if (muted) { voices.forEach(v => v.stop()); try { if (root.GCMNavFx && root.GCMNavFx.stopAudio) root.GCMNavFx.stopAudio(); } catch (_) {} }
     const h = !fromNative && nativeVoice(); if (h) try { h.postMessage({ mute: muted }); } catch (_) {}
     if (root.dispatchEvent && typeof CustomEvent === 'function') root.dispatchEvent(new CustomEvent('gcm-voice-muted', { detail: muted }));
   }
@@ -182,6 +183,9 @@
         const S = root.speechSynthesis, U = root.SpeechSynthesisUtterance;
         if (!S || !U) { setTimeout(done, 0); return; }
         const my = ++gen, u = new U(t), fin = () => { if (my === gen) done(); };
+        // The renter page in Spanish (public/i18n.js sets <html lang>) speaks with a Spanish voice.
+        const L = root.document && root.document.documentElement && root.document.documentElement.lang;
+        if (L && !/^en/i.test(L)) u.lang = L;
         u.onend = fin; u.onerror = fin;
         setTimeout(fin, 1500 + t.length * 90);
         S.speak(u);
@@ -314,7 +318,7 @@ body.gcm-navigating #navCtl #navRecenter{border:2px solid #d6e2ee}
     if (!file || file.dataset.wired) return; file.dataset.wired = '1';
     const show = (msg, err) => {
       prev.innerHTML = iconHtml(); reset.hidden = !hasCustomIcon();
-      sub.textContent = msg || (hasCustomIcon() ? 'Your photo. Shows while you navigate.' : 'Default cart. Shows while you navigate.');
+      sub.textContent = msg || (hasCustomIcon() ? 'Your photo. Shows while you navigate or Joyride.' : 'Default cart. Shows while you navigate or Joyride.');
       sub.classList.toggle('err', !!err);
     };
     file.addEventListener('change', async () => {
@@ -400,13 +404,23 @@ body.gcm-navigating #navCtl #navRecenter{border:2px solid #d6e2ee}
     const track = offTracker(o);
     // The route starts where you are, so matching starts at its beginning (a loop back through the start is later).
     let prev = { matched: 0 }, prevLL = null, course = null, courseAt = -Infinity, speed = null;
+    // Hold reroutes while parked off-street (garage, driveway, lot). A new engine after a reroute
+    // starts a new hold at the next fix, so sitting still cannot loop "Rerouting" / first prompt.
+    let holdLL = null;
     const nav = () => root.GCMNav;
+    function held() {
+      if (!holdLL || !prev || !prev.ll) return false;
+      if (hav(holdLL, prev.ll) >= C.REROUTE_HOLD_M) return false;
+      if (Number.isFinite(speed) && speed >= C.REROUTE_MOVING_MS) return false;
+      return true;
+    }
     const e = {
       route,
       fix(c, now) {
         const ll = [c.latitude, c.longitude];
         const cr = courseHeading(c, prevLL); if (cr != null) { course = cr; courseAt = now; }
         if (!prevLL || hav(prevLL, ll) >= 8) prevLL = ll;
+        if (!holdLL) holdLL = ll;
         speed = c.speed;
         let st;
         if (route.steps) st = nav().status(route, ll, prev, { course: c.heading, speed: c.speed });
@@ -430,8 +444,12 @@ body.gcm-navigating #navCtl #navRecenter{border:2px solid #d6e2ee}
         return Object.assign({}, st, { bearing, course: e.travelCourse(now), wrong });
       },
       offCheck(now) {
+        // Sitting still off the snapped street is not a wrong turn: do not start the 5 s clock.
+        if (held()) { track.reset(); return false; }
         const off = prev.wrong ? Math.max(prev.off || 0, C.OFF_ROUTE_M + 1) : prev.off;
-        return Number.isFinite(off) && track.update(off, now);
+        if (!(Number.isFinite(off) && track.update(off, now))) return false;
+        if (prev.ll) holdLL = prev.ll;
+        return true;
       },
       offSince: () => track.offSince(),
       offMs: track.opts.offMs,
@@ -450,6 +468,16 @@ body.gcm-navigating #navCtl #navRecenter{border:2px solid #d6e2ee}
     const E = () => { const r = opts.getRoute && opts.getRoute(); if (r !== engRoute) { engRoute = r; eng = r && r.pts && r.pts.length > 1 ? engine(r.cum && r.cum.length === r.pts.length ? r : Object.assign({}, r, withCum(r)), opts.offRoute) : null; lastSt = null; } return eng; };
     const track = { reset() { if (eng) eng.reset(); } };
     let navigating = false, following = false, heading = null, compass = null, last = null, prevLL = null, course = null, courseAt = 0;
+    let tripOrigin = null, tripEngaged = false;
+    function phoneTrack(e) { try { if (root.GCMTrack) root.GCMTrack.track(e, {}, root._trackOpts); } catch (err) {} }
+    function noteEngage(coords) {
+      const lat = coords.latitude, lon = coords.longitude;
+      if (root.gcmNoteEngage) { root.gcmNoteEngage(lat, lon); return; }
+      if (tripEngaged || !Number.isFinite(lat) || !Number.isFinite(lon)) return;
+      const ll = [lat, lon];
+      if (!tripOrigin) { tripOrigin = ll; return; }
+      if (root.GCMNav && root.GCMNav.pastEngage(tripOrigin, ll)) { tripEngaged = true; phoneTrack('route_engaged'); }
+    }
     let timer = 0, rerouting = false, moving = 0, previewing = false;
     let mapBearing = null; // unwrapped; null = north-up
     const rot = rotator(map);
@@ -621,6 +649,7 @@ body.gcm-navigating #navCtl #navRecenter{border:2px solid #d6e2ee}
         if (!prevLL || hav(prevLL, [coords.latitude, coords.longitude]) >= 8) prevLL = [coords.latitude, coords.longitude];
         last = coords;
         const e = E(); lastSt = e ? e.fix(coords, Date.now()) : null;
+        if (navigating) noteEngage(coords);
         aimBearing();
         paintHeading();
         if (navigating && following) center([coords.latitude, coords.longitude]);
@@ -636,6 +665,10 @@ body.gcm-navigating #navCtl #navRecenter{border:2px solid #d6e2ee}
         if (navigating) return;
         if (opts.canStart && !opts.canStart()) return;
         navigating = true; following = true; track.reset(); startedAt = Date.now(); touching = false;
+        tripEngaged = false;
+        tripOrigin = last && Number.isFinite(last.latitude) && Number.isFinite(last.longitude) ? [last.latitude, last.longitude] : null;
+        if (root.gcmBeginNav) root.gcmBeginNav(tripOrigin ? tripOrigin[0] : null, tripOrigin ? tripOrigin[1] : null);
+        else phoneTrack('route_started');
         listenCompass();
         paintBtns();
         if (opts.onStart) opts.onStart();
@@ -648,6 +681,7 @@ body.gcm-navigating #navCtl #navRecenter{border:2px solid #d6e2ee}
         if (!navigating) return;
         navigating = false; following = false; clearTimeout(timer); track.reset(); stopCompass();
         paintBtns();
+        if (root.gcmEndNav && !(root.GCMCarPlay && root.GCMCarPlay.guiding && root.GCMCarPlay.guiding())) root.gcmEndNav();
         if (opts.onEnd) opts.onEnd();
       },
       recenter() { following = true; paintBtns(); if (last) center([last.latitude, last.longitude]); aimBearing(); },

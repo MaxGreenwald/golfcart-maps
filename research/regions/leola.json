@@ -1,0 +1,52 @@
+{
+ "poly": [
+  [
+   -76.231,
+   40.048
+  ],
+  [
+   -76.141,
+   40.048
+  ],
+  [
+   -76.141,
+   40.128
+  ],
+  [
+   -76.231,
+   40.128
+  ],
+  [
+   -76.231,
+   40.048
+  ]
+ ],
+ "bans": [],
+ "unverified": [
+  "Untagged residential, service and unclassified roads are assumed 25 mph. A road posted above the cap would show as legal until a sign or a DOT speed is added. A posted sign still wins.",
+  "This box is drawn around the town, not its city limits, so it can include unincorporated county roads. A county or town can still ban LSVs from a specific road.",
+  "PennDOT (state roads) or a local ordinance (local roads) may open roads posted 26 to 35 mph to LSVs. None is drawn, so this map uses the 25 mph default."
+ ],
+ "sources": [
+  "75 Pa.C.S. 3593 https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.035.093.000..HTM",
+  "75 Pa.C.S. 77A01 https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.077A001.000..HTM",
+  "OpenStreetMap",
+  "FHWA HPMS speed limits"
+ ],
+ "enforcement": {
+  "checked": "2026-12-16",
+  "result": "none_found",
+  "sources": [
+   {
+    "label": "75 Pa.C.S. 3593",
+    "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.035.093.000..HTM"
+   },
+   {
+    "label": "75 Pa.C.S. 77A01",
+    "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.077A001.000..HTM"
+   }
+  ],
+  "note": "Batch 3 (Dec 16 2026): web search results (titles and snippets) were screened for a town LSV road ban, and none showed; town codes were not read in full. A town golf cart ordinance may exist; plain golf carts stay red here until its street list is drawn. No town road ban for LSVs was found. Posted signs do not lift a ban. A golf cart street list that is not digitized stays red for plain golf carts."
+ },
+ "status": "Added (evolution dealers, 2026-12-16)"
+}

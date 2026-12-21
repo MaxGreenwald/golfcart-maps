@@ -1,0 +1,52 @@
+{
+ "poly": [
+  [
+   -111.872,
+   33.31
+  ],
+  [
+   -111.782,
+   33.31
+  ],
+  [
+   -111.782,
+   33.39
+  ],
+  [
+   -111.872,
+   33.39
+  ],
+  [
+   -111.872,
+   33.31
+  ]
+ ],
+ "bans": [],
+ "unverified": [
+  "Gilbert police: a registered, insured golf cart with a licensed driver may use streets posted 35 mph or less. Street lists that open roads to golf carts are not drawn yet.",
+  "Untagged residential, service and unclassified roads are assumed 25 mph. A road posted above the cap would show as legal until a sign or a DOT speed is added. A posted sign still wins.",
+  "This box is drawn around the town, not its city limits, so it can include unincorporated county roads. A county or town can still ban LSVs from a specific road."
+ ],
+ "sources": [
+  "A.R.S. 28-966 https://www.azleg.gov/ars/28/00966.htm",
+  "Gilbert local golf cart rules https://www.gilbertaz.gov/departments/police/community-engagement/transportation-devices-and-rules",
+  "OpenStreetMap",
+  "FHWA HPMS speed limits"
+ ],
+ "enforcement": {
+  "checked": "2026-12-16",
+  "result": "none_found",
+  "sources": [
+   {
+    "label": "A.R.S. 28-966",
+    "url": "https://www.azleg.gov/ars/28/00966.htm"
+   },
+   {
+    "label": "Gilbert local golf cart rules",
+    "url": "https://www.gilbertaz.gov/departments/police/community-engagement/transportation-devices-and-rules"
+   }
+  ],
+  "note": "Gilbert police: a registered, insured golf cart with a licensed driver may use streets posted 35 mph or less. No town road ban for LSVs was found. Posted signs do not lift a ban. A golf cart street list that is not digitized stays red for plain golf carts."
+ },
+ "status": "Added (evolution dealers, 2026-12-16)"
+}

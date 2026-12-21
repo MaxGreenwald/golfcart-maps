@@ -1,6 +1,6 @@
 {
  "unverified": [
-  "City-level cart designations not digitized; app applies the state LSV rule (posted \u226435)."
+  "City-level cart designations not digitized; app applies the state LSV rule (posted ≤35)."
  ],
  "bans": [
   {
@@ -11,7 +11,9 @@
  ],
  "sources": [
   "F.S. 316.212/316.2122",
-  "https://www.staugbch.com/413/Golf-CartsLow-Speed-Vehicles"
+  "https://www.staugbch.com/413/Golf-CartsLow-Speed-Vehicles",
+  "St. Johns County Ord. 2018-42 and 2024-7 https://stjohnsclerk.com/minrec/OrdinanceBooks/2018/ORD2018-42.pdf",
+  "St. Johns County Public Works TrafficSign (R2-1 speed limit signs) https://maps.sjcpw.us/pwags/rest/services/Open_Data/TrafficSign/MapServer/0"
  ],
  "status": "Beta (regions15, 2026-10-17)",
  "cart_only_bans": [
@@ -22,7 +24,7 @@
   }
  ],
  "enforcement": {
-  "checked": "2026-10-21",
+  "checked": "2026-12-01",
   "result": "bans_applied",
   "sources": [
    {
@@ -30,10 +32,22 @@
     "url": "https://sabpd.org/golf-carts-lsv-e-bikes/"
    },
    {
-    "label": "City of St. Augustine Ord. 2019-02 (summary via golfcartsearch; official copy not yet read)",
-    "url": "https://golfcartsearch.com/golf-cart-laws/florida/st-augustine"
+    "label": "City of St. Augustine Ord. 2019-02 (official PDF read 2026-12-01: amends Code Ch. 24 on sidewalks, shared mobility devices and restricted vehicles; it designates no streets for golf carts and sets no street speed rule)",
+    "url": "https://www.ordinancewatch.com/files/82613/LocalGovernment126588.pdf"
+   },
+   {
+    "label": "St. Johns County Ord. 2018-42 Sec. 6.B and 6.D, as amended by Ord. 2024-7 (unincorporated county roads: golf carts only on Designated County Roads posted 25 mph or less; LSVs on County Roads posted 35 mph or less unless a Prohibited County Road)",
+    "url": "https://stjohnsclerk.com/minrec/OrdinanceBooks/2018/ORD2018-42.pdf"
    }
   ],
-  "note": "US 1, SR 312/207/16 bans applied. Bridge of Lions and St. Augustine Beach streets are already red in golf-cart mode (Florida golf-cart mode is designated-only); LSVs are allowed on streets posted <=35 (SABPD). Official Ord. 2019-02 text not yet read."
- }
+  "note": "US 1, SR 312/207/16 bans applied. Bridge of Lions and St. Augustine Beach streets are already red in golf-cart mode (Florida golf-cart mode is designated-only); LSVs are allowed on streets posted <=35 (SABPD; F.S. 316.2122; SJC Ord. 2018-42 Sec. 6.D). Dec 1 2026: the official text of City Ord. 2019-02 was read and does not contain the Historic District street designation that a third-party summary (golfcartsearch) attributed to it, so no city-designated street list is modeled. Neither the city nor St. Johns County publishes a list or map of Designated County Roads or Prohibited County Roads."
+ },
+ "gis_signs": [
+  {
+   "file": "research/staug_sjc_gis/speed_signs_extract.json",
+   "url": "https://maps.sjcpw.us/pwags/rest/services/Open_Data/TrafficSign/MapServer/0",
+   "name": "St. Johns County Public Works sign inventory (TrafficSign layer, MUTCD R2-1 Speed Limit signs, field SIGNTEXT; queried 2026-12-01)",
+   "radius_m": 15
+  }
+ ]
 }

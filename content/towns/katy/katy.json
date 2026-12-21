@@ -1,0 +1,116 @@
+{
+ "slug": "katy",
+ "region": "katy",
+ "name": "Katy",
+ "state": "TX",
+ "question_title": "Can you drive a golf cart in Katy?",
+ "answer_short": "Street-legal LSVs yes, under Texas law. In Katy, a registered neighborhood electric vehicle may use roads posted 35 mph or less on this map. Plain golf carts use the same roads as LSVs on this map: roads posted 35 mph or less. Streets the city bans for golf carts and NEVs stay red. Posted signs win.",
+ "golf_cart": {
+  "allowed": "yes",
+  "roads": "Same roads as LSVs: roads posted 35 mph or less",
+  "speed_line": "35 mph",
+  "notes": "Texas treats golf carts and LSVs the same on this map"
+ },
+ "lsv": {
+  "allowed": "yes",
+  "roads": "Roads posted 35 mph or less",
+  "speed_line": "35 mph",
+  "notes": "Registered and insured; this map plans on 35 mph"
+ },
+ "rules": [
+  {
+   "topic": "LSV roads",
+   "rule": "A registered neighborhood electric vehicle may use a road posted 45 mph or less and may not travel faster than 35 mph. This map plans on 35 mph or less.",
+   "citation": "Tex. Transp. Code 551.303",
+   "source_url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.303"
+  },
+  {
+   "topic": "Golf carts",
+   "rule": "Outside a master-planned community or a beach, a golf cart may use a road posted 35 mph or less only in daytime within 5 miles of where it is parked on a golf trip, or where a city or eligible county authorizes it",
+   "citation": "Tex. Transp. Code 551.403 and 551.404",
+   "source_url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
+  },
+  {
+   "topic": "Local rules",
+   "rule": "Katy's April 2026 ordinance allows golf carts and NEVs in daylight on public roads except Avenue D, Highway 90, Morton Road, Kingsland Boulevard, Franz Road (Katyland Drive to Scott Ranch Road), Katyland Drive, Katy Hockley Cut-Off, Katy Hockley Road and Katy Mills Circle.",
+   "citation": "Katy golf cart rules",
+   "source_url": "https://communityimpact.com/katy-fulshear/government/city-of-katy-implements-golf-cart-regulations/"
+  }
+ ],
+ "banned_roads": [
+  {
+   "name": "Avenue D",
+   "rule": "No golf carts or NEVs",
+   "crossings_ok": true
+  },
+  {
+   "name": "Highway 90",
+   "rule": "No golf carts or NEVs",
+   "crossings_ok": true
+  },
+  {
+   "name": "Morton Road",
+   "rule": "No golf carts or NEVs",
+   "crossings_ok": true
+  },
+  {
+   "name": "Kingsland Boulevard",
+   "rule": "No golf carts or NEVs",
+   "crossings_ok": true
+  },
+  {
+   "name": "Franz Road (Katyland Drive to Scott Ranch Road)",
+   "rule": "No golf carts or NEVs",
+   "crossings_ok": true
+  },
+  {
+   "name": "Katyland Drive",
+   "rule": "No golf carts or NEVs",
+   "crossings_ok": true
+  },
+  {
+   "name": "Katy Hockley Cut-Off",
+   "rule": "No golf carts or NEVs",
+   "crossings_ok": true
+  },
+  {
+   "name": "Katy Hockley Road",
+   "rule": "No golf carts or NEVs",
+   "crossings_ok": true
+  },
+  {
+   "name": "Katy Mills Circle",
+   "rule": "No golf carts or NEVs",
+   "crossings_ok": true
+  }
+ ],
+ "faq": [
+  {
+   "q": "Where can I drive my LSV in Katy?",
+   "a": "Roads posted 35 mph or less. Registered and insured; this map plans on 35 mph. A town or county can still ban LSVs from a specific road, and posted signs win."
+  },
+  {
+   "q": "Can I drive a regular golf cart in Katy?",
+   "a": "Yes. Plain golf carts use the same roads as LSVs on this map: roads posted 35 mph or less. The streets the city bans for golf carts and NEVs, listed below, stay red for both. Posted signs win."
+  },
+  {
+   "q": "Does this map cover all of Katy?",
+   "a": "No. It covers a box around Katy and the nearby streets. Roads outside the box are not drawn."
+  }
+ ],
+ "rental_shops": [],
+ "nearby": [],
+ "map_center": [
+  29.7858,
+  -95.816
+ ],
+ "zoom": 15,
+ "published": "2026-12-16",
+ "last_checked": "2026-12-16",
+ "checked_by": "Golf Cart Maps",
+ "sources": [
+  "https://communityimpact.com/katy-fulshear/government/city-of-katy-implements-golf-cart-regulations/",
+  "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.303",
+  "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
+ ]
+}

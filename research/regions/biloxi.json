@@ -1,0 +1,63 @@
+{
+ "poly": [
+  [
+   -88.897,
+   30.414
+  ],
+  [
+   -88.807,
+   30.414
+  ],
+  [
+   -88.807,
+   30.494
+  ],
+  [
+   -88.897,
+   30.494
+  ],
+  [
+   -88.897,
+   30.414
+  ]
+ ],
+ "bans": [
+  {
+   "names": "^(Beach Boulevard|Beach Blvd|Pass Road|Pass Rd|Popp's Ferry Road|Popps Ferry Road|Shriners Boulevard|Shriners Blvd|Old Highway 67|Old Hwy\\.? 67)$",
+   "url": "https://biloxi.ms.us/golfcarts/",
+   "label": "City of Biloxi: golf carts and low-speed vehicles only on city streets posted 25 mph or less, not on US 90, Pass Road, Popp's Ferry Road, Shriners Boulevard, Old Highway 67, or a state or interstate highway."
+  },
+  {
+   "names": "(^|;) ?((US|U\\.S\\.|MS|SR|I|Interstate|Hwy|Highway)[- ]?[0-9]+[A-Z]?)($|;| )",
+   "url": "https://law.justia.com/codes/mississippi/title-63/chapter-32/section-63-32-3/",
+   "label": "Miss. Code 63-32-3: no golf cart or low-speed vehicle along a state or federal highway except to cross"
+  }
+ ],
+ "unverified": [
+  "Untagged residential, service and unclassified roads are assumed 25 mph. A road posted above the cap would show as legal until a sign or a DOT speed is added. A posted sign still wins.",
+  "This box is drawn around the dealer, not the city limits, so it can include roads outside the town. A county or town can still ban a specific road.",
+  "Streets the ordinance names as prohibited are banned end to end. A state or federal highway is banned end to end even when its posted speed is within the cap."
+ ],
+ "sources": [
+  "Biloxi golf cart rules https://biloxi.ms.us/golfcarts/",
+  "Miss. Code 63-32-3 https://law.justia.com/codes/mississippi/title-63/chapter-32/section-63-32-3/",
+  "OpenStreetMap",
+  "FHWA HPMS speed limits"
+ ],
+ "enforcement": {
+  "checked": "2026-12-17",
+  "result": "bans_applied",
+  "sources": [
+   {
+    "label": "Biloxi golf cart rules",
+    "url": "https://biloxi.ms.us/golfcarts/"
+   },
+   {
+    "label": "Miss. Code 63-32-3",
+    "url": "https://law.justia.com/codes/mississippi/title-63/chapter-32/section-63-32-3/"
+   }
+  ],
+  "note": "City of Biloxi: golf carts and low-speed vehicles only on city streets posted 25 mph or less, not on US 90, Pass Road, Popp's Ferry Road, Shriners Boulevard, Old Highway 67, or a state or interstate highway. Named bans from that source are applied. Posted signs do not lift a ban."
+ },
+ "status": "Added (evolution dealers, 2026-12-17)"
+}

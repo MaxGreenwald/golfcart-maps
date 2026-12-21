@@ -1,0 +1,31 @@
+{
+ "name": "North and South Ryan (South Walton Golf Cart Rentals shop map, Dec 4 2026, shop note: Cannot Rent.)",
+ "source": "Google My Map mid=1MhmjGNBHnBapMGvZk_m8kWItwvVQySs, KML placemark \"North and South Ryan\"; untrusted shop data",
+ "geojson": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -86.100346,
+     30.311031
+    ],
+    [
+     -86.10043,
+     30.307637
+    ],
+    [
+     -86.099815,
+     30.307627
+    ],
+    [
+     -86.099772,
+     30.311383
+    ],
+    [
+     -86.100346,
+     30.311031
+    ]
+   ]
+  ]
+ }
+}

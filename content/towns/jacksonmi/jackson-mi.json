@@ -1,0 +1,69 @@
+{
+ "slug": "jackson-mi",
+ "region": "jacksonmi",
+ "name": "Jackson",
+ "state": "MI",
+ "question_title": "Can you drive a golf cart in Jackson?",
+ "answer_short": "Street-legal LSVs yes. Plain golf carts are red here until town rules are drawn. In Jackson, LSVs may use roads posted 35 mph or less. Michigan allows plain golf carts only where a city, village or township has adopted a resolution.",
+ "golf_cart": {
+  "allowed": "limited",
+  "roads": "Only where the town or county allows",
+  "speed_line": "n/a",
+  "notes": "Not drawn on this map yet"
+ },
+ "lsv": {
+  "allowed": "yes",
+  "roads": "Roads posted 35 mph or less",
+  "speed_line": "35 mph",
+  "notes": "Registered and insured"
+ },
+ "rules": [
+  {
+   "topic": "LSV roads",
+   "rule": "LSVs not on streets with a speed limit over 35 mph, except to cross",
+   "citation": "MCL 257.660(8)",
+   "source_url": "https://www.legislature.mi.gov/Laws/MCL?objectName=MCL-257-660"
+  },
+  {
+   "topic": "Golf carts",
+   "rule": "Golf carts only where a city, village or township allows them by resolution, not on state trunk lines except to cross",
+   "citation": "MCL 257.657a",
+   "source_url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-257-657a"
+  }
+ ],
+ "banned_roads": [
+  {
+   "name": "Roads posted over 35 mph",
+   "rule": "LSVs cross only, at an intersection",
+   "crossings_ok": true
+  }
+ ],
+ "faq": [
+  {
+   "q": "Where can I drive my LSV in Jackson?",
+   "a": "Roads posted 35 mph or less. Registered and insured. A town or county can still ban LSVs from a specific road, and posted signs win."
+  },
+  {
+   "q": "Can I drive a regular golf cart in Jackson?",
+   "a": "No, not on this map yet. Michigan allows plain golf carts only where a city, village or township has adopted a resolution. The town's own rules are not drawn here. Cart paths tagged for golf carts still show."
+  },
+  {
+   "q": "Does this map cover all of Jackson?",
+   "a": "No. It covers a box around Jackson and the nearby streets. Roads outside the box are not drawn."
+  }
+ ],
+ "rental_shops": [],
+ "nearby": [],
+ "map_center": [
+  42.2106,
+  -84.3976
+ ],
+ "zoom": 15,
+ "published": "2026-12-16",
+ "last_checked": "2026-12-16",
+ "checked_by": "Golf Cart Maps",
+ "sources": [
+  "https://www.legislature.mi.gov/Laws/MCL?objectName=MCL-257-660",
+  "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-257-657a"
+ ]
+}

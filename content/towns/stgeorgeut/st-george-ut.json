@@ -1,0 +1,69 @@
+{
+ "slug": "st-george-ut",
+ "region": "stgeorgeut",
+ "name": "St. George",
+ "state": "UT",
+ "question_title": "Can you drive a golf cart in St. George?",
+ "answer_short": "Street-legal LSVs yes. Plain golf carts are red here until town rules are drawn. In St. George, LSVs may use roads posted 35 mph or less. Utah allows plain golf carts only on highways a city has named by ordinance.",
+ "golf_cart": {
+  "allowed": "limited",
+  "roads": "Only where the town or county allows",
+  "speed_line": "n/a",
+  "notes": "Not drawn on this map yet"
+ },
+ "lsv": {
+  "allowed": "yes",
+  "roads": "Roads posted 35 mph or less",
+  "speed_line": "35 mph",
+  "notes": "Registered and insured"
+ },
+ "rules": [
+  {
+   "topic": "LSV roads",
+   "rule": "LSVs not on highways posted over 35 mph, except to cross",
+   "citation": "Utah Code 41-6a-1508",
+   "source_url": "https://le.utah.gov/xcode/Title41/Chapter6a/41-6a-S1508.html"
+  },
+  {
+   "topic": "Golf carts",
+   "rule": "Golf carts not on highways unless the city allows them by ordinance on named highways",
+   "citation": "Utah Code 41-6a-1510",
+   "source_url": "https://le.utah.gov/xcode/Title41/Chapter6a/41-6a-S1510.html"
+  }
+ ],
+ "banned_roads": [
+  {
+   "name": "Roads posted over 35 mph",
+   "rule": "LSVs cross only, at an intersection",
+   "crossings_ok": true
+  }
+ ],
+ "faq": [
+  {
+   "q": "Where can I drive my LSV in St. George?",
+   "a": "Roads posted 35 mph or less. Registered and insured. A town or county can still ban LSVs from a specific road, and posted signs win."
+  },
+  {
+   "q": "Can I drive a regular golf cart in St. George?",
+   "a": "No, not on this map yet. Utah allows plain golf carts only on highways a city has named by ordinance. The town's own rules are not drawn here. Cart paths tagged for golf carts still show."
+  },
+  {
+   "q": "Does this map cover all of St. George?",
+   "a": "No. It covers a box around St. George and the nearby streets. Roads outside the box are not drawn."
+  }
+ ],
+ "rental_shops": [],
+ "nearby": [],
+ "map_center": [
+  37.0463,
+  -113.5556
+ ],
+ "zoom": 15,
+ "published": "2026-12-16",
+ "last_checked": "2026-12-16",
+ "checked_by": "Golf Cart Maps",
+ "sources": [
+  "https://le.utah.gov/xcode/Title41/Chapter6a/41-6a-S1508.html",
+  "https://le.utah.gov/xcode/Title41/Chapter6a/41-6a-S1510.html"
+ ]
+}

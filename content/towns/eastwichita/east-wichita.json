@@ -1,0 +1,69 @@
+{
+ "slug": "east-wichita",
+ "region": "eastwichita",
+ "name": "East Wichita",
+ "state": "KS",
+ "question_title": "Can you drive a golf cart in East Wichita?",
+ "answer_short": "Street-legal LSVs yes. Plain golf carts are red here until town rules are drawn. In East Wichita, LSVs may use roads posted 35 mph or less. Kansas law allows LSVs on roads posted up to 40 mph; this map plans on 35. Kansas allows plain golf carts inside a city only where the city allows them.",
+ "golf_cart": {
+  "allowed": "limited",
+  "roads": "Only where the town or county allows",
+  "speed_line": "n/a",
+  "notes": "Not drawn on this map yet"
+ },
+ "lsv": {
+  "allowed": "yes",
+  "roads": "Roads posted 35 mph or less",
+  "speed_line": "35 mph",
+  "notes": "Registered and insured; Kansas law allows 40 mph, this map plans on 35"
+ },
+ "rules": [
+  {
+   "topic": "LSV roads",
+   "rule": "LSVs on roads posted 40 mph or less; this map plans on 35 mph or less",
+   "citation": "K.S.A. 8-15,101",
+   "source_url": "https://www.ksrevisor.gov/statutes/chapters/ch08/008_015_0101.html"
+  },
+  {
+   "topic": "Golf carts",
+   "rule": "Golf carts not on state or federal highways, inside a city only where the city allows them, and never on roads posted over 30 mph",
+   "citation": "K.S.A. 8-15,108",
+   "source_url": "https://www.ksrevisor.gov/statutes/chapters/ch08/008_015_0108.html"
+  }
+ ],
+ "banned_roads": [
+  {
+   "name": "Roads posted over 35 mph",
+   "rule": "LSVs cross only, at an intersection",
+   "crossings_ok": true
+  }
+ ],
+ "faq": [
+  {
+   "q": "Where can I drive my LSV in East Wichita?",
+   "a": "Roads posted 35 mph or less. Registered and insured; Kansas law allows 40 mph, this map plans on 35. A town or county can still ban LSVs from a specific road, and posted signs win."
+  },
+  {
+   "q": "Can I drive a regular golf cart in East Wichita?",
+   "a": "No, not on this map yet. Kansas allows plain golf carts inside a city only where the city allows them. The town's own rules are not drawn here. Cart paths tagged for golf carts still show."
+  },
+  {
+   "q": "Does this map cover all of East Wichita?",
+   "a": "No. It covers a box around East Wichita and the nearby streets. Roads outside the box are not drawn."
+  }
+ ],
+ "rental_shops": [],
+ "nearby": [],
+ "map_center": [
+  37.6628,
+  -97.224
+ ],
+ "zoom": 15,
+ "published": "2026-12-16",
+ "last_checked": "2026-12-16",
+ "checked_by": "Golf Cart Maps",
+ "sources": [
+  "https://www.ksrevisor.gov/statutes/chapters/ch08/008_015_0101.html",
+  "https://www.ksrevisor.gov/statutes/chapters/ch08/008_015_0108.html"
+ ]
+}

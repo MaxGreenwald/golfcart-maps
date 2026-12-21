@@ -5,6 +5,7 @@ Called by build_web.py; `seo_pages.py --check` renders everything and exits 1 on
 import glob, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from seo_common import *
+import town_videos
 
 # Markets Gary flagged (2026-W44): a live map region already exists, so these pages link to it.
 # Place names are the query names ("Hilton Head"), which are shorter than the region name.
@@ -37,7 +38,12 @@ def town_links(slug):
     return "<h2>Town guides</h2><ul>" + "".join(items) + "</ul>" if items else ""
 
 def vrow(label, r):
-    if r.get("not_street_legal") or not r.get("max_posted"):
+    if r.get("no_posted_cap"):
+        line = "Public roads except interstates. No posted-speed cap."
+    elif r.get("public_band"):
+        line = r["public_band"][0].upper() + r["public_band"][1:] + "."
+        line += " May cross faster roads at intersections." if r.get("cross") else " No crossing faster roads except at marked crossings or tunnels."
+    elif r.get("not_street_legal") or not r.get("max_posted"):
         line = "Not allowed on public roads here."
     else:
         line = "Roads posted %d mph or less" % r["max_posted"]
@@ -52,8 +58,10 @@ def faq_for(g, R):
     l, c = R["lsv"], R["golf_cart"]
     out = []
     lsv_a = vrow("", l)[1]
-    out.append((f"Where can I drive my LSV in {n}?", f"{lsv_a} Source: {l.get('cite','state law')}. A town or county can still ban LSVs from a specific road, and posted signs win. Pick LSV on the {n} LSV map and {BRAND} shows allowed roads in green and roads to avoid in red."))
-    out.append((f"Can I drive a golf cart on the street in {n}?", f"{vrow('', c)[1]} Source: {c.get('cite','state law')}."))
+    lc = (l.get("cite") or "state law").rstrip(".")
+    cc = (c.get("cite") or "state law").rstrip(".")
+    out.append((f"Where can I drive my LSV in {n}?", f"{lsv_a} Source: {lc}. A town or county can still ban LSVs from a specific road, and posted signs win. Pick LSV on the {n} LSV map and {BRAND} shows allowed roads in green and roads to avoid in red."))
+    out.append((f"Can I drive a golf cart on the street in {n}?", f"{vrow('', c)[1]} Source: {cc}."))
     out.append((f"What is the difference between a golf cart and an LSV in {st}?", "A low-speed vehicle (LSV) is a street-legal vehicle with a VIN, plate and insurance that meets federal FMVSS 500 (top speed over 20 and at most 25 mph). A plain golf cart has none of that, so most states limit it to fewer roads."))
     out.append(("Where do the rules come from?", "State vehicle codes and local ordinances, plus posted speed limits from city speed lists, street-level sign imagery (Mapillary) and OpenStreetMap. Unsigned small residential streets are assumed to be 25 mph. Posted signs always win."))
     out.append((f"Is {BRAND} legal advice?", "No. It's a map to help you plan; always follow posted signs."))
@@ -71,11 +79,22 @@ def resources_html(items):
 
 def region_page(g, R):
     n, st, slug = g["name"], STATES.get(g["state"], g["state"]), g["slug"]
+    vid = town_videos.video_for(slug)
+    video = town_videos.embed_html(vid)
     place = MARKETS.get(slug)
     title = (f"{BRAND}: {place} golf cart map and LSV map ({month()})" if place
              else f"{n} Golf Cart Map & LSV Map: Rules and Legal Roads ({month()})")
     lsv, cart = vrow("Street-legal LSV", R["lsv"]), vrow("Golf cart", R["golf_cart"])
-    desc = f"Where golf carts and LSVs can legally drive in {n}: LSVs on roads posted {R['lsv'].get('max_posted','?')} mph or less ({R['lsv'].get('cite','state law').split(' (')[0]}). Golf cart and LSV map with routes."
+    lsv_rule = R["lsv"]
+    cite0 = lsv_rule.get("cite", "state law").split(" (")[0]
+    if lsv_rule.get("not_street_legal") or not lsv_rule.get("max_posted"):
+        desc = f"Where golf carts and LSVs can legally drive in {n}: LSV roads are closed on this map ({cite0}). Golf cart and LSV map with routes."
+    elif lsv_rule.get("no_posted_cap"):
+        desc = f"Where golf carts and LSVs can legally drive in {n}: public roads except interstates ({cite0}). Golf cart and LSV map with routes."
+    elif lsv_rule.get("public_band"):
+        desc = f"Where golf carts and LSVs can legally drive in {n}: {lsv_rule['public_band']} ({cite0}). Golf cart and LSV map with routes."
+    else:
+        desc = f"Where golf carts and LSVs can legally drive in {n}: LSVs on roads posted {lsv_rule.get('max_posted','?')} mph or less ({cite0}). Golf cart and LSV map with routes."
     if len(desc) > 155: desc = desc[:152].rsplit(" ", 1)[0] + "..."
     mapurl = f"/map?r={g['id']}"
     faq = faq_for(g, R)
@@ -92,7 +111,7 @@ def region_page(g, R):
 <h1>{e(h1)}</h1>
 <p>{e(lsv[1])} Plain golf carts: {e(cart[1][0].lower()+cart[1][1:])} The {e(g['short'] or n)} golf cart map and LSV map on {BRAND} (golfcartmap.com) colors every road and plans routes that stay on legal ones. Rules last checked {e(month())}.</p>
 <p><a class="cta" href="{mapurl}" data-ev="cta_try_map_click" data-p='{{"position":"region","region":"{e(g['id'])}"}}'>Open the {e(g['short'] or n)} map</a></p>
-{market}<h2>The rules in {e(n)}</h2>
+{video}{market}<h2>The rules in {e(n)}</h2>
 <table><thead><tr><th>Vehicle</th><th>Where it may drive</th><th>Law</th></tr></thead><tbody>{rows}</tbody></table>
 <h2>Coverage</h2><p>{e(g.get('cover',''))}</p>
 <h2>FAQ</h2>
@@ -102,6 +121,9 @@ def region_page(g, R):
     ld = [org(), website(), software(), faq_schema(faq), crumbs([("Home", "/"), ("Golf cart maps", "/golf-cart-maps"), (n, "/" + slug)])]
     # old share links with map state (?lat, ?lon, ?veh, ?z, ?r) go straight to the map
     head = f"<script>(function(q){{if(/[?&](lat|lon|veh|z|r|paid)=/.test(q))location.replace('/map?r={g['id']}'+(q?'&'+q.slice(1):''))}})(location.search)</script>"
+    if vid:
+        ld.append(town_videos.video_ld(vid))
+        head += town_videos.video_head()
     return page(title, desc, "/" + slug, body, ld, head)
 
 def build(out):
