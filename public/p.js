@@ -360,8 +360,8 @@ function ensureMap() {
       getRoute: () => navRoute,
       reroute: navReroute,
       say: t => say(t),
-      onStart: () => { navSpoken = ''; navPlan.reset(); say(document.getElementById('navText') ? document.getElementById('navText').textContent : ''); },
-      onEnd: () => { navVoice.stop(); },
+      onStart: () => { if (window.GCMNavFx && GCMNavFx.unlockAudio) GCMNavFx.unlockAudio(); navSpoken = ''; navPlan.reset(); say(document.getElementById('navText') ? document.getElementById('navText').textContent : ''); },
+      onEnd: () => { navVoice.stop(); if (window.GCMNavFx && GCMNavFx.stopAudio) GCMNavFx.stopAudio(); },
     });
     map.createPane('roads');
     const roadsPane = map.getPane('roads');
@@ -754,7 +754,7 @@ function navEl() {
   el.querySelector('#navMute').onclick = () => {
     navMuted = !navMuted;
     try { localStorage.setItem('gcm_nav_mute', navMuted ? '1' : '0'); } catch (e) {}
-    if (navMuted) navVoice.stop();
+    if (navMuted) { navVoice.stop(); if (window.GCMNavFx && GCMNavFx.stopAudio) GCMNavFx.stopAudio(); }
     paintMute();
   };
   el.querySelector('#navListBtn').onclick = () => {
@@ -831,6 +831,8 @@ function stopNav() {
   if (el) el.classList.remove('show');
   document.body.classList.remove('has-nav');
   if (follow) follow.preview(false);
+  if (window.GCMNavFx && GCMNavFx.stopAudio) GCMNavFx.stopAudio();
+  if (window.GCMNavFx && GCMNavFx.dismiss) GCMNavFx.dismiss();
 }
 function beginNav(leg, i, target) {
   const stops = activeEx && activeEx.stops;
@@ -840,6 +842,7 @@ function beginNav(leg, i, target) {
   navRoute = GCMNav.buildSteps(runs, stop.label || `stop ${i + 1}`, { continuing: !!leg.ahead });
   navStop = target ? -1 : i; navState = null; navArrived = false; navSpoken = ''; navPlan.reset();
   hideStory();
+  if (window.GCMNavFx && GCMNavFx.unlockAudio) GCMNavFx.unlockAudio();
   GCMNavFx.resetTrip();
   // Finish flag: the free-ride destination, or the experience's last stop.
   if (navFlagMk) navFlagMk.remove();
@@ -893,8 +896,7 @@ async function onNavFix(ll) {
     navArrived = true;
     paintNav('⚑', `You’ve arrived at ${freeDest.label}`, 'Back to experiences any time.');
     navEl().querySelector('#navGo').hidden = true;
-    arrivedSpeech(freeDest.label, '', '');
-    GCMNavFx.arrive(navRoute, { place: freeDest.label, say });
+    GCMNavFx.arrive(navRoute, { place: freeDest.label });
     return;
   }
   if (st.arrived) {
@@ -909,11 +911,19 @@ async function onNavFix(ll) {
       go.textContent = `Go to stop ${nxt + 1}`;
       go.onclick = () => routeToStop(nxt);
     } else go.hidden = true;
-    arrivedSpeech(here.label || 'the stop', storyNote, nxt >= 0 ? (stops[nxt].label || '') : '');
     if (nxt < 0) {
-      GCMNavFx.arrive(navRoute, { place: here.label || '', say });
+      showStory(storyNote);
+      GCMNavFx.arrive(navRoute, { place: here.label || '' });
+      const storyLine = window.GCMStories ? GCMStories.storyLine(storyNote) : '';
+      if (storyLine) {
+        const speakStory = () => {
+          if (window.GCMNavFx && GCMNavFx.audioPlaying && GCMNavFx.audioPlaying()) { setTimeout(speakStory, 200); return; }
+          say(storyLine);
+        };
+        setTimeout(speakStory, 400);
+      }
       trackShop('experience_finished', { ride: activeEx && activeEx.id });
-    }
+    } else arrivedSpeech(here.label || 'the stop', storyNote, stops[nxt].label || '');
     return;
   }
   // Off route: GCMFollow waits ~5 s past 30 m, then calls navReroute (debounced).
