@@ -819,7 +819,40 @@ function arrivedSpeech(place, note, nextLabel) {
 const navVoice = GCMFollow.voice(GCMFollow.bestEngine()), navPlan = GCMFollow.promptPlan();
 // Read-only hook for browser tests (route points + steps).
 window.GCMNavDebug = () => navRoute && { pts: navRoute.pts, steps: navRoute.steps, stop: navStop };
+let navLastFixAt = 0, navWatchRetry = 0, navWatchdog = 0, navVisWired = false;
+function startNavWatch(force) {
+  if (!navigator.geolocation || !navigator.geolocation.watchPosition) return;
+  if (navWatch != null && !force) return;
+  clearTimeout(navWatchRetry); navWatchRetry = 0;
+  if (navWatch != null) { try { navigator.geolocation.clearWatch(navWatch); } catch (_) {} navWatch = null; }
+  if (!navVisWired) {
+    navVisWired = true;
+    const onResume = () => { if (navRoute) startNavWatch(true); };
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') onResume(); });
+    addEventListener('pageshow', onResume);
+  }
+  if (!navWatchdog) {
+    navWatchdog = setInterval(() => {
+      if (navRoute && follow && follow.state().navigating && navLastFixAt && Date.now() - navLastFixAt > 15000) { navLastFixAt = Date.now(); startNavWatch(true); }
+    }, 5000);
+  }
+  navWatch = navigator.geolocation.watchPosition(
+    p => { navLastFixAt = Date.now(); onNavFix({ lat: p.coords.latitude, lon: p.coords.longitude, coords: p.coords }); },
+    e => {
+      if (e && e.code === 1) return;
+      if (navRoute && follow && follow.state().navigating && !navWatchRetry) {
+        navWatchRetry = setTimeout(() => {
+          navWatchRetry = 0;
+          if (navRoute && follow && follow.state().navigating && (!navLastFixAt || Date.now() - navLastFixAt > 14000)) startNavWatch(true);
+        }, 3000);
+      }
+    },
+    { enableHighAccuracy: true, maximumAge: 0, timeout: 15000 }); // fresh fixes only (t451u)
+}
 function stopNav() {
+  clearTimeout(navWatchRetry); navWatchRetry = 0;
+  if (navWatchdog) { clearInterval(navWatchdog); navWatchdog = 0; }
+  navLastFixAt = 0;
   if (navWatch != null && navigator.geolocation) navigator.geolocation.clearWatch(navWatch);
   navWatch = null; navRoute = null; navState = null; navStop = -1; navArrived = false;
   hideStory();
@@ -869,11 +902,7 @@ function beginNav(leg, i, target) {
   if (follow) follow.preview(true);
   say(first.text);
   if (meLL) onNavFix({ lat: meLL.lat, lon: meLL.lon });
-  if (navWatch == null && navigator.geolocation && navigator.geolocation.watchPosition) {
-    navWatch = navigator.geolocation.watchPosition(
-      p => onNavFix({ lat: p.coords.latitude, lon: p.coords.longitude, coords: p.coords }),
-      () => {}, { enableHighAccuracy: true, maximumAge: 0, timeout: 15000 });   // fresh fixes only (t451u)
-  }
+  startNavWatch();
 }
 function paintNav(arrow, text, sub) {
   const el = navEl();
@@ -956,12 +985,15 @@ async function routeToStop(i, quiet) {
   let legs = null;
   try { legs = await connectStops([from, routePoint(stop)], { heading: rerouteCourse }); } catch (e) { legs = null; }
   const leg = legs && legs[0];
-  if (liveLayer) liveLayer.clearLayers();
   if (leg && leg.points && leg.points.length >= 2) {
+    if (liveLayer) liveLayer.clearLayers();
     addRouteLine(leg.points, liveLayer, leg.dashed);
     if (!quiet) frameLatLngs(leg.points);
     beginNav(leg, i);
+  } else if (quiet && navRoute) {
+    return;
   } else {
+    if (liveLayer) liveLayer.clearLayers();
     paintNav('⚠', 'No legal golf cart road from here', `Follow the pin to stop ${i + 1}.`);
     navRoute = null;
   }
@@ -1043,14 +1075,16 @@ async function routeFree(dest, quiet) {
     leg = await withRoads(() => roadApi.trip(from, dest, { risky: freeRisky, heading: rerouteCourse }));
   } catch (e) { leg = null; }
   if (!freeOn) return;
-  if (liveLayer) liveLayer.clearLayers();
   if (!leg || !leg.points || leg.points.length < 2) {
+    if (quiet && navRoute) return;
+    if (liveLayer) liveLayer.clearLayers();
     stopNav();
     const rule = roadApi && roadApi.rule;
     const stopped = leg && (leg.reason === 'timeout' || leg.reason === 'budget');
     setGoNote(rule && GCMRule.routeStop ? GCMRule.routeStop(rule, { risky: !!freeRisky, reason: stopped ? 'timeout' : 'none' }) : (freeRisky ? 'No way through, even with risky stretches.' : 'No legal route there. Try ⚠️ Risky to see short-stretch options.'));
     return;
   }
+  if (liveLayer) liveLayer.clearLayers();
   addRouteLine(leg.points, liveLayer, leg.dashed);
   const risky = (leg.runs || []).filter(r => r.risky);
   risky.forEach(r => L.polyline(r.points, { renderer: routeR, pane: 'route', color: '#e5484d', weight: 6, dashArray: '8 8', interactive: false }).addTo(liveLayer));
