@@ -1,9 +1,9 @@
-"""No legal route recovery buttons, and What's Risky copy vs the town rule badge.
+"""No legal route recovery buttons, and What's Risky copy in Settings.
 
 Golf cart Del Mar Plaza to Fletcher Cove fails until LSV mode. LSV Mission Hills
 to Bay Park fails until risky roads are on. Plaza to downtown stays failed, with
-only the report button. Settings keep #rnote with the vehicle rule, not under
-What's Risky.
+only the report button. Settings keep What's Risky help under the link, without
+the vehicle or local-road-rules helper notes.
 """
 import os
 import unittest
@@ -86,7 +86,7 @@ class RouteRecovery(unittest.TestCase):
             pg.wait_for_selector("#riskWarn", timeout=10000)
             warn = pg.inner_text("#riskWarn")
             self.assertIn("500 ft", warn)
-            self.assertIn("35 mph", warn)
+            self.assertIn("likely do not allow carts", warn)
             self.assertIn("posted signs", warn)
             self.assertNotIn("\u2014", warn)
             pg.click("#riskWarn .rok")
@@ -115,22 +115,23 @@ class RouteRecovery(unittest.TestCase):
             pg.evaluate("setMenu(true)")
             pg.wait_for_timeout(400)
             order = pg.evaluate("""() => {
-              const hint=document.getElementById('vehHint'), note=document.getElementById('rnote');
               const wr=document.getElementById('whatRisky'), help=document.getElementById('riskyHelp');
+              const panel=document.getElementById('setPanel');
               return {
-                noteAfterHint: !!(hint && note && hint.compareDocumentPosition(note) & Node.DOCUMENT_POSITION_FOLLOWING),
-                riskyAfterNote: !!(note && wr && note.compareDocumentPosition(wr) & Node.DOCUMENT_POSITION_FOLLOWING),
+                noHint: !document.getElementById('vehHint'),
+                noNote: !document.getElementById('rnote'),
                 helpAfterLink: !!(wr && help && wr.compareDocumentPosition(help) & Node.DOCUMENT_POSITION_FOLLOWING),
-                note: note && note.textContent, help: help && help.textContent
+                help: help && help.textContent,
+                panel: panel && panel.innerText
               };
             }""")
-            self.assertTrue(order["noteAfterHint"], order)
-            self.assertTrue(order["riskyAfterNote"], order)
+            self.assertTrue(order["noHint"], order)
+            self.assertTrue(order["noNote"], order)
             self.assertTrue(order["helpAfterLink"], order)
-            self.assertTrue(order["note"].startswith("California, LSVs:"), order["note"])
-            self.assertIn("500 ft", order["help"])
-            self.assertIn("35 mph", order["help"])
+            self.assertEqual(order["help"], "Risky mode lets a route use short stretches (up to 500 ft) on roads that likely do not allow carts. Use at your own risk, and always follow posted signs.")
             self.assertNotIn("California, LSVs", order["help"])
+            self.assertNotIn("Most street-legal LSVs can use 35 mph roads", order["panel"])
+            self.assertNotIn("Local road rules are still being checked", order["panel"])
             self.assertNotIn("\u2014", order["help"])
             shot(pg, "whats-risky-desktop.png")
             pg.click("#whatRisky")
@@ -138,7 +139,7 @@ class RouteRecovery(unittest.TestCase):
             modal = pg.inner_text("#riskWarn")
             self.assertIn("Risky mode", modal)
             self.assertIn("500 ft", modal)
-            self.assertIn("35 mph", modal)
+            self.assertIn("likely do not allow carts", modal)
             self.assertNotIn("California, LSVs: roads posted", modal)
             pg.click("#riskWarn .rno")
         finally:
@@ -151,8 +152,11 @@ class RouteRecovery(unittest.TestCase):
             pg.locator("#setPanel").scroll_into_view_if_needed()
             shot(pg, "whats-risky-mobile.png")
             help_txt = pg.inner_text("#riskyHelp")
-            self.assertIn("500 ft", help_txt)
-            self.assertTrue(pg.inner_text("#rnote").startswith("California, LSVs:"))
+            self.assertEqual(help_txt, "Risky mode lets a route use short stretches (up to 500 ft) on roads that likely do not allow carts. Use at your own risk, and always follow posted signs.")
+            self.assertEqual(pg.locator("#vehHint,#rnote").count(), 0)
+            panel = pg.inner_text("#setPanel")
+            self.assertNotIn("Most street-legal LSVs can use 35 mph roads", panel)
+            self.assertNotIn("Local road rules are still being checked", panel)
         finally:
             ctx.close()
 

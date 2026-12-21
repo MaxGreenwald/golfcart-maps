@@ -70,11 +70,12 @@ function search(pack, a, b, risky) {
 }
 
 function summary(pack, parts) {
-  const mask = R.riskyMask(pack.D.segs, parts, pack.rule, pack.cls);
+  const segs = pack.net.routeSegs(pack.D);
+  const mask = R.riskyMask(segs, parts, pack.rule, pack.cls);
   let dist = 0;
   const names = [];
   parts.forEach(([si]) => {
-    const s = pack.D.segs[si];
+    const s = segs[si];
     dist += s._len;
     const nm = pack.D.names[s[0]] || '';
     if (names[names.length - 1] !== nm) names.push(nm);

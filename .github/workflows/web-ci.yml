@@ -52,6 +52,8 @@ jobs:
         run: node --test tests/starters.test.mjs
       - name: Live town loader (native app prefers golfcartmap.com JSON; bundled fallback)
         run: node --test tests/livedata.test.mjs
+      - name: Multi-area region tiles exist and the road loader settles
+        run: node --test tests/tile_load.test.mjs
       - name: CarPlay Experiences bridge (node --test)
         run: node --test tests/carplay_experiences.test.mjs
       - name: Spanish renter page and seasonal rides (node --test)
@@ -152,7 +154,7 @@ jobs:
         run: node --test tests/offline.test.mjs
       - name: Shop QR card helpers (node --test)
         run: node --test tests/shopcard.test.mjs
-      - name: Map route paywall ($1/month plan vs charger plan, route counter, partner pass)
+      - name: Map route paywall ($1/month plan unlocks routes, golf, and chargers; route counter; partner pass)
         run: node --test tests/pay_map.test.mjs
       - name: Golf sample course ranking and unlock checks
         run: node --test tests/golf.test.mjs
@@ -242,6 +244,9 @@ jobs:
       - name: No legal route recovery buttons and What's Risky copy
         if: matrix.shard == 'map'
         run: python -m unittest tests.test_route_recovery -v
+      - name: Coachella road tiles load and a failed area clears Loading roads
+        if: matrix.shard == 'map'
+        run: python -m unittest tests.test_tile_load.TileLoadUi -v
       - name: "test_delmar_warning (Del Mar ordinance stretches LSV-legal at 30/30/35 with a caution note, Max t687u; expired Nov 19 warning never returns)"
         if: matrix.shard == 'map'
         run: python scripts/test_delmar_warning.py

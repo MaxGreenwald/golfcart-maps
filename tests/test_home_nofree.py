@@ -30,7 +30,8 @@ class HomeNoFree(unittest.TestCase):
         self.assertNotIn("App Store live with Apple CarPlay", self.home)
 
     def test_homepage_keeps_map_meaning(self):
-        self.assertIn('<span class="pill">Golf cart &amp; LSV map · ', self.home)
+        self.assertNotIn('<span class="pill">', self.home)  # guard-change: Max t937u Dec 20 2026 asked to drop the busy homepage chip
+        self.assertNotIn("Golf cart &amp; LSV map · beach &amp; golf towns", self.home)
         self.assertIn("<h1>Know which roads your golf cart can legally ride.</h1>", self.home)
 
     def test_design_partner_no_cost_gone_everywhere(self):

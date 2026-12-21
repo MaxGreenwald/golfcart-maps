@@ -20,7 +20,6 @@ except ImportError:
 
 SHOTS = os.environ.get("SHOTS_DIR") or tempfile.mkdtemp(prefix="mobile-nav-")
 LINKS = ("Map", "Towns", "Guides", "For Rental Shops", "For Manufacturers")
-PILL = "Golf cart & LSV map · beach & golf towns · iPhone + Android · CarPlay + Android Auto"  # guard-change: Android/Google Play now on the site (Max, Dec 19 2026, t827u/t828u)
 
 
 def _metrics(page):
@@ -158,24 +157,24 @@ class MobileNavBrowser(unittest.TestCase):
             self.assertEqual(page.inner_text("a.nav-app-bar"), "Get the App")
             hero = page.evaluate(
                 """() => {
-              const pill = document.querySelector('.pill');
+              const pill = document.querySelector('.hero-copy .pill, .hero .pill');
+              const h1 = document.querySelector('.hero h1');
               const input = document.querySelector('#townQ');
               const btn = document.querySelector('#townFind button');
               const b = (el) => el.getBoundingClientRect();
-              const pr = b(pill), ir = b(input), br = b(btn);
-              return {pill: pill.textContent, ph: pr.height, pl: pr.left, pr: pr.right,
-                      psw: pill.scrollWidth, pcw: pill.clientWidth,
+              const hr = b(h1), ir = b(input), br = b(btn);
+              return {pill: !!pill, ht: hr.top, hl: hr.left, hr: hr.right, hh: hr.height,
                       it: ir.top, bt: br.top, ih: ir.height, bh: br.height,
                       il: ir.left, ir: ir.right, bl: br.left, br: br.right,
-                      iw: innerWidth, h1: document.querySelector('h1').textContent};
+                      iw: innerWidth, h1: h1.textContent};
             }"""
             )
-            self.assertEqual(hero["pill"], PILL)
+            self.assertFalse(hero["pill"])  # guard-change: Max t937u Dec 20 2026 asked to drop the busy homepage chip
             self.assertEqual(hero["h1"], "Know which roads your golf cart can legally ride.")
-            self.assertGreater(hero["ph"], 36)  # the yellow badge wraps to a second line
-            self.assertGreaterEqual(hero["pl"], 0)
-            self.assertLessEqual(hero["pr"], hero["iw"] + 1)
-            self.assertLessEqual(hero["psw"], hero["pcw"] + 1)
+            self.assertGreater(hero["hh"], 28)
+            self.assertGreaterEqual(hero["hl"], 0)
+            self.assertLessEqual(hero["hr"], hero["iw"] + 1)
+            self.assertGreater(hero["ht"], 40)
             self.assertAlmostEqual(hero["it"], hero["bt"], delta=1)
             self.assertAlmostEqual(hero["ih"], hero["bh"], delta=1)
             self.assertLessEqual(hero["ir"], hero["bl"] + 1)

@@ -11,6 +11,7 @@
     REROUTE_MOVING_MS: 1.5, // at or above this GPS speed a reroute starts the way you are driving (Max t433u)
     OFF_ROUTE_MS: 5000,    // ...for this long before a reroute
     REROUTE_COOLDOWN_MS: 10000, // at most one reroute per this window, so it can't loop
+    REROUTE_HOLD_M: 20,    // parked / GPS jitter: wait until the cart leaves this radius or starts driving
     MIN_SPEED_MS: 0.8,     // GPS course is trusted only above ~1.8 mph
     FOLLOW_ZOOM: 17,       // driving zoom
     FOLLOW_Y: 0.68,        // the dot sits a bit below the middle of the map
@@ -403,13 +404,23 @@ body.gcm-navigating #navCtl #navRecenter{border:2px solid #d6e2ee}
     const track = offTracker(o);
     // The route starts where you are, so matching starts at its beginning (a loop back through the start is later).
     let prev = { matched: 0 }, prevLL = null, course = null, courseAt = -Infinity, speed = null;
+    // Hold reroutes while parked off-street (garage, driveway, lot). A new engine after a reroute
+    // starts a new hold at the next fix, so sitting still cannot loop "Rerouting" / first prompt.
+    let holdLL = null;
     const nav = () => root.GCMNav;
+    function held() {
+      if (!holdLL || !prev || !prev.ll) return false;
+      if (hav(holdLL, prev.ll) >= C.REROUTE_HOLD_M) return false;
+      if (Number.isFinite(speed) && speed >= C.REROUTE_MOVING_MS) return false;
+      return true;
+    }
     const e = {
       route,
       fix(c, now) {
         const ll = [c.latitude, c.longitude];
         const cr = courseHeading(c, prevLL); if (cr != null) { course = cr; courseAt = now; }
         if (!prevLL || hav(prevLL, ll) >= 8) prevLL = ll;
+        if (!holdLL) holdLL = ll;
         speed = c.speed;
         let st;
         if (route.steps) st = nav().status(route, ll, prev, { course: c.heading, speed: c.speed });
@@ -433,8 +444,12 @@ body.gcm-navigating #navCtl #navRecenter{border:2px solid #d6e2ee}
         return Object.assign({}, st, { bearing, course: e.travelCourse(now), wrong });
       },
       offCheck(now) {
+        // Sitting still off the snapped street is not a wrong turn: do not start the 5 s clock.
+        if (held()) { track.reset(); return false; }
         const off = prev.wrong ? Math.max(prev.off || 0, C.OFF_ROUTE_M + 1) : prev.off;
-        return Number.isFinite(off) && track.update(off, now);
+        if (!(Number.isFinite(off) && track.update(off, now))) return false;
+        if (prev.ll) holdLL = prev.ll;
+        return true;
       },
       offSince: () => track.offSince(),
       offMs: track.opts.offMs,
