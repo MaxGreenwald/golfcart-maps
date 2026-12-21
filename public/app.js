@@ -145,7 +145,7 @@ function summarize(parts,H){let dist=0,stretches=[],cur=null,line=[];const legs=
 window.popSet=f=>{if(!covers(window._pll)&&!GCMAnywhere.inUS(window._pll.lat,window._pll.lng))return;map.closePopup();setField(f,{ll:window._pll,label:lbl(window._pll)})};
 const ft=m=>GCMRouter.shownFeet(m)+' ft',mi=m=>(m/1609.34).toFixed(1)+' mi';
 let routing=false,routeGen=0;
-async function route(opts){const isReroute=!!(opts&&opts.reroute);if(!isReroute&&window.PAY&&PAY.blockRoute(start,end))return null;const gen=++routeGen;if(!isReroute){window._routeFail='';$('title').innerHTML='<span class="spin">🛺</span> Finding a cart-friendly route…';$('sub').textContent=''}
+async function route(){const isReroute=!!window._navRerouting;if(!isReroute&&window.PAY&&PAY.blockRoute(start,end))return null;const gen=++routeGen;if(!isReroute){window._routeFail='';$('title').innerHTML='<span class="spin">🛺</span> Finding a cart-friendly route…';$('sub').textContent=''}
  // Max t590u/t591u: the route's two ends pick the area first (one mapped town, else general US roads, else not covered).
  const area=await fitArea([start,end]);if(gen!==routeGen)return null;if(area==='out'){if(!isReroute)routeOut(outMsg(GCMAnywhere.inUS(start.lat,start.lng)?end:start));return null}
  if(REG&&REG.general)return routeGeneral(gen);const P=0.06;const roadsOk=await ensure(Math.min(start.lat,end.lat)-P,Math.min(start.lng,end.lng)-P,Math.max(start.lat,end.lat)+P,Math.max(start.lng,end.lng)+P);if(gen!==routeGen)return null;if(!roadsOk){if(!isReroute)showTileError();return null}if(!isReroute){if(routeG)map.removeLayer(routeG);routeG=null}const [a,da,a2]=nearest(start),[b,db,b2]=nearest(end);
@@ -644,7 +644,7 @@ function liveNavFix(c){if(follow)follow.fix(c);if(!navOn()||!liveSteps)return;co
  $('mapNavT').textContent=st.arrived?liveSteps.steps[liveSteps.steps.length-1].text:st.text;$('mapNavS').textContent=st.arrived?'':GCMNav.fmtDist(st.remaining).replace('Now','under 50 ft')+' to go';if(follow)follow.eta(st.arrived?0:st.remaining,c.speed);
  if(st.arrived){/* arrival banner speaks the legend line */}else{const t=navPlan.update(st,c.speed);if(t)navSay(t)}}
 async function liveReroute(ll,course){window._navRerouting=true;routeHeading=Number.isFinite(course)?course:null;window._navRerouteCourse=routeHeading;const el=navBar();el.classList.add('show');$('mapNavT').textContent='↻ Rerouting on legal roads…';$('mapNavS').textContent='';
- try{if(!(from&&from.me)){from={me:true}}sync();await route({reroute:true})}finally{window._navRerouting=false}if(myLL)liveNavFix(myCoords||{latitude:myLL.lat,longitude:myLL.lng})}
+ try{if(!(from&&from.me)){from={me:true}}sync();await route()}finally{window._navRerouting=false}if(myLL)liveNavFix(myCoords||{latitude:myLL.lat,longitude:myLL.lng})}
 const follow=GCMFollow.controller({map,getRoute:()=>liveSteps,reroute:liveReroute,say:navSay,onResume:()=>{if(watching)startGeoWatch()},
  canStart:()=>!!liveSteps,
  onStart:()=>{if(window.gcmJoyride)window.gcmJoyride.end();if(GCMNavFx.unlockAudio)GCMNavFx.unlockAudio();liveSaid='';navPlan.reset();GCMNavFx.resetTrip();if(navFlag)navFlag.remove();const fl=end||(liveSteps&&liveSteps.pts[liveSteps.pts.length-1]);navFlag=fl?GCMNavFx.flag(L,map,fl):null;if(!watching)locate();setSnap('collapsed');navBar().classList.add('show');$('mapNavT').textContent=liveSteps.steps[0].text;$('mapNavS').textContent='';navSay(liveSteps.steps[0].text);if(myLL)liveNavFix({latitude:myLL.lat,longitude:myLL.lng})},

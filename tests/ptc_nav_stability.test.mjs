@@ -138,7 +138,7 @@ test('app.js and p.js harden watchPosition and preserve active nav on failed rer
   assert.ok(appJs.includes('clearWatch(watchId)'));
   assert.ok(appJs.includes('timeout:15000'));
   assert.ok(appJs.includes('visibilitychange'));
-  assert.ok(appJs.includes('route({reroute:true})'));
+  assert.ok(appJs.includes('const isReroute=!!window._navRerouting'));
   assert.ok(appJs.includes('if(isReroute&&liveSteps)return null'));
   assert.ok(pJs.includes('function startNavWatch'));
   assert.ok(pJs.includes('if (quiet && navRoute) return;'));

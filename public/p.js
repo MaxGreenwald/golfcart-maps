@@ -833,14 +833,19 @@ function startNavWatch(force) {
   }
   if (!navWatchdog) {
     navWatchdog = setInterval(() => {
-      if (navRoute && navLastFixAt && Date.now() - navLastFixAt > 15000) { navLastFixAt = Date.now(); startNavWatch(true); }
+      if (navRoute && follow && follow.state().navigating && navLastFixAt && Date.now() - navLastFixAt > 15000) { navLastFixAt = Date.now(); startNavWatch(true); }
     }, 5000);
   }
   navWatch = navigator.geolocation.watchPosition(
     p => { navLastFixAt = Date.now(); onNavFix({ lat: p.coords.latitude, lon: p.coords.longitude, coords: p.coords }); },
     e => {
       if (e && e.code === 1) return;
-      if (navRoute && !navWatchRetry) navWatchRetry = setTimeout(() => { navWatchRetry = 0; if (navRoute) startNavWatch(true); }, 3000);
+      if (navRoute && follow && follow.state().navigating && !navWatchRetry) {
+        navWatchRetry = setTimeout(() => {
+          navWatchRetry = 0;
+          if (navRoute && follow && follow.state().navigating && (!navLastFixAt || Date.now() - navLastFixAt > 14000)) startNavWatch(true);
+        }, 3000);
+      }
     },
     { enableHighAccuracy: true, maximumAge: 0, timeout: 15000 }); // fresh fixes only (t451u)
 }
