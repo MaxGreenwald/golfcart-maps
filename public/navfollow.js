@@ -132,7 +132,7 @@
   function setMuted(m, fromNative) {
     muted = !!m;
     try { localStorage.setItem(MUTE_KEY, muted ? '1' : '0'); } catch (_) {}
-    if (muted) voices.forEach(v => v.stop());
+    if (muted) { voices.forEach(v => v.stop()); try { if (root.GCMNavFx && root.GCMNavFx.stopAudio) root.GCMNavFx.stopAudio(); } catch (_) {} }
     const h = !fromNative && nativeVoice(); if (h) try { h.postMessage({ mute: muted }); } catch (_) {}
     if (root.dispatchEvent && typeof CustomEvent === 'function') root.dispatchEvent(new CustomEvent('gcm-voice-muted', { detail: muted }));
   }

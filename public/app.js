@@ -635,13 +635,13 @@ function liveNavFix(c){if(follow)follow.fix(c);if(!navOn()||!liveSteps)return;co
  if(st.arrived&&!window._navRerouting)GCMNavFx.arrive(liveSteps,{place:($('q').value||'').trim(),say:navSay});const el=navBar();el.classList.add('show');
  if(window._navRerouting)return;
  $('mapNavT').textContent=st.arrived?liveSteps.steps[liveSteps.steps.length-1].text:st.text;$('mapNavS').textContent=st.arrived?'':GCMNav.fmtDist(st.remaining).replace('Now','under 50 ft')+' to go';if(follow)follow.eta(st.arrived?0:st.remaining,c.speed);
- if(st.arrived)navSay($('mapNavT').textContent);else{const t=navPlan.update(st,c.speed);if(t)navSay(t)}}
+ if(st.arrived){/* arrival banner speaks the legend line */}else{const t=navPlan.update(st,c.speed);if(t)navSay(t)}}
 async function liveReroute(ll,course){window._navRerouting=true;routeHeading=Number.isFinite(course)?course:null;window._navRerouteCourse=routeHeading;const el=navBar();el.classList.add('show');$('mapNavT').textContent='↻ Rerouting on legal roads…';$('mapNavS').textContent='';
  try{if(!(from&&from.me)){from={me:true}}sync();await route()}finally{window._navRerouting=false}if(myLL)liveNavFix({latitude:myLL.lat,longitude:myLL.lng})}
 const follow=GCMFollow.controller({map,getRoute:()=>liveSteps,reroute:liveReroute,say:navSay,
  canStart:()=>!!liveSteps,
- onStart:()=>{if(window.gcmJoyride)window.gcmJoyride.end();liveSaid='';navPlan.reset();GCMNavFx.resetTrip();if(navFlag)navFlag.remove();const fl=end||(liveSteps&&liveSteps.pts[liveSteps.pts.length-1]);navFlag=fl?GCMNavFx.flag(L,map,fl):null;if(!watching)locate();setSnap('collapsed');navBar().classList.add('show');$('mapNavT').textContent=liveSteps.steps[0].text;$('mapNavS').textContent='';navSay(liveSteps.steps[0].text);if(myLL)liveNavFix({latitude:myLL.lat,longitude:myLL.lng})},
- onEnd:()=>{if(navFlag){navFlag.remove();navFlag=null}navTrim(0);if($('mapNav'))$('mapNav').classList.remove('show');navVoice.stop();setSnap('half')}});
+ onStart:()=>{if(window.gcmJoyride)window.gcmJoyride.end();if(GCMNavFx.unlockAudio)GCMNavFx.unlockAudio();liveSaid='';navPlan.reset();GCMNavFx.resetTrip();if(navFlag)navFlag.remove();const fl=end||(liveSteps&&liveSteps.pts[liveSteps.pts.length-1]);navFlag=fl?GCMNavFx.flag(L,map,fl):null;if(!watching)locate();setSnap('collapsed');navBar().classList.add('show');$('mapNavT').textContent=liveSteps.steps[0].text;$('mapNavS').textContent='';navSay(liveSteps.steps[0].text);if(myLL)liveNavFix({latitude:myLL.lat,longitude:myLL.lng})},
+ onEnd:()=>{if(navFlag){navFlag.remove();navFlag=null}navTrim(0);if($('mapNav'))$('mapNav').classList.remove('show');navVoice.stop();if(GCMNavFx.stopAudio)GCMNavFx.stopAudio();if(GCMNavFx.dismiss)GCMNavFx.dismiss();setSnap('half')}});
 window.gcmFollow=follow;
 window.gcmJoyride=window.GCMJoyride&&GCMJoyride.attach({map,L,getPos:()=>myLL,getPois:()=>POIS,getGolf:()=>GOLF,hasDest:()=>!!(to||routeG||navOn()),locate:()=>{if(!watching)locate()},routeHere:(lat,lon,name)=>{map.closePopup();const ll=L.latLng(lat,lon);if(!from||(from.ll&&from.ll.distanceTo(ll)<20)){if(myLL)from={me:true};else{from=null;locate()}}setField('to',{ll,label:name})},followPaint:()=>follow&&follow.paintHeading(),tapMarker});
 if(window.gcmJoyride)window.gcmJoyride.place();
