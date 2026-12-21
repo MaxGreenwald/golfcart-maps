@@ -132,6 +132,8 @@ jobs:
         run: node --test tests/nav.test.mjs
       - name: Live navigation (off-route timer, reroute debounce, heading)
         run: node --test tests/navfollow.test.mjs
+      - name: Joyride nearby spots and cruise helpers
+        run: node --test tests/joyride.test.mjs
       - name: One nav engine for phone and CarPlay (AGENTS.md rule 35)
         run: python scripts/check_nav_single_source.py && node --test tests/nav_shared.test.mjs
       - name: Calle del Oro wrong-way reroute on real San Diego roads
@@ -140,6 +142,8 @@ jobs:
         run: node --test tests/heading_reroute.test.mjs
       - name: Nav extras (finish flag, trimmed line, one arrival celebration)
         run: node --test tests/navfx.test.mjs
+      - name: Arrival legend speech (Arnold voice + goofy jingle)
+        run: node --test tests/arrive_audio.test.mjs
       - name: "Outside mapped towns: US check, general route request, warning copy (Max t590u)"
         run: node --test tests/anywhere.test.mjs
       - name: Local-first search (bias, distance rerank, far label)
@@ -409,6 +413,9 @@ jobs:
       - name: Arrival (finish flag, line trimmed behind you, unicorn celebration once, Max t446u)
         if: matrix.shard == 'nav'
         run: python -m unittest tests.test_nav_arrive -v
+      - name: Arrival audio (legend line, Arnold voice, goofy jingle, mute, cleanup)
+        if: matrix.shard == 'nav'
+        run: python -m unittest tests.test_arrive_audio -v
       - name: Nav start (heading-up at Start standing still, Start not paused, photo icon in nav; Chromium + WebKit)
         if: matrix.shard == 'nav'
         run: python -m unittest tests.test_nav_start -v
@@ -418,6 +425,9 @@ jobs:
       - name: Map icon setting (Settings > Your map icon)
         if: matrix.shard == 'nav'
         run: python -m unittest tests.test_map_icon -v
+      - name: Joyride mode (start, cart, sparkles, nearby spots, exit on route)
+        if: matrix.shard == 'nav'
+        run: python -m unittest tests.test_joyride -v
       - name: "test_foldable (iPhone Duo folded/unfolded sizes; fold and unfold mid-navigation keeps the route and follow)"
         if: matrix.shard == 'nav'
         run: python -m unittest tests.test_foldable -v
