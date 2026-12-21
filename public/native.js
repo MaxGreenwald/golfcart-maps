@@ -23,6 +23,9 @@ window.gcmShare=async o=>{
  if(NATIVE){try{await plug('Share','share',{title:o.title,text:o.text,url:o.url,dialogTitle:o.title});return 'shared'}catch(e){if(e&&/cancel/i.test(e.message||''))return false}}
  if(navigator.share){try{await navigator.share({title:o.title,text:o.text,url:o.url});return 'shared'}catch(e){return false}}
  try{await navigator.clipboard.writeText(o.url);return 'copied'}catch(e){return false}};
+// Screen wake lock: MainActivity adds window.GCMNativeWakeHost (an object with set(on)).
+// public/navfollow.js calls window.GCMNativeWake(on) as a function, so wrap the host here.
+if(ANDROID){try{const host=window.GCMNativeWakeHost;if(host&&typeof host.set==='function'&&typeof window.GCMNativeWake!=='function'){window.GCMNativeWake=on=>{try{host.set(!!on)}catch(e){}}}}catch(e){}}
 // Hardware back: close a pay sheet first, then let the WebView go back. Native calls this from MainActivity.
 window.gcmAndroidBack=()=>{
  const sheet=document.getElementById('paySheet');if(sheet){sheet.remove();return true}
