@@ -67,19 +67,22 @@
   const CSS = `
 #joyPill{position:absolute;right:52px;top:10px;z-index:2;border:0;border-radius:999px;padding:8px 12px;font:800 13px Nunito,system-ui,sans-serif;background:#fff8dc;color:#5a4300;box-shadow:0 2px 8px rgba(11,60,80,.15);cursor:pointer;min-height:36px}
 #shead #title,#shead #sub{padding-right:118px}
-#joyPill[hidden],#joyAsk[hidden],#joyNear[hidden],#joyEnd[hidden],#joyRecenter[hidden]{display:none!important}
+#joyPill[hidden],#joyAsk[hidden]{display:none!important}
 #joyPill.on{background:#ffd23f}
 #joyAsk{position:absolute;z-index:1105;left:50%;transform:translateX(-50%);bottom:calc(var(--joy-bot, 90px) + 58px);width:min(340px,calc(100% - 28px));background:#fff;border-radius:16px;box-shadow:var(--sh);padding:12px 14px;font:700 14px Nunito,system-ui,sans-serif;color:var(--ink)}
 #joyAsk p{margin:0 0 10px}
 #joyAsk .row{display:flex;gap:8px}
 #joyAsk button{flex:1;border:0;border-radius:12px;padding:10px;font:800 14px Nunito;cursor:pointer}
 #joyAsk .go{background:#ffd23f;color:#5a4300}#joyAsk .no{background:#eef5f7;color:#43606b}
-#joyNear{position:absolute;z-index:1002;left:calc(var(--sal) + 12px);right:calc(var(--sar) + 12px);display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px 0}
+#joyDock{position:fixed;z-index:1200;left:calc(var(--sal) + 12px);right:calc(var(--sar) + 12px);bottom:calc(var(--sab) + 14px);display:flex;flex-direction:column;gap:10px;pointer-events:none}
+#joyDock[hidden]{display:none!important}
+#joyNear{position:relative;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:4px 2px;pointer-events:auto;touch-action:pan-x}
 #joyNear::-webkit-scrollbar{display:none}
-#joyNear button{flex:none;border:0;border-radius:999px;padding:8px 12px;font:800 12px Nunito,system-ui,sans-serif;background:#fffffff2;color:var(--ink);box-shadow:0 2px 8px rgba(11,60,80,.18);cursor:pointer;max-width:180px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#joyEnd,#joyRecenter{position:absolute;z-index:1003;border:0;border-radius:999px;font:800 14px Nunito,system-ui,sans-serif;padding:10px 16px;box-shadow:var(--sh);cursor:pointer;min-height:44px}
+#joyNear button{flex:none;border:0;border-radius:999px;padding:10px 14px;min-height:44px;font:800 13px Nunito,system-ui,sans-serif;background:#fffffff2;color:var(--ink);box-shadow:0 2px 8px rgba(11,60,80,.18);cursor:pointer;max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;touch-action:manipulation}
+#joyCtl{position:relative;display:flex;align-items:center;justify-content:center;min-height:48px}
+#joyEnd,#joyRecenter{position:absolute;z-index:1003;pointer-events:auto;border:0;border-radius:999px;font:800 14px Nunito,system-ui,sans-serif;padding:10px 16px;box-shadow:var(--sh);cursor:pointer;min-height:44px}
 #joyEnd{left:50%;transform:translateX(-50%);background:#e5484d;color:#fff}
-#joyRecenter{right:calc(var(--sar) + 14px);background:#fff;color:#0b3a78}
+#joyRecenter{right:0;background:#fff;color:#0b3a78}
 body.gcm-joyride .me-cart,body.gcm-joyride .me-wrap.has-hd .me-chev{display:block}
 body.gcm-joyride .me-wrap .me-dot,body.gcm-joyride .me-wrap .me-cone{display:none}
 body.gcm-joyride .me-cart{filter:drop-shadow(0 0 10px rgba(255,210,63,.85))}
@@ -87,13 +90,15 @@ body.gcm-joyride:not(.gcm-joy-still) .me-cart{animation:joyBob 1.1s ease-in-out 
 @keyframes joyBob{0%,100%{transform:rotate(var(--mb,0deg)) translateY(0)}50%{transform:rotate(var(--mb,0deg)) translateY(-3px)}}
 .joy-spark{position:absolute;inset:0;pointer-events:none;z-index:650;overflow:hidden}
 .joy-pin{width:34px;height:34px;border-radius:50%;background:#fff8dc;border:2px solid #ffd23f;display:flex;align-items:center;justify-content:center;font-size:16px;box-shadow:0 0 0 4px rgba(255,210,63,.35),0 3px 10px rgba(11,60,80,.25)}
+body.gcm-joyride #top,body.gcm-joyride #sheet,body.gcm-joyride #loc,body.gcm-joyride #sat,body.gcm-joyride #help,body.gcm-joyride #about,body.gcm-joyride .leaflet-control-zoom,body.gcm-joyride #cityPick,body.gcm-joyride #shopHelp{display:none!important}
+body.gcm-navigating #joyDock{display:none!important}
 body.gcm-navigating #joyPill,body.gcm-navigating #joyAsk,body.gcm-navigating #joyNear,body.gcm-navigating #joyEnd,body.gcm-navigating #joyRecenter{display:none!important}
 @media (prefers-reduced-motion:reduce){
   body.gcm-joyride .me-cart{animation:none}
   .joy-spark{display:none}
 }
 @media (min-width:900px),(min-width:600px) and (min-height:600px){
-  #joyNear{left:calc(var(--sal) + min(380px,50vw - 30px) + 32px);right:90px}
+  #joyDock{left:50%;right:auto;transform:translateX(-50%);width:min(560px,calc(100% - 48px));bottom:24px}
 }`;
 
   function injectCss() {
@@ -111,27 +116,27 @@ body.gcm-navigating #joyPill,body.gcm-navigating #joyAsk,body.gcm-navigating #jo
     if (!pill.id) { pill.type = 'button'; pill.id = 'joyPill'; pill.textContent = 'Joyride'; (doc.getElementById('shead') || doc.body).appendChild(pill); }
     const ask = el('div', 'joyAsk'); ask.id = 'joyAsk'; ask.hidden = true; ask.setAttribute('role', 'dialog');
     ask.innerHTML = '<p>Cruising with no destination? Start Joyride for the cart icon, sparkles, and nearby spots.</p><div class="row"><button type="button" class="go">Start Joyride</button><button type="button" class="no">Not now</button></div>';
-    const near = el('div', 'joyNear'); near.id = 'joyNear'; near.hidden = true; near.setAttribute('aria-label', 'Nearby spots');
-    const endB = el('button', 'joyEnd'); endB.type = 'button'; endB.id = 'joyEnd'; endB.hidden = true; endB.textContent = 'End Joyride';
-    const recB = el('button', 'joyRecenter'); recB.type = 'button'; recB.id = 'joyRecenter'; recB.hidden = true; recB.textContent = 'Recenter';
-    doc.body.appendChild(ask); doc.body.appendChild(near); doc.body.appendChild(endB); doc.body.appendChild(recB);
+    const near = el('div', 'joyNear'); near.id = 'joyNear'; near.setAttribute('aria-label', 'Nearby spots');
+    const endB = el('button', 'joyEnd'); endB.type = 'button'; endB.id = 'joyEnd'; endB.textContent = 'End Joyride';
+    const recB = el('button', 'joyRecenter'); recB.type = 'button'; recB.id = 'joyRecenter'; recB.textContent = 'Recenter';
+    // Bottom dock: nearby spot chips above a control row (End Joyride centered, Recenter right).
+    const dock = el('div', 'joyDock'); dock.id = 'joyDock'; dock.hidden = true;
+    const ctl = el('div', 'joyCtl'); ctl.id = 'joyCtl';
+    ctl.appendChild(endB); ctl.appendChild(recB);
+    dock.appendChild(near); dock.appendChild(ctl);
+    doc.body.appendChild(ask); doc.body.appendChild(dock);
 
     function el(tag) { return doc.createElement(tag); }
     function blocked() { return !!(opts.hasDest && opts.hasDest()); }
     function place() {
-      const loc = doc.getElementById('loc');
-      const bot = loc && loc.style.bottom ? loc.style.bottom : '90px';
-      endB.style.bottom = bot; recB.style.bottom = bot;
-      near.style.bottom = 'calc(' + bot + ' + 110px)';
-      doc.documentElement.style.setProperty('--joy-bot', bot);
+      // The dock is fixed above the safe area; nothing depends on the sheet position.
     }
     function paintUi() {
       const hideStart = on || blocked() || (doc.body.classList.contains('gcm-navigating'));
       pill.hidden = hideStart;
       pill.classList.toggle('on', on);
-      endB.hidden = !on;
-      recB.hidden = !on || following;
-      near.hidden = !on || !near.childElementCount;
+      dock.hidden = !on;
+      near.style.visibility = near.childElementCount ? '' : 'hidden';
       if (!on) ask.hidden = true;
       place();
     }
@@ -173,17 +178,26 @@ body.gcm-navigating #joyPill,body.gcm-navigating #joyAsk,body.gcm-navigating #jo
       };
       raf = (root.requestAnimationFrame || (f => setTimeout(f, 16)))(tick);
     }
+    // Fire on a tap even if the browser drops the synthesized click (touch screens):
+    // pointerup with little movement triggers once; a later click for the same tap is ignored.
+    function bindTap(b, fn) {
+      let t0 = null, fired = 0;
+      const run = () => { const now = Date.now(); if (now - fired < 700) return; fired = now; fn(); };
+      b.addEventListener('pointerdown', e => { t0 = [e.clientX, e.clientY]; e.stopPropagation(); });
+      b.addEventListener('pointerup', e => {
+        e.stopPropagation();
+        if (t0 && Math.hypot(e.clientX - t0[0], e.clientY - t0[1]) < 12) run();
+        t0 = null;
+      });
+      b.addEventListener('pointercancel', () => { t0 = null; });
+      b.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); run(); });
+      ['touchstart', 'touchend', 'mousedown'].forEach(t => b.addEventListener(t, e => e.stopPropagation()));
+    }
+    function esc(t) { return String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
     function clearPois() {
       if (poiL) { map.removeLayer(poiL); poiL = null; }
       near.innerHTML = ''; lastNearKey = '';
     }
-    function popupHtml(p) {
-      const kind = KIND[p.kind] || 'Spot';
-      const dist = p.m < 100 ? 'Nearby' : (p.m < 1609 ? Math.round(p.m) + ' m' : (p.m / 1609.34).toFixed(1) + ' mi');
-      return '<div class="cpop"><b>' + esc(p.name) + '</b><br>' + esc(kind) + ' · ' + dist +
-        '<div style="display:flex;gap:6px;margin-top:6px"><button type="button" class="pbtn joyGo">Route here</button></div></div>';
-    }
-    function esc(t) { return String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
     function paintPois(force) {
       if (!on) return;
       const ll = opts.getPos && opts.getPos();
@@ -201,20 +215,25 @@ body.gcm-navigating #joyPill,body.gcm-navigating #joyAsk,body.gcm-navigating #jo
           icon: L.divIcon({ className: 'tapm joy-mark', html: '<div class="joy-pin" title="' + esc(p.name) + '">' + (EMO[p.kind] || '⭐') + '</div>', iconSize: [44, 44], iconAnchor: [22, 22] }),
           zIndexOffset: 400, keyboard: false,
         });
-        m.bindPopup(popupHtml(p), { autoPanPaddingTopLeft: L.point(10, 80) });
-        m.on('popupopen', e => {
-          const rootEl = e.popup.getElement(); if (!rootEl) return;
-          const go = rootEl.querySelector('.joyGo');
-          if (go) go.onclick = ev => { ev.preventDefault(); ev.stopPropagation(); map.closePopup(); api.routeHere(p); };
+        // Tapping a glowing spot routes there right away (no popup step).
+        let t0 = null, lastTap = 0;
+        const go = () => { const now = Date.now(); if (now - lastTap < 700) return; lastTap = now; api.routeHere(p); };
+        m.on('add', () => {
+          const node = m.getElement(); if (!node || node._joyTap) return; node._joyTap = 1;
+          L.DomEvent.on(node, 'pointerdown', e => { t0 = [e.clientX, e.clientY]; L.DomEvent.stopPropagation(e); });
+          L.DomEvent.on(node, 'pointerup', e => { L.DomEvent.stopPropagation(e); if (t0 && Math.hypot(e.clientX - t0[0], e.clientY - t0[1]) < 12) go(); t0 = null; });
+          L.DomEvent.on(node, 'click', e => { L.DomEvent.stop(e); go(); });
         });
-        return typeof opts.tapMarker === 'function' ? opts.tapMarker(m) : m;
+        m.on('click', e => { if (e && e.originalEvent) L.DomEvent.stop(e.originalEvent); go(); });
+        return m;
       });
       poiL = L.layerGroup(marks).addTo(map);
       near.innerHTML = '';
       list.slice(0, 5).forEach(p => {
         const b = doc.createElement('button'); b.type = 'button';
         b.textContent = (EMO[p.kind] || '⭐') + ' ' + p.name;
-        b.onclick = () => { map.setView([p.lat, p.lon], Math.max(map.getZoom(), 16)); const mk = marks[list.indexOf(p)]; if (mk) mk.openPopup(); };
+        b.setAttribute('aria-label', 'Route to ' + p.name);
+        bindTap(b, () => api.routeHere(p));
         near.appendChild(b);
       });
       paintUi();
@@ -237,6 +256,7 @@ body.gcm-navigating #joyPill,body.gcm-navigating #joyAsk,body.gcm-navigating #jo
         if (on || blocked()) return false;
         if (doc.body.classList.contains('gcm-navigating')) return false;
         on = true; following = true; ask.hidden = true; asked = true;
+        if (opts.onStart) opts.onStart();
         doc.body.classList.add('gcm-joyride');
         if (opts.locate) opts.locate();
         startSpark();
@@ -249,6 +269,7 @@ body.gcm-navigating #joyPill,body.gcm-navigating #joyAsk,body.gcm-navigating #jo
         on = false; following = false;
         doc.body.classList.remove('gcm-joyride', 'gcm-joy-still');
         stopSpark(); clearPois(); paintUi();
+        if (opts.onEnd) opts.onEnd();
       },
       routeHere(p) {
         api.end();

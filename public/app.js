@@ -22,7 +22,7 @@ const streetL=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZ
 const satL=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxNativeZoom:19,maxZoom:20,attribution:'Tiles © Esri'});
 streetL.addTo(map);
 let basemap='street';
-function setBasemap(kind){const sat=kind==='sat';if(sat){if(map.hasLayer(streetL))map.removeLayer(streetL);if(!map.hasLayer(satL))satL.addTo(map)}else{if(map.hasLayer(satL))map.removeLayer(satL);if(!map.hasLayer(streetL))streetL.addTo(map)}basemap=sat?'sat':'street';document.body.classList.toggle('gcm-sat',sat);const b=$('sat');if(b){b.textContent=sat?'Map':'Satellite';b.title=sat?'Show street map':'Show satellite imagery';b.setAttribute('aria-label',sat?'Show street map':'Show satellite imagery');b.setAttribute('aria-pressed',sat?'true':'false')}if(layer){shown={};layer.clearLayers();refresh()}}
+function setBasemap(kind){const sat=kind==='sat';if(sat){if(map.hasLayer(streetL))map.removeLayer(streetL);if(!map.hasLayer(satL))satL.addTo(map)}else{if(map.hasLayer(satL))map.removeLayer(satL);if(!map.hasLayer(streetL))streetL.addTo(map)}basemap=sat?'sat':'street';document.body.classList.toggle('gcm-sat',sat);const b=$('sat');if(b){b.checked=sat;b.setAttribute('aria-checked',sat?'true':'false')}if(layer){shown={};layer.clearLayers();refresh()}}
 function toggleBasemap(){setBasemap(basemap==='sat'?'street':'sat')}
 window.setBasemap=setBasemap;window.toggleBasemap=toggleBasemap;
 const renderer=L.canvas({tolerance:8});
@@ -321,7 +321,7 @@ function locate(p0){p0=p0&&p0.coords?p0:null;if(!navigator.geolocation){$('sub')
  const err=e=>{$('showloc').textContent='📍 Show my location';$('sub').textContent=e.code===1?'Location is blocked. Turn it on in Settings › Safari › Location.':'Couldn’t find you: '+e.message};
  if(watching){if(p0){first=true;ok(p0);return}navigator.geolocation.getCurrentPosition(p=>{first=true;ok(p)},err,{enableHighAccuracy:true});return}
  watching=true;navigator.geolocation.watchPosition(ok,err,{enableHighAccuracy:true,maximumAge:0});if(p0)ok(p0)}  // maximumAge 0: never a cached fix, so turns are judged on where you are now (t451u)
-$('loc').onclick=locate;if($('sat'))$('sat').onclick=toggleBasemap;$('showloc').onclick=locate;$('useme').onmousedown=e=>e.preventDefault();$('useme').onclick=()=>{$('sugg').style.display='none';if(myLL)setField(active||'from',{me:true});else{active=null;locate()}};window.fakeLocate=(lat,lng)=>{myLL=L.latLng(lat,lng);if(!me){me=meMarker(myLL)}setField('from',{me:true});if(window.gcmJoyride)window.gcmJoyride.fix({latitude:lat,longitude:lng})};
+$('loc').onclick=locate;if($('sat'))$('sat').onchange=e=>setBasemap(e.target.checked?'sat':'street');$('showloc').onclick=locate;$('useme').onmousedown=e=>e.preventDefault();$('useme').onclick=()=>{$('sugg').style.display='none';if(myLL)setField(active||'from',{me:true});else{active=null;locate()}};window.fakeLocate=(lat,lng)=>{myLL=L.latLng(lat,lng);if(!me){me=meMarker(myLL)}setField('from',{me:true});if(window.gcmJoyride)window.gcmJoyride.fix({latitude:lat,longitude:lng})};
 // ---- fast search: local index (instant) + Photon autocomplete + Nominatim fallback ----
 const qcache=new Map();let POIS=[],nameAt=null,qseq=0,tmr;
 
@@ -585,7 +585,7 @@ function sizeSheet(){sheet.style.height=DESK()?'':Math.round(vh()*0.85)+'px'}
 function snaps(){const H=sheet.offsetHeight,c=Math.max(0,H-shead.offsetHeight-6);if(DESK())return{full:0,half:0,collapsed:c};return{full:0,half:Math.max(0,H-vh()*0.35),collapsed:c}}
 let curY=0;
 function place(y){curY=y;sheet.style.transform=`translate3d(0,${y}px,0)`;const vis=sheet.offsetHeight-y;
- const locBot=DESK()?24:(vis+14);$('loc').style.bottom=locBot+'px';if($('sat'))$('sat').style.bottom=(locBot+62)+'px';if(window.gcmJoyride)window.gcmJoyride.place();$('chev').textContent=snap==='collapsed'?'⌃':'⌄'}
+ const locBot=DESK()?24:(vis+14);$('loc').style.bottom=locBot+'px';if(window.gcmJoyride)window.gcmJoyride.place();$('chev').textContent=snap==='collapsed'?'⌃':'⌄'}
 function setSnap(n){snap=n;place(snaps()[n])}
 window.setSnap=setSnap;window.getSnap=()=>snap;
 const ORDER=['collapsed','half','full'];
@@ -643,7 +643,13 @@ const follow=GCMFollow.controller({map,getRoute:()=>liveSteps,reroute:liveRerout
  onStart:()=>{if(window.gcmJoyride)window.gcmJoyride.end();if(GCMNavFx.unlockAudio)GCMNavFx.unlockAudio();liveSaid='';navPlan.reset();GCMNavFx.resetTrip();if(navFlag)navFlag.remove();const fl=end||(liveSteps&&liveSteps.pts[liveSteps.pts.length-1]);navFlag=fl?GCMNavFx.flag(L,map,fl):null;if(!watching)locate();setSnap('collapsed');navBar().classList.add('show');$('mapNavT').textContent=liveSteps.steps[0].text;$('mapNavS').textContent='';navSay(liveSteps.steps[0].text);if(myLL)liveNavFix({latitude:myLL.lat,longitude:myLL.lng})},
  onEnd:()=>{if(navFlag){navFlag.remove();navFlag=null}navTrim(0);if($('mapNav'))$('mapNav').classList.remove('show');navVoice.stop();if(GCMNavFx.stopAudio)GCMNavFx.stopAudio();if(GCMNavFx.dismiss)GCMNavFx.dismiss();setSnap('half')}});
 window.gcmFollow=follow;
-window.gcmJoyride=window.GCMJoyride&&GCMJoyride.attach({map,L,getPos:()=>myLL,getPois:()=>POIS,getGolf:()=>GOLF,hasDest:()=>!!(to||routeG||navOn()),locate:()=>{if(!watching)locate()},routeHere:(lat,lon,name)=>{map.closePopup();const ll=L.latLng(lat,lon);if(!from||(from.ll&&from.ll.distanceTo(ll)<20)){if(myLL)from={me:true};else{from=null;locate()}}setField('to',{ll,label:name})},followPaint:()=>follow&&follow.paintHeading(),tapMarker});
+window.gcmJoyride=window.GCMJoyride&&GCMJoyride.attach({map,L,getPos:()=>myLL,getPois:()=>POIS,getGolf:()=>GOLF,hasDest:()=>!!(to||routeG||navOn()),locate:()=>{if(!watching)locate()},routeHere:(lat,lon,name)=>{map.closePopup();const ll=L.latLng(lat,lon);joyPrev=null;from=myLL?{me:true}:(from||null);if(!from)locate();setField('to',{ll,label:name})},followPaint:()=>follow&&follow.paintHeading(),tapMarker,
+ // Joyride is clean live drive mode (Max t894u/t895u): remember the planner state on entry and,
+ // when Joyride ends without a destination, put it back so no stray "Start set" card is left behind
+ // (locate() sets start = me on its first fix while Joyride is on).
+ onStart:()=>{joyPrev={from,to}},
+ onEnd:()=>{const prev=joyPrev;joyPrev=null;if(prev&&!to&&!routeG&&!navOn()){from=prev.from||null;active=null;sync();window.state=st()}}});
+let joyPrev=null;
 if(window.gcmJoyride)window.gcmJoyride.place();
 // Tap a step to zoom to where it starts; this pauses follow until Recenter.
 $('steps').addEventListener('click',e=>{const d=e.target.closest('.st[data-ll]');if(!d)return;const [a,b]=d.dataset.ll.split(',').map(Number);follow.pause();map.setView([a,b],18)});
@@ -651,7 +657,7 @@ $('steps').addEventListener('click',e=>{const d=e.target.closest('.st[data-ll]')
 (function(){const O=window.GCMOffline,b=$('cOff'),n=$('offNote');if(!O||!b){if(b)b.style.display='none';return}let busy=false;
  async function paint(){if(busy||!window.REG)return;const r=window.REG;b.style.display=r.general?'none':'';if(r.general){n.textContent='';return}const m=O.list()[r.id];
   if(m){b.textContent='✅ '+r.name+' downloaded';n.textContent=`Saved ${O.fmtDate(m.at)} (${O.fmtBytes(m.bytes)}). Updates itself when you are online. Tap to remove.`}
-  else{const sz=await O.sizeOf(r.id);b.textContent='⬇️ Download '+r.name+' for offline'+(sz?` (${O.fmtBytes(sz)})`:'');n.textContent='Roads, routing and directions keep working with no signal. Street map images need a connection.'}}
+  else{const sz=await O.sizeOf(r.id);b.textContent='⬇️ Download '+r.name+' for offline'+(sz?` (${O.fmtBytes(sz)})`:'');n.textContent=''}}
  b.onclick=async()=>{const r=window.REG;if(!r||busy)return;if(O.isDownloaded(r.id)){if(confirm(`Remove the offline copy of ${r.name}?`)){await O.remove(r.id);paint()}return}
   busy=true;b.disabled=true;try{await O.download(r.id,{onProgress:(d,t,by)=>{b.textContent=`⬇️ Downloading ${Math.round(100*d/t)}% (${O.fmtBytes(by)})`}});}catch(e){n.textContent='Download failed. Check your connection and try again.'}busy=false;b.disabled=false;paint()};
  window.addEventListener('gcm-offline-refreshed',paint);let last='';setInterval(()=>{const id=window.REG&&window.REG.id;if(id&&id!==last){last=id;paint()}},1000);window.paintOffline=paint})();
