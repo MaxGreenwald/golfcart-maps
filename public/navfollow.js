@@ -18,7 +18,44 @@
     BEARING_DEADBAND: 5,   // ignore bearing changes smaller than this (degrees), so the map doesn't jitter
     BEARING_AHEAD_M: 25,   // route bearing is measured over this stretch ahead of the dot
     ROTATE_MS: 600,        // ease time for a turn
+    ETA_DEFAULT_MS: 6.7,   // ~15 mph cart cruise default (matches PTC path limit and typical cart driving)
+    ETA_MIN_MS: 4.5,       // ~10 mph floor so slowing for a bridge or pedestrian cannot blow up ETA
+    ETA_MAX_MS: 9.0,       // ~20 mph ceiling for cart ETA
+    ETA_MOVE_MS: 3.0,      // ~6.7 mph: only cruising fixes update the smoothed speed estimate
+    ETA_ALPHA: 0.15,       // heavy EMA smoothing on live GPS speed
+    ETA_HYST_MIN: 0.35,    // half-minute boundary deadband so displayed minutes do not bounce
   };
+  function etaMinutes(distM) {
+    if (!Number.isFinite(distM) || distM <= 0) return 1;
+    return Math.max(1, Math.round(distM / C.ETA_DEFAULT_MS / 60));
+  }
+  // Smoothed, tightly clamped ETA estimator: ignores stopped/slow fixes and applies hysteresis to rounded minutes.
+  function etaTracker(o) {
+    o = Object.assign({
+      defMs: C.ETA_DEFAULT_MS, minMs: C.ETA_MIN_MS, maxMs: C.ETA_MAX_MS,
+      moveMs: C.ETA_MOVE_MS, alpha: C.ETA_ALPHA, hystMin: C.ETA_HYST_MIN,
+    }, o || {});
+    let smoothMs = o.defMs, lastMin = null;
+    return {
+      update(remainingM, speed) {
+        if (!Number.isFinite(remainingM)) return null;
+        if (Number.isFinite(speed) && speed >= o.moveMs) {
+          const clamped = Math.max(o.minMs, Math.min(o.maxMs, speed));
+          smoothMs = smoothMs + o.alpha * (clamped - smoothMs);
+        }
+        const v = Math.max(o.minMs, Math.min(o.maxMs, smoothMs));
+        const rawMin = Math.max(0, remainingM) / v / 60;
+        let min;
+        if (remainingM <= 0) min = 1;
+        else if (lastMin != null && Math.abs(rawMin - lastMin) < 0.5 + o.hystMin) min = lastMin;
+        else min = Math.max(1, Math.round(rawMin));
+        lastMin = min;
+        return { min, speed: v, sec: min * 60 };
+      },
+      speed: () => smoothMs,
+      reset() { smoothMs = o.defMs; lastMin = null; },
+    };
+  }
   const rad = Math.PI / 180;
   function hav(a, b) {
     const dl = (b[0] - a[0]) * rad, dn = (b[1] - a[1]) * rad;
@@ -480,6 +517,46 @@ body.gcm-navigating #navCtl #navRecenter{border:2px solid #d6e2ee}
     }
     let timer = 0, rerouting = false, moving = 0, previewing = false;
     let mapBearing = null; // unwrapped; null = north-up
+    const etaCalc = etaTracker();
+    // Keep the phone screen awake during live navigation (Web Wake Lock + optional native hook for iOS/Android).
+    let wake = null, visWired = false;
+    function notifyNativeWake(on) {
+      try {
+        const h = root.webkit && root.webkit.messageHandlers && root.webkit.messageHandlers.gcmwake;
+        if (h) h.postMessage({ keepAwake: !!on });
+      } catch (_) {}
+      try { if (typeof root.GCMNativeWake === 'function') root.GCMNativeWake(!!on); } catch (_) {}
+    }
+    function acquireWake() {
+      if (!navigating) return;
+      notifyNativeWake(true);
+      try {
+        const wl = root.navigator && root.navigator.wakeLock;
+        if (!wl || !wl.request || wake) return;
+        wl.request('screen').then(s => {
+          if (!navigating) { try { s.release(); } catch (_) {} return; }
+          wake = s;
+          try { s.addEventListener('release', () => { if (wake === s) wake = null; }); } catch (_) {}
+        }).catch(() => {});
+      } catch (_) {}
+    }
+    function releaseWake() {
+      notifyNativeWake(false);
+      if (!wake) return;
+      const s = wake; wake = null;
+      try { s.release(); } catch (_) {}
+    }
+    function onVisChange() {
+      if (!navigating) return;
+      if (typeof document !== 'undefined' && document.visibilityState === 'visible') {
+        acquireWake();
+        if (opts.onResume) opts.onResume();
+      }
+    }
+    if (typeof document !== 'undefined' && !visWired) {
+      visWired = true;
+      document.addEventListener('visibilitychange', onVisChange);
+    }
     const rot = rotator(map);
     const ctl = document.createElement('div');
     ctl.id = 'navCtl';
@@ -664,8 +741,9 @@ body.gcm-navigating #navCtl #navRecenter{border:2px solid #d6e2ee}
       start() {
         if (navigating) return;
         if (opts.canStart && !opts.canStart()) return;
-        navigating = true; following = true; track.reset(); startedAt = Date.now(); touching = false;
+        navigating = true; following = true; track.reset(); etaCalc.reset(); startedAt = Date.now(); touching = false;
         tripEngaged = false;
+        acquireWake();
         tripOrigin = last && Number.isFinite(last.latitude) && Number.isFinite(last.longitude) ? [last.latitude, last.longitude] : null;
         if (root.gcmBeginNav) root.gcmBeginNav(tripOrigin ? tripOrigin[0] : null, tripOrigin ? tripOrigin[1] : null);
         else phoneTrack('route_started');
@@ -679,7 +757,7 @@ body.gcm-navigating #navCtl #navRecenter{border:2px solid #d6e2ee}
       },
       end() {
         if (!navigating) return;
-        navigating = false; following = false; clearTimeout(timer); track.reset(); stopCompass();
+        navigating = false; following = false; clearTimeout(timer); track.reset(); etaCalc.reset(); stopCompass(); releaseWake();
         paintBtns();
         if (root.gcmEndNav && !(root.GCMCarPlay && root.GCMCarPlay.guiding && root.GCMCarPlay.guiding())) root.gcmEndNav();
         if (opts.onEnd) opts.onEnd();
@@ -687,13 +765,14 @@ body.gcm-navigating #navCtl #navRecenter{border:2px solid #d6e2ee}
       recenter() { following = true; paintBtns(); if (last) center([last.latitude, last.longitude]); aimBearing(); },
       pause() { if (navigating && following) { following = false; paintBtns(); } },
       paintHeading: () => paintHeading(true),
-      // Bottom nav bar line: time and distance left (remaining metres; speed m/s, cart default ~18 mph).
+      // Bottom nav bar line: time and distance left (remaining metres; smoothed, clamped cart speed).
       eta(remainingM, speed) {
         const el = $b('navEta');
         if (!el || !Number.isFinite(remainingM)) return;
-        const v = Number.isFinite(speed) && speed > 2 ? speed : 8;
-        const min = Math.max(1, Math.round(remainingM / v / 60)), mi = remainingM / 1609.34;
-        const t = new Date(Date.now() + remainingM / v * 1000);
+        const res = etaCalc.update(remainingM, speed);
+        if (!res) return;
+        const min = res.min, mi = remainingM / 1609.34;
+        const t = new Date(Date.now() + res.sec * 1000);
         const html = min + ' min<small>' + (mi < 10 ? mi.toFixed(1) : Math.round(mi)) + ' mi · arrive ' + t.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + '</small>';
         if (el.innerHTML !== html) el.innerHTML = html;
       },
@@ -718,7 +797,7 @@ body.gcm-navigating #navCtl #navRecenter{border:2px solid #d6e2ee}
     return course;
   }
 
-  const api = { C, P, engine, travelCourseOf, voice, webEngine, nativeEngine, bestEngine, setMuted, isMuted: () => muted, MUTE_KEY, promptPlan, offTracker, compassFrom, pickHeading, routeBearing, bearingAt, nextBearing, courseHeading, pointAt, controller, faceSide, get DOT() { return dotHtml(); }, CART, ICON_KEY, refreshIcon, setIconFromFile, resetIcon };
+  const api = { C, P, etaMinutes, etaTracker, engine, travelCourseOf, voice, webEngine, nativeEngine, bestEngine, setMuted, isMuted: () => muted, MUTE_KEY, promptPlan, offTracker, compassFrom, pickHeading, routeBearing, bearingAt, nextBearing, courseHeading, pointAt, controller, faceSide, get DOT() { return dotHtml(); }, CART, ICON_KEY, refreshIcon, setIconFromFile, resetIcon };
   if (typeof module === 'object' && module.exports) module.exports = api;
   root.GCMFollow = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
