@@ -366,33 +366,33 @@ class GolfLayer(unittest.TestCase):
         )
 
     def test_satellite_toggle_switches_street_and_imagery(self):
+        # guard-change: Max t896u moved the Satellite button off the map overlay into Settings,
+        # so this now checks there is no floating Satellite button and drives the Settings switch.
         pg = self.page()
         self.wait_pins(pg)
-        self.assertTrue(pg.locator("#sat").is_visible())
-        self.assertEqual(pg.locator("#sat").inner_text(), "Satellite")
-        self.assertEqual(pg.get_attribute("#sat", "aria-pressed"), "false")
+        self.assertEqual(pg.locator("button#sat, .fab#sat").count(), 0)
+        self.assertEqual(pg.locator("#setPanel label[for=sat] #sat").count(), 1)
+        self.assertFalse(pg.evaluate("document.getElementById('sat').checked"))
         street = self.tile_srcs(pg)
         self.assertTrue(any("tile.openstreetmap.org" in src for src in street), street[:4])
-        loc = pg.locator("#loc").bounding_box()
-        sat = pg.locator("#sat").bounding_box()
-        chips = pg.locator("#chips").bounding_box()
-        self.assertIsNotNone(loc)
-        self.assertIsNotNone(sat)
-        self.assertLess(sat["y"] + sat["height"], loc["y"] + 1)
-        self.assertGreaterEqual(sat["x"], 0)
-        self.assertLessEqual(sat["x"] + sat["width"], pg.viewport_size["width"] + 1)
-        self.assertGreater(sat["y"], chips["y"] + chips["height"] - 1)
-        pg.click("#sat")
+        pg.evaluate("setSnap('full')")
+        pg.locator("label[for=sat]").scroll_into_view_if_needed()
+        self.assertTrue(pg.locator("label[for=sat]").is_visible())
+        row = pg.locator("label[for=sat]").bounding_box()
+        panel = pg.locator("#setPanel").bounding_box()
+        self.assertIsNotNone(row)
+        self.assertGreaterEqual(row["x"], panel["x"] - 1)
+        self.assertLessEqual(row["x"] + row["width"], panel["x"] + panel["width"] + 1)
+        pg.click("label[for=sat]")
         pg.wait_for_function("document.body.classList.contains('gcm-sat')")
-        self.assertEqual(pg.locator("#sat").inner_text(), "Map")
-        self.assertEqual(pg.get_attribute("#sat", "aria-pressed"), "true")
+        self.assertTrue(pg.evaluate("document.getElementById('sat').checked"))
         pg.wait_for_function(
             "() => [...document.querySelectorAll('.leaflet-tile-pane img')].some(i => i.src.includes('server.arcgisonline.com'))",
             timeout=10000,
         )
-        pg.click("#sat")
+        pg.click("label[for=sat]")
         pg.wait_for_function("!document.body.classList.contains('gcm-sat')")
-        self.assertEqual(pg.locator("#sat").inner_text(), "Satellite")
+        self.assertFalse(pg.evaluate("document.getElementById('sat').checked"))
         pg.wait_for_function(
             "() => [...document.querySelectorAll('.leaflet-tile-pane img')].some(i => i.src.includes('tile.openstreetmap.org'))",
             timeout=10000,
