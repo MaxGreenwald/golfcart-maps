@@ -132,6 +132,8 @@ jobs:
         run: node --test tests/nav.test.mjs
       - name: Live navigation (off-route timer, reroute debounce, heading)
         run: node --test tests/navfollow.test.mjs
+      - name: PTC and Venice nav stability (ETA, wake lock, GPS recovery, reroute, cart paths, snapping)
+        run: node --test tests/ptc_nav_stability.test.mjs
       - name: Joyride nearby spots and cruise helpers
         run: node --test tests/joyride.test.mjs
       - name: One nav engine for phone and CarPlay (AGENTS.md rule 35)

@@ -145,17 +145,17 @@ function summarize(parts,H){let dist=0,stretches=[],cur=null,line=[];const legs=
 window.popSet=f=>{if(!covers(window._pll)&&!GCMAnywhere.inUS(window._pll.lat,window._pll.lng))return;map.closePopup();setField(f,{ll:window._pll,label:lbl(window._pll)})};
 const ft=m=>GCMRouter.shownFeet(m)+' ft',mi=m=>(m/1609.34).toFixed(1)+' mi';
 let routing=false,routeGen=0;
-async function route(){if(window.PAY&&PAY.blockRoute(start,end))return null;const gen=++routeGen;window._routeFail='';$('title').innerHTML='<span class="spin">🛺</span> Finding a cart-friendly route…';$('sub').textContent='';
+async function route(opts){const isReroute=!!(opts&&opts.reroute);if(!isReroute&&window.PAY&&PAY.blockRoute(start,end))return null;const gen=++routeGen;if(!isReroute){window._routeFail='';$('title').innerHTML='<span class="spin">🛺</span> Finding a cart-friendly route…';$('sub').textContent=''}
  // Max t590u/t591u: the route's two ends pick the area first (one mapped town, else general US roads, else not covered).
- const area=await fitArea([start,end]);if(gen!==routeGen)return null;if(area==='out'){routeOut(outMsg(GCMAnywhere.inUS(start.lat,start.lng)?end:start));return null}
- if(REG&&REG.general)return routeGeneral(gen);const P=0.06;const roadsOk=await ensure(Math.min(start.lat,end.lat)-P,Math.min(start.lng,end.lng)-P,Math.max(start.lat,end.lat)+P,Math.max(start.lng,end.lng)+P);if(gen!==routeGen)return null;if(!roadsOk){showTileError();return null}if(routeG)map.removeLayer(routeG);routeG=null;const [a,da,a2]=nearest(start),[b,db,b2]=nearest(end);
+ const area=await fitArea([start,end]);if(gen!==routeGen)return null;if(area==='out'){if(!isReroute)routeOut(outMsg(GCMAnywhere.inUS(start.lat,start.lng)?end:start));return null}
+ if(REG&&REG.general)return routeGeneral(gen);const P=0.06;const roadsOk=await ensure(Math.min(start.lat,end.lat)-P,Math.min(start.lng,end.lng)-P,Math.max(start.lat,end.lat)+P,Math.max(start.lng,end.lng)+P);if(gen!==routeGen)return null;if(!roadsOk){if(!isReroute)showTileError();return null}if(!isReroute){if(routeG)map.removeLayer(routeG);routeG=null}const [a,da,a2]=nearest(start),[b,db,b2]=nearest(end);
  await new Promise(r=>setTimeout(r,0));if(gen!==routeGen)return null;const deadline=Date.now()+GCMRouter.ROUTE_BUDGET_MS;const stateLeft={n:GCMRouter.ROUTE_STATE_BUDGET};let parts=null,H=null,stat={};
  const take=async(s,t,back)=>{if(s==null||t==null)return false;const r=await astarOff(s,t,back,deadline,stateLeft.n);if(gen!==routeGen)return 'stale';stat=r.stat||{};stateLeft.n=Math.max(0,stateLeft.n-((stat.expanded)||0));parts=r.parts;return !!parts};
  const step=async(s,t,back)=>{const got=await take(s,t,back);if(got==='stale')return 'stale';if(got)return 'hit';if(stat.reason==='timeout'||stat.reason==='budget')return 'stop';return 'next'};
  if(routeHeading!=null&&b!=null){H=GCMRouter.aheadStart(D,buckets,start,routeHeading,{cls:cls,G:G});if(H){for(const y of [b,b2]){const got=await step(H.node,y,H.backSeg);if(got==='stale')return null;if(got!=='next')break}if(!parts)H=null}}routeHeading=null;
  if(!parts&&a!=null&&b!=null&&stat.reason!=='timeout'&&stat.reason!=='budget'){for(const [x,y] of [[a,b],[a2,b],[a,b2],[a2,b2]]){const got=await step(x,y,null);if(got==='stale')return null;if(got!=='next')break}}
  if(gen!==routeGen)return null;$('acts').style.display='flex';
- if(!parts){liveNavSet(null);const stopped=stat.reason==='timeout'||stat.reason==='budget';const why=a==null||b==null?'no_road_nearby':stopped?'other':'no_legal_route';trackRoute(false,null,why);const copy=a==null||b==null?'No road near one of those points. Try a pin closer to a street.':GCMRule.routeStop(RULE,{risky:!!risky,reason:stopped?'timeout':'none'});window._routeFail=copy;$('title').innerHTML=stopped?'⏱ Search stopped':'🚫 No legal route';$('sub').innerHTML=copy;if(why==='no_legal_route'){$('sub').insertAdjacentHTML('beforeend','<br><button type="button" class="chip" id="deadRpt">🚩 Is there a road we have wrong?</button>');$('deadRpt').onclick=deadEndReport;offerRouteRecovery(gen)}$('steps').innerHTML='';$('range').style.display='none';setSnap('half');return null}
+ if(!parts){if(isReroute&&liveSteps)return null;liveNavSet(null);const stopped=stat.reason==='timeout'||stat.reason==='budget';const why=a==null||b==null?'no_road_nearby':stopped?'other':'no_legal_route';trackRoute(false,null,why);const copy=a==null||b==null?'No road near one of those points. Try a pin closer to a street.':GCMRule.routeStop(RULE,{risky:!!risky,reason:stopped?'timeout':'none'});window._routeFail=copy;$('title').innerHTML=stopped?'⏱ Search stopped':'🚫 No legal route';$('sub').innerHTML=copy;if(why==='no_legal_route'){$('sub').insertAdjacentHTML('beforeend','<br><button type="button" class="chip" id="deadRpt">🚩 Is there a road we have wrong?</button>');$('deadRpt').onclick=deadEndReport;offerRouteRecovery(gen)}$('steps').innerHTML='';$('range').style.display='none';setSnap('half');return null}
  const r=summarize(parts,H);r.ahead=!!H;return showRoute(r,gen,{a,b,a2,b2,da,db,deadline,stateLeft})}
 // Probe a vehicle rule and risky flag on the loaded roads. A different vehicle
 // rebuilds a temporary graph so the live map graph stays on the current mode.
@@ -186,7 +186,7 @@ async function offerRouteRecovery(gen){if(gen!==routeGen||!REG||REG.general||!st
  if($('tryLsv'))$('tryLsv').onclick=()=>setVeh('lsv');
  if($('allowRisky'))$('allowRisky').onclick=applyRiskyRecover}
 // Draw a found route: line, title, summary, range, steps, live nav. x.general: a route from general road data (anywhere.js).
-async function showRoute(r,gen,x){const {a,b,a2,b2,da,db,deadline,stateLeft}=x;trackRoute(true,r.dist/1609.34);routeG=L.layerGroup().addTo(map);
+async function showRoute(r,gen,x){const {a,b,a2,b2,da,db,deadline,stateLeft}=x;trackRoute(true,r.dist/1609.34);if(routeG)map.removeLayer(routeG);routeG=L.layerGroup().addTo(map);
  const all=[];r.legs.forEach(l=>all.push(...l.p));const ll=all.map(p=>[p[1],p[0]]);
  // Opaque casing wider than legal roads (weight ~3.2) so the path stays obvious
  // on a phone, especially over bright green. Blue matches the legend swatch.
@@ -196,7 +196,7 @@ async function showRoute(r,gen,x){const {a,b,a2,b2,da,db,deadline,stateLeft}=x;t
  // Kept so navigation can trim the line behind the rider (Max t446u, navTrim).
  routeLines=[['#0b3a78',22],['#fff',18],['#1d6fe0',12]].map(([color,weight])=>L.polyline(ll,{...rs,color,weight,interactive:false}).addTo(routeG));routeFull=ll;
  r.stretches.forEach(s=>L.polyline(s.p.map(p=>[p[1],p[0]]),{...rs,color:'#ffc400',weight:12}).addTo(routeG).bindTooltip(`Risky: ${ft(s.len)} on ${s.name}`));
- const min=Math.max(1,Math.round(r.dist/1609.34/22*60));
+ const min=window.GCMFollow&&GCMFollow.etaMinutes?GCMFollow.etaMinutes(r.dist):Math.max(1,Math.round(r.dist/6.7/60));
  $('title').innerHTML=r.stretches.length?`⚠️ ${min} min · ${mi(r.dist)}`:`🛺 ${min} min · ${mi(r.dist)}`;
  $('sub').innerHTML=x.general?`<span class="anyw" id="anyWarn">⚠️ ${esc(GCMAnywhere.WARNING)}</span>`:r.stretches.length?`Includes <b>${r.stretches.length}</b> risky stretch${r.stretches.length>1?'es':''} (${r.stretches.map(s=>ft(s.len)).join(', ')}) on faster roads.`:(RULE.designated_only?'All on cart paths & designated roads 🌴':(r.legs.some(l=>l.u)?`Mostly ≤${RULE.max_posted} mph roads; <b>❓ ${mi(r.legs.filter(l=>l.u).reduce((a,l)=>a+l.s._len,0))} with no posted limit, check signs</b>`:`All on roads ≤${RULE.max_posted} mph 🌴`))+ruleNotes()+(da>150||db>150?' · snapped to nearest legal road':'');
  r.back=x.general?r.dist:await backDist(a,b,a2,b2,r.dist,deadline,stateLeft);if(gen!==routeGen)return null;renderRange(r);if(r.legs.some(l=>l.a&&!l.a.text))$('sub').innerHTML+=' · <span class="advw">⚠️ Uses a Del Mar road still posted 40–45 mph until Nov 19, 2026</span>';if(r.legs.some(l=>l.a&&l.a.text))$('sub').innerHTML+=' · <span class="advw">⚠️ Uses a road where posted signs may not match our data. Check signs</span>';$('steps').innerHTML=r.steps.filter(s=>s.d>15).map(s=>`<div class="st" role="button" tabindex="0" data-ll="${s.ll.join(',')}"><span class="badge ${s.f?'y':''}">${s.f?ft(s.d):mi(s.d)}</span><span>${s.f?'⚠️ Risky: ':s.u?'❓ Speed unknown — check signs: ':''}${s.n}${s.f&&s.sp&&s.sp!=99?` (${s.sp} mph)`:''}${s.a?`<br><span class="advw">⚠️ ${advText(s.a)}</span>`:''}</span></div>`).join('');
@@ -309,18 +309,25 @@ $('cNorm').onclick=()=>setRisky(false);function riskyHelpText(){return 'Risky mo
 $('vehCart').onchange=e=>setVeh(e.target.checked?'golf_cart':'lsv');
 $('cRisk').onclick=()=>{let ack=null;try{ack=localStorage.getItem('gcm-risky-ack')}catch(_){}if(ack||risky)setRisky(true);else riskyWarn()};
 
-let me,meAcc,myLL=null,watching=false;
+let me,meAcc,myLL=null,myCoords=null,watching=false,watchId=null,lastFixAt=0,geoRetry=0,geoWatchdog=0,geoOkFn=null,geoErrFn=null,geoVisWired=false;
+const GEO_OPTS={enableHighAccuracy:true,maximumAge:0,timeout:15000};
+function startGeoWatch(){if(!navigator.geolocation||!geoOkFn)return;clearTimeout(geoRetry);geoRetry=0;if(watchId!=null){try{navigator.geolocation.clearWatch(watchId)}catch(_){}watchId=null}watchId=navigator.geolocation.watchPosition(geoOkFn,geoErrFn,GEO_OPTS)}
+function ensureGeoRecovery(){if(geoVisWired)return;geoVisWired=true;
+ const onResume=()=>{if(watching)startGeoWatch()};
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')onResume()});
+ addEventListener('pageshow',onResume);
+ geoWatchdog=setInterval(()=>{if(watching&&navOn()&&lastFixAt&&Date.now()-lastFixAt>15000){lastFixAt=Date.now();startGeoWatch()}},5000)}
 function locate(p0){p0=p0&&p0.coords?p0:null;if(!navigator.geolocation){$('sub').textContent='Location not supported on this device.';return}
  $('showloc').textContent='📍 Finding you…';let first=true;
- const ok=p=>{myLL=L.latLng(p.coords.latitude,p.coords.longitude);const acc=p.coords.accuracy;
+ const ok=p=>{lastFixAt=Date.now();myCoords=p.coords;myLL=L.latLng(p.coords.latitude,p.coords.longitude);const acc=p.coords.accuracy;
   if(!meAcc)meAcc=L.circle(myLL,{radius:acc,color:'#1d6fe0',weight:1,fillColor:'#1d6fe0',fillOpacity:.12,interactive:false,renderer}).addTo(map);else meAcc.setLatLng(myLL).setRadius(acc);
   if(!me)me=meMarker(myLL);else me.setLatLng(myLL)
   liveNavFix(p.coords);if(window.gcmJoyride)window.gcmJoyride.fix(p.coords);if(navOn()){first=false;if(!(from&&from.me)&&!(to&&to.me))return;sync();return}
   try{const cpOn=window.GCMCarPlay&&GCMCarPlay.guiding&&GCMCarPlay.guiding();if(!cpOn&&routeG&&end&&_rtKey&&myLL.distanceTo(end)>150)_wasFar=_rtKey;if(!cpOn&&routeG&&end&&_rtKey&&_wasFar===_rtKey&&_doneKey!==_rtKey&&myLL.distanceTo(end)<40)gcmNoteArrival()}catch(_){}
   if(first){first=false;const here=myLL;fitArea([here,to&&!to.me?P(to):null]).then(a=>{if(a==='out')$('help').textContent='⚠️ '+outMsg(here)});map.setView(myLL,16);$('showloc').style.display='none';if(to&&to.me){sync();if(start&&end)route()}else setField('from',{me:true})}else if((from&&from.me)||(to&&to.me)){sync()}};
- const err=e=>{$('showloc').textContent='📍 Show my location';$('sub').textContent=e.code===1?'Location is blocked. Turn it on in Settings › Safari › Location.':'Couldn’t find you: '+e.message};
- if(watching){if(p0){first=true;ok(p0);return}navigator.geolocation.getCurrentPosition(p=>{first=true;ok(p)},err,{enableHighAccuracy:true});return}
- watching=true;navigator.geolocation.watchPosition(ok,err,{enableHighAccuracy:true,maximumAge:0});if(p0)ok(p0)}  // maximumAge 0: never a cached fix, so turns are judged on where you are now (t451u)
+ const err=e=>{if(e&&e.code===1){$('showloc').textContent='📍 Show my location';$('sub').textContent='Location is blocked. Turn it on in Settings › Safari › Location.';return}if(!navOn()){$('showloc').textContent='📍 Show my location';$('sub').textContent='Couldn’t find you: '+(e&&e.message||'signal lost')}if(watching&&!geoRetry){geoRetry=setTimeout(()=>{geoRetry=0;if(watching)startGeoWatch()},3000)}};
+ if(watching){if(p0){first=true;ok(p0);return}navigator.geolocation.getCurrentPosition(p=>{first=true;ok(p)},err,{enableHighAccuracy:true,timeout:15000});return}
+ watching=true;geoOkFn=ok;geoErrFn=err;ensureGeoRecovery();startGeoWatch();if(p0)ok(p0)}  // maximumAge 0: never a cached fix, so turns are judged on where you are now (t451u)
 $('loc').onclick=locate;if($('sat'))$('sat').onchange=e=>setBasemap(e.target.checked?'sat':'street');$('showloc').onclick=locate;$('useme').onmousedown=e=>e.preventDefault();$('useme').onclick=()=>{$('sugg').style.display='none';if(myLL)setField(active||'from',{me:true});else{active=null;locate()}};window.fakeLocate=(lat,lng)=>{myLL=L.latLng(lat,lng);if(!me){me=meMarker(myLL)}setField('from',{me:true});if(window.gcmJoyride)window.gcmJoyride.fix({latitude:lat,longitude:lng})};
 // ---- fast search: local index (instant) + Photon autocomplete + Nominatim fallback ----
 const qcache=new Map();let POIS=[],nameAt=null,qseq=0,tmr;
@@ -637,8 +644,8 @@ function liveNavFix(c){if(follow)follow.fix(c);if(!navOn()||!liveSteps)return;co
  $('mapNavT').textContent=st.arrived?liveSteps.steps[liveSteps.steps.length-1].text:st.text;$('mapNavS').textContent=st.arrived?'':GCMNav.fmtDist(st.remaining).replace('Now','under 50 ft')+' to go';if(follow)follow.eta(st.arrived?0:st.remaining,c.speed);
  if(st.arrived){/* arrival banner speaks the legend line */}else{const t=navPlan.update(st,c.speed);if(t)navSay(t)}}
 async function liveReroute(ll,course){window._navRerouting=true;routeHeading=Number.isFinite(course)?course:null;window._navRerouteCourse=routeHeading;const el=navBar();el.classList.add('show');$('mapNavT').textContent='↻ Rerouting on legal roads…';$('mapNavS').textContent='';
- try{if(!(from&&from.me)){from={me:true}}sync();await route()}finally{window._navRerouting=false}if(myLL)liveNavFix({latitude:myLL.lat,longitude:myLL.lng})}
-const follow=GCMFollow.controller({map,getRoute:()=>liveSteps,reroute:liveReroute,say:navSay,
+ try{if(!(from&&from.me)){from={me:true}}sync();await route({reroute:true})}finally{window._navRerouting=false}if(myLL)liveNavFix(myCoords||{latitude:myLL.lat,longitude:myLL.lng})}
+const follow=GCMFollow.controller({map,getRoute:()=>liveSteps,reroute:liveReroute,say:navSay,onResume:()=>{if(watching)startGeoWatch()},
  canStart:()=>!!liveSteps,
  onStart:()=>{if(window.gcmJoyride)window.gcmJoyride.end();if(GCMNavFx.unlockAudio)GCMNavFx.unlockAudio();liveSaid='';navPlan.reset();GCMNavFx.resetTrip();if(navFlag)navFlag.remove();const fl=end||(liveSteps&&liveSteps.pts[liveSteps.pts.length-1]);navFlag=fl?GCMNavFx.flag(L,map,fl):null;if(!watching)locate();setSnap('collapsed');navBar().classList.add('show');$('mapNavT').textContent=liveSteps.steps[0].text;$('mapNavS').textContent='';navSay(liveSteps.steps[0].text);if(myLL)liveNavFix({latitude:myLL.lat,longitude:myLL.lng})},
  onEnd:()=>{if(navFlag){navFlag.remove();navFlag=null}navTrim(0);if($('mapNav'))$('mapNav').classList.remove('show');navVoice.stop();if(GCMNavFx.stopAudio)GCMNavFx.stopAudio();if(GCMNavFx.dismiss)GCMNavFx.dismiss();setSnap('half')}});
