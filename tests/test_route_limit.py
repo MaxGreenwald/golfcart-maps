@@ -159,12 +159,22 @@ class RouteLimit(unittest.TestCase):
         ctx.close()
 
     def test_ios_external_purchase_link(self):
+        # guard-change: iOS now uses native StoreKit 2 IAP instead of an external Safari/Stripe link (Max t919u + t920u)
         ctx, pg = self.page()
         self.open_map(pg)
         pg.evaluate("""() => {
           window.GCM_IOS = true;
-          window.__opens = [];
-          window.gcmPlug = (n, m, o) => { window.__opens.push({n: n, m: m, o: o}); return Promise.resolve(); };
+          window.__iapCalls = [];
+          window.gcmPlug = (n, m, o) => {
+            window.__iapCalls.push({n: n, m: m, o: o});
+            if (n === 'GCMStoreKit' && m === 'getProduct') {
+              return Promise.resolve({ ok: true, product: { id: 'com.matchimus.golfcartmaps.unlimited.monthly', displayPrice: '$1.00' } });
+            }
+            if (n === 'GCMStoreKit' && m === 'purchase') {
+              return Promise.resolve({ ok: true, paid: true, product: 'com.matchimus.golfcartmaps.unlimited.monthly', exp: Math.floor(Date.now()/1000) + 86400*30 });
+            }
+            return Promise.resolve({ ok: true, paid: false });
+          };
         }""")
         for pair in ((A, B), (C, D), (E, F)):
             got = self.route(pg, *pair)
@@ -173,31 +183,31 @@ class RouteLimit(unittest.TestCase):
         blocked = self.route(pg, G, H)
         self.assertIsNone(blocked)
         self.assertEqual(pg.locator("#payMapSub").count(), 0)
-        link = pg.locator("#payMapExt")
-        self.assertEqual(link.get_attribute("href"), "https://golfcartmap.com/?upgrade=map")
-        self.assertEqual(link.get_attribute("target"), "_blank")
-        rel = link.get_attribute("rel") or ""
-        self.assertIn("noopener", rel)
-        self.assertIn("noreferrer", rel)
-        self.assertEqual(link.inner_text(), "Subscribe on golfcartmap.com ($1/month)")
+        self.assertEqual(pg.locator("#payMapExt").count(), 0)
+        self.assertEqual(pg.locator("#payMapIap").count(), 1)
+        self.assertEqual(pg.locator("#payMapIapRest").count(), 1)
         text = pg.inner_text("#paySheet")
-        self.assertIn("Checkout happens on golfcartmap.com", text)
+        self.assertIn("Keep getting cart-legal routes", text)
         self.assertIn("$1/month, cancel anytime", text)
-        self.assertIn("Golf course pins and their cart policies are included.", text)
-        self.assertIn("Public EV chargers are included too.", text)
+        self.assertIn("golf course pins and their cart policies", text)
+        self.assertIn("public EV chargers", text)
+        self.assertIn("Subscription automatically renews monthly", text)
+        self.assertIn("Restore Purchases", text)
+        self.assertIn("Terms of Use", text)
+        self.assertIn("Privacy Policy", text)
+        self.assertNotIn("Checkout happens on golfcartmap.com", text)
         self.assertNotIn("$10/year", text)
-        self.assertIn("Restore subscription", text)
-        self.assertEqual(pg.locator("#payMapEmail").count(), 1)
-        self.assertEqual(pg.locator("#payMapRestBtn").count(), 1)
         posts = []
         pg.route("**/api/checkout", lambda r: posts.append(1) or r.abort())
-        pg.click("#payMapExt")
+        pg.screenshot(path=os.path.join(SHOTS, "ios-upgrade-sheet.png"))
+        pg.click("#payMapIap")
         pg.wait_for_timeout(300)
         self.assertEqual(posts, [])
-        opened = pg.evaluate("window.__opens")
-        self.assertEqual(opened, [{"n": "Browser", "m": "open", "o": {"url": "https://golfcartmap.com/?upgrade=map"}}])
+        calls = pg.evaluate("window.__iapCalls")
+        self.assertTrue(any(c["n"] == "GCMStoreKit" and c["m"] == "purchase" and c["o"]["id"] == "com.matchimus.golfcartmaps.unlimited.monthly" for c in calls), calls)
+        self.assertFalse(any(c["n"] == "Browser" for c in calls), calls)
+        self.assertTrue(pg.evaluate("PAY.mapUnlocked()"))
         self.assertNotIn("checkout.stripe.com", pg.url)
-        pg.screenshot(path=os.path.join(SHOTS, "ios-upgrade-sheet.png"))
         self.assertEqual(pg.errs, [])
         ctx.close()
 

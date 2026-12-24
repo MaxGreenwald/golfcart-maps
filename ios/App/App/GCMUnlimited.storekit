@@ -1,0 +1,52 @@
+{
+  "identifier" : "7B2E4C91",
+  "nonRenewingSubscriptions" : [],
+  "products" : [],
+  "settings" : {
+    "_applicationInternalID" : "6823958385",
+    "_failTransactionsEnabled" : false,
+    "_locale" : "en_US",
+    "_storefront" : "USA",
+    "_storeKitErrors" : []
+  },
+  "subscriptionGroups" : [
+    {
+      "id" : "22752688",
+      "localizations" : [
+        {
+          "customAppName" : "Golf Cart Maps",
+          "displayName" : "Golf Cart Map Unlimited",
+          "locale" : "en_US"
+        }
+      ],
+      "name" : "Golf Cart Map Unlimited",
+      "subscriptions" : [
+        {
+          "adHocOffers" : [],
+          "codeOffers" : [],
+          "displayPrice" : "1.00",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "6851792081",
+          "introductoryOffer" : null,
+          "localizations" : [
+            {
+              "description" : "Unlimited routes, golf course rules, and EV chargers.",
+              "displayName" : "Unlimited Monthly",
+              "locale" : "en_US"
+            }
+          ],
+          "productID" : "com.matchimus.golfcartmaps.unlimited.monthly",
+          "recurringSubscriptionPeriod" : "P1M",
+          "referenceName" : "Unlimited Monthly",
+          "subscriptionGroupID" : "22752688",
+          "type" : "RecurringSubscription"
+        }
+      ]
+    }
+  ],
+  "version" : {
+    "major" : 3,
+    "minor" : 0
+  }
+}
