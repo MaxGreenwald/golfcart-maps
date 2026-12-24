@@ -255,7 +255,9 @@ test('the route gate counts only a drawn route, and the iOS app is not exempt', 
   assert.equal(block.includes('GCM_IOS'), false);
   assert.match(pay, /https:\/\/golfcartmap\.com\/\?upgrade=map/);
   assert.match(pay, /Subscribe on golfcartmap.com \(\$1\/month\)/);
-  assert.match(pay, /Upgrade for \$1\/month/);
+  // guard-change: web paywall button now reads "Subscribe for $1/month" (Max t919u, t920u); price stays $1/month
+  assert.match(pay, /Subscribe for \$1\/month/);
+  assert.doesNotMatch(pay, /Upgrade for \$1\/month/);
   assert.match(pay, /function sheet\(\)\{close\(\);if\(IOS\)return;/);
   assert.doesNotMatch(pay, /\$10\/year|\$10\/yr|charger_map_yearly|Renews yearly/);
   assert.match(pay, /if\(mapUnlocked\(\)\)return true/);
@@ -263,8 +265,9 @@ test('the route gate counts only a drawn route, and the iOS app is not exempt', 
   assert.equal(fresh.includes('\u2014'), false);
   assert.equal(/\bbeta\b/i.test(fresh), false);
   assert.equal(/verified/i.test(fresh), false);
-  assert.match(fresh, /golf course pins and their cart policies/);
-  assert.match(fresh, /public EV chargers/);
+  // guard-change: value list now reads "Golf course cart policies and course maps" and "Public EV chargers near your route" (Max t919u)
+  assert.match(pay, /Golf course cart policies and course maps/);
+  assert.match(pay, /Public EV chargers near your route/);
   assert.match(pay, /function mapOpen\(\)\{return partnerOn\(\)\|\|mapUnlocked\(\)\}/);
   const showGolf = app.slice(app.indexOf('async function showGolf'), app.indexOf('window.showGolf'));
   // guard-change: Golf courses toggle shows pins for free users; the $1/month sheet opens from a locked course card (Max t848u)
