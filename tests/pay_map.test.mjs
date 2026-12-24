@@ -253,8 +253,11 @@ test('the route gate counts only a drawn route, and the iOS app is not exempt', 
   const pay = read('public/pay.js');
   const block = pay.slice(pay.indexOf('function blockRoute'), pay.indexOf('function noteRoute'));
   assert.equal(block.includes('GCM_IOS'), false);
-  assert.match(pay, /https:\/\/golfcartmap\.com\/\?upgrade=map/);
-  assert.match(pay, /Subscribe on golfcartmap.com \(\$1\/month\)/);
+  // guard-change: iOS uses native StoreKit 2 IAP instead of external Safari/Stripe redirect (Max t919u + t920u)
+  assert.doesNotMatch(pay, /https:\/\/golfcartmap\.com\/\?upgrade=map/);
+  assert.match(pay, /com\.matchimus\.golfcartmaps\.unlimited\.monthly/);
+  assert.match(pay, /Subscribe for \$1\/month/);
+  assert.match(pay, /Restore Purchases/);
   assert.match(pay, /Upgrade for \$1\/month/);
   assert.match(pay, /function sheet\(\)\{close\(\);if\(IOS\)return;/);
   assert.doesNotMatch(pay, /\$10\/year|\$10\/yr|charger_map_yearly|Renews yearly/);

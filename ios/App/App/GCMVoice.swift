@@ -124,6 +124,7 @@ class GCMViewController: CAPBridgeViewController {
     override func capacitorDidLoad() {
         super.capacitorDidLoad()
         if let wv = bridge?.webView { GCMVoice.shared.attach(wv); GCMWake.shared.attach(wv) }
+        bridge?.registerPluginInstance(GCMStoreKitPlugin())
     }
 }
 
