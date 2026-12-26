@@ -60,6 +60,14 @@
             android:name="com.google.android.gms.car.application"
             android:resource="@xml/automotive_app_desc" />
 
+        <!-- Required by the Car App Library (androidx.car.app 1.4+). Without it, AppInfo.create throws
+             "Min API level not declared in manifest" during the Android Auto handshake and the host shows
+             an error instead of opening the app (Google Play rejection of versionCode 4, Dec 25 2026).
+             Level 1 keeps every Android Auto host compatible; screens fall back when the host is below 7. -->
+        <meta-data
+            android:name="androidx.car.app.minCarApiLevel"
+            android:value="1" />
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"

@@ -18,6 +18,22 @@ import java.util.concurrent.TimeUnit
 
 class GCMNavScreen(carContext: CarContext, private val session: GCMCarSession) : Screen(carContext) {
     override fun onGetTemplate(): Template {
+        return GCMCarTemplates.safe(
+            carContext,
+            needsMapWithContent = false,
+            preferred = { buildNavigation() },
+            fallback = {
+                GCMCarTemplates.navigationFallback(
+                    ActionStrip.Builder().addAction(Action.Builder().setTitle("End").setOnClickListener {
+                        session.endGuidance()
+                        screenManager.popToRoot()
+                    }.build()).build(),
+                )
+            },
+        )
+    }
+
+    private fun buildNavigation(): Template {
         val plan = session.plan
         val nav = session.lastFix
         val builder = NavigationTemplate.Builder()
@@ -28,8 +44,8 @@ class GCMNavScreen(carContext: CarContext, private val session: GCMCarSession) :
                         session.endGuidance()
                         screenManager.popToRoot()
                     }.build())
-                    .addAction(Action.Builder().setTitle(if (session.voice.muted) "Unmute" else "Mute").setOnClickListener {
-                        session.voice.muted = !session.voice.muted
+                    .addAction(Action.Builder().setTitle(if (session.voice?.muted == true) "Unmute" else "Mute").setOnClickListener {
+                        session.voice?.let { it.muted = !it.muted }
                         invalidate()
                     }.build())
                     .build(),
@@ -63,6 +79,15 @@ class GCMNavScreen(carContext: CarContext, private val session: GCMCarSession) :
 
 class GCMPreviewScreen(carContext: CarContext, private val session: GCMCarSession) : Screen(carContext) {
     override fun onGetTemplate(): Template {
+        return GCMCarTemplates.safe(
+            carContext,
+            needsMapWithContent = true,
+            preferred = { buildMapPreview() },
+            fallback = { buildListPreview() },
+        )
+    }
+
+    private fun previewRows(): androidx.car.app.model.ItemList {
         val plan = session.plan
         val dest = session.dest
         val title = dest?.name ?: "Route"
@@ -86,8 +111,12 @@ class GCMPreviewScreen(carContext: CarContext, private val session: GCMCarSessio
                     .build(),
             )
             .build()
-        val content = androidx.car.app.model.ListTemplate.Builder()
-            .setSingleList(list)
+        return list
+    }
+
+    private fun previewContent(): androidx.car.app.model.ListTemplate {
+        return androidx.car.app.model.ListTemplate.Builder()
+            .setSingleList(previewRows())
             .setHeader(
                 androidx.car.app.model.Header.Builder()
                     .setTitle("Route preview")
@@ -95,6 +124,36 @@ class GCMPreviewScreen(carContext: CarContext, private val session: GCMCarSessio
                     .build(),
             )
             .build()
+    }
+
+    /** Older hosts (Car API below 7) get the route preview as a plain list with a Go row. */
+    private fun buildListPreview(): Template {
+        val plan = session.plan
+        val list = androidx.car.app.model.ItemList.Builder()
+        previewRows().items.forEach { list.addItem(it) }
+        if (plan?.ok == true) {
+            list.addItem(
+                androidx.car.app.model.Row.Builder()
+                    .setTitle("Go")
+                    .addText("Start turn-by-turn guidance")
+                    .setOnClickListener { session.startGuidance() }
+                    .build(),
+            )
+        }
+        return androidx.car.app.model.ListTemplate.Builder()
+            .setSingleList(list.build())
+            .setHeader(
+                androidx.car.app.model.Header.Builder()
+                    .setTitle("Route preview")
+                    .setStartHeaderAction(Action.BACK)
+                    .build(),
+            )
+            .build()
+    }
+
+    private fun buildMapPreview(): Template {
+        val plan = session.plan
+        val content = previewContent()
         val go = Action.Builder()
             .setTitle("Go")
             .setOnClickListener { if (plan?.ok == true) session.startGuidance() }

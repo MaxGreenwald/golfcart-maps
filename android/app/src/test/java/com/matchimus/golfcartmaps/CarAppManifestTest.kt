@@ -29,6 +29,9 @@ class CarAppManifestTest {
         assertTrue(xml.contains("ACCESS_FINE_LOCATION"))
         assertTrue(xml.contains("FOREGROUND_SERVICE_LOCATION"))
         assertTrue(xml.contains("google.navigation"))
+        // Google Play rejected versionCode 4 because this was missing (Dec 25 2026).
+        assertTrue(xml.contains("androidx.car.app.minCarApiLevel"))
+        assertTrue(xml.contains("android:exported=\"true\""))
     }
 
     @Test

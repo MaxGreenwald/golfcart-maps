@@ -17,7 +17,16 @@ import com.matchimus.golfcartmaps.R
 
 class GCMHomeScreen(carContext: CarContext, private val session: GCMCarSession) : Screen(carContext) {
     override fun onGetTemplate(): Template {
-        val list = ItemList.Builder()
+        return GCMCarTemplates.safe(
+            carContext,
+            needsMapWithContent = true,
+            preferred = { buildMapHome() },
+            fallback = { buildListHome() },
+        )
+    }
+
+    private fun homeList(): ItemList {
+        return ItemList.Builder()
             .addItem(Row.Builder().setTitle("Search").addText("Find a place in this town").setOnClickListener {
                 screenManager.push(GCMSearchScreen(carContext, session))
             }.build())
@@ -31,8 +40,27 @@ class GCMHomeScreen(carContext: CarContext, private val session: GCMCarSession) 
                 session.startTestDrive()
             }.build())
             .build()
+    }
+
+    private fun searchStrip(): ActionStrip {
+        return ActionStrip.Builder()
+            .addAction(Action.Builder().setTitle("Search").setOnClickListener {
+                screenManager.push(GCMSearchScreen(carContext, session))
+            }.build())
+            .build()
+    }
+
+    /** Older hosts (Car API below 7) cannot draw MapWithContentTemplate, so show the same menu as a list. */
+    private fun buildListHome(): Template {
+        return ListTemplate.Builder()
+            .setSingleList(homeList())
+            .setHeader(Header.Builder().setTitle("Golf Cart Maps").setStartHeaderAction(Action.APP_ICON).build())
+            .build()
+    }
+
+    private fun buildMapHome(): Template {
         val content = ListTemplate.Builder()
-            .setSingleList(list)
+            .setSingleList(homeList())
             .setHeader(Header.Builder().setTitle("Golf Cart Maps").setStartHeaderAction(Action.APP_ICON).build())
             .build()
         val mapStrip = ActionStrip.Builder()
@@ -50,13 +78,7 @@ class GCMHomeScreen(carContext: CarContext, private val session: GCMCarSession) 
         return MapWithContentTemplate.Builder()
             .setContentTemplate(content)
             .setMapController(MapController.Builder().setMapActionStrip(mapStrip).build())
-            .setActionStrip(
-                ActionStrip.Builder()
-                    .addAction(Action.Builder().setTitle("Search").setOnClickListener {
-                        screenManager.push(GCMSearchScreen(carContext, session))
-                    }.build())
-                    .build(),
-            )
+            .setActionStrip(searchStrip())
             .build()
     }
 }

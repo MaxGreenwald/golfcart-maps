@@ -13,8 +13,13 @@ class GCMCarAppService : CarAppService() {
     }
 
     override fun onCreateSession(): Session {
-        GCMBridge.init(this)
-        GCMBridge.ensureHeadless(this)
+        // Never let setup failures stop the session from being created.
+        try {
+            GCMBridge.init(this)
+            GCMBridge.ensureHeadless(this)
+        } catch (t: Throwable) {
+            android.util.Log.e("GCMCarAppService", "Headless web view setup failed", t)
+        }
         return GCMCarSession()
     }
 

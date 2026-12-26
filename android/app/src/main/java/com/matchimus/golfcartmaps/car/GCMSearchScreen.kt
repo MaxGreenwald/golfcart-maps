@@ -16,6 +16,10 @@ class GCMSearchScreen(carContext: CarContext, private val session: GCMCarSession
     private var results: List<GCMPlace> = emptyList()
 
     override fun onGetTemplate(): Template {
+        return GCMCarTemplates.safe(carContext, needsMapWithContent = false, preferred = { buildTemplate() }, fallback = { buildTemplate() })
+    }
+
+    private fun buildTemplate(): Template {
         val list = ItemList.Builder()
         if (results.isEmpty()) {
             list.setNoItemsMessage(if (query.isBlank()) "Type a place name" else "No matches nearby")

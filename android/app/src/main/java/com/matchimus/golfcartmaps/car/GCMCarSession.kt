@@ -38,7 +38,7 @@ import java.util.concurrent.TimeUnit
 class GCMCarSession : Session(), DefaultLifecycleObserver {
     val renderer = GCMMapRenderer()
     val main = Handler(Looper.getMainLooper())
-    lateinit var voice: GCMVoice
+    var voice: GCMVoice? = null
     var plan: GCMPlan? = null
     var dest: GCMPlace? = null
     var lastFix: GCMNavFix? = null
@@ -57,33 +57,50 @@ class GCMCarSession : Session(), DefaultLifecycleObserver {
     }
 
     override fun onCreate(owner: LifecycleOwner) {
-        voice = GCMVoice(carContext)
-        carContext.getCarService(AppManager::class.java).setSurfaceCallback(renderer)
-        carContext.getCarService(NavigationManager::class.java).setNavigationManagerCallback(object : NavigationManagerCallback {
-            override fun onStopNavigation() {
-                endGuidance()
-            }
-            override fun onAutoDriveEnabled() {
-                startTestDrive()
-            }
-        })
-        GCMBridge.ensureHeadless(carContext)
-        GCMBridge.track("session")
-        GCMBridge.call("status()") { raw ->
-            val st = GCMJson.parseStatus(raw) ?: return@call
-            st.center?.let {
-                lastLat = it.lat
-                lastLon = it.lon
-                renderer.setCenter(it.lat, it.lon, keepFollow = true)
+        // Each startup step is isolated: a failure in voice, the map surface, the hidden WebView or
+        // location must never take down the car session (Android Auto would show an error screen).
+        safely("voice") { voice = GCMVoice(carContext) }
+        safely("surface") { carContext.getCarService(AppManager::class.java).setSurfaceCallback(renderer) }
+        safely("navigation callback") {
+            carContext.getCarService(NavigationManager::class.java).setNavigationManagerCallback(object : NavigationManagerCallback {
+                override fun onStopNavigation() {
+                    endGuidance()
+                }
+                override fun onAutoDriveEnabled() {
+                    startTestDrive()
+                }
+            })
+        }
+        safely("headless webview") { GCMBridge.ensureHeadless(carContext) }
+        safely("track") { GCMBridge.track("session") }
+        safely("status") {
+            GCMBridge.call("status()") { raw ->
+                safely("status result") {
+                    val st = GCMJson.parseStatus(raw) ?: return@safely
+                    st.center?.let {
+                        lastLat = it.lat
+                        lastLon = it.lon
+                        renderer.setCenter(it.lat, it.lon, keepFollow = true)
+                    }
+                }
             }
         }
-        startLocation()
+        // No location permission on a fresh install is normal: startLocation() returns without asking.
+        safely("location") { startLocation() }
+    }
+
+    private inline fun safely(step: String, block: () -> Unit) {
+        try {
+            block()
+        } catch (t: Throwable) {
+            android.util.Log.e("GCMCarSession", "Android Auto startup step failed: $step", t)
+        }
     }
 
     override fun onDestroy(owner: LifecycleOwner) {
         stopLocation()
         stopTestDrive()
-        if (::voice.isInitialized) voice.shutdown()
+        voice?.shutdown()
         try {
             carContext.getCarService(NavigationManager::class.java).navigationEnded()
         } catch (_: Exception) {
@@ -91,7 +108,7 @@ class GCMCarSession : Session(), DefaultLifecycleObserver {
     }
 
     override fun onCreateScreen(intent: Intent): Screen {
-        handleNavIntent(intent)
+        safely("nav intent") { handleNavIntent(intent) }
         return GCMHomeScreen(carContext, this)
     }
 
@@ -162,7 +179,7 @@ class GCMCarSession : Session(), DefaultLifecycleObserver {
         renderer.follow = true
         GCMBridge.call("navStart()") { raw ->
             val say = GCMJson.obj(raw)?.optString("say")
-            voice.speak(say)
+            voice?.speak(say)
         }
         try {
             carContext.getCarService(NavigationManager::class.java).navigationStarted()
@@ -190,13 +207,13 @@ class GCMCarSession : Session(), DefaultLifecycleObserver {
         GCMBridge.call("navFix(f)", mapOf("f" to fix)) { raw ->
             val nav = GCMJson.parseNavFix(raw) ?: return@call
             lastFix = nav
-            nav.say?.let { voice.speak(it) }
+            nav.say?.let { voice?.speak(it) }
             if (nav.rerouteReason != null) {
                 reroute(nav.rerouteCourse)
                 return@call
             }
             if (nav.arrived) {
-                voice.speak("You have arrived")
+                voice?.speak("You have arrived")
                 val miles = plan?.miles ?: 0.0
                 GCMBridge.track("route_completed", JSONObject().put("mi", miles))
                 endGuidance()
@@ -209,7 +226,7 @@ class GCMCarSession : Session(), DefaultLifecycleObserver {
 
     private fun reroute(course: Double?) {
         val d = dest ?: return
-        voice.speak("Rerouting")
+        voice?.speak("Rerouting")
         val from = JSONObject().put("lat", lastLat).put("lon", lastLon)
         val to = JSONObject().put("lat", d.lat).put("lon", d.lon)
         GCMBridge.call(
@@ -275,7 +292,7 @@ class GCMCarSession : Session(), DefaultLifecycleObserver {
         }
         renderer.route = emptyList()
         lastFix = null
-        voice.stop()
+        voice?.stop()
     }
 
     fun startTestDrive() {

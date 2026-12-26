@@ -25,6 +25,10 @@ class GCMPlacesScreen(carContext: CarContext, private val session: GCMCarSession
     }
 
     override fun onGetTemplate(): Template {
+        return GCMCarTemplates.safe(carContext, needsMapWithContent = false, preferred = { buildTemplate() }, fallback = { buildTemplate() })
+    }
+
+    private fun buildTemplate(): Template {
         val list = ItemList.Builder()
         if (!loaded) list.setNoItemsMessage("Loading saved places")
         else if (places.isEmpty()) list.setNoItemsMessage("Save Home or a favorite in the phone app")
@@ -54,6 +58,10 @@ class GCMRegionsScreen(carContext: CarContext, private val session: GCMCarSessio
     }
 
     override fun onGetTemplate(): Template {
+        return GCMCarTemplates.safe(carContext, needsMapWithContent = false, preferred = { buildTemplate() }, fallback = { buildTemplate() })
+    }
+
+    private fun buildTemplate(): Template {
         val list = ItemList.Builder()
         if (!loaded) list.setNoItemsMessage("Loading towns")
         else names.take(6).forEach { (name, c) ->
