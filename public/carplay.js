@@ -133,6 +133,7 @@ window.GCMCarPlay={
   // document is only read on iOS: the node nav tests call plan() with no DOM.
   let useRisky=!!allowRisky;
   if(window.GCM_IOS){const chip=document.getElementById('cRisk');useRisky=!!(chip&&chip.classList.contains('on'))}
+  if(window.GCM_ANDROID){const chip=document.getElementById('cRisk');useRisky=!!(chip&&chip.classList.contains('on'))}
   const lr=await asCarPlay(()=>window.testRoute([from.lat,from.lon],[to.lat,to.lon],useRisky,Number.isFinite(heading)?heading:null));const r=window._lastDetail;
   if(!lr||!r)return {ok:false,reason:window._routeFail||GCMRule.noRoute(RULE)};
   const route=window.navStepsFor(r,dest||'');cpLast=route;

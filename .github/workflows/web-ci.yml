@@ -298,6 +298,9 @@ jobs:
       - name: "test_route_limit (3 free routes then $1/month; iOS opens Safari; partner pass; subscriber)"
         if: matrix.shard == 'map'
         run: python -m unittest tests.test_route_limit -v
+      - name: "Paywall funnel tracking, copy, auto-renew line, footer links, and /terms (local sink, nothing sent)"
+        if: matrix.shard == 'map'
+        run: python -m unittest tests.test_paywall_tracking -v
       - name: test_live_regions (app mode shows a town that exists only on the live origin)
         if: matrix.shard == 'map'
         run: python scripts/test_live_regions.py
