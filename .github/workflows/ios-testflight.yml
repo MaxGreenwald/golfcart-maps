@@ -3,11 +3,6 @@ on:
   push:
     branches: [ios-release, "ios-sync-*"]   # ios-sync-* branches run only the sync guard (no build/upload)
   workflow_dispatch:
-    inputs:
-      carplay:
-        description: "Include com.apple.developer.carplay-maps entitlement (only after Apple grants it)"
-        type: boolean
-        default: false
 jobs:
   # Structural fix for the stale-build bug (build 7 shipped a web app 42 commits behind master):
   # every run merges origin/master first, so the app always ships the current site, then checks the
@@ -41,9 +36,10 @@ jobs:
     env:
       TEAM_ID: 8AUV2FF925
       BUILD_NUMBER: ${{ github.run_number }}
-    # Signing: IOS_DIST_P12 (+_PASSWORD) is an Apple Distribution cert; IOS_APPSTORE_PROFILE an App Store profile
-    # for com.matchimus.golfcartmaps WITHOUT CarPlay. After Apple grants CarPlay, enable it on the App ID,
-    # regenerate the profile, update the secret, and run with carplay=true.
+    # Signing: IOS_DIST_P12 (+_PASSWORD) is an Apple Distribution cert; IOS_APPSTORE_PROFILE is the App Store
+    # profile "GCM AppStore CI" for com.matchimus.golfcartmaps, which includes com.apple.developer.carplay-maps.
+    # Every build ships CarPlay. Builds 58, 59 and 60 lost it to an old entitlement gate that ran on push
+    # runs (Max t914s5473); that gate is gone and the checks below are unconditional.
     steps:
       - uses: actions/checkout@v4
         with: {fetch-depth: 0}
@@ -92,9 +88,6 @@ jobs:
           cp $RUNNER_TEMP/p.mobileprovision ~/Library/MobileDevice/Provisioning\ Profiles/$UUID.mobileprovision
           echo "PROFILE_UUID=$UUID" >> $GITHUB_ENV
           security find-identity -v -p codesigning $KC
-      - name: Gate CarPlay entitlement
-        if: ${{ !inputs.carplay }}
-        run: sed -i '' 's#CODE_SIGN_ENTITLEMENTS = App/App.entitlements;#CODE_SIGN_ENTITLEMENTS = App/App.NoCarPlay.entitlements;#' ios/App/App.xcodeproj/project.pbxproj && grep -n CODE_SIGN_ENTITLEMENTS ios/App/App.xcodeproj/project.pbxproj
       - name: Sign App target at archive time (keeps App.entitlements, e.g. CarPlay)
         # An unsigned archive (CODE_SIGNING_ALLOWED=NO) carries no entitlements, and exportArchive re-signs
         # with only what the binary already has, so com.apple.developer.carplay-maps never reached TestFlight.
@@ -108,7 +101,7 @@ jobs:
             -destination 'generic/platform=iOS' -archivePath build/App.xcarchive \
             -allowProvisioningUpdates \
             -authenticationKeyPath "$KEY_PATH" -authenticationKeyID "${{ secrets.ASC_KEY_ID }}" -authenticationKeyIssuerID "${{ secrets.ASC_ISSUER_ID }}" \
-            DEVELOPMENT_TEAM=$TEAM_ID MARKETING_VERSION=1.3 CURRENT_PROJECT_VERSION=$BUILD_NUMBER \
+            DEVELOPMENT_TEAM=$TEAM_ID MARKETING_VERSION=1.4.1 CURRENT_PROJECT_VERSION=$BUILD_NUMBER \
             archive | tail -n 120
       - name: Verify signed entitlements in the archive
         run: |
@@ -116,11 +109,13 @@ jobs:
           codesign -d --entitlements - --xml "$APP" > build/ent.plist 2>/dev/null || codesign -d --entitlements :- "$APP" > build/ent.plist
           cat build/ent.plist; echo
           grep -q beta-reports-active build/ent.plist || { echo "::error::archive not signed for App Store distribution"; exit 1; }
-          if [ "${{ inputs.carplay }}" = "true" ]; then
-            grep -q com.apple.developer.carplay-maps build/ent.plist || { echo "::error::carplay=true but signed app lacks com.apple.developer.carplay-maps"; exit 1; }
-          fi
-          /usr/libexec/PlistBuddy -c 'Print :UIApplicationSceneManifest:UISceneConfigurations:CPTemplateApplicationSceneSessionRoleApplication:0:UISceneDelegateClassName' "$APP/Info.plist"
-      - name: Export + upload to TestFlight
+          grep -q com.apple.developer.carplay-maps build/ent.plist || { echo "::error::signed app lacks com.apple.developer.carplay-maps, so it would not appear on CarPlay"; exit 1; }
+          grep -q com.apple.developer.carplay-maps ios/App/App/App.entitlements || { echo "::error::ios/App/App/App.entitlements lacks com.apple.developer.carplay-maps"; exit 1; }
+          grep -qE 'CODE_SIGN_ENTITLEMENTS = App/App\.entitlements;' ios/App/App.xcodeproj/project.pbxproj || { echo "::error::App target is not signed with App/App.entitlements"; exit 1; }
+          CP=$(/usr/libexec/PlistBuddy -c 'Print :UIApplicationSceneManifest:UISceneConfigurations:CPTemplateApplicationSceneSessionRoleApplication:0:UISceneDelegateClassName' "$APP/Info.plist" 2>/dev/null || true)
+          echo "CarPlay scene delegate: $CP"
+          case "$CP" in *CarPlaySceneDelegate) ;; *) echo "::error::archived Info.plist lacks the CPTemplateApplicationSceneSessionRoleApplication CarPlay scene (CarPlaySceneDelegate)"; exit 1;; esac
+      - name: Export App Store ipa (no upload yet)
         run: |
           set -o pipefail
           cat > build/export.plist <<PL
@@ -128,7 +123,7 @@ jobs:
           <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
           <plist version="1.0"><dict>
             <key>method</key><string>app-store-connect</string>
-            <key>destination</key><string>upload</string>
+            <key>destination</key><string>export</string>
             <key>teamID</key><string>$TEAM_ID</string>
             <key>signingStyle</key><string>manual</string>
             <key>signingCertificate</key><string>Apple Distribution</string>
@@ -137,6 +132,27 @@ jobs:
           </dict></plist>
           PL
           xcodebuild -exportArchive -archivePath build/App.xcarchive -exportOptionsPlist build/export.plist -exportPath build/export \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$KEY_PATH" -authenticationKeyID "${{ secrets.ASC_KEY_ID }}" -authenticationKeyIssuerID "${{ secrets.ASC_ISSUER_ID }}" | tail -n 80
+      - name: Verify CarPlay entitlement in the exported ipa (before upload)
+        run: |
+          IPA=$(ls build/export/*.ipa | head -n 1)
+          test -n "$IPA" || { echo "::error::no exported ipa found in build/export"; exit 1; }
+          TMP=$(mktemp -d)
+          unzip -q "$IPA" -d "$TMP"
+          codesign -d --entitlements - --xml "$TMP/Payload/App.app" > build/ipa-ent.plist 2>/dev/null || codesign -d --entitlements :- "$TMP/Payload/App.app" > build/ipa-ent.plist
+          cat build/ipa-ent.plist; echo
+          grep -q beta-reports-active build/ipa-ent.plist || { echo "::error::exported ipa not signed for App Store distribution"; exit 1; }
+          grep -q com.apple.developer.carplay-maps build/ipa-ent.plist || { echo "::error::exported ipa lacks com.apple.developer.carplay-maps, so it would not appear on CarPlay"; exit 1; }
+          CP=$(/usr/libexec/PlistBuddy -c 'Print :UIApplicationSceneManifest:UISceneConfigurations:CPTemplateApplicationSceneSessionRoleApplication:0:UISceneDelegateClassName' "$TMP/Payload/App.app/Info.plist" 2>/dev/null || true)
+          case "$CP" in *CarPlaySceneDelegate) ;; *) echo "::error::exported ipa Info.plist lacks the CarPlay scene (CarPlaySceneDelegate)"; exit 1;; esac
+          echo "Exported ipa carries com.apple.developer.carplay-maps and the CarPlay scene"
+      - name: Upload to TestFlight
+        run: |
+          set -o pipefail
+          sed -i '' 's#<key>destination</key><string>export</string>#<key>destination</key><string>upload</string>#' build/export.plist
+          grep -q '<string>upload</string>' build/export.plist
+          xcodebuild -exportArchive -archivePath build/App.xcarchive -exportOptionsPlist build/export.plist -exportPath build/upload \
             -allowProvisioningUpdates \
             -authenticationKeyPath "$KEY_PATH" -authenticationKeyID "${{ secrets.ASC_KEY_ID }}" -authenticationKeyIssuerID "${{ secrets.ASC_ISSUER_ID }}" | tail -n 80
       - uses: actions/upload-artifact@v4

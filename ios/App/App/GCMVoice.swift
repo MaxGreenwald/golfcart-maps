@@ -123,6 +123,81 @@ final class GCMVoice: NSObject, AVSpeechSynthesizerDelegate, WKScriptMessageHand
 class GCMViewController: CAPBridgeViewController {
     override func capacitorDidLoad() {
         super.capacitorDidLoad()
-        if let wv = bridge?.webView { GCMVoice.shared.attach(wv) }
+        if let wv = bridge?.webView { GCMVoice.shared.attach(wv); GCMWake.shared.attach(wv) }
     }
+}
+
+/// Native screen wake lock for live navigation (iOS 1.4).
+/// public/navfollow.js posts window.webkit.messageHandlers.gcmwake.postMessage({ keepAwake: true|false })
+/// when navigation starts, resumes, or ends. While any attached web view wants the screen awake and the app is
+/// active, the idle timer is disabled so the phone does not lock mid-trip.
+final class GCMWake: NSObject, WKScriptMessageHandler {
+    static let shared = GCMWake()
+    static let name = "gcmwake"
+    private var attached = Set<ObjectIdentifier>()
+    private struct Request { weak var wv: WKWebView?; var on: Bool }
+    private var requests: [ObjectIdentifier: Request] = [:]   // per web view, so the phone and the headless CarPlay page never override each other
+    private var appActive = true
+
+    private override init() {
+        super.init()
+        let nc = NotificationCenter.default
+        nc.addObserver(self, selector: #selector(suspend), name: UIApplication.willResignActiveNotification, object: nil)
+        nc.addObserver(self, selector: #selector(suspend), name: UIApplication.didEnterBackgroundNotification, object: nil)
+        nc.addObserver(self, selector: #selector(resume), name: UIApplication.didBecomeActiveNotification, object: nil)
+    }
+
+    /// Registers window.webkit.messageHandlers.gcmwake on a Capacitor web view (phone UI or the headless CarPlay one).
+    func attach(_ wv: WKWebView) {
+        let k = ObjectIdentifier(wv)
+        if attached.contains(k) { return }
+        attached.insert(k)
+        let ucc = wv.configuration.userContentController
+        ucc.removeScriptMessageHandler(forName: Self.name)
+        ucc.add(self, name: Self.name)
+        // A reload or navigation away drops the page without an end() call: release that page's request.
+        let js = "window.addEventListener('pagehide',function(){try{window.webkit.messageHandlers.gcmwake.postMessage({keepAwake:false})}catch(e){}});"
+        ucc.addUserScript(WKUserScript(source: js, injectionTime: .atDocumentStart, forMainFrameOnly: true))
+    }
+
+    func userContentController(_ c: WKUserContentController, didReceive message: WKScriptMessage) {
+        guard let on = Self.parse(message.body) else { return }
+        let wv = message.webView
+        let k = wv.map { ObjectIdentifier($0) } ?? ObjectIdentifier(c)
+        requests[k] = Request(wv: wv, on: on)
+        apply()
+    }
+
+    /// Accepts { keepAwake: bool } (what navfollow.js sends) or a bare bool.
+    static func parse(_ body: Any) -> Bool? {
+        if let d = body as? [String: Any] {
+            if let b = d["keepAwake"] as? Bool { return b }
+            if let n = d["keepAwake"] as? NSNumber { return n.boolValue }
+            return nil
+        }
+        if let b = body as? Bool { return b }
+        if let n = body as? NSNumber { return n.boolValue }
+        return nil
+    }
+
+    /// Leaving the foreground always lets the screen lock again, so the setting never leaks.
+    @objc private func suspend() {
+        appActive = false
+        DispatchQueue.main.async { UIApplication.shared.isIdleTimerDisabled = false }
+    }
+    /// Back in the foreground: restore whatever the page last asked for (the page also re-sends true on resume).
+    @objc private func resume() {
+        appActive = true
+        apply()
+    }
+
+    private func apply() {
+        DispatchQueue.main.async {
+            for (k, r) in self.requests where r.wv == nil { self.requests.removeValue(forKey: k) }
+            let want = self.appActive && self.requests.values.contains { $0.on }
+            UIApplication.shared.isIdleTimerDisabled = want
+        }
+    }
+
+    deinit { DispatchQueue.main.async { UIApplication.shared.isIdleTimerDisabled = false } }
 }
