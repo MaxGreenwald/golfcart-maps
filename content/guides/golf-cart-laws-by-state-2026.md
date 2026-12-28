@@ -65,6 +65,8 @@ That is why the same street can be off-limits to a plain golf cart and open to a
 
 Local examples: in [The Villages](/villages), golf cars are limited to 20 mph, may not enter roundabouts, and are prohibited from roadways posted 35 mph or more ([District Government rules](https://www.districtgov.org/wp-content/uploads/2024/10/Golf-Car-Rules-of-the-Road.pdf)). See also [St. Augustine](/staugustine/st-augustine), [Naples](/naples/naples), [Venice](/venice) and [Key West](/keywest).
 
+More Florida town guides: [Fort Myers Beach](/fortmyersbeach/fort-myers-beach), [Venice](/venice/venice), [Key West](/keywest/key-west), [Islamorada](/islamorada/islamorada), [Sanibel](/sanibel/sanibel), [Cocoa Beach](/cocoabeach/cocoa-beach), [New Smyrna Beach](/newsmyrnabeach/new-smyrna-beach) and [Mount Dora](/mountdora/mount-dora).
+
 ### Texas
 
 - **Plate:** a golf cart on a highway must display a golf cart license plate, except inside a qualifying master-planned community ([Tex. Transp. Code 551.402, 551.403](https://statutes.capitol.texas.gov/Docs/TN/htm/TN.551.htm)). Texas does not register golf carts as regular vehicles.
@@ -75,6 +77,8 @@ Local examples: in [The Villages](/villages), golf cars are limited to 20 mph, m
 
 Local example: [Port Aransas](/portaransas) issues its own golf cart plates and does not allow golf carts on Highway 361 south of Avenue G ([City of Port Aransas](https://cityofportaransas.org/golf-cart-information-and-regulations/), [Port Aransas tourism](https://www.portaransas.org/things-to-do/beach-cart-rentals/beach-cart-rules/)).
 
+More Texas town guides: [Galveston](/galveston/galveston), [Crystal Beach](/crystalbeach/crystal-beach), [North Padre Island](/padreisland/north-padre-island), [Horseshoe Bay](/horseshoebay/horseshoe-bay) and [New Braunfels](/newbraunfels/new-braunfels).
+
 ### California
 
 - **Plain golf cart:** except where a local rule applies (Section 21115.1 or a local golf cart transportation plan), no one may operate a golf cart on a highway except in a speed zone of 25 mph or less ([CVC 21716](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21716)).
@@ -83,6 +87,8 @@ Local example: [Port Aransas](/portaransas) issues its own golf cart plates and 
 - **Street-legal cart (LSV):** not on a roadway with a speed limit over 35 mph, except to cross at an intersection under the conditions in [CVC 21260](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21260).
 
 See the [San Diego](/sandiego), [Coachella Valley](/coachella) and [Newport Beach](/newportbeach) guides.
+
+Town guides for [Palm Desert](/coachella/palm-desert), [Coronado](/sandiego/coronado), [Costa Mesa](/costamesa/costa-mesa), [Long Beach](/longbeach/long-beach) and [Pismo Beach](/pismo/pismo-beach) cover the local rules in more detail.
 
 ### South Carolina
 
@@ -97,6 +103,8 @@ South Carolina rewrote its golf cart law in 2025 (Act No. 64) and amended it aga
 
 Local examples: [Hilton Head](/hiltonhead) bans golf carts from its public pathways, and [Bluffton](/hiltonhead/bluffton) requires seat belts for everyone, bans carts from roundabouts and from traveling along four-lane roads, and limits them to roads posted 35 mph or lower ([Town of Bluffton](https://townofbluffton.sc.gov/826/Specialized-Vehicle-Safety-Law)). See also [Myrtle Beach](/myrtlebeach).
 
+More South Carolina town guides: [Hilton Head Island](/hiltonhead/hilton-head-island), [Beaufort](/beaufort/beaufort), [Edisto Beach](/edisto/edisto-beach), [Pawleys Island](/pawleysisland/pawleys-island) and [Myrtle Beach](/myrtlebeach/myrtle-beach).
+
 ### Georgia
 
 - **Plain golf cart (personal transportation vehicle, PTV):** a local authority may, by ordinance, designate streets or PTV paths for PTV use and set the conditions. Operators generally need a valid driver's license. Local ordinances may require local registration ([O.C.G.A. 40-6-331](https://codes.findlaw.com/ga/title-40-motor-vehicles-and-traffic/ga-code-sect-40-6-331/)).
@@ -105,12 +113,16 @@ Local examples: [Hilton Head](/hiltonhead) bans golf carts from its public pathw
 
 Local example: [Peachtree City](/peachtreecity) registers motorized carts and allows street-legal carts on its shared-use paths if limited to 20 mph, registered, insured and fitted with an amber strobe light ([Peachtree City](https://peachtree-city.org/216/Paths-Motorized-Carts)).
 
+More Georgia town guides: [Peachtree City](/peachtreecity/peachtree-city), [Senoia](/senoia/senoia), [Tyrone](/tyrone/tyrone), [Savannah](/savannah/savannah) and [St. Marys](/stmarys/st-marys).
+
 ### Arizona
 
 - **Plain golf cart:** Arizona defines a golf cart as a motor vehicle designed to operate at no more than 25 mph (A.R.S. 28-101). Registration is required for motor vehicles on highways, except a golf cart used in the operation of a golf course or only incidentally on a highway ([A.R.S. 28-2153](https://www.azleg.gov/ars/28/02153.htm)), and the same exemption applies to insurance ([A.R.S. 28-4132](https://www.azleg.gov/ars/28/04132.htm)). Arizona's statutes do not set one statewide posted-speed cap just for golf carts, so check local rules.
 - **Neighborhood electric vehicle (street-legal cart):** may not drive faster than 25 mph, and may not be driven on a highway posted above 35 mph, but may cross one at an intersection ([A.R.S. 28-966](https://www.azleg.gov/ars/28/00966.htm)).
 
 See the [Sun City](/suncity) guide.
+
+More Arizona town guides: [Sun City](/suncity/sun-city), [Sun City West](/suncity/sun-city-west), [Scottsdale](/scottsdale/scottsdale), [Lake Havasu City](/lakehavasucity/lake-havasu-city) and [Yuma](/yuma/yuma).
 
 ### North Carolina
 
@@ -119,17 +131,25 @@ See the [Sun City](/suncity) guide.
 
 Because each town decides, rules differ along the coast. See the [Outer Banks](/outerbanks) guide.
 
+More North Carolina town guides: [Pinehurst](/pinehurst/pinehurst), [Carolina Beach](/carolinabeach/carolina-beach), [Emerald Isle](/emeraldisle/emerald-isle), [Ocean Isle Beach](/brunswickislands/ocean-isle-beach) and [Ocracoke](/ocracoke/ocracoke).
+
 ### Alabama
 
 Alabama has no single statewide statute that puts plain golf carts on public roads, so city ordinances control. In Gulf Shores, the city has designated certain streets for golf cart use, and carts need a city permit, proof of insurance and an equipment inspection ([City of Gulf Shores](https://www.gulfshoresal.gov/984/Golf-Cart-Registration)). Orange Beach designates signed cart streets and defines a cart as a vehicle designed to operate at no more than 25 mph ([Orange Beach Code, Sec. 70-273](https://mcclibraryfunctions.azurewebsites.us/api/ordinanceDownload/12450/1321171/pdf)). See the [Gulf Shores](/gulfshores) and [Orange Beach](/gulfshores/orange-beach) guides.
+
+More Alabama town guides: [Dauphin Island](/dauphinisland/dauphin-island), [Gulf Shores](/gulfshores/gulf-shores), [Fairhope](/fairhope/fairhope) and [Foley](/foley/foley).
 
 ### Virginia
 
 A golf cart may be operated only on designated public highways posted 25 mph or less, between sunrise and sunset unless equipped with lights, by a licensed driver, and with a slow-moving vehicle emblem ([Va. Code 46.2-916.3](https://law.lis.virginia.gov/vacode/title46.2/chapter8/section46.2-916.3/)). Street-legal carts (LSVs) may use highways posted 35 mph or less (Va. Code 46.2-908.3).
 
+Virginia town guides: [Cape Charles](/capecharles/cape-charles), [Chincoteague](/chincoteague/chincoteague) and [Colonial Beach](/colonialbeach/colonial-beach).
+
 ### Ohio
 
 Ohio treats golf carts as under-speed vehicles. They may use streets posted 35 mph or less only where the local authority has granted permission, and only if inspected, registered and titled ([ORC 4511.214](https://codes.ohio.gov/ohio-revised-code/section-4511.214), [ORC 4511.215](https://codes.ohio.gov/ohio-revised-code/section-4511.215)). Street-legal carts (LSVs) may not use streets with a speed limit over 35 mph. See [Put-in-Bay](/putinbay).
+
+More Ohio town guides: [Kelleys Island](/kelleysisland/kelleys-island) and [Marblehead](/kelleysisland/marblehead).
 
 ### Hawaii
 
