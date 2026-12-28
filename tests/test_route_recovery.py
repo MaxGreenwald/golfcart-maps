@@ -161,5 +161,97 @@ class RouteRecovery(unittest.TestCase):
             ctx.close()
 
 
+
+AMI_A, AMI_B = (27.54, -82.74), (27.51, -82.71)
+FMB_A, FMB_B = (26.45114, -81.94786), (26.44486, -81.93523)
+SEA_A, SEA_B = (30.59, -81.42), (30.68, -81.42)
+REC_SINK = "window.__ev=[];window.GCM_TRACK_SINK=(o)=>{window.__ev.push(o)};try{Object.defineProperty(navigator,'webdriver',{configurable:true,get:()=>false})}catch(e){}"
+
+
+@unittest.skipIf(sync_playwright is None, "playwright not installed")
+class DesignatedDeadEnd(unittest.TestCase):
+    """Golf Cart mode in a designated-only town with no cart roads near the pins.
+
+    Anna Maria Island and Fort Myers Beach have no designated cart roads, so Golf
+    Cart mode used to say "No road near one of those points" with no recovery.
+    It now says designated roads only and offers Try LSV mode. Pins out at sea
+    (Amelia Island) still say no road nearby.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        cls.pw = sync_playwright().start()
+        cls.browser = cls.pw.chromium.launch()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.browser.close()
+        cls.pw.stop()
+
+    def open_town(self, slug, veh="golf_cart"):
+        ctx = self.browser.new_context(viewport={"width": 390, "height": 844}, service_workers="block")
+        pg = ctx.new_page()
+        pg.add_init_script(REC_SINK)
+        base = URL.split("/map")[0]
+        pg.goto(base + "/map/" + slug + "?veh=" + veh)
+        pg.wait_for_function("window.ready===true", timeout=120000)
+        return ctx, pg
+
+    def failed(self, pg, a, b):
+        pg.evaluate("testRoute(%s,%s)" % (list(a), list(b)))
+        pg.wait_for_function("() => /No legal route|No route/.test(document.getElementById('title').textContent)", timeout=60000)
+        pg.wait_for_timeout(5000)
+        return pg.evaluate("window.__ev.filter(o => o.e==='route_failed').map(o => o.p.reason)")
+
+    def check_designated(self, slug, a, b):
+        ctx, pg = self.open_town(slug)
+        try:
+            self.assertEqual(pg.evaluate("MODE"), "golf_cart")
+            reasons = self.failed(pg, a, b)
+            self.assertEqual(reasons, ["no_legal_route"])
+            sub = pg.inner_text("#sub")
+            self.assertIn("Designated cart roads only", sub)
+            self.assertNotIn("No road near one of those points", sub)
+            pg.wait_for_selector("#tryLsv", timeout=30000)
+            shot(pg, "designated-dead-end-" + slug + ".png")
+            pg.click("#tryLsv")
+            pg.wait_for_function("() => MODE==='lsv' && window.lastRoute && window.lastRoute.mi>0", timeout=120000)
+            clicks = pg.evaluate("window.__ev.filter(o => o.e==='route_recovery_click').map(o => o.p.action)")
+            self.assertEqual(clicks, ["try_lsv"])
+        finally:
+            ctx.close()
+
+    def test_anna_maria_golf_cart_offers_lsv(self):
+        self.check_designated("annamaria", AMI_A, AMI_B)
+
+    def test_fort_myers_beach_golf_cart_offers_lsv(self):
+        self.check_designated("fortmyersbeach", FMB_A, FMB_B)
+
+    def test_amelia_ocean_pins_still_no_road_nearby(self):
+        ctx, pg = self.open_town("ameliaisland")
+        try:
+            reasons = self.failed(pg, SEA_A, SEA_B)
+            self.assertEqual(reasons, ["no_road_nearby"])
+            self.assertIn("No road near one of those points", pg.inner_text("#sub"))
+            self.assertEqual(pg.locator("#tryLsv").count(), 0)
+        finally:
+            ctx.close()
+
+    def test_allow_risky_click_is_tracked(self):
+        ctx = self.browser.new_context(viewport={"width": 390, "height": 844}, service_workers="block")
+        pg = ctx.new_page()
+        pg.add_init_script(REC_SINK)
+        try:
+            pg.goto(URL)
+            pg.wait_for_function("window.ready===true", timeout=120000)
+            pg.evaluate("testRoute(%s,%s)" % (list(RISKY_A), list(RISKY_B)))
+            pg.wait_for_selector("#allowRisky", timeout=60000)
+            pg.click("#allowRisky")
+            clicks = pg.evaluate("window.__ev.filter(o => o.e==='route_recovery_click').map(o => o.p.action)")
+            self.assertEqual(clicks, ["allow_risky"])
+        finally:
+            ctx.close()
+
+
 if __name__ == "__main__":
     unittest.main()
