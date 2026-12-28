@@ -155,8 +155,20 @@ async function route(){const isReroute=!!window._navRerouting;if(!isReroute&&win
  if(routeHeading!=null&&b!=null){H=GCMRouter.aheadStart(D,buckets,start,routeHeading,{cls:cls,G:G});if(H){for(const y of [b,b2]){const got=await step(H.node,y,H.backSeg);if(got==='stale')return null;if(got!=='next')break}if(!parts)H=null}}routeHeading=null;
  if(!parts&&a!=null&&b!=null&&stat.reason!=='timeout'&&stat.reason!=='budget'){for(const [x,y] of [[a,b],[a2,b],[a,b2],[a2,b2]]){const got=await step(x,y,null);if(got==='stale')return null;if(got!=='next')break}}
  if(gen!==routeGen)return null;$('acts').style.display='flex';
- if(!parts){if(isReroute&&liveSteps)return null;liveNavSet(null);const stopped=stat.reason==='timeout'||stat.reason==='budget';const why=a==null||b==null?'no_road_nearby':stopped?'other':'no_legal_route';trackRoute(false,null,why);const copy=a==null||b==null?'No road near one of those points. Try a pin closer to a street.':GCMRule.routeStop(RULE,{risky:!!risky,reason:stopped?'timeout':'none'});window._routeFail=copy;$('title').innerHTML=stopped?'⏱ Search stopped':'🚫 No legal route';$('sub').innerHTML=copy;if(why==='no_legal_route'){$('sub').insertAdjacentHTML('beforeend','<br><button type="button" class="chip" id="deadRpt">🚩 Is there a road we have wrong?</button>');$('deadRpt').onclick=deadEndReport;offerRouteRecovery(gen)}$('steps').innerHTML='';$('range').style.display='none';setSnap('half');return null}
+ if(!parts){if(isReroute&&liveSteps)return null;liveNavSet(null);const stopped=stat.reason==='timeout'||stat.reason==='budget';let why=a==null||b==null?'no_road_nearby':stopped?'other':'no_legal_route';
+ // Golf Cart / designated-only mode skips every road a plain cart may not use, so a pin beside a normal street can snap to nothing.
+ // If each missed end still has an LSV-legal street nearby, this is a no-legal-route dead end (offer LSV mode), not "no road nearby".
+ if(why==='no_road_nearby'&&designatedDeadEnd(a,b))why='no_legal_route';
+ trackRoute(false,null,why);const copy=why==='no_road_nearby'?'No road near one of those points. Try a pin closer to a street.':GCMRule.routeStop(RULE,{risky:!!risky,reason:stopped?'timeout':'none'});window._routeFail=copy;$('title').innerHTML=stopped?'⏱ Search stopped':'🚫 No legal route';$('sub').innerHTML=copy;if(why==='no_legal_route'){$('sub').insertAdjacentHTML('beforeend','<br><button type="button" class="chip" id="deadRpt">🚩 Is there a road we have wrong?</button>');$('deadRpt').onclick=deadEndReport;offerRouteRecovery(gen)}$('steps').innerHTML='';$('range').style.display='none';setSnap('half');return null}
  const r=summarize(parts,H);r.ahead=!!H;return showRoute(r,gen,{a,b,a2,b2,da,db,deadline,stateLeft})}
+// True when the current mode only allows cart paths / designated roads (or no streets at all) and every end that
+// found no allowed road still has a street the LSV rule allows within snapping range.
+function designatedDeadEnd(a,b){if(!REG||REG.general||!D||!RULES)return false;if(!(MODE==='golf_cart'||RULE.designated_only||RULE.not_street_legal))return false;
+ try{const rule=GCMRule.modeRule(RULES,REG,'lsv');if(rule.not_street_legal)return false;const opts=GCMRouter.graphOpts(rule,REG.id,window.LENIENT);
+  const same=rule.veh===RULE.veh&&+rule.max_posted===+RULE.max_posted&&!!rule.designated_only===!!RULE.designated_only&&!!rule.not_street_legal===!!RULE.not_street_legal;
+  let net=roadNet;if(!same){net=GCMRouter.create();net.build(D,0,opts)}const near={cls:opts.cls,G:G};
+  for(const [n,p] of [[a,start],[b,end]]){if(n!=null)continue;if(!p||net.nearest(D,buckets,p,near)[0]==null)return false}
+  return true}catch(_){return false}}
 // Probe a vehicle rule and risky flag on the loaded roads. A different vehicle
 // rebuilds a temporary graph so the live map graph stays on the current mode.
 async function pathExists(rule,rk){if(!D||!start||!end||!rule)return false;const opts=GCMRouter.graphOpts(rule,REG&&REG.id,window.LENIENT);const same=rule.veh===RULE.veh&&+rule.max_posted===+RULE.max_posted&&!!rule.designated_only===!!RULE.designated_only&&!!rule.not_street_legal===!!RULE.not_street_legal;let net=roadNet;if(!same){net=GCMRouter.create();net.build(D,0,opts)}
@@ -183,8 +195,8 @@ async function offerRouteRecovery(gen){if(gen!==routeGen||!REG||REG.general||!st
  window._recoverNeedLsv=!!combo&&!riskyOk;
  const note=lsvOk&&(riskyOk||combo)?'A route is available in LSV mode, or with risky roads.':lsvOk?'A route is available in LSV mode.':combo?'A route is available in LSV mode with risky roads.':'A route is available with risky roads.';
  $('deadRpt').insertAdjacentHTML('beforebegin','<div id="recover"><p id="recoverNote">'+note+'</p>'+bits.join('')+'</div>');
- if($('tryLsv'))$('tryLsv').onclick=()=>setVeh('lsv');
- if($('allowRisky'))$('allowRisky').onclick=applyRiskyRecover}
+ if($('tryLsv'))$('tryLsv').onclick=()=>{track('route_recovery_click',{action:'try_lsv'},window._trackOpts);setVeh('lsv')};
+ if($('allowRisky'))$('allowRisky').onclick=()=>{track('route_recovery_click',{action:'allow_risky'},window._trackOpts);applyRiskyRecover()}}
 // Draw a found route: line, title, summary, range, steps, live nav. x.general: a route from general road data (anywhere.js).
 async function showRoute(r,gen,x){const {a,b,a2,b2,da,db,deadline,stateLeft}=x;trackRoute(true,r.dist/1609.34);if(routeG)map.removeLayer(routeG);routeG=L.layerGroup().addTo(map);
  const all=[];r.legs.forEach(l=>all.push(...l.p));const ll=all.map(p=>[p[1],p[0]]);
