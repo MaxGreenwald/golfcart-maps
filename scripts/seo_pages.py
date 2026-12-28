@@ -29,6 +29,7 @@ GULF_FRESH = """<h2>Recent ordinances</h2>
 
 
 def town_links(slug):
+    """Town guides block for a region page: one link per child guide in content/towns/<slug>/. Empty when the region has none."""
     d = os.path.join(ROOT, "content", "towns", slug)
     if not os.path.isdir(d): return ""
     items = []
@@ -111,7 +112,7 @@ def region_page(g, R):
 <h1>{e(h1)}</h1>
 <p>{e(lsv[1])} Plain golf carts: {e(cart[1][0].lower()+cart[1][1:])} The {e(g['short'] or n)} golf cart map and LSV map on {BRAND} (golfcartmap.com) colors every road and plans routes that stay on legal ones. Rules last checked {e(month())}.</p>
 <p><a class="cta" href="{mapurl}" data-ev="cta_try_map_click" data-p='{{"position":"region","region":"{e(g['id'])}"}}'>Open the {e(g['short'] or n)} map</a></p>
-{video}{market}<h2>The rules in {e(n)}</h2>
+{video}{market}{"" if place else town_links(slug)}<h2>The rules in {e(n)}</h2>
 <table><thead><tr><th>Vehicle</th><th>Where it may drive</th><th>Law</th></tr></thead><tbody>{rows}</tbody></table>
 <h2>Coverage</h2><p>{e(g.get('cover',''))}</p>
 <h2>FAQ</h2>

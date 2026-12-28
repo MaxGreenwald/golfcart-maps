@@ -228,7 +228,7 @@ def page(title, desc, path, body, ld, extra_head="", footer_status=None, og_type
 <main>
 {body}
 </main>
-<footer><p class="muted">{BRAND} (golfcartmap.com){POS.FOOTER_STATUS if footer_status is None else footer_status}. Not legal advice; posted signs and local law win. Updated {e(today())}. &copy; {LEGAL}. <a href="/guides/">Guides</a> · <a href="/privacy">Privacy</a> · <a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a> · <a href="{GOLF_CAR_OPTIONS}" target="_blank" rel="noopener">Golf Car Options</a> · Contact: <a href="mailto:{CONTACT}">{CONTACT}</a></p></footer>
+<footer><p class="muted">{BRAND} (golfcartmap.com){POS.FOOTER_STATUS if footer_status is None else footer_status}. Not legal advice; posted signs and local law win. Updated {e(today())}. &copy; {LEGAL}. <a href="/guides/">Guides</a> · <a href="/compare">Compare apps</a> · <a href="/privacy">Privacy</a> · <a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a> · <a href="{GOLF_CAR_OPTIONS}" target="_blank" rel="noopener">Golf Car Options</a> · Contact: <a href="mailto:{CONTACT}">{CONTACT}</a></p></footer>
 <script defer src="/track.js"></script>{guide_js}<script>addEventListener('load',function(){{var T=window.GCMTrack;if(!T)return;document.addEventListener('click',function(ev){{var a=ev.target.closest&&ev.target.closest('a[data-ev]');if(a)T.track(a.dataset.ev,JSON.parse(a.dataset.p||'{{}}'))}})}})</script>
 <script defer src="/hubspot.js"></script>
 {NAV_JS}
