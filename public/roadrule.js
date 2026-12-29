@@ -55,6 +55,7 @@ const modeTitle=(reg,rules)=>sameRule(reg,rules)?SAME_TITLE:MODE_TITLE;
 // (Texas: both 35), Off says so plainly, so a rental customer leaves the switch off.
 const cartsShareLsv=(R,cartLaw)=>!!(R&&cartLaw&&!cartLaw.not_street_legal&&!cartLaw.designated_only&&cartLaw.max_posted>=R.max_posted);
 function modeSub(R,cartLaw){if(!R)return '';
+ if(R.local_details)return 'Golf cart: designated city streets posted '+R.max_posted+' mph or less';
  if(R.veh==='lsv')return (cartsShareLsv(R,cartLaw)?'Golf carts and LSVs':'Street-legal LSV')+': roads posted '+R.max_posted+' mph or less';
  if(R.not_street_legal)return "Golf cart: plain golf carts aren't street-legal here, cart paths only";
  if(R.designated_only)return 'Golf cart: cart paths and designated roads posted '+R.max_posted+' mph or less';
