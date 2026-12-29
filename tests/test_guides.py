@@ -163,7 +163,7 @@ class GuideArticles(unittest.TestCase):
         article = next(x for x in data if x["@type"] == "Article")
         self.assertEqual(article["headline"], src["title"])
         self.assertEqual(article["datePublished"], "2026-12-20")
-        self.assertEqual(article["dateModified"], "2026-12-20")
+        self.assertEqual(article["dateModified"], "2026-12-28")
         self.assertEqual(article["author"]["name"], "Golf Cart Maps")
         self.assertEqual(article["publisher"]["name"], "Golf Cart Maps")
         self.assertEqual(article["mainEntityOfPage"], SITE + "/guides/golf-cart-laws-by-state-2026/")

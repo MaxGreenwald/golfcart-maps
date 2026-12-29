@@ -118,7 +118,7 @@ def lsv_page():
 <p>{BRAND} is an LSV map app for street-legal low speed vehicles, and a golf cart map. Pick LSV and the map shows roads {e(line)}, minus roads a town or county bans. A plain golf cart usually gets fewer roads. Free to use. Posted signs win.</p>
 <p><a class="cta" href="/map?veh=lsv" data-ev="cta_try_map_click" data-p='{{"position":"lsv"}}'>Open the LSV map</a> <a href="/golf-cart-maps">Golf cart maps</a></p>
 <h2>35 mph, where that is the rule</h2>
-<p>A street-legal LSV has a VIN, a plate and insurance, and a top speed of 20 to 25 mph. Many states allow it on roads posted 35 mph or less. This map does not use one national 35 mph rule. It uses roads {e(line)}. Local bans still win.</p>
+<p>A street-legal LSV has a VIN, a plate and insurance, and a top speed of 20 to 25 mph. Many states allow it on roads posted 35 mph or less. This map does not use one national 35 mph rule. It uses roads {e(line)}. Local bans still win. Read the <a href="/golf-cart-statistics#federal-rules">federal and state street-legal cart rules</a> and the sources behind them.</p>
 <h2>Where can I drive my LSV?</h2>
 <p>Open a town and pick LSV. The town page cites the statute or ordinance. These markets are on the live map:</p>
 <ul>{markets}</ul>
