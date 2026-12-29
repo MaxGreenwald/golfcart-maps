@@ -11,7 +11,7 @@ def all_resources():
 class LocalLinks(unittest.TestCase):
     def test_counts_and_shape(self):
         items = [(p, r) for p, L in all_resources() for r in L]
-        self.assertEqual(len(items), 60 + 23 + 4 + 11 + 24 + 4 + 4 + 68 + 70 + 77 + 30)   # prior batches, plus 24 region pages added to reach 100 towns, plus 4 on the Nov 16 town guides (t151s713), plus 4 Orange Beach Canal Road trail sources, plus 68 Evolution dealer region pages (Dec 16 2026), plus 70 more in Evolution dealer region batch 2 (Dec 16 2026), plus 77 in batch 3 (Dec 16 2026), plus 30 held-back dealer towns (Dec 17 2026)
+        self.assertEqual(len(items), 60 + 23 + 4 + 11 + 24 + 4 + 4 + 68 + 70 + 77 + 30 + 3)   # prior batches, plus 24 region pages added to reach 100 towns, plus 4 on the Nov 16 town guides (t151s713), plus 4 Orange Beach Canal Road trail sources, plus 68 Evolution dealer region pages (Dec 16 2026), plus 70 more in Evolution dealer region batch 2 (Dec 16 2026), plus 77 in batch 3 (Dec 16 2026), plus 30 held-back dealer towns (Dec 17 2026), plus 3 local citations for Cocoa Beach, Myrtle Beach and Panama City Beach (Dec 29 2026)
         urls = [r["url"] for _, r in items]
         by_page = collections.defaultdict(list)
         for p, r in items: by_page[p].append(r["url"])
