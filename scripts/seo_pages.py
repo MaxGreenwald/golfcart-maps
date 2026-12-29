@@ -49,10 +49,17 @@ def vrow(label, r):
     else:
         line = "Roads posted %d mph or less" % r["max_posted"]
         if r.get("designated_only"): line += ", and only on roads the city or county has designated"
-        line += "." + (" May cross faster roads at intersections." if r.get("cross") else " No crossing faster roads except at marked crossings or tunnels.")
+        line += "." + (" " + r["cross_text"] if r.get("cross_text") else " May cross faster roads at intersections." if r.get("cross") else " No crossing faster roads except at marked crossings or tunnels.")
         if r.get("daylight_only"): line += " Daylight only unless equipped."
     note = (" " + r["note"].rstrip(".") + ".") if r.get("note") else ""
     return label, line + note, r.get("cite", ""), r.get("url")
+
+def local_details_html(r):
+    details = r.get("local_details") or []
+    if not details: return ""
+    items = "".join(f"<li>{e(t)}</li>" for t in details)
+    links = "".join(f'<li><a href="{e(s["url"])}">{e(s["name"])}</a></li>' for s in r.get("local_sources", []))
+    return f"<h2>Official local golf cart rules</h2><ul>{items}</ul>" + (f"<ul>{links}</ul>" if links else "")
 
 def faq_for(g, R):
     n, st = g["short"] or g["name"], STATES.get(g["state"], g["state"])
@@ -114,6 +121,7 @@ def region_page(g, R):
 <p><a class="cta" href="{mapurl}" data-ev="cta_try_map_click" data-p='{{"position":"region","region":"{e(g['id'])}"}}'>Open the {e(g['short'] or n)} map</a></p>
 {video}{market}{"" if place else town_links(slug)}<h2>The rules in {e(n)}</h2>
 <table><thead><tr><th>Vehicle</th><th>Where it may drive</th><th>Law</th></tr></thead><tbody>{rows}</tbody></table>
+{local_details_html(R["golf_cart"])}
 <h2>Coverage</h2><p>{e(g.get('cover',''))}</p>
 <h2>FAQ</h2>
 {''.join(f'<h3>{e(q)}</h3><p>{e(a)}</p>' for q, a in faq)}
