@@ -80,6 +80,18 @@ class Hubs(unittest.TestCase):
         self.assertNotIn(EM, h)
         self.assertIn("<loc>https://golfcartmap.com/lsv</loc>", open(os.path.join(PUB, "sitemap.xml")).read())
 
+    def test_street_legal_equipment_resource(self):
+        url = "https://all4carts.com/what-do-i-need-to-make-my-golf-cart-street-legal/"
+        title = "What Do I Need to Make My Golf Cart Street Legal?"
+        with open(os.path.join(PUB, "guides", "golf-cart-laws-by-state-2026", "index.html"), encoding="utf-8") as f:
+            guide = f.read()
+        for name, page in (("/lsv", self.lsv), ("laws-by-state guide", guide)):
+            with self.subTest(page=name):
+                links = re.findall(r'<a\b[^>]*href="' + re.escape(url) + r'"[^>]*>(.*?)</a>', page, re.S)
+                self.assertEqual(len(links), 1)
+                self.assertEqual(links[0], title)
+                self.assertIn("All 4 Carts", page)
+
     def test_markets_link_to_live_maps(self):
         R = C.effective_rules()
         regs = {g["slug"]: g for g in C.regions()}

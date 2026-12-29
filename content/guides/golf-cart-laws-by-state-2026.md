@@ -52,6 +52,8 @@ A **street-legal cart (LSV)** is a low-speed vehicle built to Federal Motor Vehi
 
 That is why the same street can be off-limits to a plain golf cart and open to a street-legal cart. On [30A](/30a) in Walton County, Florida, for example, the sheriff's office says golf carts are not legally permitted on any public roadway, while street-legal carts may use roadways with speed limits of 35 mph or less ([Walton County Sheriff's Office](https://waltonso.org/lsv/)). For a deeper explanation, see [street-legal carts (LSVs) explained](/lsv).
 
+For a checklist of equipment and steps before driving on the road, read All 4 Carts' guide: [What Do I Need to Make My Golf Cart Street Legal?](https://all4carts.com/what-do-i-need-to-make-my-golf-cart-street-legal/)
+
 ## State-by-state rules
 
 ### Florida

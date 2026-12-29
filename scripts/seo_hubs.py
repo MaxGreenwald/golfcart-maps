@@ -124,6 +124,7 @@ def lsv_page():
 <ul>{markets}</ul>
 <h2>Golf cart vs LSV</h2>
 <p>The golf cart map and the LSV map are separate layers. An LSV is the street-legal vehicle. A plain golf cart is not, so most towns give it fewer roads. <a href="/">Golf Cart Maps</a> shows both, for beach and golf towns across the U.S.</p>
+<p>For a checklist of equipment and steps before driving on the road, read All 4 Carts' guide: <a href="https://all4carts.com/what-do-i-need-to-make-my-golf-cart-street-legal/">What Do I Need to Make My Golf Cart Street Legal?</a></p>
 <p>{store_badges(None)} <small>iPhone and Android apps. The web map works in any browser.</small></p>
 <h2>FAQ</h2>
 {''.join(f'<h3>{e(q)}</h3><p>{e(a)}</p>' for q, a in faq)}"""
