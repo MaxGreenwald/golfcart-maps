@@ -4,7 +4,7 @@ meta_description: "2026 golf cart laws by state for Florida, Texas, California, 
 slug: "golf-cart-laws-by-state-2026"
 url: "/guides/golf-cart-laws-by-state-2026"
 publish_date: "2026-12-20"
-updated: "2026-12-20"
+updated: "2026-12-28"
 author: "Golf Cart Maps"
 faq:
   - q: "What is the difference between a golf cart and a street-legal cart (LSV)?"
@@ -161,23 +161,25 @@ A registered street-legal cart (LSV) may use roads posted 35 mph or less and may
 
 ## What our map data shows
 
-Golf Cart Maps colors every road by whether a plain golf cart or a street-legal cart (LSV) may use it. Running the same rule engine the app uses on December 20, 2026, across popular markets:
+Golf Cart Maps colors every road by whether a plain golf cart or a street-legal cart (LSV) may use it. Running the same rule engine the app uses on December 28, 2026, across popular markets:
 
 | Market | Share of mapped road miles closed to plain golf carts | Share open to street-legal carts (LSVs) |
 |---|---|---|
-| [30A / South Walton, FL](/30a) | 95.3% | 86.2% |
+| [30A / South Walton, FL](/30a) | 95.3% | 76.3% |
 | [Naples / Marco Island, FL](/naples/naples) | 93.1% | 84.3% |
-| [St. Augustine, FL](/staugustine) | 99.0% | 83.8% |
+| [St. Augustine, FL](/staugustine) | 99.2% | 83.6% |
 | [The Villages, FL](/villages) | 17.8% | 89.9% |
-| [Peachtree City, GA](/peachtreecity) | 33.7% | 85.7% |
+| [Peachtree City, GA](/peachtreecity) | 33.6% | 85.8% |
 | [Gulf Shores / Orange Beach, AL](/gulfshores) | 30.9% | 69.1% |
 | [San Diego coast, CA](/sandiego) | 26.5% | 80.0% |
 | [Sun City / Sun City West, AZ](/suncity) | 14.4% | 85.6% |
-| [Myrtle Beach / Grand Strand, SC](/myrtlebeach) | 13.2% | 86.8% |
-| [Hilton Head / Bluffton, SC](/hiltonhead) | 12.6% | 87.4% |
+| [Myrtle Beach / Grand Strand, SC](/myrtlebeach) | 13.5% | 86.8% |
+| [Hilton Head / Bluffton, SC](/hiltonhead) | 11.9% | 88.1% |
 | [Port Aransas, TX](/portaransas) | 12.0% | 88.0% |
 
 How to read this: "mapped road miles" includes every mapped way in each area, such as service roads and private streets, not only public through-roads. In Florida, a plain golf cart counts as closed on a road that is not a cart path and not a designated cart road in our data, so towns that designate more roads would show a lower share. South Carolina's 4-mile radius and daylight rules are not reflected in the mileage. Some speed limits are estimated where signs are not recorded. The numbers are a planning aid, not a legal determination.
+
+[See all golf cart statistics and sources.](/golf-cart-statistics)
 
 ## Check the rules for your town
 
@@ -215,4 +217,4 @@ Often, yes. Some states, including Georgia and North Carolina, let plain golf ca
 
 ---
 
-*Golf Cart Maps is free to use. This guide is not legal advice; posted signs and local law win. Last updated December 20, 2026.*
+*Golf Cart Maps is free to use. This guide is not legal advice; posted signs and local law win. Last updated December 28, 2026.*
