@@ -21,6 +21,18 @@ test('steps: depart, right onto Garnet, left onto Mission, arrive', () => {
   assert.equal(r.steps[2].mod, 'left');
 });
 
+test('25 ft in any direction is the engage threshold', () => {
+  assert.equal(N.ENGAGE_M, 25 * 0.3048);
+  const a = [32.8, -117.25];
+  const north = (m) => [a[0] + m / 111320, a[1]];
+  const east = (m) => [a[0], a[1] + m / (111320 * Math.cos(a[0] * Math.PI / 180))];
+  assert.equal(N.pastEngage(a, north(5)), false);
+  assert.equal(N.pastEngage(a, north(12)), true);
+  assert.equal(N.pastEngage(a, east(12)), true);
+  assert.equal(N.pastEngage(null, a), false);
+  assert.equal(N.pastEngage(a, null), false);
+});
+
 test('live status: distance before the turn counts down and names the street', () => {
   const a = N.status(r, [32.7995, -117.24]);
   const b = N.status(r, [32.7983, -117.24]);

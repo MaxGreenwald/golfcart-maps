@@ -79,20 +79,20 @@ FILE_KEPT = (
     "\n  pull_request:\n",
 )
 DATA_KEPT = (
-    "actions/checkout@v4",
+    "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
     "python scripts/check_single_source.py",
     "python scripts/check_verified_wording.py",
     "node --test tests/analytics.test.mjs",
     "node --test tests/livedata.test.mjs",
-    "actions/setup-python@v5",
+    "actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
     "python -m unittest discover -s tests -v",
     "node scripts/test_roadrule.js && node scripts/test_range.js",
     "python scripts/check_enforcement.py",
     "python scripts/validate_data.py",
 )
 BROWSER_KEPT = (
-    "actions/checkout@v4",
-    "actions/setup-python@v5",
+    "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+    "actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
     "pip install playwright && python -m playwright install --with-deps chromium webkit",
     "mkdir -p ci-shots",
     "python scripts/build_web.py",
@@ -116,7 +116,7 @@ BROWSER_KEPT = (
     "python scripts/test_trusted_osm_ui.py",
     "python -m unittest tests.test_partner_brand_color -v",
     "python -m unittest tests.test_partner_experience_stops -v",
-    "actions/upload-artifact@v4",
+    "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
 )
 
 

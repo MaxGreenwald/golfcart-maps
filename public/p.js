@@ -1,5 +1,6 @@
 /* Renter page at /p/<slug> and /p/<slug>/go?code=.
-   Locked: waitlist-style landing. Unlocked: full-screen map, experience sheet, Start experience. */
+   Locked: waitlist-style landing. Unlocked: full-screen map, experience sheet, Start experience.
+   A visit stores a 7-day partner pass. Renters are not subject to the consumer 3-route limit. */
 const panel = document.getElementById('panel');
 const titleEl = document.getElementById('title');
 const blurbEl = document.getElementById('blurb');
@@ -18,6 +19,7 @@ const API = AL.apiBase(window);
 function slugFromPath() { return AL.slugFrom(location.pathname, location.search); }
 
 const slug = slugFromPath();
+try { if (slug && window.GCMRouteLimit) GCMRouteLimit.grantPartner(localStorage, slug); } catch (e) {}
 const params = new URLSearchParams(location.search);
 const codeParam = (params.get('code') || '').trim().toUpperCase();
 const handoffParam = (params.get('handoff') || '').trim();
@@ -358,8 +360,8 @@ function ensureMap() {
       getRoute: () => navRoute,
       reroute: navReroute,
       say: t => say(t),
-      onStart: () => { navSpoken = ''; navPlan.reset(); say(document.getElementById('navText') ? document.getElementById('navText').textContent : ''); },
-      onEnd: () => { navVoice.stop(); },
+      onStart: () => { if (window.GCMNavFx && GCMNavFx.unlockAudio) GCMNavFx.unlockAudio(); navSpoken = ''; navPlan.reset(); say(document.getElementById('navText') ? document.getElementById('navText').textContent : ''); },
+      onEnd: () => { navVoice.stop(); if (window.GCMNavFx && GCMNavFx.stopAudio) GCMNavFx.stopAudio(); },
     });
     map.createPane('roads');
     const roadsPane = map.getPane('roads');
@@ -752,7 +754,7 @@ function navEl() {
   el.querySelector('#navMute').onclick = () => {
     navMuted = !navMuted;
     try { localStorage.setItem('gcm_nav_mute', navMuted ? '1' : '0'); } catch (e) {}
-    if (navMuted) navVoice.stop();
+    if (navMuted) { navVoice.stop(); if (window.GCMNavFx && GCMNavFx.stopAudio) GCMNavFx.stopAudio(); }
     paintMute();
   };
   el.querySelector('#navListBtn').onclick = () => {
@@ -817,7 +819,40 @@ function arrivedSpeech(place, note, nextLabel) {
 const navVoice = GCMFollow.voice(GCMFollow.bestEngine()), navPlan = GCMFollow.promptPlan();
 // Read-only hook for browser tests (route points + steps).
 window.GCMNavDebug = () => navRoute && { pts: navRoute.pts, steps: navRoute.steps, stop: navStop };
+let navLastFixAt = 0, navWatchRetry = 0, navWatchdog = 0, navVisWired = false;
+function startNavWatch(force) {
+  if (!navigator.geolocation || !navigator.geolocation.watchPosition) return;
+  if (navWatch != null && !force) return;
+  clearTimeout(navWatchRetry); navWatchRetry = 0;
+  if (navWatch != null) { try { navigator.geolocation.clearWatch(navWatch); } catch (_) {} navWatch = null; }
+  if (!navVisWired) {
+    navVisWired = true;
+    const onResume = () => { if (navRoute) startNavWatch(true); };
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') onResume(); });
+    addEventListener('pageshow', onResume);
+  }
+  if (!navWatchdog) {
+    navWatchdog = setInterval(() => {
+      if (navRoute && follow && follow.state().navigating && navLastFixAt && Date.now() - navLastFixAt > 15000) { navLastFixAt = Date.now(); startNavWatch(true); }
+    }, 5000);
+  }
+  navWatch = navigator.geolocation.watchPosition(
+    p => { navLastFixAt = Date.now(); onNavFix({ lat: p.coords.latitude, lon: p.coords.longitude, coords: p.coords }); },
+    e => {
+      if (e && e.code === 1) return;
+      if (navRoute && follow && follow.state().navigating && !navWatchRetry) {
+        navWatchRetry = setTimeout(() => {
+          navWatchRetry = 0;
+          if (navRoute && follow && follow.state().navigating && (!navLastFixAt || Date.now() - navLastFixAt > 14000)) startNavWatch(true);
+        }, 3000);
+      }
+    },
+    { enableHighAccuracy: true, maximumAge: 0, timeout: 15000 }); // fresh fixes only (t451u)
+}
 function stopNav() {
+  clearTimeout(navWatchRetry); navWatchRetry = 0;
+  if (navWatchdog) { clearInterval(navWatchdog); navWatchdog = 0; }
+  navLastFixAt = 0;
   if (navWatch != null && navigator.geolocation) navigator.geolocation.clearWatch(navWatch);
   navWatch = null; navRoute = null; navState = null; navStop = -1; navArrived = false;
   hideStory();
@@ -829,6 +864,8 @@ function stopNav() {
   if (el) el.classList.remove('show');
   document.body.classList.remove('has-nav');
   if (follow) follow.preview(false);
+  if (window.GCMNavFx && GCMNavFx.stopAudio) GCMNavFx.stopAudio();
+  if (window.GCMNavFx && GCMNavFx.dismiss) GCMNavFx.dismiss();
 }
 function beginNav(leg, i, target) {
   const stops = activeEx && activeEx.stops;
@@ -838,6 +875,7 @@ function beginNav(leg, i, target) {
   navRoute = GCMNav.buildSteps(runs, stop.label || `stop ${i + 1}`, { continuing: !!leg.ahead });
   navStop = target ? -1 : i; navState = null; navArrived = false; navSpoken = ''; navPlan.reset();
   hideStory();
+  if (window.GCMNavFx && GCMNavFx.unlockAudio) GCMNavFx.unlockAudio();
   GCMNavFx.resetTrip();
   // Finish flag: the free-ride destination, or the experience's last stop.
   if (navFlagMk) navFlagMk.remove();
@@ -864,11 +902,7 @@ function beginNav(leg, i, target) {
   if (follow) follow.preview(true);
   say(first.text);
   if (meLL) onNavFix({ lat: meLL.lat, lon: meLL.lon });
-  if (navWatch == null && navigator.geolocation && navigator.geolocation.watchPosition) {
-    navWatch = navigator.geolocation.watchPosition(
-      p => onNavFix({ lat: p.coords.latitude, lon: p.coords.longitude, coords: p.coords }),
-      () => {}, { enableHighAccuracy: true, maximumAge: 0, timeout: 15000 });   // fresh fixes only (t451u)
-  }
+  startNavWatch();
 }
 function paintNav(arrow, text, sub) {
   const el = navEl();
@@ -891,8 +925,7 @@ async function onNavFix(ll) {
     navArrived = true;
     paintNav('⚑', `You’ve arrived at ${freeDest.label}`, 'Back to experiences any time.');
     navEl().querySelector('#navGo').hidden = true;
-    arrivedSpeech(freeDest.label, '', '');
-    GCMNavFx.arrive(navRoute, { place: freeDest.label, say });
+    GCMNavFx.arrive(navRoute, { place: freeDest.label });
     return;
   }
   if (st.arrived) {
@@ -907,11 +940,19 @@ async function onNavFix(ll) {
       go.textContent = `Go to stop ${nxt + 1}`;
       go.onclick = () => routeToStop(nxt);
     } else go.hidden = true;
-    arrivedSpeech(here.label || 'the stop', storyNote, nxt >= 0 ? (stops[nxt].label || '') : '');
     if (nxt < 0) {
-      GCMNavFx.arrive(navRoute, { place: here.label || '', say });
+      showStory(storyNote);
+      GCMNavFx.arrive(navRoute, { place: here.label || '' });
+      const storyLine = window.GCMStories ? GCMStories.storyLine(storyNote) : '';
+      if (storyLine) {
+        const speakStory = () => {
+          if (window.GCMNavFx && GCMNavFx.audioPlaying && GCMNavFx.audioPlaying()) { setTimeout(speakStory, 200); return; }
+          say(storyLine);
+        };
+        setTimeout(speakStory, 400);
+      }
       trackShop('experience_finished', { ride: activeEx && activeEx.id });
-    }
+    } else arrivedSpeech(here.label || 'the stop', storyNote, stops[nxt].label || '');
     return;
   }
   // Off route: GCMFollow waits ~5 s past 30 m, then calls navReroute (debounced).
@@ -944,12 +985,15 @@ async function routeToStop(i, quiet) {
   let legs = null;
   try { legs = await connectStops([from, routePoint(stop)], { heading: rerouteCourse }); } catch (e) { legs = null; }
   const leg = legs && legs[0];
-  if (liveLayer) liveLayer.clearLayers();
   if (leg && leg.points && leg.points.length >= 2) {
+    if (liveLayer) liveLayer.clearLayers();
     addRouteLine(leg.points, liveLayer, leg.dashed);
     if (!quiet) frameLatLngs(leg.points);
     beginNav(leg, i);
+  } else if (quiet && navRoute) {
+    return;
   } else {
+    if (liveLayer) liveLayer.clearLayers();
     paintNav('⚠', 'No legal golf cart road from here', `Follow the pin to stop ${i + 1}.`);
     navRoute = null;
   }
@@ -1031,14 +1075,16 @@ async function routeFree(dest, quiet) {
     leg = await withRoads(() => roadApi.trip(from, dest, { risky: freeRisky, heading: rerouteCourse }));
   } catch (e) { leg = null; }
   if (!freeOn) return;
-  if (liveLayer) liveLayer.clearLayers();
   if (!leg || !leg.points || leg.points.length < 2) {
+    if (quiet && navRoute) return;
+    if (liveLayer) liveLayer.clearLayers();
     stopNav();
     const rule = roadApi && roadApi.rule;
     const stopped = leg && (leg.reason === 'timeout' || leg.reason === 'budget');
     setGoNote(rule && GCMRule.routeStop ? GCMRule.routeStop(rule, { risky: !!freeRisky, reason: stopped ? 'timeout' : 'none' }) : (freeRisky ? 'No way through, even with risky stretches.' : 'No legal route there. Try ⚠️ Risky to see short-stretch options.'));
     return;
   }
+  if (liveLayer) liveLayer.clearLayers();
   addRouteLine(leg.points, liveLayer, leg.dashed);
   const risky = (leg.runs || []).filter(r => r.risky);
   risky.forEach(r => L.polyline(r.points, { renderer: routeR, pane: 'route', color: '#e5484d', weight: 6, dashArray: '8 8', interactive: false }).addTo(liveLayer));
@@ -1332,7 +1378,37 @@ async function quizGate() {
   return true;
 }
 
+// Cart home page (public/cartpage.js): a fresh scan of a fleet cart sticker opens that cart's page
+// first (phone, return time, report, charging tips, local rules and sign-off, spots). Open the map goes on.
+let cartHomeDone = false;
+async function cartHome() {
+  if (cartHomeDone || !window.GCMCartPage || !unlocked) return false;
+  if (!GCMCartPage.shouldShow({ cart: unlocked.cart, codeParam, params })) return false;
+  cartHomeDone = true;
+  const shop = unlocked.shop || {};
+  const code = unlocked.code || codeParam;
+  applyShop(shop, true);
+  blurbEl.textContent = 'Cart ' + unlocked.cart + ': help, rules, and the map for this cart.';
+  ticker.hidden = true;
+  const top = document.getElementById('goTop'); if (top) top.hidden = true;
+  let rule = null;
+  try {
+    const [regs, rr] = [await loadRegions(), await loadRules()];
+    const reg = regs.find(r => r.id === shop.region_id);
+    if (reg && rr && rr[reg.state]) rule = GCMRule.ruleFor(rr, reg, shopVeh());
+  } catch (e) { rule = null; }
+  const r = shop.rental || {};
+  const phoneText = (window.GCMHelp && GCMHelp.display && GCMHelp.display(r.phone || shop.phone)) || '';
+  GCMCartPage.mount(panel, {
+    api: API, slug, code, data: unlocked, rule, vehicle: shopVeh(), storage: localStorage, phoneText,
+    report: slot => { if (window.GCMReport) GCMReport.mount(slot, { api: API, slug, code, cart: unlocked.cart || '', shopName: shop.name, phone: phoneText }); },
+    onMap: () => { unlockedView(); },
+  });
+  return true;
+}
+
 async function unlockedView() {
+  if (await cartHome()) return;
   if (await quizGate()) return;
   const shop = unlocked.shop;
   trackShop('partner_open', { code: unlocked.code || codeParam });
@@ -1588,7 +1664,7 @@ async function boot() {
 }
 
 // "Open in the app": trade the saved grant for a 10-minute single-use token, then open the app with it.
-// If the app isn't installed the page stays put, so after a moment we offer the App Store instead.
+// If the app isn't installed the page stays put, so after a moment we offer the App Store instead (Google Play on Android).
 function addAppButton() {
   if (!AL.wantsAppButton(window)) return;
   let grant = '';
@@ -1608,7 +1684,12 @@ function addAppButton() {
       const j = await r.json();
       if (!r.ok || !j.token) throw new Error(j.error || 'Could not open the app');
       const t = setTimeout(() => {
-        if (document.visibilityState === 'visible') note.innerHTML = `Don’t have the app? <a href="${AL.APP_STORE}">Get it on the App Store</a>, then tap this button again.`;
+        if (document.visibilityState === 'visible') {
+          const android = /Android/i.test(navigator.userAgent || '');
+          const store = android && AL.PLAY_STORE ? AL.PLAY_STORE : AL.APP_STORE;
+          const label = android && AL.PLAY_STORE ? 'Get it on Google Play' : 'Get it on the App Store';
+          note.innerHTML = `Don’t have the app? <a href="${store}">${label}</a>, then tap this button again.`;
+        }
       }, 1800);
       document.addEventListener('visibilitychange', () => clearTimeout(t), { once: true });
       location.href = AL.handoffUrl(slug, j.token);

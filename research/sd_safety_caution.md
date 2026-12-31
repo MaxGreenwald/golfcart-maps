@@ -24,3 +24,21 @@ Map is lower than the evidence there, but legal either way.
 
 Caveat for the SD "carts & LSVs <= 35" rule: CVC 21115/21716 limit plain golf carts (not LSVs) to roads posted 25 or less. At 30-35 these
 stretches are LSV-only under state law; the app's SD rule treats <= 35 as OK for both.
+
+## Del Mar ordinance stretches: permissive, with a caution note (Max t687u, Dec 9 2026)
+
+Del Mar's speed ordinance (Clerk's File 904-4, Oct 20 2026 agenda Item 6, https://www.delmar.ca.us/AgendaCenter/ViewFile/Agenda/_10202026-3943)
+took effect Nov 19 2026. The staff report says "Speed limit signs will be replaced"; no source confirms they are up (checked Nov 19 2026).
+#123 (Dec 9 2026) built three stretches at the limit still posted, so they showed not LSV-legal. Max switched that back the same morning
+(t686u "i'd rather be more permissive than less given the impending sign updates", t687u "switch it back"), so they are back at the
+ordinance limit, LSV-legal, exactly as before #123, with a dashed orange caution and a popup note that new signs are pending:
+
+| Stretch | Old posted signs | Map now (ordinance) |
+|---|---|---|
+| Camino del Mar, Via de la Valle - San Dieguito Bridge | 40 | 30 |
+| Jimmy Durante Blvd, Fairgrounds Gate 2 - San Dieguito Dr | 45 | 30 |
+| Via de la Valle, Camino del Mar - Jimmy Durante Blvd | 40 | 35 |
+
+Data: research/posted_limits.json (permissive_decision). Guard: scripts/check_posted_limits.py requires each permissive stretch to be
+LSV-legal at lowered_to_mph and to carry a CAU caution in public/app.js. When the new signs are confirmed: set new_signs_confirmed true
+with signs_evidence, remove permissive_decision, and the caution note can come off.

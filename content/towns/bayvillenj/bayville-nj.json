@@ -1,0 +1,68 @@
+{
+ "slug": "bayville-nj",
+ "region": "bayvillenj",
+ "name": "Bayville",
+ "state": "NJ",
+ "question_title": "Can you drive a golf cart in Bayville?",
+ "answer_short": "Street-legal LSVs yes, plain golf carts no. In Bayville, LSVs may use roads posted 25 mph or less. A town, county or NJDOT can open roads posted up to 35 mph; none is drawn here. New Jersey allows only titled, registered LSVs on public roads, not plain golf carts.",
+ "golf_cart": {
+  "allowed": "no",
+  "roads": "Not on public roads",
+  "speed_line": "n/a",
+  "notes": "NJ MVC low-speed vehicles"
+ },
+ "lsv": {
+  "allowed": "yes",
+  "roads": "Roads posted 25 mph or less",
+  "speed_line": "25 mph",
+  "notes": "Registered and insured"
+ },
+ "rules": [
+  {
+   "topic": "LSV roads",
+   "rule": "LSVs on roads posted 25 mph or less; 26 to 35 mph only by local ordinance or NJDOT order",
+   "citation": "N.J.S.A. 39:4-31.1",
+   "source_url": "https://www.nj.gov/mvc/vehicletopics/lowspeed.htm"
+  },
+  {
+   "topic": "Golf carts",
+   "rule": "Only titled, registered LSVs; plain golf carts are not street-legal",
+   "citation": "NJ MVC low-speed vehicles",
+   "source_url": "https://www.nj.gov/mvc/vehicletopics/lowspeed.htm"
+  }
+ ],
+ "banned_roads": [
+  {
+   "name": "Roads posted over 25 mph",
+   "rule": "LSVs cross only, at an intersection",
+   "crossings_ok": true
+  }
+ ],
+ "faq": [
+  {
+   "q": "Where can I drive my LSV in Bayville?",
+   "a": "Roads posted 25 mph or less. Registered and insured. A town or county can still ban LSVs from a specific road, and posted signs win."
+  },
+  {
+   "q": "Can I drive a regular golf cart in Bayville?",
+   "a": "No. New Jersey allows only titled, registered LSVs on public roads, not plain golf carts. Cart paths tagged for golf carts still show."
+  },
+  {
+   "q": "Does this map cover all of Bayville?",
+   "a": "No. It covers a box around Bayville and the nearby streets. Roads outside the box are not drawn."
+  }
+ ],
+ "rental_shops": [],
+ "nearby": [],
+ "map_center": [
+  39.9278,
+  -74.1723
+ ],
+ "zoom": 15,
+ "published": "2026-12-16",
+ "last_checked": "2026-12-16",
+ "checked_by": "Golf Cart Maps",
+ "sources": [
+  "https://www.nj.gov/mvc/vehicletopics/lowspeed.htm"
+ ]
+}

@@ -43,9 +43,34 @@ class Audit30A(unittest.TestCase):
 
     def test_bans_cite_sheriff(self):
         for b in CFG["bans"]:
-            self.assertEqual(b["url"], "https://waltonso.org/lsv/")
+            if "tier" not in b:
+                self.assertEqual(b["url"], "https://waltonso.org/lsv/")
+                continue
+            # Dec 4 2026 South Walton Golf Cart Rentals shop map (research/30a_shop_map_2026-12-04/): each tier names its own source
+            self.assertIn(b["tier"], ("official_ban", "official_rental", "shop_only"))
+            self.assertTrue(b.get("per_segment") and b.get("poly") and b.get("not_names"), b["label"])
+            if b["tier"] == "shop_only":
+                self.assertTrue(b["label"].startswith("Shop map only (South Walton Golf Cart Rentals, Dec 4 2026)"), b["label"])
+            else:
+                self.assertTrue(b["label"].startswith("Community rule, rentals only" if b["tier"] == "official_rental" else "Community rule: "), b["label"])
+                self.assertNotIn("google.com/maps", b["url"])
         labels = [s[1] for s in IDX["sources"]]
         self.assertTrue(any("CR 283" in l for l in labels))
+
+    def test_shop_map_public_roads_stay_open(self):
+        # County Road 30A runs through the shop map polygons (WaterColor, Prominence, Rosemary, Seacrest, Alys); it is public and not red on the Sheriff map
+        legal = [s for s in SEGS if NAMES[s[0]] == "East County Highway 30A" and lsv_ok(s)]
+        self.assertGreater(len(legal), 40)
+
+    def test_shop_map_interior_streets_blocked(self):
+        # one street per tier that sits wholly inside its shop-map polygon (tiers can be dropped one by one, so check a tier only when it is configured)
+        tiers = {b.get("tier") for b in CFG["bans"]}
+        by_tier = {"official_ban": ("Bridgetown Avenue", "North Charles Street"), "official_rental": ("Western Lake Drive", "Milestone Drive", "Sextant Lane"),
+                   "shop_only": ("Savelle Drive", "Compass Point Way South")}
+        for tier, names in by_tier.items():
+            if tier in tiers:
+                for n in names:
+                    self.assertEqual(round(ok_miles(n), 3), 0, n)
 
     def test_golf_carts_not_street_legal_label(self):
         self.assertTrue(any("Golf carts (non-LSV) are not allowed on any Walton County public road" in s for s in CFG["sources"]))

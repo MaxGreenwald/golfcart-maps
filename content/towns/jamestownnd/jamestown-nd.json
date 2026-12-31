@@ -1,0 +1,69 @@
+{
+ "slug": "jamestown-nd",
+ "region": "jamestownnd",
+ "name": "Jamestown",
+ "state": "ND",
+ "question_title": "Can you drive a golf cart in Jamestown?",
+ "answer_short": "Street-legal LSVs yes. Plain golf carts are red here until town rules are drawn. In Jamestown, LSVs may use roads posted 35 mph or less. North Dakota allows plain golf carts only on city streets a city ordinance allows.",
+ "golf_cart": {
+  "allowed": "limited",
+  "roads": "Only where the town or county allows",
+  "speed_line": "n/a",
+  "notes": "Not drawn on this map yet"
+ },
+ "lsv": {
+  "allowed": "yes",
+  "roads": "Roads posted 35 mph or less",
+  "speed_line": "35 mph",
+  "notes": "Registered and insured"
+ },
+ "rules": [
+  {
+   "topic": "LSV roads",
+   "rule": "LSVs not on highways posted over 35 mph; they may cross to reach a road posted 35 mph or less",
+   "citation": "N.D.C.C. 39-29.1-07",
+   "source_url": "https://ndlegis.gov/cencode/t39c29-1.pdf"
+  },
+  {
+   "topic": "Golf carts",
+   "rule": "Golf carts only on city streets a city ordinance allows, not at night",
+   "citation": "N.D.C.C. 40-05-22",
+   "source_url": "https://ndlegis.gov/cencode/t40c05.pdf"
+  }
+ ],
+ "banned_roads": [
+  {
+   "name": "Roads posted over 35 mph",
+   "rule": "LSVs cross only, at an intersection",
+   "crossings_ok": true
+  }
+ ],
+ "faq": [
+  {
+   "q": "Where can I drive my LSV in Jamestown?",
+   "a": "Roads posted 35 mph or less. Registered and insured. A town or county can still ban LSVs from a specific road, and posted signs win."
+  },
+  {
+   "q": "Can I drive a regular golf cart in Jamestown?",
+   "a": "No, not on this map yet. North Dakota allows plain golf carts only on city streets a city ordinance allows. The town's own rules are not drawn here. Cart paths tagged for golf carts still show."
+  },
+  {
+   "q": "Does this map cover all of Jamestown?",
+   "a": "No. It covers a box around Jamestown and the nearby streets. Roads outside the box are not drawn."
+  }
+ ],
+ "rental_shops": [],
+ "nearby": [],
+ "map_center": [
+  46.8828,
+  -98.71
+ ],
+ "zoom": 15,
+ "published": "2026-12-16",
+ "last_checked": "2026-12-16",
+ "checked_by": "Golf Cart Maps",
+ "sources": [
+  "https://ndlegis.gov/cencode/t39c29-1.pdf",
+  "https://ndlegis.gov/cencode/t40c05.pdf"
+ ]
+}

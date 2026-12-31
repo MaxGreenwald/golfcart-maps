@@ -6,15 +6,15 @@ SEO pages, and a web build of dist/.
 import os
 import re
 import sys
-import tempfile
 import unittest
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
-import build_web as B
+import gcm_built
 import seo_common as C
 import seo_landing as L
 
-ROOT = B.ROOT
+ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 PUB = os.path.join(ROOT, "public")
 TAG = re.compile(r'<script\s+defer\s+src="(?:/)?hubspot\.js"></script>')
 OLD = "247729169"
@@ -74,38 +74,36 @@ class HubSpotPages(unittest.TestCase):
         self.assertNotIn("Allow HubSpot", home)
 
     def test_web_build_keeps_one_tag_on_public_html(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            B.build(out=tmp, native=False)
-            seen = 0
-            for dirpath, dirnames, filenames in os.walk(tmp):
-                dirnames[:] = [d for d in dirnames if d != "data"]
-                for name in filenames:
-                    if not name.endswith(".html"):
-                        continue
-                    rel = os.path.relpath(os.path.join(dirpath, name), tmp)
-                    html = read(os.path.join(dirpath, name))
-                    seen += 1
-                    with self.subTest(rel=rel):
-                        self.assertNotIn(OLD, html)
-                        self.assertNotRegex(html, r"<script[^>]+js\.hs-scripts\.com")
-                        want = 1 if public_page(rel) else 0
-                        self.assertEqual(count_tags(html), want, rel)
-            self.assertGreater(seen, 10)
-            built = read(os.path.join(tmp, "hubspot.js"))
-            self.assertEqual(built.count(LOADER), 1)
-            self.assertEqual(count_tags(read(os.path.join(tmp, "map.html"))), 1)
-            self.assertEqual(count_tags(read(os.path.join(tmp, "index.html"))), 1)
-            self.assertEqual(count_tags(read(os.path.join(tmp, "partner", "index.html"))), 0)
+        tmp = gcm_built.web()
+        seen = 0
+        for dirpath, dirnames, filenames in os.walk(tmp):
+            dirnames[:] = [d for d in dirnames if d != "data"]
+            for name in filenames:
+                if not name.endswith(".html"):
+                    continue
+                rel = os.path.relpath(os.path.join(dirpath, name), tmp)
+                html = read(os.path.join(dirpath, name))
+                seen += 1
+                with self.subTest(rel=rel):
+                    self.assertNotIn(OLD, html)
+                    self.assertNotRegex(html, r"<script[^>]+js\.hs-scripts\.com")
+                    want = 1 if public_page(rel) else 0
+                    self.assertEqual(count_tags(html), want, rel)
+        self.assertGreater(seen, 10)
+        built = read(os.path.join(tmp, "hubspot.js"))
+        self.assertEqual(built.count(LOADER), 1)
+        self.assertEqual(count_tags(read(os.path.join(tmp, "map.html"))), 1)
+        self.assertEqual(count_tags(read(os.path.join(tmp, "index.html"))), 1)
+        self.assertEqual(count_tags(read(os.path.join(tmp, "partner", "index.html"))), 0)
 
     def test_native_map_includes_the_loader_file(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            B.build(out=tmp, native=True)
-            html = read(os.path.join(tmp, "index.html"))
-            self.assertEqual(count_tags(html), 1)
-            self.assertNotIn("js.hs-scripts.com", html)
-            src = read(os.path.join(tmp, "hubspot.js"))
-            self.assertIn("isNativePlatform", src)
-            self.assertIn("capacitor:", src)
+        tmp = gcm_built.native()
+        html = read(os.path.join(tmp, "index.html"))
+        self.assertEqual(count_tags(html), 1)
+        self.assertNotIn("js.hs-scripts.com", html)
+        src = read(os.path.join(tmp, "hubspot.js"))
+        self.assertIn("isNativePlatform", src)
+        self.assertIn("capacitor:", src)
 
     def test_privacy_policy_matches_first_view_loading(self):
         html = read(os.path.join(PUB, "privacy.html"))

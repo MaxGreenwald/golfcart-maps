@@ -1,5 +1,10 @@
 // HubSpot tracking and chat for portal 52245531.
-// Public pages on golfcartmap.com insert the portal script on first view.
+// Public pages on golfcartmap.com insert the portal script on first view,
+// except the map app (/map and /map/<region>, including QR links). The portal
+// script always pulls in HubSpot's chat widget, and Max asked on Dec 8 2026
+// that the chat not pop up on the map. HubSpot cannot load tracking without
+// also loading that chat script, so the map skips the portal script entirely.
+// The site's own usage analytics (track.js) still runs on the map.
 // This file does not show a consent banner, and it does not hide a banner
 // HubSpot's own account may show. The native app, partner admin, other
 // hosts, and internal or NO_TRACK sessions do not load the portal script.
@@ -16,6 +21,9 @@
       if (proto === 'file:' || proto === 'capacitor:' || proto === 'ionic:') return true;
     } catch (e) {}
     return false;
+  }
+  function mapPath() {
+    try { return /^\/map(?:\/|$)/.test(location.pathname || ''); } catch (e) { return false; }
   }
   function adminPath() {
     try { return /^\/partner(?:\/|$)/.test(location.pathname || ''); } catch (e) { return false; }
@@ -36,7 +44,7 @@
     return false;
   }
   function blocked() {
-    return nativeApp() || adminPath() || !productionHost() || internal() || operatorOff();
+    return nativeApp() || adminPath() || mapPath() || !productionHost() || internal() || operatorOff();
   }
   function load() {
     var existing = document.getElementById('hs-script-loader');

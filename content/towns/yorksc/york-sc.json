@@ -1,0 +1,75 @@
+{
+ "slug": "york-sc",
+ "region": "yorksc",
+ "name": "York",
+ "state": "SC",
+ "question_title": "Can you drive a golf cart in York?",
+ "answer_short": "Street-legal LSVs yes, plain golf carts no. In York, LSVs may use roads posted 35 mph or less. York City Council voted in August 2026 not to allow golf carts on city streets.",
+ "golf_cart": {
+  "allowed": "no",
+  "roads": "Not on city streets",
+  "speed_line": "n/a",
+  "notes": "City council vote, August 2026"
+ },
+ "lsv": {
+  "allowed": "yes",
+  "roads": "Roads posted 35 mph or less",
+  "speed_line": "35 mph",
+  "notes": "Registered and insured"
+ },
+ "rules": [
+  {
+   "topic": "LSV roads",
+   "rule": "A low-speed vehicle may use a highway posted 35 mph or less and may cross a faster highway at an intersection",
+   "citation": "S.C. Code 56-2-100",
+   "source_url": "https://www.scstatehouse.gov/code/t56c002.php"
+  },
+  {
+   "topic": "Golf carts",
+   "rule": "Permitted golf carts on secondary roads posted 35 mph or less, in daylight, within 4 miles of the registration address, unless a town ordinance sets other hours or roads",
+   "citation": "S.C. Code 56-2-90",
+   "source_url": "https://www.scstatehouse.gov/code/t56c002.php"
+  },
+  {
+   "topic": "City rule",
+   "rule": "York City Council voted in August 2026 not to allow golf carts on city streets",
+   "citation": "York City Council vote (local news report)",
+   "source_url": "https://justmelaniew.com/2026/08/21/york-city-council-says-no-to-golf-carts-on-city-streets-utvs-will-be-allowed-but-with-registration-process/"
+  }
+ ],
+ "banned_roads": [
+  {
+   "name": "Roads posted over 35 mph",
+   "rule": "LSVs cross only, at an intersection",
+   "crossings_ok": true
+  }
+ ],
+ "faq": [
+  {
+   "q": "Where can I drive my LSV in York?",
+   "a": "Roads posted 35 mph or less. Registered and insured. A town or county can still ban LSVs from a specific road, and posted signs win."
+  },
+  {
+   "q": "Can I drive a regular golf cart in York?",
+   "a": "Not on city streets. York City Council voted in August 2026 not to allow them."
+  },
+  {
+   "q": "Does this map cover all of York?",
+   "a": "No. It covers a box around York and the nearby streets. Roads outside the box are not drawn."
+  }
+ ],
+ "rental_shops": [],
+ "nearby": [],
+ "map_center": [
+  34.9943,
+  -81.242
+ ],
+ "zoom": 15,
+ "published": "2026-12-16",
+ "last_checked": "2026-12-16",
+ "checked_by": "Golf Cart Maps",
+ "sources": [
+  "https://justmelaniew.com/2026/08/21/york-city-council-says-no-to-golf-carts-on-city-streets-utvs-will-be-allowed-but-with-registration-process/",
+  "https://www.scstatehouse.gov/code/t56c002.php"
+ ]
+}

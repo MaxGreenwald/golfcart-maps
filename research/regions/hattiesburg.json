@@ -1,0 +1,68 @@
+{
+ "poly": [
+  [
+   -89.483,
+   31.277
+  ],
+  [
+   -89.393,
+   31.277
+  ],
+  [
+   -89.393,
+   31.357
+  ],
+  [
+   -89.483,
+   31.357
+  ],
+  [
+   -89.483,
+   31.277
+  ]
+ ],
+ "bans": [
+  {
+   "names": "^(?:(?:East|West|North|South|E|W|N|S)\\.?\\s+)?(?:Beverly Hills (?:Dr|Drive)|Bouie (?:St|Street)|Broadway (?:Dr|Drive)|Campbell (?:Dr|Drive)|Campbell (?:Lp|Loop)|Hardy (?:St|Street)|Edwards (?:St|Street)|Golf Course (?:Rd|Road)|Hall (?:Ave|Avenue)|King (?:Rd|Road)|Lincoln (?:Rd|Road)|38th (?:Ave|Avenue)|Oak Grove (?:Rd|Road)|Old (?:Hwy|Highway)\\.? 11|Old (?:Hwy|Highway)\\.? 42|Pinehills (?:Dr|Drive)|28th (?:Ave|Avenue)|40th (?:Ave|Avenue)|Veterans Memorial (?:Dr|Drive)|4th (?:St|Street)|7th (?:St|Street)|Westover (?:Dr|Drive))$",
+   "url": "https://www.hattiesburgms.com/cityclerk/golfcarts/",
+   "label": "City of Hattiesburg Ordinance 3316: golf carts and low-speed vehicles only on public roads posted 30 mph or less, not on the streets the Traffic Committee listed and not on an MDOT highway or interstate."
+  },
+  {
+   "names": "^(?:West|W)\\.?\\s+Pine (?:St|Street)$",
+   "url": "https://www.hattiesburgms.com/cityclerk/golfcarts/",
+   "label": "City of Hattiesburg Ordinance 3316: golf carts and low-speed vehicles only on public roads posted 30 mph or less, not on the streets the Traffic Committee listed and not on an MDOT highway or interstate."
+  },
+  {
+   "names": "(^|;) ?((US|U\\.S\\.|MS|SR|I|Interstate|Hwy|Highway)[- ]?[0-9]+[A-Z]?)($|;| )",
+   "url": "https://law.justia.com/codes/mississippi/title-63/chapter-32/section-63-32-3/",
+   "label": "Miss. Code 63-32-3: no golf cart or low-speed vehicle along a state or federal highway except to cross"
+  }
+ ],
+ "unverified": [
+  "Untagged residential, service and unclassified roads are assumed 25 mph. A road posted above the cap would show as legal until a sign or a DOT speed is added. A posted sign still wins.",
+  "This box is drawn around the dealer, not the city limits, so it can include roads outside the town. A county or town can still ban a specific road.",
+  "Streets the ordinance names as prohibited are banned end to end. A state or federal highway is banned end to end even when its posted speed is within the cap."
+ ],
+ "sources": [
+  "Hattiesburg golf cart rules https://www.hattiesburgms.com/cityclerk/golfcarts/",
+  "Miss. Code 63-32-3 https://law.justia.com/codes/mississippi/title-63/chapter-32/section-63-32-3/",
+  "OpenStreetMap",
+  "FHWA HPMS speed limits"
+ ],
+ "enforcement": {
+  "checked": "2026-12-17",
+  "result": "bans_applied",
+  "sources": [
+   {
+    "label": "Hattiesburg golf cart rules",
+    "url": "https://www.hattiesburgms.com/cityclerk/golfcarts/"
+   },
+   {
+    "label": "Miss. Code 63-32-3",
+    "url": "https://law.justia.com/codes/mississippi/title-63/chapter-32/section-63-32-3/"
+   }
+  ],
+  "note": "City of Hattiesburg Ordinance 3316: golf carts and low-speed vehicles only on public roads posted 30 mph or less, not on the streets the Traffic Committee listed and not on an MDOT highway or interstate. Named bans from that source are applied. Posted signs do not lift a ban."
+ },
+ "status": "Added (evolution dealers, 2026-12-17)"
+}

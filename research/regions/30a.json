@@ -62,6 +62,222 @@
    ],
    "url": "https://waltonso.org/lsv/",
    "label": "Walton County Sheriff LSV map (red = prohibited): Seaside town-center streets"
+  },
+  {
+   "names": "",
+   "poly": "sw_rosemary_beach.json",
+   "not_names": "County H(igh)?wa?y|\\bCR ?\\d|^US ?\\d|Scenic|^SR ?\\d|Emerald Coast",
+   "url": "https://rosemarybeach.com/faq/",
+   "label": "Community rule: Rosemary Beach POA bans golf carts and LSVs (rosemarybeach.com FAQ)",
+   "per_segment": true,
+   "tier": "official_ban"
+  },
+  {
+   "names": "",
+   "poly": "sw_seacrest_beach.json",
+   "not_names": "County H(igh)?wa?y|\\bCR ?\\d|^US ?\\d|Scenic|^SR ?\\d|Emerald Coast",
+   "url": "https://seacrestbeachcommunity.com/association/community-rules-abridged/",
+   "label": "Community rule: Seacrest Beach HOA bans golf carts and LSVs except owners (HOA rules)",
+   "per_segment": true,
+   "tier": "official_ban"
+  },
+  {
+   "names": "",
+   "poly": "sw_alys_beach.json",
+   "not_names": "County H(igh)?wa?y|\\bCR ?\\d|^US ?\\d|Scenic|^SR ?\\d|Emerald Coast",
+   "url": "https://www.readkong.com/page/new-owner-information-alys-beach-4426398",
+   "label": "Community rule: Alys Beach Neighborhood Association bans golf carts and LSVs (ABNA new owner information)",
+   "per_segment": true,
+   "tier": "official_ban"
+  },
+  {
+   "names": "",
+   "poly": "sw_adagio.json",
+   "not_names": "County H(igh)?wa?y|\\bCR ?\\d|^US ?\\d|Scenic|^SR ?\\d|Emerald Coast",
+   "url": "https://adagioassociation.communitysite.com/p/Complete-Rules",
+   "label": "Community rule: Adagio Community Association bans golf carts including street-legal ones (HOA rules)",
+   "per_segment": true,
+   "tier": "official_ban"
+  },
+  {
+   "names": "",
+   "poly": "sw_watercolor_main.json",
+   "not_names": "County H(igh)?wa?y|\\bCR ?\\d|^US ?\\d|Scenic|^SR ?\\d|Emerald Coast",
+   "url": "https://www.mywatercolorcommunity.com/DocumentCenter/View/209/Low-Speed-Vehicles--Electric-Bicycles-Policy-PDF",
+   "label": "Community rule, rentals only: WaterColor allows only its authorized rental company (HOA LSV policy)",
+   "per_segment": true,
+   "tier": "official_rental"
+  },
+  {
+   "names": "",
+   "poly": "sw_watercolor_east.json",
+   "not_names": "County H(igh)?wa?y|\\bCR ?\\d|^US ?\\d|Scenic|^SR ?\\d|Emerald Coast",
+   "url": "https://www.mywatercolorcommunity.com/DocumentCenter/View/209/Low-Speed-Vehicles--Electric-Bicycles-Policy-PDF",
+   "label": "Community rule, rentals only: WaterColor allows only its authorized rental company (HOA LSV policy)",
+   "per_segment": true,
+   "tier": "official_rental"
+  },
+  {
+   "names": "",
+   "poly": "sw_watersound_west_beach.json",
+   "not_names": "County H(igh)?wa?y|\\bCR ?\\d|^US ?\\d|Scenic|^SR ?\\d|Emerald Coast",
+   "url": "https://watersoundwb.org/download-documents.php?conn=&docdate=2025-06-26&id=859&size=170316&tm=0",
+   "label": "Community rule, rentals only: Watersound West Beach bans rental golf carts (HOA renter rules 2025)",
+   "per_segment": true,
+   "tier": "official_rental"
+  },
+  {
+   "names": "",
+   "poly": "sw_prominence.json",
+   "not_names": "County H(igh)?wa?y|\\bCR ?\\d|^US ?\\d|Scenic|^SR ?\\d|Emerald Coast",
+   "url": "https://prom30a.com/Prominence-LSV-Policy.pdf",
+   "label": "Community rule, rentals only: Prominence POA allows one exclusive rental vendor (POA LSV policy)",
+   "per_segment": true,
+   "tier": "official_rental"
+  },
+  {
+   "names": "",
+   "poly": "sw_sandestin_north.json",
+   "not_names": "County H(igh)?wa?y|\\bCR ?\\d|^US ?\\d|Scenic|^SR ?\\d|Emerald Coast",
+   "url": "https://www.sandestinowners.com/download/12/security/5909/golf-cart-policy-rev22_app-1-22-2026",
+   "label": "Community rule, rentals only: Sandestin Owners Association bans rental carts (SOA golf cart policy rev 22)",
+   "per_segment": true,
+   "tier": "official_rental"
+  },
+  {
+   "names": "",
+   "poly": "sw_sandestin_south.json",
+   "not_names": "County H(igh)?wa?y|\\bCR ?\\d|^US ?\\d|Scenic|^SR ?\\d|Emerald Coast",
+   "url": "https://www.sandestinowners.com/download/12/security/5909/golf-cart-policy-rev22_app-1-22-2026",
+   "label": "Community rule, rentals only: Sandestin Owners Association bans rental carts (SOA golf cart policy rev 22)",
+   "per_segment": true,
+   "tier": "official_rental"
+  },
+  {
+   "names": "",
+   "poly": "sw_carillon_beach.json",
+   "not_names": "County H(igh)?wa?y|\\bCR ?\\d|^US ?\\d|Scenic|^SR ?\\d|Emerald Coast",
+   "url": "https://carillonbeach.com/wp-content/media/Carillon_Beach_Golf_Cart_Policy_2022.pdf",
+   "label": "Community rule, rentals only: Carillon Beach Association allows only its approved rental companies (golf cart policy)",
+   "per_segment": true,
+   "tier": "official_rental"
+  },
+  {
+   "names": "",
+   "poly": "sw_gulf_trace.json",
+   "not_names": "County H(igh)?wa?y|\\bCR ?\\d|^US ?\\d|Scenic|^SR ?\\d|Emerald Coast",
+   "url": "https://www.google.com/maps/d/viewer?mid=1MhmjGNBHnBapMGvZk_m8kWItwvVQySs",
+   "label": "Shop map only (South Walton Golf Cart Rentals, Dec 4 2026): Gulf Trace, not confirmed",
+   "per_segment": true,
+   "tier": "shop_only"
+  },
+  {
+   "names": "",
+   "poly": "sw_north_and_south_ryan.json",
+   "not_names": "County H(igh)?wa?y|\\bCR ?\\d|^US ?\\d|Scenic|^SR ?\\d|Emerald Coast",
+   "url": "https://www.google.com/maps/d/viewer?mid=1MhmjGNBHnBapMGvZk_m8kWItwvVQySs",
+   "label": "Shop map only (South Walton Golf Cart Rentals, Dec 4 2026): North and South Ryan, not confirmed",
+   "per_segment": true,
+   "tier": "shop_only"
+  },
+  {
+   "names": "",
+   "poly": "sw_watersound_beach.json",
+   "not_names": "County H(igh)?wa?y|\\bCR ?\\d|^US ?\\d|Scenic|^SR ?\\d|Emerald Coast",
+   "url": "https://www.google.com/maps/d/viewer?mid=1MhmjGNBHnBapMGvZk_m8kWItwvVQySs",
+   "label": "Shop map only (South Walton Golf Cart Rentals, Dec 4 2026): Watersound Beach, not confirmed",
+   "per_segment": true,
+   "tier": "shop_only"
+  },
+  {
+   "names": "",
+   "poly": "sw_the_view_30a.json",
+   "not_names": "County H(igh)?wa?y|\\bCR ?\\d|^US ?\\d|Scenic|^SR ?\\d|Emerald Coast",
+   "url": "https://www.google.com/maps/d/viewer?mid=1MhmjGNBHnBapMGvZk_m8kWItwvVQySs",
+   "label": "Shop map only (South Walton Golf Cart Rentals, Dec 4 2026): The View 30a, not confirmed",
+   "per_segment": true,
+   "tier": "shop_only"
+  },
+  {
+   "names": "",
+   "poly": "sw_amalfi.json",
+   "not_names": "County H(igh)?wa?y|\\bCR ?\\d|^US ?\\d|Scenic|^SR ?\\d|Emerald Coast",
+   "url": "https://www.google.com/maps/d/viewer?mid=1MhmjGNBHnBapMGvZk_m8kWItwvVQySs",
+   "label": "Shop map only (South Walton Golf Cart Rentals, Dec 4 2026): Amalfi, not confirmed",
+   "per_segment": true,
+   "tier": "shop_only"
+  },
+  {
+   "names": "",
+   "poly": "sw_destiny_by_the_sea.json",
+   "not_names": "County H(igh)?wa?y|\\bCR ?\\d|^US ?\\d|Scenic|^SR ?\\d|Emerald Coast",
+   "url": "https://www.google.com/maps/d/viewer?mid=1MhmjGNBHnBapMGvZk_m8kWItwvVQySs",
+   "label": "Shop map only (South Walton Golf Cart Rentals, Dec 4 2026): Destiny by the Sea, not confirmed",
+   "per_segment": true,
+   "tier": "shop_only"
+  },
+  {
+   "names": "",
+   "poly": "sw_no_access_to_scenic_98_west.json",
+   "not_names": "County H(igh)?wa?y|\\bCR ?\\d|^US ?\\d|Scenic|^SR ?\\d|Emerald Coast",
+   "url": "https://www.google.com/maps/d/viewer?mid=1MhmjGNBHnBapMGvZk_m8kWItwvVQySs",
+   "label": "Shop map only (South Walton Golf Cart Rentals, Dec 4 2026): No Access to Scenic 98 (west), not confirmed",
+   "per_segment": true,
+   "tier": "shop_only"
+  },
+  {
+   "names": "",
+   "poly": "sw_maravilla.json",
+   "not_names": "County H(igh)?wa?y|\\bCR ?\\d|^US ?\\d|Scenic|^SR ?\\d|Emerald Coast",
+   "url": "https://www.google.com/maps/d/viewer?mid=1MhmjGNBHnBapMGvZk_m8kWItwvVQySs",
+   "label": "Shop map only (South Walton Golf Cart Rentals, Dec 4 2026): Maravilla, not confirmed",
+   "per_segment": true,
+   "tier": "shop_only"
+  },
+  {
+   "names": "",
+   "poly": "sw_crystal_villas.json",
+   "not_names": "County H(igh)?wa?y|\\bCR ?\\d|^US ?\\d|Scenic|^SR ?\\d|Emerald Coast",
+   "url": "https://www.google.com/maps/d/viewer?mid=1MhmjGNBHnBapMGvZk_m8kWItwvVQySs",
+   "label": "Shop map only (South Walton Golf Cart Rentals, Dec 4 2026): Crystal Villas, not confirmed",
+   "per_segment": true,
+   "tier": "shop_only"
+  },
+  {
+   "names": "",
+   "poly": "sw_grand_caribbean.json",
+   "not_names": "County H(igh)?wa?y|\\bCR ?\\d|^US ?\\d|Scenic|^SR ?\\d|Emerald Coast",
+   "url": "https://www.google.com/maps/d/viewer?mid=1MhmjGNBHnBapMGvZk_m8kWItwvVQySs",
+   "label": "Shop map only (South Walton Golf Cart Rentals, Dec 4 2026): Grand Caribbean, not confirmed",
+   "per_segment": true,
+   "tier": "shop_only"
+  },
+  {
+   "names": "",
+   "poly": "sw_the_preserve_at_grayton.json",
+   "not_names": "County H(igh)?wa?y|\\bCR ?\\d|^US ?\\d|Scenic|^SR ?\\d|Emerald Coast",
+   "url": "https://www.google.com/maps/d/viewer?mid=1MhmjGNBHnBapMGvZk_m8kWItwvVQySs",
+   "label": "Shop map only (South Walton Golf Cart Rentals, Dec 4 2026): The Preserve at Grayton, not confirmed",
+   "per_segment": true,
+   "tier": "shop_only"
+  },
+  {
+   "names": "",
+   "poly": "sw_no_access_to_scenic_98_east.json",
+   "not_names": "County H(igh)?wa?y|\\bCR ?\\d|^US ?\\d|Scenic|^SR ?\\d|Emerald Coast",
+   "url": "https://www.google.com/maps/d/viewer?mid=1MhmjGNBHnBapMGvZk_m8kWItwvVQySs",
+   "label": "Shop map only (South Walton Golf Cart Rentals, Dec 4 2026): No Access to Scenic 98 (east), not confirmed",
+   "per_segment": true,
+   "tier": "shop_only"
+  },
+  {
+   "names": "",
+   "poly": "sw_mediterranea.json",
+   "not_names": "County H(igh)?wa?y|\\bCR ?\\d|^US ?\\d|Scenic|^SR ?\\d|Emerald Coast",
+   "url": "https://www.google.com/maps/d/viewer?mid=1MhmjGNBHnBapMGvZk_m8kWItwvVQySs",
+   "label": "Shop map only (South Walton Golf Cart Rentals, Dec 4 2026): Mediterranea, not confirmed",
+   "per_segment": true,
+   "tier": "shop_only"
   }
  ],
  "sources": [

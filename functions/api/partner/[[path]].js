@@ -32,6 +32,9 @@ export async function onRequest(context) {
   const cookie = request.headers.get('cookie');
   if (cookie) headers.set('cookie', cookie);
   headers.set('x-partner-origin', url.origin);
+  // The Worker rate-limits sign-in emails per client IP; behind this proxy it would see ours.
+  const ip = request.headers.get('cf-connecting-ip');
+  if (ip) headers.set('x-partner-client-ip', ip);
   let body = undefined;
   if (request.method !== 'GET' && request.method !== 'HEAD') body = await request.arrayBuffer();
   let res;
@@ -45,7 +48,10 @@ export async function onRequest(context) {
   }
   const out = new Headers(res.headers);
   const media = path.startsWith('/media/');
-  out.set('cache-control', media ? (res.headers.get('cache-control') || 'public, max-age=86400') : 'no-store');
+  // The QR popup config is public and cacheable (5 min) so a busy sticker does not hit the Worker per scan.
+  const popup = /^\/public\/[a-z0-9-]{1,64}\/popup$/.test(path);
+  out.set('cache-control', media ? (res.headers.get('cache-control') || 'public, max-age=86400')
+    : popup ? (res.headers.get('cache-control') || 'public, max-age=300') : 'no-store');
   // Public shop pages and photos are read from the iOS app too (capacitor://localhost).
   if (media || path.startsWith('/public/') || path === '/public-code/unlock') {
     out.set('access-control-allow-origin', '*');

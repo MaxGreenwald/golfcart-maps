@@ -1,0 +1,47 @@
+{
+ "poly": [
+  [
+   -111.229,
+   45.716
+  ],
+  [
+   -111.139,
+   45.716
+  ],
+  [
+   -111.139,
+   45.796
+  ],
+  [
+   -111.229,
+   45.796
+  ],
+  [
+   -111.229,
+   45.716
+  ]
+ ],
+ "bans": [],
+ "unverified": [
+  "Untagged residential, service and unclassified roads are assumed 25 mph. A road posted above the cap would show as legal until a sign or a DOT speed is added. A posted sign still wins.",
+  "This box is drawn around the dealer, not the city limits, so it can include roads outside the town. A county or town can still ban a specific road.",
+  "The statute forbids crossing a road posted over 45 mph. The router allows a crossing of a faster road at an intersection, so a crossing of a road posted over 45 mph can still be offered. The road itself stays red."
+ ],
+ "sources": [
+  "MCA 61-8-378 https://mca.legmt.gov/bills/mca/title_0610/chapter_0080/part_0030/section_0780/0610-0080-0030-0780.html",
+  "OpenStreetMap",
+  "FHWA HPMS speed limits"
+ ],
+ "enforcement": {
+  "checked": "2026-12-17",
+  "result": "none_found",
+  "sources": [
+   {
+    "label": "MCA 61-8-378",
+    "url": "https://mca.legmt.gov/bills/mca/title_0610/chapter_0080/part_0030/section_0780/0610-0080-0030-0780.html"
+   }
+  ],
+  "note": "MCA 61-8-378: a low-speed electric vehicle may be operated only by a driver with a low-speed restricted driver's license, and only on a highway posted 25 mph or less. It may not cross a highway posted over 45 mph. No street list is drawn, so roads stay closed. Posted signs do not lift a ban."
+ },
+ "status": "Added (evolution dealers, 2026-12-17)"
+}

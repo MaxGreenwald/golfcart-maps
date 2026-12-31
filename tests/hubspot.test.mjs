@@ -159,7 +159,7 @@ test('source is the https loader for portal 52245531 only', () => {
 });
 
 test('first public page view inserts one loader and no consent prompt', () => {
-  for (const pathname of ['/', '/map', '/privacy', '/sandiego', '/golf-cart-maps', '/p/beach-mode', '/for-rental-shops', '/404']) {
+  for (const pathname of ['/', '/privacy', '/sandiego', '/golf-cart-maps', '/p/beach-mode', '/for-rental-shops', '/404']) {
     const page = boot({ pathname });
     assertLoaded(page, pathname);
     assert.equal(page.text().includes('Allow'), false, pathname);
@@ -197,9 +197,30 @@ test('an existing loader is kept, and a partner path removes it', () => {
   page.location.pathname = '/partner/shops';
   page.sandbox.GCMHubSpot.load();
   assert.equal(page.loaders().length, 0);
-  page.location.pathname = '/map';
+  page.location.pathname = '/grandstrand';
   page.sandbox.GCMHubSpot.load();
   assert.equal(page.loaders().length, 1);
+});
+
+test('map app pages never insert the portal script, so the chat widget cannot load', () => {
+  for (const pathname of ['/map', '/map/', '/map/grandstrand', '/map/grandstrand/', '/map/galveston', '/map/sd']) {
+    const page = boot({ pathname, search: '?src=qr&shop=beach-golf-cart-rentals' });
+    assert.equal(page.loaders().length, 0, pathname);
+    assert.equal(page.sandbox.__gcmHs, 0, pathname);
+    assert.equal(page.sandbox.hsConversationsSettings, undefined, pathname);
+  }
+});
+
+test('an existing portal loader is removed on a map page', () => {
+  const page = boot({ existing: true, pathname: '/map/grandstrand' });
+  assert.equal(page.loaders().length, 0);
+});
+
+test('pages that look like the map but are not stay loaded', () => {
+  for (const pathname of ['/maps', '/maple', '/mapbox', '/grandstrand']) {
+    const page = boot({ pathname });
+    assertLoaded(page, pathname);
+  }
 });
 
 test('native app, partner admin, other hosts, and internal sessions stay unloaded', () => {

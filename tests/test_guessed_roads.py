@@ -35,6 +35,8 @@ class Tree:
         json.dump({"names": names, "sources": [], "meta": {}}, open(os.path.join(r, "public/data/t/index.json"), "w"))
         json.dump(segs, open(os.path.join(r, "public/data/t/tiles/a.json"), "w"))
         json.dump({**(cfg or {}), "enforcement": record}, open(os.path.join(r, "research/regions/t.json"), "w"))
+        json.dump({}, open(os.path.join(r, "research/golf_policies.json"), "w"))
+        json.dump({"source": "OpenStreetMap", "generated": "2026-10-01", "courses": []}, open(os.path.join(r, "public/data/t/golf.json"), "w"))
         if allow is not None: json.dump(allow, open(os.path.join(r, "research/guessed_roads_allowlist.json"), "w"))
         self.root = r
         self.saved = (V.ROOT, V.BASE, V.ALLOW, GR.ROOT, GR.BASE, GR.ALLOW, CE.ROOT)

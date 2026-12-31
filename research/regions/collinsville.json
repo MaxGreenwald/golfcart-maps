@@ -1,0 +1,62 @@
+{
+ "poly": [
+  [
+   -96.956,
+   33.505
+  ],
+  [
+   -96.866,
+   33.505
+  ],
+  [
+   -96.866,
+   33.585
+  ],
+  [
+   -96.956,
+   33.585
+  ],
+  [
+   -96.956,
+   33.505
+  ]
+ ],
+ "bans": [],
+ "unverified": [
+  "Collinsville's code covers golf carts and neighborhood electric vehicles with a city permit. A local news report also describes a council vote against golf carts. Street lists that open roads to golf carts are not drawn yet.",
+  "Untagged residential, service and unclassified roads are assumed 25 mph. A road posted above the cap would show as legal until a sign or a DOT speed is added. A posted sign still wins.",
+  "This box is drawn around the town, not its city limits, so it can include unincorporated county roads. A county or town can still ban LSVs from a specific road."
+ ],
+ "sources": [
+  "Tex. Transp. Code 551.303 https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.303",
+  "Tex. Transp. Code 551.403 https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.403",
+  "Tex. Transp. Code 551.404 https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404",
+  "Collinsville local golf cart rules https://ecode360.com/37502188",
+  "OpenStreetMap",
+  "FHWA HPMS speed limits"
+ ],
+ "enforcement": {
+  "checked": "2026-12-16",
+  "result": "none_found",
+  "sources": [
+   {
+    "label": "Tex. Transp. Code 551.303",
+    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.303"
+   },
+   {
+    "label": "Tex. Transp. Code 551.403",
+    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.403"
+   },
+   {
+    "label": "Tex. Transp. Code 551.404",
+    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
+   },
+   {
+    "label": "Collinsville local golf cart rules",
+    "url": "https://ecode360.com/37502188"
+   }
+  ],
+  "note": "Collinsville's code covers golf carts and neighborhood electric vehicles with a city permit. A local news report also describes a council vote against golf carts. No town road ban for LSVs was found. Posted signs do not lift a ban. A golf cart street list that is not digitized stays red for plain golf carts."
+ },
+ "status": "Added (evolution dealers, 2026-12-16)"
+}
