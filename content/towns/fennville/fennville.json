@@ -58,5 +58,10 @@
  ],
  "zoom": 12,
  "published": "2026-12-31",
- "last_checked": "2026-12-31"
+ "last_checked": "2026-12-31",
+ "nearby": [],
+ "sources": [
+  "https://www.legislature.mi.gov/Laws/MCL?objectName=MCL-257-660",
+  "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-257-657a"
+ ]
 }

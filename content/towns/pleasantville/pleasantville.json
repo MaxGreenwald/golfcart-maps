@@ -58,5 +58,9 @@
  ],
  "zoom": 13,
  "published": "2026-12-31",
- "last_checked": "2026-12-31"
+ "last_checked": "2026-12-31",
+ "nearby": [],
+ "sources": [
+  "https://www.nj.gov/mvc/vehicletopics/lowspeed.htm"
+ ]
 }

@@ -58,5 +58,10 @@
  ],
  "zoom": 13,
  "published": "2026-12-31",
- "last_checked": "2026-12-31"
+ "last_checked": "2026-12-31",
+ "nearby": [],
+ "sources": [
+  "https://docs.legis.wisconsin.gov/statutes/statutes/349/ii/18",
+  "https://docs.legis.wisconsin.gov/statutes/statutes/349/ii/26"
+ ]
 }

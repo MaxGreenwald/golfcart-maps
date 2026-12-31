@@ -737,11 +737,11 @@
    "road_miles": 106.5
   },
   "evans": {
-   "tertiary_unclassified_roads": 34,
-   "tertiary_unclassified_miles": 25.69,
-   "assumed_pct": 88.76,
-   "assumed_miles": 376.3,
-   "road_miles": 424.0
+   "tertiary_unclassified_roads": 26,
+   "tertiary_unclassified_miles": 18.58,
+   "assumed_pct": 84.42,
+   "assumed_miles": 279.9,
+   "road_miles": 331.5
   },
   "fairburyil": {
    "tertiary_unclassified_roads": 21,
@@ -1354,10 +1354,10 @@
   },
   "leesburg": {
    "tertiary_unclassified_roads": 23,
-   "tertiary_unclassified_miles": 21.39,
-   "assumed_pct": 86.51,
-   "assumed_miles": 255.1,
-   "road_miles": 294.8
+   "tertiary_unclassified_miles": 18.2,
+   "assumed_pct": 87.28,
+   "assumed_miles": 215.5,
+   "road_miles": 246.9
   },
   "leola": {
    "tertiary_unclassified_roads": 36,
@@ -1739,10 +1739,10 @@
   },
   "orangepark": {
    "tertiary_unclassified_roads": 22,
-   "tertiary_unclassified_miles": 26.06,
-   "assumed_pct": 80.95,
-   "assumed_miles": 275.7,
-   "road_miles": 340.5
+   "tertiary_unclassified_miles": 26.17,
+   "assumed_pct": 81.36,
+   "assumed_miles": 287.4,
+   "road_miles": 353.3
   },
   "oriental": {
    "tertiary_unclassified_roads": 0,
@@ -1844,10 +1844,10 @@
   },
   "pleasantville": {
    "tertiary_unclassified_roads": 31,
-   "tertiary_unclassified_miles": 19.99,
-   "assumed_pct": 80.5,
-   "assumed_miles": 275.9,
-   "road_miles": 342.7
+   "tertiary_unclassified_miles": 19.87,
+   "assumed_pct": 81.87,
+   "assumed_miles": 262.9,
+   "road_miles": 321.1
   },
   "poinciana": {
    "tertiary_unclassified_roads": 28,
@@ -2165,11 +2165,11 @@
    "road_miles": 119.3
   },
   "sneadsferry": {
-   "tertiary_unclassified_roads": 3,
-   "tertiary_unclassified_miles": 6.49,
-   "assumed_pct": 66.23,
-   "assumed_miles": 104.3,
-   "road_miles": 157.5
+   "tertiary_unclassified_roads": 2,
+   "tertiary_unclassified_miles": 8.73,
+   "assumed_pct": 77.39,
+   "assumed_miles": 58.1,
+   "road_miles": 75.1
   },
   "southbay": {
    "tertiary_unclassified_roads": 185,

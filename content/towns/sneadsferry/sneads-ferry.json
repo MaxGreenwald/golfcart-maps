@@ -58,5 +58,10 @@
  ],
  "zoom": 13,
  "published": "2026-12-31",
- "last_checked": "2026-12-31"
+ "last_checked": "2026-12-31",
+ "nearby": [],
+ "sources": [
+  "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_160A/GS_160A-300.6.html",
+  "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_20/GS_20-121.1.html"
+ ]
 }
