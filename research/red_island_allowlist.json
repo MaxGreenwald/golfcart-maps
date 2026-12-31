@@ -9409,6 +9409,76 @@
    ],
    "kind": "single",
    "status": "unreviewed"
+  },
+  {
+   "region": "hollysprings",
+   "road": "Old Holly Springs Apex Road",
+   "at": [
+    35.68036,
+    -78.86521
+   ],
+   "m": 11,
+   "mph": [
+    45
+   ],
+   "sides": [
+    25,
+    35
+   ],
+   "kind": "single",
+   "status": "unreviewed"
+  },
+  {
+   "region": "carrollton",
+   "road": "Kramer Street",
+   "at": [
+    33.574,
+    -85.07951
+   ],
+   "m": 166,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "gap",
+   "status": "unreviewed"
+  },
+  {
+   "region": "covington",
+   "road": "Emory Street",
+   "at": [
+    33.59827,
+    -83.86379
+   ],
+   "m": 375,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25,
+    35
+   ],
+   "kind": "gap",
+   "status": "unreviewed"
+  },
+  {
+   "region": "covington",
+   "road": "Washington Street Southwest",
+   "at": [
+    33.5961,
+    -83.85966
+   ],
+   "m": 37,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "gap",
+   "status": "unreviewed"
   }
  ]
 }

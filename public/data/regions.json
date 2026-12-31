@@ -9285,5 +9285,275 @@
   "cover": "Fennville, Saugatuck, Douglas and the streets around them only, not the whole county. Pick another city in the menu above.",
   "slug": "fennville",
   "beta": true
+ },
+ {
+  "id": "inverness",
+  "name": "Inverness, FL",
+  "short": "Inverness",
+  "state": "FL",
+  "center": [
+   28.8358,
+   -82.3304
+  ],
+  "zoom": 13,
+  "bbox": [
+   28.796,
+   -82.375,
+   28.876,
+   -82.285
+  ],
+  "cover": "Inverness and the streets around it only, not all of Citrus County. Pick another city in the menu above.",
+  "slug": "inverness",
+  "beta": true
+ },
+ {
+  "id": "webster",
+  "name": "Webster, FL",
+  "short": "Webster",
+  "state": "FL",
+  "center": [
+   28.61,
+   -82.0551
+  ],
+  "zoom": 13,
+  "bbox": [
+   28.57,
+   -82.1,
+   28.65,
+   -82.01
+  ],
+  "cover": "Webster and the streets around it only, not all of Sumter County. Pick another city in the menu above.",
+  "slug": "webster",
+  "beta": true
+ },
+ {
+  "id": "rocklin",
+  "name": "Rocklin, CA",
+  "short": "Rocklin",
+  "state": "CA",
+  "center": [
+   38.7907,
+   -121.2358
+  ],
+  "zoom": 13,
+  "bbox": [
+   38.751,
+   -121.281,
+   38.831,
+   -121.191
+  ],
+  "cover": "Rocklin and the streets around it only, not all of Placer County. Pick another city in the menu above.",
+  "slug": "rocklin",
+  "beta": true
+ },
+ {
+  "id": "chocowinity",
+  "name": "Chocowinity, NC",
+  "short": "Chocowinity",
+  "state": "NC",
+  "center": [
+   35.5127,
+   -77.1005
+  ],
+  "zoom": 13,
+  "bbox": [
+   35.473,
+   -77.146,
+   35.553,
+   -77.056
+  ],
+  "cover": "Chocowinity and the streets around it only, not all of Beaufort County. Pick another city in the menu above.",
+  "slug": "chocowinity",
+  "rule": {
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "North Carolina allows plain golf carts on public streets only where a town or county ordinance allows them. Chocowinity's own golf cart rules are not drawn on this map yet, so plain golf carts stay red here.",
+    "cite": "N.C.G.S. 160A-300.6: golf carts on public streets only by town or county ordinance.",
+    "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_160A/GS_160A-300.6.html"
+   }
+  },
+  "beta": true
+ },
+ {
+  "id": "goldsboro",
+  "name": "Goldsboro, NC",
+  "short": "Goldsboro",
+  "state": "NC",
+  "center": [
+   35.3849,
+   -77.9928
+  ],
+  "zoom": 13,
+  "bbox": [
+   35.345,
+   -78.038,
+   35.425,
+   -77.948
+  ],
+  "cover": "Goldsboro and the streets around it only, not all of Wayne County. Pick another city in the menu above.",
+  "slug": "goldsboro",
+  "rule": {
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "North Carolina allows plain golf carts on public streets only where a town or county ordinance allows them. Goldsboro's own golf cart rules are not drawn on this map yet, so plain golf carts stay red here.",
+    "cite": "N.C.G.S. 160A-300.6: golf carts on public streets only by town or county ordinance.",
+    "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_160A/GS_160A-300.6.html"
+   }
+  },
+  "beta": true
+ },
+ {
+  "id": "hollysprings",
+  "name": "Holly Springs, NC",
+  "short": "Holly Springs",
+  "state": "NC",
+  "center": [
+   35.6513,
+   -78.8336
+  ],
+  "zoom": 13,
+  "bbox": [
+   35.611,
+   -78.879,
+   35.691,
+   -78.789
+  ],
+  "cover": "Holly Springs and the streets around it only, not all of Wake County. Pick another city in the menu above.",
+  "slug": "hollysprings",
+  "rule": {
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "North Carolina allows plain golf carts on public streets only where a town or county ordinance allows them. Holly Springs's own golf cart rules are not drawn on this map yet, so plain golf carts stay red here.",
+    "cite": "N.C.G.S. 160A-300.6: golf carts on public streets only by town or county ordinance.",
+    "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_160A/GS_160A-300.6.html"
+   }
+  },
+  "beta": true
+ },
+ {
+  "id": "kenly",
+  "name": "Kenly, NC",
+  "short": "Kenly",
+  "state": "NC",
+  "center": [
+   35.5963,
+   -78.1242
+  ],
+  "zoom": 13,
+  "bbox": [
+   35.556,
+   -78.169,
+   35.636,
+   -78.079
+  ],
+  "cover": "Kenly and the streets around it only, not all of Johnston County. Pick another city in the menu above.",
+  "slug": "kenly",
+  "rule": {
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "North Carolina allows plain golf carts on public streets only where a town or county ordinance allows them. Kenly's own golf cart rules are not drawn on this map yet, so plain golf carts stay red here.",
+    "cite": "N.C.G.S. 160A-300.6: golf carts on public streets only by town or county ordinance.",
+    "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_160A/GS_160A-300.6.html"
+   }
+  },
+  "beta": true
+ },
+ {
+  "id": "westend",
+  "name": "West End, NC",
+  "short": "West End",
+  "state": "NC",
+  "center": [
+   35.2399,
+   -79.5675
+  ],
+  "zoom": 13,
+  "bbox": [
+   35.2,
+   -79.613,
+   35.28,
+   -79.523
+  ],
+  "cover": "West End and the streets around it only, not all of Moore County. Pick another city in the menu above.",
+  "slug": "westend",
+  "rule": {
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "North Carolina allows plain golf carts on public streets only where a town or county ordinance allows them. West End's own golf cart rules are not drawn on this map yet, so plain golf carts stay red here.",
+    "cite": "N.C.G.S. 160A-300.6: golf carts on public streets only by town or county ordinance.",
+    "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_160A/GS_160A-300.6.html"
+   }
+  },
+  "beta": true
+ },
+ {
+  "id": "carrollton",
+  "name": "Carrollton, GA",
+  "short": "Carrollton",
+  "state": "GA",
+  "center": [
+   33.5801,
+   -85.0766
+  ],
+  "zoom": 13,
+  "bbox": [
+   33.54,
+   -85.122,
+   33.62,
+   -85.032
+  ],
+  "cover": "Carrollton and the streets around it only, not all of Carroll County. Pick another city in the menu above.",
+  "slug": "carrollton",
+  "rule": {
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "Georgia allows plain golf carts (PTVs) on public streets only where a local ordinance allows them. Carrollton's PTV street list is not drawn on this map yet, so plain golf carts stay red here.",
+    "cite": "O.C.G.A. 40-6-331: personal transportation vehicles only where a local ordinance allows them.",
+    "url": "https://law.justia.com/codes/georgia/title-40/chapter-6/article-13/part-1/section-40-6-331/"
+   }
+  },
+  "beta": true
+ },
+ {
+  "id": "covington",
+  "name": "Covington, GA",
+  "short": "Covington",
+  "state": "GA",
+  "center": [
+   33.5968,
+   -83.8602
+  ],
+  "zoom": 13,
+  "bbox": [
+   33.557,
+   -83.905,
+   33.637,
+   -83.815
+  ],
+  "cover": "Covington and the streets around it only, not all of Newton County. Pick another city in the menu above.",
+  "slug": "covington",
+  "rule": {
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "Georgia allows plain golf carts (PTVs) on public streets only where a local ordinance allows them. Covington's PTV street list is not drawn on this map yet, so plain golf carts stay red here.",
+    "cite": "O.C.G.A. 40-6-331: personal transportation vehicles only where a local ordinance allows them.",
+    "url": "https://law.justia.com/codes/georgia/title-40/chapter-6/article-13/part-1/section-40-6-331/"
+   }
+  },
+  "beta": true
  }
 ]

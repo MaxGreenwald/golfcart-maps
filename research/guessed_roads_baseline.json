@@ -2548,6 +2548,76 @@
    "assumed_pct": 84.58,
    "assumed_miles": 244.3,
    "road_miles": 288.9
+  },
+  "inverness": {
+   "tertiary_unclassified_roads": 32,
+   "tertiary_unclassified_miles": 34.27,
+   "assumed_pct": 90.18,
+   "assumed_miles": 267.7,
+   "road_miles": 296.9
+  },
+  "webster": {
+   "tertiary_unclassified_roads": 3,
+   "tertiary_unclassified_miles": 5.5,
+   "assumed_pct": 81.24,
+   "assumed_miles": 96.9,
+   "road_miles": 119.3
+  },
+  "rocklin": {
+   "tertiary_unclassified_roads": 32,
+   "tertiary_unclassified_miles": 6.08,
+   "assumed_pct": 62.75,
+   "assumed_miles": 317.6,
+   "road_miles": 506.1
+  },
+  "chocowinity": {
+   "tertiary_unclassified_roads": 8,
+   "tertiary_unclassified_miles": 7.94,
+   "assumed_pct": 70.96,
+   "assumed_miles": 99.1,
+   "road_miles": 139.6
+  },
+  "goldsboro": {
+   "tertiary_unclassified_roads": 60,
+   "tertiary_unclassified_miles": 39.0,
+   "assumed_pct": 80.09,
+   "assumed_miles": 306.6,
+   "road_miles": 382.9
+  },
+  "hollysprings": {
+   "tertiary_unclassified_roads": 12,
+   "tertiary_unclassified_miles": 8.37,
+   "assumed_pct": 60.15,
+   "assumed_miles": 217.3,
+   "road_miles": 361.3
+  },
+  "kenly": {
+   "tertiary_unclassified_roads": 5,
+   "tertiary_unclassified_miles": 2.73,
+   "assumed_pct": 19.86,
+   "assumed_miles": 37.2,
+   "road_miles": 187.3
+  },
+  "westend": {
+   "tertiary_unclassified_roads": 6,
+   "tertiary_unclassified_miles": 13.49,
+   "assumed_pct": 72.89,
+   "assumed_miles": 106.2,
+   "road_miles": 145.7
+  },
+  "carrollton": {
+   "tertiary_unclassified_roads": 82,
+   "tertiary_unclassified_miles": 77.35,
+   "assumed_pct": 86.47,
+   "assumed_miles": 345.5,
+   "road_miles": 399.6
+  },
+  "covington": {
+   "tertiary_unclassified_roads": 46,
+   "tertiary_unclassified_miles": 22.66,
+   "assumed_pct": 79.88,
+   "assumed_miles": 292.4,
+   "road_miles": 366.1
   }
  }
 }
