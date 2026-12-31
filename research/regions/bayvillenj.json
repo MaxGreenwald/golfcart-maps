@@ -1,0 +1,52 @@
+{
+ "poly": [
+  [
+   -74.217,
+   39.888
+  ],
+  [
+   -74.127,
+   39.888
+  ],
+  [
+   -74.127,
+   39.968
+  ],
+  [
+   -74.217,
+   39.968
+  ],
+  [
+   -74.217,
+   39.888
+  ]
+ ],
+ "bans": [],
+ "unverified": [
+  "Untagged residential, service and unclassified roads are assumed 25 mph. A road posted above the cap would show as legal until a sign or a DOT speed is added. A posted sign still wins.",
+  "This box is drawn around the town, not its city limits, so it can include unincorporated county roads. A county or town can still ban LSVs from a specific road.",
+  "A town, county or NJDOT may open roads posted 26 to 35 mph to LSVs. None is drawn, so this map uses the 25 mph default."
+ ],
+ "sources": [
+  "N.J.S.A. 39:4-31.1 https://www.nj.gov/mvc/vehicletopics/lowspeed.htm",
+  "NJ MVC low-speed vehicles https://www.nj.gov/mvc/vehicletopics/lowspeed.htm",
+  "OpenStreetMap",
+  "FHWA HPMS speed limits"
+ ],
+ "enforcement": {
+  "checked": "2026-12-16",
+  "result": "none_found",
+  "sources": [
+   {
+    "label": "N.J.S.A. 39:4-31.1",
+    "url": "https://www.nj.gov/mvc/vehicletopics/lowspeed.htm"
+   },
+   {
+    "label": "NJ MVC low-speed vehicles",
+    "url": "https://www.nj.gov/mvc/vehicletopics/lowspeed.htm"
+   }
+  ],
+  "note": "Batch 3 (Dec 16 2026): web search results (titles and snippets) were screened for a town LSV road ban, and none showed; town codes were not read in full. A town golf cart ordinance may exist; plain golf carts stay red here until its street list is drawn. No town road ban for LSVs was found. Posted signs do not lift a ban. A golf cart street list that is not digitized stays red for plain golf carts."
+ },
+ "status": "Added (evolution dealers, 2026-12-16)"
+}

@@ -50,6 +50,34 @@
     [[3, 58, 36], [2, 59, 37]],
     [[4, 69, 43], [1, 70, 44]],
   ];
+  // Q and H (ISO/IEC 18004 table 9, versions 1 to 10). H survives about 30% damage, so a
+  // permanent sticker can carry a small logo in the middle and still scan when scuffed.
+  const RS_Q = [
+    [[1, 26, 13]],
+    [[1, 44, 22]],
+    [[2, 35, 17]],
+    [[2, 50, 24]],
+    [[2, 33, 15], [2, 34, 16]],
+    [[4, 43, 19]],
+    [[2, 32, 14], [4, 33, 15]],
+    [[4, 40, 18], [2, 41, 19]],
+    [[4, 36, 16], [4, 37, 17]],
+    [[6, 43, 19], [2, 44, 20]],
+  ];
+  const RS_H = [
+    [[1, 26, 9]],
+    [[1, 44, 16]],
+    [[2, 35, 13]],
+    [[4, 25, 9]],
+    [[2, 33, 11], [2, 34, 12]],
+    [[4, 43, 15]],
+    [[4, 39, 13], [1, 40, 14]],
+    [[4, 40, 14], [2, 41, 15]],
+    [[4, 36, 12], [4, 37, 13]],
+    [[6, 43, 15], [2, 44, 16]],
+  ];
+  // Format-information bits for each level (L=01, M=00, Q=11, H=10).
+  const LEVELS = { M: { rs: RS_M, bits: 0 }, Q: { rs: RS_Q, bits: 3 }, H: { rs: RS_H, bits: 2 } };
   const ALIGN = [
     [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34],
     [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50],
@@ -92,9 +120,9 @@
     return p;
   }
   const ECC_POLY = {};
-  function blocksFor(version) {
+  function blocksFor(version, level) {
     const out = [];
-    for (const [count, total, data] of RS_M[version - 1]) {
+    for (const [count, total, data] of (LEVELS[level] || LEVELS.M).rs[version - 1]) {
       for (let i = 0; i < count; i++) out.push({ total, data, ecc: total - data });
     }
     return out;
@@ -109,8 +137,8 @@
     }
     return out;
   }
-  function dataBytes(raw, version) {
-    const blocks = blocksFor(version);
+  function dataBytes(raw, version, level) {
+    const blocks = blocksFor(version, level);
     let dataCW = 0;
     for (const b of blocks) dataCW += b.data;
     const lenBits = version < 10 ? 8 : 16;
@@ -176,7 +204,7 @@
     (i, j) => (((i * j) % 2 + (i * j) % 3) % 2) === 0,
     (i, j) => (((i * j) % 3 + (i + j) % 2) % 2) === 0,
   ];
-  function paint(version, codewords, mask, test) {
+  function paint(version, codewords, mask, test, level) {
     const n = version * 4 + 17;
     const m = Array.from({ length: n }, () => Array(n).fill(null));
     const setFinder = (row, col) => {
@@ -204,7 +232,7 @@
       if (m[i][6] == null) m[i][6] = i % 2 === 0;
       if (m[6][i] == null) m[6][i] = i % 2 === 0;
     }
-    const info = bch((0 << 3) | mask, G15, 10) ^ G15_MASK;
+    const info = bch(((LEVELS[level] || LEVELS.M).bits << 3) | mask, G15, 10) ^ G15_MASK;
     for (let i = 0; i < 15; i++) {
       const bit = !test && ((info >> i) & 1) === 1;
       if (i < 6) m[i][8] = bit;
@@ -284,27 +312,31 @@
     lost += (Math.abs(100 * darkCount / n / n - 50) / 5) * 10;
     return lost;
   }
-  function gridFor(text) {
+  function gridFor(text, level) {
+    const lv = LEVELS[level] ? level : 'M';
     const raw = bytesOf(text);
     let version = 0;
     let codewords = null;
     for (let v = 1; v <= RS_M.length; v++) {
-      const data = dataBytes(raw, v);
+      const data = dataBytes(raw, v, lv);
       if (data) { version = v; codewords = data; break; }
     }
     if (!codewords) throw new Error('That link is too long for a QR code');
     let best = 0;
     let bestLost = 0;
     for (let mask = 0; mask < 8; mask++) {
-      const lost = penalty(paint(version, codewords, mask, true));
+      const lost = penalty(paint(version, codewords, mask, true, lv));
       if (mask === 0 || lost < bestLost) { bestLost = lost; best = mask; }
     }
-    return paint(version, codewords, best, false);
+    return paint(version, codewords, best, false, lv);
   }
 
-  /** Module rows as '0'/'1' strings. Finder patterns sit in the corners (no quiet zone). */
-  function modules(text) {
-    return gridFor(text).map(row => row.map(cell => (cell ? '1' : '0')).join(''));
+  /**
+   * Module rows as '0'/'1' strings. Finder patterns sit in the corners (no quiet zone).
+   * level: 'M' (default, the access-code kit), 'Q', or 'H' (permanent stickers, room for a logo).
+   */
+  function modules(text, level) {
+    return gridFor(text, level).map(row => row.map(cell => (cell ? '1' : '0')).join(''));
   }
 
   function softUrl(url) {
@@ -530,5 +562,68 @@
       '})();<\/script></body></html>';
   }
 
-  return { DEFAULT_COLOR, PER_PAGE, PNG_PAGE, esc, hexColor, safeLogo, renterUrl, modules, svg, printHtml, bandInk, fleetPages, drawSticker, drawPage, fleetHtml };
+  // ---- Permanent short-link stickers (QR codes tab): print-quality SVG and PNG, level H ----
+  // A logo in the middle covers at most LOGO_FRAC of the width (about 5% of the area); level H
+  // repairs up to about 30%, so the code still scans with room to spare for scuffs.
+  const LOGO_FRAC = 0.22;
+  /** The centered logo square in module units: { at, size }, same parity as n so it sits dead center. */
+  function logoBox(n, frac) {
+    let size = Math.floor(n * (frac || LOGO_FRAC));
+    if ((n - size) % 2) size -= 1;
+    return { at: (n - size) / 2, size: Math.max(0, size) };
+  }
+  /**
+   * A standalone print SVG for a short link. opts: { quiet (modules, default 4), cell (px, default 20),
+   * logo (a data: image URL; anything else is dropped so the file never fetches from the web) }.
+   */
+  function stickerSvg(rows, opts) {
+    const o = opts || {};
+    const n = rows.length;
+    const quiet = Number.isFinite(o.quiet) ? o.quiet : 4;
+    const cell = o.cell || 20;
+    const size = (n + quiet * 2) * cell;
+    const logo = /^data:image\/(png|jpeg|webp|gif);base64,[a-z0-9+/=]+$/i.test(String(o.logo || '')) ? o.logo : '';
+    const box = logo ? logoBox(n) : null;
+    let d = '';
+    for (let r = 0; r < n; r++) {
+      for (let c = 0; c < n; c++) {
+        if (rows[r][c] !== '1') continue;
+        if (box && r >= box.at && r < box.at + box.size && c >= box.at && c < box.at + box.size) continue;
+        d += 'M' + (c + quiet) * cell + ' ' + (r + quiet) * cell + 'h' + cell + 'v' + cell + 'h-' + cell + 'z';
+      }
+    }
+    let img = '';
+    if (box) {
+      const x = (box.at + quiet) * cell, w = box.size * cell, pad = Math.round(cell * 0.4);
+      img = '<rect x="' + x + '" y="' + x + '" width="' + w + '" height="' + w + '" rx="' + cell + '" fill="#ffffff"/>' +
+        '<image x="' + (x + pad) + '" y="' + (x + pad) + '" width="' + (w - pad * 2) + '" height="' + (w - pad * 2) + '" preserveAspectRatio="xMidYMid meet" href="' + logo + '"/>';
+    }
+    return '<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="' + size + '" height="' + size + '" viewBox="0 0 ' + size + ' ' + size + '" shape-rendering="crispEdges" role="img" aria-label="QR code">' +
+      '<rect width="100%" height="100%" fill="#ffffff"/><path fill="#000000" d="' + d + '"/>' + img + '</svg>';
+  }
+  /** Draw the same sticker on a canvas (PNG download). logoImg: a loaded, same-origin image or null. */
+  function drawQr(ctx, rows, px, logoImg, quiet) {
+    const n = rows.length;
+    const q = Number.isFinite(quiet) ? quiet : 4;
+    const cell = Math.floor(px / (n + q * 2));
+    const off = Math.floor((px - cell * n) / 2);
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, px, px);
+    const box = logoImg ? logoBox(n) : null;
+    ctx.fillStyle = '#000000';
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+      if (rows[r][c] !== '1') continue;
+      if (box && r >= box.at && r < box.at + box.size && c >= box.at && c < box.at + box.size) continue;
+      ctx.fillRect(off + c * cell, off + r * cell, cell, cell);
+    }
+    if (box) {
+      const x = off + box.at * cell, w = box.size * cell, pad = Math.round(cell * 0.4);
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(x, x, w, w);
+      const iw = logoImg.naturalWidth || logoImg.width || 1, ih = logoImg.naturalHeight || logoImg.height || 1;
+      const k = Math.min((w - pad * 2) / iw, (w - pad * 2) / ih);
+      ctx.drawImage(logoImg, x + (w - iw * k) / 2, x + (w - ih * k) / 2, iw * k, ih * k);
+    }
+    return { cell, off };
+  }
+
+  return { DEFAULT_COLOR, PER_PAGE, PNG_PAGE, LOGO_FRAC, esc, hexColor, safeLogo, renterUrl, modules, svg, printHtml, bandInk, fleetPages, drawSticker, drawPage, fleetHtml, logoBox, stickerSvg, drawQr };
 });

@@ -1,0 +1,69 @@
+{
+ "slug": "fort-ann",
+ "region": "fortann",
+ "name": "Fort Ann",
+ "state": "NY",
+ "question_title": "Can you drive a golf cart in Fort Ann?",
+ "answer_short": "Street-legal LSVs yes, plain golf carts no. In Fort Ann, LSVs may use roads posted 35 mph or less. The New York DMV says a golf cart cannot be registered or driven on public streets.",
+ "golf_cart": {
+  "allowed": "no",
+  "roads": "Not on public roads",
+  "speed_line": "n/a",
+  "notes": "NY DMV unregistered vehicles"
+ },
+ "lsv": {
+  "allowed": "yes",
+  "roads": "Roads posted 35 mph or less",
+  "speed_line": "35 mph",
+  "notes": "Registered and insured"
+ },
+ "rules": [
+  {
+   "topic": "LSV roads",
+   "rule": "LSVs not on highways with a speed limit over 35 mph; they may cross where the road meets one posted 35 mph or less",
+   "citation": "N.Y. VTL 2262",
+   "source_url": "https://www.nysenate.gov/legislation/laws/VAT/2262"
+  },
+  {
+   "topic": "Golf carts",
+   "rule": "A golf cart cannot be registered or driven on New York streets",
+   "citation": "NY DMV unregistered vehicles",
+   "source_url": "https://dmv.ny.gov/registration/electric-scooters-and-bicycles-and-other-unregistered-vehicles"
+  }
+ ],
+ "banned_roads": [
+  {
+   "name": "Roads posted over 35 mph",
+   "rule": "LSVs cross only, at an intersection",
+   "crossings_ok": true
+  }
+ ],
+ "faq": [
+  {
+   "q": "Where can I drive my LSV in Fort Ann?",
+   "a": "Roads posted 35 mph or less. Registered and insured. A town or county can still ban LSVs from a specific road, and posted signs win."
+  },
+  {
+   "q": "Can I drive a regular golf cart in Fort Ann?",
+   "a": "No. The New York DMV says a golf cart cannot be registered or driven on public streets. Cart paths tagged for golf carts still show."
+  },
+  {
+   "q": "Does this map cover all of Fort Ann?",
+   "a": "No. It covers a box around Fort Ann and the nearby streets. Roads outside the box are not drawn."
+  }
+ ],
+ "rental_shops": [],
+ "nearby": [],
+ "map_center": [
+  43.3982,
+  -73.6196
+ ],
+ "zoom": 15,
+ "published": "2026-12-16",
+ "last_checked": "2026-12-16",
+ "checked_by": "Golf Cart Maps",
+ "sources": [
+  "https://dmv.ny.gov/registration/electric-scooters-and-bicycles-and-other-unregistered-vehicles",
+  "https://www.nysenate.gov/legislation/laws/VAT/2262"
+ ]
+}

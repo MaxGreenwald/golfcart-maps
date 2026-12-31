@@ -1,0 +1,69 @@
+{
+ "slug": "gilbert",
+ "region": "gilbert",
+ "name": "Gilbert",
+ "state": "AZ",
+ "question_title": "Can you drive a golf cart in Gilbert?",
+ "answer_short": "Street-legal LSVs yes. In Gilbert, a neighborhood electric vehicle may use roads posted 35 mph or less. Gilbert's code allows golf carts on qualifying streets, but our map doesn't show its cart streets yet, so check posted signs.",
+ "golf_cart": {
+  "allowed": "limited",
+  "roads": "Registered and insured, where the town allows",
+  "speed_line": "n/a",
+  "notes": "Not drawn on this map yet"
+ },
+ "lsv": {
+  "allowed": "yes",
+  "roads": "Roads posted 35 mph or less",
+  "speed_line": "35 mph",
+  "notes": "Registered and insured"
+ },
+ "rules": [
+  {
+   "topic": "LSV roads",
+   "rule": "A neighborhood electric vehicle may not use a highway posted over 35 mph, except to cross at an intersection",
+   "citation": "A.R.S. 28-966",
+   "source_url": "https://www.azleg.gov/ars/28/00966.htm"
+  },
+  {
+   "topic": "Local rules",
+   "rule": "Gilbert police: a registered, insured golf cart with a licensed driver may use streets posted 35 mph or less.",
+   "citation": "Gilbert golf cart rules",
+   "source_url": "https://www.gilbertaz.gov/departments/police/community-engagement/transportation-devices-and-rules"
+  }
+ ],
+ "banned_roads": [
+  {
+   "name": "Roads posted over 35 mph",
+   "rule": "LSVs cross only, at an intersection",
+   "crossings_ok": true
+  }
+ ],
+ "faq": [
+  {
+   "q": "Where can I drive my LSV in Gilbert?",
+   "a": "Roads posted 35 mph or less. Registered and insured. A town or county can still ban LSVs from a specific road, and posted signs win."
+  },
+  {
+   "q": "Can I drive a regular golf cart in Gilbert?",
+   "a": "Gilbert's code allows golf carts on qualifying streets, but our map doesn't show its cart streets yet, so check posted signs. Cart paths tagged for golf carts still show."
+  },
+  {
+   "q": "Does this map cover all of Gilbert?",
+   "a": "No. It covers a box around Gilbert and the nearby streets. Roads outside the box are not drawn."
+  }
+ ],
+ "rental_shops": [],
+ "nearby": [],
+ "map_center": [
+  33.3528,
+  -111.789
+ ],
+ "zoom": 15,
+ "published": "2026-12-16",
+ "last_checked": "2026-12-16",
+ "checked_by": "Golf Cart Maps",
+ "sources": [
+  "https://www.azleg.gov/ars/28/00966.htm",
+  "https://www.gilbertaz.gov/departments/police/community-engagement/transportation-devices-and-rules"
+ ]
+}

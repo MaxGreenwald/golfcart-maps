@@ -1,0 +1,68 @@
+{
+ "slug": "epping-nh",
+ "region": "eppingnh",
+ "name": "Epping",
+ "state": "NH",
+ "question_title": "Can you drive a golf cart in Epping?",
+ "answer_short": "Street-legal LSVs yes, plain golf carts no. In Epping, LSVs may use roads posted 35 mph or less. New Hampshire has no state law that opens streets to plain golf carts.",
+ "golf_cart": {
+  "allowed": "no",
+  "roads": "Not on public roads",
+  "speed_line": "n/a",
+  "notes": "RSA 265:158"
+ },
+ "lsv": {
+  "allowed": "yes",
+  "roads": "Roads posted 35 mph or less",
+  "speed_line": "35 mph",
+  "notes": "Registered and insured"
+ },
+ "rules": [
+  {
+   "topic": "LSV roads",
+   "rule": "Neighborhood electric vehicles only on ways posted 35 mph or less; they may cross faster ways",
+   "citation": "RSA 265:158",
+   "source_url": "https://www.gc.nh.gov/rsa/html/XXI/265/265-158.htm"
+  },
+  {
+   "topic": "Golf carts",
+   "rule": "Covers neighborhood electric vehicles only; no state law opens streets to plain golf carts",
+   "citation": "RSA 265:158",
+   "source_url": "https://www.gc.nh.gov/rsa/html/XXI/265/265-158.htm"
+  }
+ ],
+ "banned_roads": [
+  {
+   "name": "Roads posted over 35 mph",
+   "rule": "LSVs cross only, at an intersection",
+   "crossings_ok": true
+  }
+ ],
+ "faq": [
+  {
+   "q": "Where can I drive my LSV in Epping?",
+   "a": "Roads posted 35 mph or less. Registered and insured. A town or county can still ban LSVs from a specific road, and posted signs win."
+  },
+  {
+   "q": "Can I drive a regular golf cart in Epping?",
+   "a": "No. New Hampshire has no state law that opens streets to plain golf carts. Cart paths tagged for golf carts still show."
+  },
+  {
+   "q": "Does this map cover all of Epping?",
+   "a": "No. It covers a box around Epping and the nearby streets. Roads outside the box are not drawn."
+  }
+ ],
+ "rental_shops": [],
+ "nearby": [],
+ "map_center": [
+  43.0432,
+  -71.0636
+ ],
+ "zoom": 15,
+ "published": "2026-12-16",
+ "last_checked": "2026-12-16",
+ "checked_by": "Golf Cart Maps",
+ "sources": [
+  "https://www.gc.nh.gov/rsa/html/XXI/265/265-158.htm"
+ ]
+}

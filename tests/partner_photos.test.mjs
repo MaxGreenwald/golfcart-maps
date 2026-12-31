@@ -60,3 +60,19 @@ test('worker stores bytes in R2 and the pages proxy allows the app to read them'
   assert.match(read('public/p.js'), /stopPopupHtml/);
   assert.match(read('public/partner/admin.js'), /uploadShopPhoto/);
 });
+
+test('with no R2 MEDIA binding, an upload says storage is off and points to the logo link', async () => {
+  const { makePartner } = await import('./partner_worker_harness.mjs');
+  const p = makePartner();
+  const { owner } = await p.seedShop();
+  const r = await p.call('/shop/media', { as: owner, json: { kind: 'logo', data_base64: PNG_B64 } });
+  assert.equal(r.status, 503);
+  assert.equal(r.body.code, 'media_off');
+  assert.match(r.body.error, /Photo storage is not configured/);
+  assert.match(r.body.error, /Logo URL/);
+  assert.equal(/\u2014/.test(r.body.error), false);
+  // The logo link fallback still saves.
+  const s = await p.call('/shop', { as: owner, method: 'PATCH', json: { logo_url: 'https://img.example.com/logo.png' } });
+  assert.equal(s.status, 200);
+  assert.equal(s.body.shop.logo_url, 'https://img.example.com/logo.png');
+});

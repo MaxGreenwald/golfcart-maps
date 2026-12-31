@@ -1,0 +1,69 @@
+{
+ "slug": "springdale",
+ "region": "springdale",
+ "name": "Springdale",
+ "state": "AR",
+ "question_title": "Can you drive a golf cart in Springdale?",
+ "answer_short": "Roads are closed on this map. In Springdale, no Arkansas statute was found that lets an LSV use public roads, and a plain golf cart needs a city ordinance that is not drawn here.",
+ "golf_cart": {
+  "allowed": "no",
+  "roads": "Not on public roads",
+  "speed_line": "n/a",
+  "notes": "City ordinance required, none drawn"
+ },
+ "lsv": {
+  "allowed": "no",
+  "roads": "Not on public roads",
+  "speed_line": "n/a",
+  "notes": "No LSV road statute found"
+ },
+ "rules": [
+  {
+   "topic": "Golf carts",
+   "rule": "Ark. Code 14-54-1410: a city may authorize golf carts on city streets by ordinance, not on a street that is also a federal or state highway or a county road. No street list is drawn, so plain golf carts stay red.",
+   "citation": "Ark. Code 14-54-1410",
+   "source_url": "https://law.justia.com/codes/arkansas/title-14/subtitle-3/chapter-54/subchapter-14/section-14-54-1410/"
+  },
+  {
+   "topic": "Low-speed vehicles",
+   "rule": "Ark. Code 27-14-614 defines a low-speed vehicle only to exclude it from an electric-vehicle fee. It does not say which roads an LSV may use. No operating statute was found, so LSV roads stay closed.",
+   "citation": "Ark. Code 27-14-614",
+   "source_url": "https://law.justia.com/codes/arkansas/title-27/subtitle-2/chapter-14/subchapter-6/section-27-14-614/"
+  }
+ ],
+ "banned_roads": [
+  {
+   "name": "Public roads",
+   "rule": "Closed until an LSV road statute or a city golf cart street list is drawn",
+   "crossings_ok": false
+  }
+ ],
+ "faq": [
+  {
+   "q": "Where can I drive my LSV in Springdale?",
+   "a": "Not on public roads. No LSV road statute found. A town or county can still ban LSVs from a specific road, and posted signs win."
+  },
+  {
+   "q": "Can I drive a golf cart in Springdale?",
+   "a": "Not on this map. Arkansas leaves golf carts to a city ordinance, and no street list is drawn here."
+  },
+  {
+   "q": "Does this map cover all of Springdale?",
+   "a": "No. It covers a box around Springdale and the nearby streets. Roads outside the box are not drawn."
+  }
+ ],
+ "rental_shops": [],
+ "nearby": [],
+ "map_center": [
+  36.2234,
+  -94.1807
+ ],
+ "zoom": 15,
+ "published": "2026-12-17",
+ "last_checked": "2026-12-17",
+ "checked_by": "Golf Cart Maps",
+ "sources": [
+  "https://law.justia.com/codes/arkansas/title-14/subtitle-3/chapter-54/subchapter-14/section-14-54-1410/",
+  "https://law.justia.com/codes/arkansas/title-27/subtitle-2/chapter-14/subchapter-6/section-27-14-614/"
+ ]
+}

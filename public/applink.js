@@ -8,6 +8,7 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   const SITE = 'https://golfcartmap.com';
   const APP_STORE = 'https://apps.apple.com/app/id6823958385';
+  const PLAY_STORE = 'https://play.google.com/store/apps/details?id=com.matchimus.golfcartmaps';
   function isNative(win) {
     try { const C = win && win.Capacitor; return !!(C && C.isNativePlatform && C.isNativePlatform()); } catch (_) { return false; }
   }
@@ -30,5 +31,5 @@
   function handoffUrl(slug, token) {
     return `golfcartmaps://p/${encodeURIComponent(slug)}/go?handoff=${encodeURIComponent(token)}`;
   }
-  return { SITE, APP_STORE, isNative, apiBase, slugFrom, wantsAppButton, handoffUrl };
+  return { SITE, APP_STORE, PLAY_STORE, isNative, apiBase, slugFrom, wantsAppButton, handoffUrl };
 });

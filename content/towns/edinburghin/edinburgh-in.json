@@ -1,0 +1,69 @@
+{
+ "slug": "edinburgh-in",
+ "region": "edinburghin",
+ "name": "Edinburgh",
+ "state": "IN",
+ "question_title": "Can you drive a golf cart in Edinburgh?",
+ "answer_short": "Street-legal LSVs yes. Plain golf carts are red here until town rules are drawn. In Edinburgh, LSVs may use roads posted 35 mph or less. Indiana allows plain golf carts on streets only where a local ordinance allows them.",
+ "golf_cart": {
+  "allowed": "limited",
+  "roads": "Only where the town or county allows",
+  "speed_line": "n/a",
+  "notes": "Not drawn on this map yet"
+ },
+ "lsv": {
+  "allowed": "yes",
+  "roads": "Roads posted 35 mph or less",
+  "speed_line": "35 mph",
+  "notes": "Registered and insured"
+ },
+ "rules": [
+  {
+   "topic": "LSV roads",
+   "rule": "LSVs not on highways with a speed limit over 35 mph",
+   "citation": "IC 9-21-5-8.5",
+   "source_url": "https://iga.in.gov/ic/2026/Title_9/Article_21/Chapter_5.pdf"
+  },
+  {
+   "topic": "Golf carts",
+   "rule": "Golf carts not on highways unless a local ordinance allows them",
+   "citation": "IC 9-21-8-57",
+   "source_url": "https://law.justia.com/codes/indiana/title-9/article-21/chapter-8/section-9-21-8-57/"
+  }
+ ],
+ "banned_roads": [
+  {
+   "name": "Roads posted over 35 mph",
+   "rule": "LSVs cross only, at an intersection",
+   "crossings_ok": true
+  }
+ ],
+ "faq": [
+  {
+   "q": "Where can I drive my LSV in Edinburgh?",
+   "a": "Roads posted 35 mph or less. Registered and insured. A town or county can still ban LSVs from a specific road, and posted signs win."
+  },
+  {
+   "q": "Can I drive a regular golf cart in Edinburgh?",
+   "a": "No, not on this map yet. Indiana allows plain golf carts on streets only where a local ordinance allows them. The town's own rules are not drawn here. Cart paths tagged for golf carts still show."
+  },
+  {
+   "q": "Does this map cover all of Edinburgh?",
+   "a": "No. It covers a box around Edinburgh and the nearby streets. Roads outside the box are not drawn."
+  }
+ ],
+ "rental_shops": [],
+ "nearby": [],
+ "map_center": [
+  39.3503,
+  -85.9795
+ ],
+ "zoom": 15,
+ "published": "2026-12-16",
+ "last_checked": "2026-12-16",
+ "checked_by": "Golf Cart Maps",
+ "sources": [
+  "https://iga.in.gov/ic/2026/Title_9/Article_21/Chapter_5.pdf",
+  "https://law.justia.com/codes/indiana/title-9/article-21/chapter-8/section-9-21-8-57/"
+ ]
+}

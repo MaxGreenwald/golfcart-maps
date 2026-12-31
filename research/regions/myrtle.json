@@ -1,5 +1,10 @@
 {
- "unverified": [],
+ "unverified": [
+  "Sea Mountain Highway outside North Myrtle Beach city limits (Little River) is not banned for golf carts: no source found that it is a primary route.",
+  "Harrelson Boulevard: one news report (Grand Strand Dispatch, Oct 30 2026) says Myrtle Beach keeps carts off it, but the city's own pages list only Kings Hwy, US 501 and US 17. Not banned.",
+  "North Myrtle Beach, Surfside Beach and Briarcliffe Acres allow golf carts at night with working lights by ordinance; the map does not model hours.",
+  "Highway 15, SC 905 and 4th Avenue (Conway) are left as they were: Conway's ordinance opens parts of 4th Ave/SC 905 to carts and the rest were not checked."
+ ],
  "bans": [
   {
    "names": "^US ?17|US ?501|Kings H(igh)?wy|^SC ?(31|22|707|544)\\b|Carolina Bays|Robert Edge|Grissom",
@@ -11,7 +16,15 @@
   "https://www.cityofmyrtlebeach.com/news_detail_T6_R2337.php",
   "https://cms6.revize.com/revize/myrtlebeachsc/beachsafety.pdf",
   "https://www.scdps.sc.gov/golf-cart",
-  "Ocean Blvd closed to carts 29th Ave N south during Memorial Day weekend (not modeled)"
+  "Ocean Blvd closed to carts 29th Ave N south during Memorial Day weekend (not modeled)",
+  "https://www.nmb.us/600/Golf-Cart-Laws",
+  "https://nmbcarts.com/rules-for-the-road",
+  "https://mcclibraryfunctions.azurewebsites.us/api/ordinanceDownload/14672/1369984/pdf?forceDownload=true",
+  "https://www.myrtlebeachonline.com/news/local/article311597993.html",
+  "https://www.gcsheriff.org/blog/21210525-gcso-know-the-rules-for-golf-carts-and-the-beach/",
+  "https://www.scstatehouse.gov/code/t56c002.php",
+  "https://www.surfsidebeach.org/214/Frequently-Needed-Information",
+  "US Census TIGERweb city limits (research/city_limits/*_sc.json)"
  ],
  "status": "HIDDEN beta on expansion-15 test branch (2026-10-14); ?r=myrtle loads it",
  "enforcement": {
@@ -28,5 +41,64 @@
    }
   ],
   "note": "City list (US 17, US 501, Kings Hwy, SC 31/22/707/544) applied. Memorial Day Ocean Blvd closure not modeled."
+ },
+ "cart_only_bans": [
+  {
+   "names": "^(North |South )?Ocean Boulevard$",
+   "bbox": [
+    33.8022,
+    -78.725,
+    33.87,
+    -78.6
+   ],
+   "poly": "north_myrtle_beach_sc.json",
+   "url": "https://www.nmb.us/600/Golf-Cart-Laws",
+   "label": "City of North Myrtle Beach: Ocean Boulevard (Sea Mountain Hwy to 27th Ave S) is a primary road; golf carts may only cross it"
+  },
+  {
+   "names": "^27th Avenue South$",
+   "bbox": [
+    33.802,
+    -78.716,
+    33.8076,
+    -78.71
+   ],
+   "url": "https://www.nmb.us/600/Golf-Cart-Laws",
+   "label": "City of North Myrtle Beach: 27th Avenue South (Ocean Blvd to US 17) is a primary road; golf carts may only cross it"
+  },
+  {
+   "names": "^Sea Mountain Highway$",
+   "poly": "north_myrtle_beach_sc.json",
+   "url": "https://www.nmb.us/600/Golf-Cart-Laws",
+   "label": "City of North Myrtle Beach: Sea Mountain Highway is a primary road; golf carts may only cross it"
+  },
+  {
+   "names": ".",
+   "poly": "briarcliffe_acres_sc.json",
+   "min_mph": 26,
+   "url": "https://mcclibraryfunctions.azurewebsites.us/api/ordinanceDownload/14672/1369984/pdf?forceDownload=true",
+   "label": "Town of Briarcliffe Acres Ord. 2025.04 (Sec. 28-7): golf carts only on streets posted 25 mph or less"
+  },
+  {
+   "names": "^(Cultra Road|El Bethel Road|Mill Pond Road)$",
+   "poly": "conway_sc.json",
+   "url": "https://www.myrtlebeachonline.com/news/local/article311597993.html",
+   "label": "City of Conway golf cart ordinance (Aug 2025): golf carts banned on Cultra Road, El Bethel Road and Mill Pond Road regardless of speed limit"
+  },
+  {
+   "names": "^US 17 Business$",
+   "url": "https://www.gcsheriff.org/blog/21210525-gcso-know-the-rules-for-golf-carts-and-the-beach/",
+   "label": "US 17 Business is a primary highway (Georgetown County Sheriff; S.C. Code 56-2-90(D)): golf carts only on secondary roads, may cross"
+  },
+  {
+   "names": "^Highway (57|90)$",
+   "url": "https://www.scstatehouse.gov/code/t56c002.php",
+   "label": "SC 57 and SC 90 are SC-numbered primary routes (SCDOT route type SC, not S- secondary); with no Horry County ordinance, S.C. Code 56-2-90(D) allows golf carts only on secondary roads"
+  }
+ ],
+ "local_rules_check": {
+  "checked": "2026-12-08",
+  "by": "Emma (audit /workspace/gcm/engineer/grand_strand_audit_2026-12-08.md)",
+  "result": "golf-cart-only bans added for NMB, Briarcliffe Acres, Conway, US 17 Business, SC 57/90"
  }
 }

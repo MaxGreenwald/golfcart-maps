@@ -1,0 +1,4 @@
+{
+ "_note": "Shop QR links (/map/<town>?shop=<slug>&src=qr) show 'Golf Cart Maps, brought to you by <name>' (public/shopcard.js). Only slugs listed here get a card. Max, card t775s4145, Dec 8 2026.",
+ "beach-golf-cart-rentals": {"name": "Beach Golf Cart Rentals & Sales"}
+}

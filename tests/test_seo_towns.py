@@ -23,7 +23,7 @@ class Towns(unittest.TestCase):
     def test_schema_matches_visible(self):
         h, _ = self.render()
         ld = json.loads(re.search(r'application/ld\+json">(.*?)</script>', h, re.S).group(1))
-        self.assertEqual({x["@type"] for x in ld}, {"WebPage", "BreadcrumbList", "FAQPage"})
+        self.assertEqual({x["@type"] for x in ld}, {"WebPage", "BreadcrumbList", "FAQPage", "VideoObject"})
         self.assertEqual([x for x in ld if x["@type"] == "WebPage"][0]["dateModified"], "2026-10-20")
         for q in [x for x in ld if x["@type"] == "FAQPage"][0]["mainEntity"]:
             self.assertIn(C.e(q["name"]), h); self.assertIn(C.e(q["acceptedAnswer"]["text"]), h)

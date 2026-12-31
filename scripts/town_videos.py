@@ -7,6 +7,9 @@ content/videos.json is the map. One line adds a video:
 Then run scripts/fetch_video_meta.py so content/video_meta.json picks up the title,
 description, thumbnail and upload date from YouTube. A slug with no line renders
 the same HTML it does without this module.
+
+content/video_meta.json stores YouTube's YYYY-MM-DD upload date. VideoObject
+uploadDate adds midnight UTC so the value is ISO-8601 with a timezone.
 """
 import json, os, re
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
@@ -14,6 +17,7 @@ MAP_PATH = os.path.join(ROOT, "content", "videos.json")
 META_PATH = os.path.join(ROOT, "content", "video_meta.json")
 ID_RE = re.compile(r"^[A-Za-z0-9_-]{11}$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+ISO_UPLOAD_RE = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(Z|[+-]\d{2}:\d{2})$")
 # Same user-facing bans as seo_common.page, so a video cannot publish a page the builder would reject.
 BANNED = re.compile(r"(?i)\bbeta\b|verified|android")
 FIELDS = ("title", "description", "thumbnailUrl", "uploadDate")
@@ -120,6 +124,15 @@ def video_head():
     return HEAD
 
 
+def upload_datetime(date):
+    """Turn YouTube's YYYY-MM-DD into ISO-8601 with a timezone for VideoObject."""
+    if DATE_RE.match(date):
+        return date + "T00:00:00Z"
+    if ISO_UPLOAD_RE.match(date):
+        return date
+    raise SystemExit(f"uploadDate must be YYYY-MM-DD or ISO-8601 with timezone, got {date!r}")
+
+
 def video_ld(video):
     vid = video["id"]
     return {
@@ -128,7 +141,7 @@ def video_ld(video):
         "name": video["title"],
         "description": video["description"],
         "thumbnailUrl": video["thumbnailUrl"],
-        "uploadDate": video["uploadDate"],
+        "uploadDate": upload_datetime(video["uploadDate"]),
         "embedUrl": f"https://www.youtube-nocookie.com/embed/{vid}",
         "contentUrl": f"https://www.youtube.com/watch?v={vid}",
     }

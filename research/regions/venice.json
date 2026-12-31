@@ -109,5 +109,14 @@
    "url": "https://ags3.scgov.net/server/rest/services/Hosted/Street/FeatureServer/0",
    "label": "Sarasota County Street GIS, field speedlimit: LAUREL RD E posted 45 mph on the eastern mainline from about Knights Trail Road (lon -82.40112) east. OBJECTID 34165 (ST_102012_030825, last update 2024-03-19 01:28 PT); OBJECTID 9421 (ST_03192024_089270, last update 2024-03-19 01:29 PT); OBJECTID 10562 (ST_06112025_090523, last update 2025-07-11 07:44 PT); OBJECTID 34606 (ST_102012_030819, last update 2025-05-29 04:30 PT); OBJECTID 33115 (ST_102012_031222, last update 2022-04-08 08:12 PT); OBJECTID 8404 (ST_08032021_088202, last update 2021-08-03 01:06 PT); OBJECTID 33116 (ST_08032021_199761, last update 2023-09-27 07:21 PT). Extract: research/venice_sarasota_gis/speedlimit_extract.json, queried 2026-11-23."
   }
+ ],
+ "gis_lines": [
+  {
+   "extract": "research/venice_sarasota_gis/street_speed_extract.json",
+   "url": "https://ags3.scgov.net/server/rest/services/Hosted/Street/FeatureServer/0",
+   "name": "Sarasota County GIS Street centerlines (field speedlimit, queried 2026-12-01)",
+   "name_field": "full_name",
+   "speed_field": "speedlimit"
+  }
  ]
 }

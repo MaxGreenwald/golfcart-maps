@@ -94,6 +94,8 @@
     if (/\/tiles\/[^/]+\.json$/.test(rel)) return 'tile';
     if (/\/pois\.json$/.test(rel)) return 'pois';
     if (/\/chargers\.json$/.test(rel)) return 'chargers';
+    if (/\/golf\.json$/.test(rel)) return 'golf';
+    if (/\/golf_maps\.json$/.test(rel)) return 'golfmaps';
     return 'json';
   }
 
@@ -106,6 +108,8 @@
       case 'tile': return Array.isArray(json);
       case 'pois': return Array.isArray(json);
       case 'chargers': return !!json && typeof json === 'object' && Array.isArray(json.stations);
+      case 'golf': return !!json && typeof json === 'object' && !Array.isArray(json) && Array.isArray(json.courses);
+      case 'golfmaps': return !!json && typeof json === 'object' && !Array.isArray(json) && json.courses && typeof json.courses === 'object' && !Array.isArray(json.courses);
       default: return !!json && typeof json === 'object' && !Array.isArray(json);
     }
   }

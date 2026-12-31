@@ -1,0 +1,52 @@
+{
+ "poly": [
+  [
+   -87.73,
+   30.32
+  ],
+  [
+   -87.63,
+   30.32
+  ],
+  [
+   -87.63,
+   30.44
+  ],
+  [
+   -87.73,
+   30.44
+  ],
+  [
+   -87.73,
+   30.32
+  ]
+ ],
+ "bans": [],
+ "unverified": [
+  "Foley designates golf cart streets by ordinance (signed, posted 25 mph or less). The city says state-approved LSVs may use streets posted 35 mph or less. Street lists that open roads to golf carts are not drawn yet.",
+  "Untagged residential, service and unclassified roads are assumed 25 mph. A road posted above the cap would show as legal until a sign or a DOT speed is added. A posted sign still wins.",
+  "This box is drawn around the town, not its city limits, so it can include unincorporated county roads. A county or town can still ban LSVs from a specific road."
+ ],
+ "sources": [
+  "City of Foley golf cart streets https://cityoffoley.org/foley-expands-use-of-golf-carts/",
+  "City of Foley LSV rule https://cityoffoley.org/foley-lowers-speed-limit-on-irwin-street-to-improve-access-for-low-speed-vehicles/",
+  "OpenStreetMap",
+  "FHWA HPMS speed limits"
+ ],
+ "enforcement": {
+  "checked": "2026-12-16",
+  "result": "none_found",
+  "sources": [
+   {
+    "label": "City of Foley golf cart streets",
+    "url": "https://cityoffoley.org/foley-expands-use-of-golf-carts/"
+   },
+   {
+    "label": "City of Foley LSV rule",
+    "url": "https://cityoffoley.org/foley-lowers-speed-limit-on-irwin-street-to-improve-access-for-low-speed-vehicles/"
+   }
+  ],
+  "note": "Foley designates golf cart streets by ordinance (signed, posted 25 mph or less). The city says state-approved LSVs may use streets posted 35 mph or less. No town road ban for LSVs was found. Posted signs do not lift a ban. A golf cart street list that is not digitized stays red for plain golf carts."
+ },
+ "status": "Added (evolution dealers, 2026-12-16)"
+}

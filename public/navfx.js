@@ -100,8 +100,250 @@
   function reducedMotion() {
     try { return !!(root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return false; }
   }
+
+  // Arrival audio (Max t887u): speak the banner legend in a deep Arnold-style voice, with a goofy
+  // Web Audio jingle underneath. Self-contained: device speechSynthesis + oscillators, no network.
+  const SPEAK = 'You have Arrived! Have a wonderful life you LEGEND';
+  const ARNOLD = { pitch: 0.38, rate: 0.76, volume: 1 };
+  const FEMALE = /female|woman|samantha|karen|moira|victoria|zira|susan|fiona|veena|karen|salli|joanna|ivy|kimberly|amy|emma|nicole|raveena|tessa|serena|martha|catherine|hazel/i;
+  const MALE = /male|\bman\b|daniel|david|fred|alex|arthur|james|thomas|mark|george|daniel|oliver|rishi|aaron|gordon|microsoft david|microsoft mark|google uk english male|alex/i;
+  const ACCENT = /german|deutsch|austria|österreich|austrian|hans|markus|de-at|de_at|de-de|de_de/i;
+  function voiceScore(v) {
+    if (!v) return -999;
+    const name = String(v.name || ''), lang = String(v.lang || ''), blob = name + ' ' + lang;
+    let s = 0;
+    if (FEMALE.test(blob)) s -= 80;
+    if (ACCENT.test(blob) && /^en/i.test(lang)) s += 70;
+    if (/^de-at/i.test(lang) || /austria|österreich/i.test(blob)) s += 55;
+    if (/^de(-|_|$)/i.test(lang)) s += 35;
+    if (MALE.test(blob)) s += 40;
+    if (/^en/i.test(lang)) s += 12;
+    if (v.localService) s += 4;
+    if (v.default) s += 1;
+    return s;
+  }
+  function pickArnoldVoice(list) {
+    const voices = list || [];
+    let best = null, bestScore = -1e9;
+    for (let i = 0; i < voices.length; i++) {
+      const sc = voiceScore(voices[i]);
+      if (sc > bestScore) { bestScore = sc; best = voices[i]; }
+    }
+    return bestScore > -40 ? best : (best || null);
+  }
+  function navMuted() {
+    try { if (root.GCMFollow && typeof root.GCMFollow.isMuted === 'function' && root.GCMFollow.isMuted()) return true; } catch (e) {}
+    try {
+      const ls = root.localStorage;
+      if (ls && (ls.getItem('gcm_voice_muted') === '1' || ls.getItem('gcm_nav_mute') === '1')) return true;
+    } catch (e) {}
+    return false;
+  }
+  let audioCtx = null, jingleNodes = [], jingleGain = null, speakGen = 0, audioPlayed = false, audioLive = false, speakTimer = 0, voiceWait = 0;
+  const audioLog = { plays: 0, text: '', pitch: 0, rate: 0, voiceName: '', lang: '', jingle: false, ducked: false, stopped: false, mutedSkip: false, unlocked: false };
+  function publishAudio() { root.__gcmArriveAudio = Object.assign({}, audioLog, { live: audioLive }); }
+  function unlockAudio() {
+    try {
+      const AC = root.AudioContext || root.webkitAudioContext;
+      if (AC) {
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === 'suspended' && audioCtx.resume) audioCtx.resume();
+        const buf = audioCtx.createBuffer(1, 1, 22050);
+        const src = audioCtx.createBufferSource();
+        src.buffer = buf; src.connect(audioCtx.destination); src.start(0);
+        audioLog.unlocked = true;
+      }
+    } catch (e) {}
+    try {
+      const S = root.speechSynthesis, U = root.SpeechSynthesisUtterance;
+      if (S && U && !unlockAudio.spoke) {
+        unlockAudio.spoke = true;
+        const u = new U(' '); u.volume = 0; S.speak(u);
+      }
+    } catch (e) {}
+    publishAudio();
+  }
+  function stopJingle() {
+    jingleNodes.forEach(n => { try { n.stop(); } catch (e) {} try { n.disconnect(); } catch (e) {} });
+    jingleNodes = [];
+    if (jingleGain) { try { jingleGain.disconnect(); } catch (e) {} jingleGain = null; }
+  }
+  function stopAudio() {
+    speakGen++;
+    if (speakTimer) { clearTimeout(speakTimer); speakTimer = 0; }
+    if (voiceWait) { clearTimeout(voiceWait); voiceWait = 0; }
+    audioLive = false;
+    audioLog.stopped = true;
+    audioLog.jingle = false;
+    stopJingle();
+    try { if (root.speechSynthesis) root.speechSynthesis.cancel(); } catch (e) {}
+    try {
+      const h = root.webkit && root.webkit.messageHandlers && root.webkit.messageHandlers.gcmvoice;
+      if (h) h.postMessage({ stop: true });
+    } catch (e) {}
+    publishAudio();
+  }
+  function duckJingle(on) {
+    if (!jingleGain || !audioCtx) return;
+    const now = audioCtx.currentTime;
+    try {
+      jingleGain.gain.cancelScheduledValues(now);
+      jingleGain.gain.setTargetAtTime(on ? 0.09 : 0.2, now, 0.05);
+    } catch (e) { try { jingleGain.gain.value = on ? 0.09 : 0.2; } catch (e2) {} }
+    audioLog.ducked = !!on;
+    publishAudio();
+  }
+  function tone(ctx, dest, t0, freq, dur, type, gain) {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type || 'square';
+    o.frequency.setValueAtTime(freq, t0);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(gain || 0.18, t0 + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(dest);
+    o.start(t0); o.stop(t0 + dur + 0.02);
+    jingleNodes.push(o);
+    return o;
+  }
+  function slide(ctx, dest, t0, f0, f1, dur) {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(f0, t0);
+    o.frequency.exponentialRampToValueAtTime(Math.max(40, f1), t0 + dur);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(0.16, t0 + 0.03);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(dest);
+    o.start(t0); o.stop(t0 + dur + 0.02);
+    jingleNodes.push(o);
+  }
+  function playJingle() {
+    try {
+      const AC = root.AudioContext || root.webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended' && audioCtx.resume) audioCtx.resume();
+      stopJingle();
+      jingleGain = audioCtx.createGain();
+      jingleGain.gain.value = 0.2;
+      jingleGain.connect(audioCtx.destination);
+      const t = audioCtx.currentTime + 0.02;
+      // Goofy comedy fanfare: slide whistle, bouncy brass, circus organ, then a kazoo sting.
+      slide(audioCtx, jingleGain, t, 280, 1280, 0.38);
+      tone(audioCtx, jingleGain, t + 0.40, 392, 0.12, 'square', 0.16);
+      tone(audioCtx, jingleGain, t + 0.54, 523, 0.12, 'square', 0.16);
+      tone(audioCtx, jingleGain, t + 0.68, 659, 0.12, 'square', 0.16);
+      tone(audioCtx, jingleGain, t + 0.82, 784, 0.22, 'square', 0.18);
+      tone(audioCtx, jingleGain, t + 1.10, 262, 0.14, 'triangle', 0.14);
+      tone(audioCtx, jingleGain, t + 1.26, 330, 0.14, 'triangle', 0.14);
+      tone(audioCtx, jingleGain, t + 1.42, 392, 0.14, 'triangle', 0.14);
+      tone(audioCtx, jingleGain, t + 1.58, 523, 0.28, 'triangle', 0.16);
+      slide(audioCtx, jingleGain, t + 1.92, 1400, 320, 0.42);
+      tone(audioCtx, jingleGain, t + 2.40, 349, 0.11, 'sawtooth', 0.1);
+      tone(audioCtx, jingleGain, t + 2.52, 440, 0.11, 'sawtooth', 0.1);
+      tone(audioCtx, jingleGain, t + 2.64, 523, 0.11, 'sawtooth', 0.1);
+      tone(audioCtx, jingleGain, t + 2.76, 698, 0.32, 'sawtooth', 0.12);
+      tone(audioCtx, jingleGain, t + 3.14, 523, 0.18, 'square', 0.14);
+      tone(audioCtx, jingleGain, t + 3.14, 659, 0.18, 'triangle', 0.1);
+      tone(audioCtx, jingleGain, t + 3.14, 784, 0.18, 'square', 0.1);
+      slide(audioCtx, jingleGain, t + 3.40, 500, 180, 0.28);
+      tone(audioCtx, jingleGain, t + 3.72, 392, 0.16, 'square', 0.15);
+      tone(audioCtx, jingleGain, t + 3.90, 523, 0.16, 'square', 0.15);
+      tone(audioCtx, jingleGain, t + 4.08, 659, 0.16, 'square', 0.15);
+      tone(audioCtx, jingleGain, t + 4.26, 784, 0.45, 'square', 0.18);
+      tone(audioCtx, jingleGain, t + 4.26, 988, 0.45, 'triangle', 0.1);
+      audioLog.jingle = true;
+      publishAudio();
+    } catch (e) {}
+  }
+  function speakLegend(done) {
+    const my = ++speakGen;
+    let fin = false;
+    const finish = () => {
+      if (fin || my !== speakGen) return;
+      fin = true;
+      if (speakTimer) { clearTimeout(speakTimer); speakTimer = 0; }
+      duckJingle(false);
+      if (done) done();
+    };
+    const S = root.speechSynthesis, U = root.SpeechSynthesisUtterance;
+    const run = () => {
+      if (my !== speakGen) return;
+      if (!S || !U) {
+        try {
+          const h = root.webkit && root.webkit.messageHandlers && root.webkit.messageHandlers.gcmvoice;
+          if (h) h.postMessage({ say: SPEAK, id: 'arrive-' + my });
+        } catch (e) {}
+        speakTimer = setTimeout(finish, 1200);
+        return;
+      }
+      let voices = [];
+      try { voices = S.getVoices() || []; } catch (e) {}
+      const voice = pickArnoldVoice(voices);
+      const u = new U(SPEAK);
+      u.pitch = ARNOLD.pitch; u.rate = ARNOLD.rate; u.volume = ARNOLD.volume;
+      u.lang = (voice && voice.lang) || 'en-US';
+      if (voice) try { u.voice = voice; } catch (e) {}
+      audioLog.voiceName = voice ? String(voice.name || '') : '';
+      audioLog.lang = u.lang;
+      publishAudio();
+      u.onstart = () => { if (my === speakGen) duckJingle(true); };
+      u.onend = finish; u.onerror = finish;
+      duckJingle(true);
+      try { if (S.speaking || S.pending) S.cancel(); } catch (e) {}
+      const utter = () => { if (my !== speakGen) return; try { S.speak(u); } catch (e) { finish(); } };
+      setTimeout(utter, 40);
+      speakTimer = setTimeout(finish, 2500 + SPEAK.length * 140);
+    };
+    let started = false;
+    const kick = () => { if (started) return; started = true; run(); };
+    try {
+      if (S && (!S.getVoices || !(S.getVoices() || []).length) && S.addEventListener) {
+        S.addEventListener('voiceschanged', kick, { once: true });
+        voiceWait = setTimeout(kick, 280);
+        return;
+      }
+    } catch (e) {}
+    kick();
+  }
+  function playArrival() {
+    if (audioPlayed) return false;
+    audioPlayed = true;
+    audioLog.stopped = false;
+    audioLog.mutedSkip = false;
+    if (navMuted()) {
+      audioLog.mutedSkip = true;
+      audioLive = false;
+      publishAudio();
+      return false;
+    }
+    unlockAudio();
+    audioLive = true;
+    audioLog.plays += 1;
+    audioLog.text = SPEAK;
+    audioLog.pitch = ARNOLD.pitch;
+    audioLog.rate = ARNOLD.rate;
+    audioLog.jingle = false;
+    publishAudio();
+    playJingle();
+    speakLegend(() => { audioLive = false; publishAudio(); });
+    return true;
+  }
+  function resetAudioTrip() {
+    audioPlayed = false;
+    audioLog.plays = 0; audioLog.text = ''; audioLog.jingle = false; audioLog.mutedSkip = false; audioLog.stopped = false; audioLog.ducked = false;
+    publishAudio();
+  }
+  if (typeof document !== 'undefined') {
+    const unlockOnce = () => unlockAudio();
+    document.addEventListener('pointerdown', unlockOnce, true);
+    document.addEventListener('touchstart', unlockOnce, true);
+    document.addEventListener('keydown', unlockOnce, true);
+    if (root.addEventListener) root.addEventListener('gcm-voice-muted', ev => { if (ev && ev.detail) stopAudio(); });
+  }
+
   let shown = null, timer = null;
-  function dismiss() { if (timer) clearTimeout(timer); timer = null; if (shown) { shown.remove(); shown = null; } }
+  function dismiss() { if (timer) clearTimeout(timer); timer = null; if (shown) { shown.remove(); shown = null; } stopAudio(); }
   // Full-screen unicorn parade, 15 s (Max t451u: 3.8 s was way too fast), tap to dismiss. Eight unicorns on
   // different lanes, speeds, directions and waves, plus confetti and a rainbow. Reduced motion: a still card, 6 s.
   const PARADE_MS = 15000, CALM_MS = 6000, UNICORNS = 8;
@@ -135,7 +377,6 @@
     document.body.appendChild(el);
     shown = el;
     timer = setTimeout(dismiss, o.ms || (el.className === 'calm' ? CALM_MS : PARADE_MS));
-    if (o.say) try { o.say('You have arrived! Have a wonderful life, you legend!'); } catch (e) {}
     return el;
   }
   // One celebration per trip: arrive(tripKey) shows it the first time for that key only.
@@ -145,12 +386,21 @@
     lastKey = key;
     root.__gcmArrivals = (root.__gcmArrivals || 0) + 1;
     celebrate(o);
+    playArrival();
+    // Once per celebration. The map page dedupes this against a passive arrival; other pages send it here.
+    try {
+      if (root.gcmNoteArrival) root.gcmNoteArrival();
+      else if (root.GCMTrack) {
+        const mi = root.lastRoute && root.lastRoute.mi;
+        root.GCMTrack.track('route_completed', mi != null && isFinite(+mi) ? { mi: Math.round(+mi * 2) / 2 } : {}, root._trackOpts);
+      }
+    } catch (e) {}
     const detail = { place: o && o.place || '' };
     listeners.slice().forEach(f => { try { f(detail); } catch (e) {} });
     try { root.dispatchEvent && root.dispatchEvent(new CustomEvent('gcm:arrive', { detail })); } catch (e) {}
     return true;
   }
-  function resetTrip() { lastKey = null; }
+  function resetTrip() { lastKey = null; resetAudioTrip(); stopAudio(); }
   // Bridge hook (CarPlay or others): GCM.onArrive(fn) is called with {place} on each arrival; returns an unsubscribe.
   const GCM = root.GCM = root.GCM || {};
   GCM.onArrive = function (fn) { listeners.push(fn); return () => { const i = listeners.indexOf(fn); if (i >= 0) listeners.splice(i, 1); }; };
@@ -163,7 +413,7 @@
     document.head.appendChild(st);
   }
 
-  const api = { PARADE_MS, CALM_MS, UNICORNS, trim, length, hav, flag, flagIcon, FLAG_SVG, TEXT, LINE1, LINE2, celebrate, dismiss, arrive, resetTrip };
+  const api = { PARADE_MS, CALM_MS, UNICORNS, trim, length, hav, flag, flagIcon, FLAG_SVG, TEXT, LINE1, LINE2, SPEAK, ARNOLD, celebrate, dismiss, arrive, resetTrip, pickArnoldVoice, voiceScore, unlockAudio, stopAudio, playArrival, audioPlaying: () => audioLive };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.GCMNavFx = api;
 })(typeof window !== 'undefined' ? window : globalThis);

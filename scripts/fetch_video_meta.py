@@ -9,18 +9,46 @@ by hand.
   python scripts/fetch_video_meta.py
   python scripts/fetch_video_meta.py --check
 """
-import datetime, json, os, re, sys, urllib.request
+import datetime, http.cookiejar, json, os, re, sys, time, urllib.error, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import town_videos as V
 
 UA = "Mozilla/5.0 (compatible; GolfCartMaps/1.0; +https://golfcartmap.com)"
 DATE = re.compile(r"^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{1,2}), (\d{4})$")
+_OPENER = None
+
+
+def _opener():
+    """YouTube watch pages 429 without cookies from a prior youtube.com visit."""
+    global _OPENER
+    if _OPENER is None:
+        jar = http.cookiejar.CookieJar()
+        _OPENER = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
+        req = urllib.request.Request(
+            "https://www.youtube.com/@golfcartmap",
+            headers={"User-Agent": UA, "Accept-Language": "en-US,en;q=0.9"},
+        )
+        with _OPENER.open(req, timeout=40) as res:
+            res.read()
+    return _OPENER
 
 
 def _get(url):
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "en-US,en;q=0.9"})
-    with urllib.request.urlopen(req, timeout=40) as res:
-        return res.read()
+    delay = 8
+    for attempt in range(8):
+        try:
+            with _opener().open(req, timeout=40) as res:
+                body = res.read()
+                final = res.geturl()
+                if "google.com/sorry" in final or b"google.com/sorry" in body[:500]:
+                    raise urllib.error.HTTPError(url, 429, "YouTube rate limited", res.headers, None)
+                return body
+        except urllib.error.HTTPError as err:
+            if err.code not in (429, 500, 502, 503) or attempt == 7:
+                raise
+            time.sleep(delay)
+            delay = min(delay * 2, 90)
 
 
 def _iso(text):
@@ -38,11 +66,15 @@ def parse_watch(html, title):
         raise SystemExit(f"watch page dates disagree for {title!r}: publish={published} shown={shown}")
     if title not in html and title.replace("&", "\\u0026") not in html:
         raise SystemExit(f"watch page does not contain the oEmbed title {title!r}")
-    marker = 'attributedDescriptionBodyText":{"content":'
-    i = html.find(marker)
-    if i < 0:
+    # Watch pages use attributedDescriptionBodyText or the shorter attributedDescription key.
+    desc = None
+    for marker in ('attributedDescriptionBodyText":{"content":', 'attributedDescription":{"content":'):
+        i = html.find(marker)
+        if i >= 0:
+            desc, _ = json.JSONDecoder().raw_decode(html[i + len(marker):])
+            break
+    if desc is None:
         raise SystemExit(f"YouTube description missing for {title!r}")
-    desc, _ = json.JSONDecoder().raw_decode(html[i + len(marker):])
     if not isinstance(desc, str) or not desc.strip():
         raise SystemExit(f"YouTube description empty for {title!r}")
     return _iso(published[0]), desc
@@ -63,7 +95,9 @@ def fetch_one(vid):
 def fetch_all(mapping=None):
     mapping = V.load_map() if mapping is None else mapping
     out = {}
-    for vid in sorted(set(mapping.values())):
+    for i, vid in enumerate(sorted(set(mapping.values()))):
+        if i:
+            time.sleep(1.5)
         out[vid] = fetch_one(vid)
     return out
 

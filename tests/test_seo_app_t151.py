@@ -16,14 +16,16 @@ class App(unittest.TestCase):
         self.assertRegex(re.search(r"<h1>(.*?)</h1>", h).group(1), SING)
         self.assertIn('href="%s"' % C.APPSTORE, h)
         self.assertIn("Free to use.", re.search(r'<meta name="description" content="([^"]*)"', h).group(1))
-        # Only what the live App Store listing says: no CarPlay/Android/ratings/beta/testflight claims, no em dash.
-        self.assertNotRegex(text, r"(?i)carplay|android|\bbeta\b|verified|testflight|\brating|\bstars\b")
+        # No ratings/beta/testflight claims, no em dash. Android, Google Play, CarPlay and Android Auto allowed since Dec 19 2026 (Max t827u/t828u).
+        self.assertNotRegex(text, r"(?i)\bbeta\b|verified|testflight|\brating|\bstars\b")  # guard-change: Android/Google Play now on the site (Max, Dec 19 2026, t827u/t828u)
+        self.assertIn("Google Play", text); self.assertIn("Android Auto", text)
+        self.assertIn('href="%s"' % C.PLAYSTORE, h)
         self.assertNotIn("\u2014", h)
         types = {x["@type"] for x in ld(h)}
         self.assertTrue({"MobileApplication", "WebPage", "FAQPage", "BreadcrumbList"} <= types)
         app = next(x for x in ld(h) if x["@type"] == "MobileApplication")
         self.assertEqual(app["installUrl"], C.APPSTORE); self.assertNotIn("aggregateRating", app)
-        self.assertNotRegex(json.dumps(ld(h)), r"(?i)carplay")
+        self.assertNotIn("aggregateRating", json.dumps(ld(h)))  # guard-change: Android/Google Play now on the site (Max, Dec 19 2026, t827u/t828u)
 
     def test_app_in_sitemap_and_redirects(self):
         sm = open(os.path.join(C.PUB, "sitemap.xml")).read()
@@ -37,6 +39,7 @@ class App(unittest.TestCase):
         h = SC.render(); text = re.sub(r"<[^>]+>", " ", h)
         self.assertNotIn("in review", text.lower())
         self.assertIn("iPhone app on the App Store", text)
+        self.assertIn("Android app on Google Play", text)
         self.assertIn('href="%s"' % C.APPSTORE, h)
         self.assertIn("updated %s" % SC.OURS_AS_OF, text)
         self.assertIn("as of %s" % SC.AS_OF, text)  # competitor rows keep their own date
@@ -44,10 +47,10 @@ class App(unittest.TestCase):
     def test_home_says_golf_cart_map_near_the_top(self):
         h = L.render()
         sub = re.search(r'<p class="sub">(.*?)</p>', h).group(1)
-        self.assertTrue(sub.startswith("The golf cart map for %d beach and golf towns." % len(C.regions())), sub)
+        self.assertTrue(sub.startswith("The golf cart map for beach and golf towns."), sub)
         self.assertIn('href="/app"', h)
-        # og/meta description untouched: still ends "Free to use."
-        self.assertTrue(re.search(r'og:description" content="([^"]*)"', h).group(1).endswith("Free to use."))
+        # Homepage og description: "Free to use." removed (Max t826u). The /app page keeps it.
+        self.assertNotRegex(re.search(r'og:description" content="([^"]*)"', h).group(1), r"(?i)free")
 
 
 if __name__ == "__main__":

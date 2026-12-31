@@ -54,6 +54,45 @@ function fixture() {
   ]);
 }
 
+test('route funnel splits searched, started, engaged and completed by phone and CarPlay', () => {
+  const OTHER = '99999999-9999-4999-8999-999999999999';
+  const db = dbWith([
+    { iid: REAL, event: 'route_searched', platform: 'web', props: { ok: true } },
+    { iid: REAL, event: 'route_searched', platform: 'web', props: { ok: false } },
+    { iid: REAL, event: 'route_started', platform: 'ios' },
+    { iid: REAL, event: 'route_engaged', platform: 'ios' },
+    { iid: REAL, event: 'route_completed', platform: 'ios' },
+    { iid: REAL, event: 'route_searched', platform: 'carplay', props: { ok: true } },
+    { iid: REAL, event: 'route_started', platform: 'carplay' },
+    { iid: REAL, event: 'route_started', platform: 'carplay' },
+    { iid: REAL, event: 'route_engaged', platform: 'carplay' },
+    { iid: OTHER, event: 'route_completed', platform: 'carplay' },
+    { iid: E2E, event: 'route_started', platform: 'carplay', props: { internal: 'e2e' } },
+    { iid: REAL, event: 'route_engaged', platform: 'android' },
+  ]);
+  const f = computeStats(qOf(db), 7, NOW).funnel;
+  assert.equal(f.overall.searched, 3);
+  assert.equal(f.overall.found, 2, 'ok=1 legal routes stay counted');
+  assert.equal(f.web.searched, 2);
+  assert.equal(f.web.found, 1);
+  assert.equal(f.ios.started, 1);
+  assert.equal(f.ios.engaged, 1);
+  assert.equal(f.ios.completed, 1);
+  assert.equal(f.phone.searched, 2, 'phone is web + iPhone');
+  assert.equal(f.phone.started, 1);
+  assert.equal(f.phone.engaged, 1);
+  assert.equal(f.phone.completed, 1);
+  assert.equal(f.carplay.searched, 1);
+  assert.equal(f.carplay.found, 1);
+  assert.equal(f.carplay.started, 2);
+  assert.equal(f.carplay.engaged, 1);
+  assert.equal(f.carplay.completed, 1);
+  assert.equal(f.overall.started, 3, 'internal carplay start is excluded');
+  assert.equal(f.overall.engaged, 3, 'android engage counts overall, not as phone or CarPlay');
+  assert.equal(f.phone.started + f.carplay.started, 3);
+  assert.ok(f.by_platform.some(p => p.platform === 'carplay' && p.completed === 1));
+});
+
 test('excluded traffic does not count as weekly active installs or route users', () => {
   const s = computeStats(qOf(fixture()), 7, NOW, { extraIids: [DENY] });
   assert.equal(s.weekly_active, 2, 'real user + flyer');
@@ -160,6 +199,37 @@ test('topIidsByTown ranks the busiest install in a town and rejects a bad town',
   assert.equal(top.iids[0].route_completed, 1);
   assert.equal(top.iids[1].iid, COLD);
   assert.throws(() => topIidsByTown(qOf(db), 7, NOW, { town: '../x' }), /bad town/);
+});
+
+test('guide conversion counts views and map, App Store, and Play clicks by source page', () => {
+  const OTHER = '99999999-9999-4999-8999-999999999999';
+  const db = dbWith([
+    { iid: REAL, event: 'guide_view', town: 'portaransas', props: { page: '/portaransas' } },
+    { iid: REAL, event: 'guide_view', town: 'portaransas', props: { page: '/portaransas' } },
+    { iid: OTHER, event: 'guide_view', town: 'portaransas', props: { page: '/portaransas/port-aransas' } },
+    { iid: REAL, event: 'guide_cta_click', town: 'portaransas', props: { page: '/portaransas', target: 'map', dest: '/map/portaransas' } },
+    { iid: REAL, event: 'guide_cta_click', town: 'portaransas', props: { page: '/portaransas', target: 'app_store', dest: '/us/app/golf-cart-maps/id6823958385' } },
+    { iid: OTHER, event: 'guide_cta_click', town: 'portaransas', props: { page: '/portaransas/port-aransas', target: 'play_store', dest: '/store/apps/details' } },
+    { iid: OTHER, event: 'guide_view', town: null, props: { page: '/guides/golf-cart-laws-by-state-2026' } },
+    { iid: OTHER, event: 'guide_cta_click', town: null, props: { page: '/guides/golf-cart-laws-by-state-2026', target: 'map', dest: '/map' } },
+    { iid: E2E, event: 'guide_view', props: { page: '/portaransas', internal: 'e2e' } },
+    { iid: E2E, event: 'guide_cta_click', props: { page: '/portaransas', target: 'map', internal: 'e2e' } },
+    { iid: DENY, event: 'guide_view', props: { page: '/sandiego' } },
+    { iid: SIM, event: 'guide_cta_click', props: { page: '/sandiego', target: 'map', internal: 'sim' } },
+  ]);
+  const guides = computeStats(qOf(db), 7, NOW, { extraIids: [DENY] }).guides;
+  const by = Object.fromEntries(guides.map(r => [r.page, r]));
+  assert.equal(by['/portaransas'].views, 2);
+  assert.equal(by['/portaransas'].clicks, 2);
+  assert.equal(by['/portaransas'].map, 1);
+  assert.equal(by['/portaransas'].app_store, 1);
+  assert.equal(by['/portaransas'].play_store, 0);
+  assert.equal(by['/portaransas'].view_installs, 1);
+  assert.equal(by['/portaransas/port-aransas'].views, 1);
+  assert.equal(by['/portaransas/port-aransas'].play_store, 1);
+  assert.equal(by['/guides/golf-cart-laws-by-state-2026'].views, 1);
+  assert.equal(by['/guides/golf-cart-laws-by-state-2026'].map, 1);
+  assert.equal(by['/sandiego'], undefined, 'internal and denylisted guide traffic stays out');
 });
 
 test('rowIsInternalSql stays under SQLite expression-tree depth 100', () => {

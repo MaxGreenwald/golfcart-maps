@@ -1,0 +1,69 @@
+{
+ "slug": "dover-de",
+ "region": "doverde",
+ "name": "Dover",
+ "state": "DE",
+ "question_title": "Can you drive a golf cart in Dover?",
+ "answer_short": "Street-legal LSVs yes, plain golf carts no. In Dover, LSVs may use roads posted 35 mph or less. Delaware does not allow golf carts on its highways.",
+ "golf_cart": {
+  "allowed": "no",
+  "roads": "Not on public roads",
+  "speed_line": "n/a",
+  "notes": "Delaware DMV"
+ },
+ "lsv": {
+  "allowed": "yes",
+  "roads": "Roads posted 35 mph or less",
+  "speed_line": "35 mph",
+  "notes": "Registered and insured"
+ },
+ "rules": [
+  {
+   "topic": "LSV roads",
+   "rule": "LSVs on roads posted 35 mph or less; not on dual highways outside towns except to cross",
+   "citation": "21 Del. C. 2113A",
+   "source_url": "https://delcode.delaware.gov/title21/c021/sc01/index.html"
+  },
+  {
+   "topic": "Golf carts",
+   "rule": "Golf carts are not allowed on Delaware highways",
+   "citation": "Delaware DMV special vehicles",
+   "source_url": "https://dmv.de.gov/VehicleServices/specialvehicles/index.shtml?dc=ve_reg_golf"
+  }
+ ],
+ "banned_roads": [
+  {
+   "name": "Roads posted over 35 mph",
+   "rule": "LSVs cross only, at an intersection",
+   "crossings_ok": true
+  }
+ ],
+ "faq": [
+  {
+   "q": "Where can I drive my LSV in Dover?",
+   "a": "Roads posted 35 mph or less. Registered and insured. A town or county can still ban LSVs from a specific road, and posted signs win."
+  },
+  {
+   "q": "Can I drive a regular golf cart in Dover?",
+   "a": "No. The Delaware DMV says golf carts are not allowed on Delaware highways."
+  },
+  {
+   "q": "Does this map cover all of Dover?",
+   "a": "No. It covers a box around Dover and the nearby streets. Roads outside the box are not drawn."
+  }
+ ],
+ "rental_shops": [],
+ "nearby": [],
+ "map_center": [
+  39.2203,
+  -75.5745
+ ],
+ "zoom": 15,
+ "published": "2026-12-16",
+ "last_checked": "2026-12-16",
+ "checked_by": "Golf Cart Maps",
+ "sources": [
+  "https://delcode.delaware.gov/title21/c021/sc01/index.html",
+  "https://dmv.de.gov/VehicleServices/specialvehicles/index.shtml?dc=ve_reg_golf"
+ ]
+}
