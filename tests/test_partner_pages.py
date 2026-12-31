@@ -1,7 +1,8 @@
 """Partner invite pages and top nav (Max via Gary, Nov 6 2026)."""
-import os, re, sys, tempfile, unittest
+import os, re, sys, unittest
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
-import build_web as B, seo_common as C, seo_partner as P, seo_landing as L
+import gcm_built, seo_common as C, seo_partner as P, seo_landing as L
 
 EM = "\u2014"
 CAL = "calendar.app.google"
@@ -13,23 +14,19 @@ class PartnerPages(unittest.TestCase):
         cls.shops = P.shops_page()
         cls.mfg = P.manufacturers_page()
         cls.home = L.render()
-        cls.t = tempfile.TemporaryDirectory()
-        cls.out = os.path.join(cls.t.name, "w")
-        B.build(out=cls.out, native=False)
-
-    @classmethod
-    def tearDownClass(cls):
-        cls.t.cleanup()
+        cls.out = gcm_built.web()
 
     def test_nav(self):
         for html in (self.home, self.shops, self.mfg):
             self.assertIn(">Map</a>", html)
             self.assertIn(">Towns</a>", html)
+            self.assertIn(">Guides</a>", html)
             self.assertIn(">For Rental Shops</a>", html)
             self.assertIn(">For Manufacturers</a>", html)
             self.assertIn(">Get the App</a>", html)
             self.assertIn(C.APPSTORE, html)
             self.assertNotIn(EM, html)
+        for html in (self.home, self.shops):
             self.assertNotIn(CAL, html)
 
     def test_shops_page(self):
@@ -46,11 +43,23 @@ class PartnerPages(unittest.TestCase):
     def test_manufacturers_page(self):
         h = self.mfg
         self.assertIn("Put legal-road maps on every cart", h)
-        self.assertIn("Talk with Max about a pilot", h)
+        self.assertIn("Talk with our team about a pilot", h)
+        self.assertIn(">Book a call</a>", h)
+        self.assertNotRegex(h, r"(?i)(with|and) max\b")   # no first-name booking or contact copy
         self.assertIn("CarPlay", h)
+        self.assertIn("Android Auto", h)
+        self.assertIn("touchscreen", h.lower())
+        self.assertIn("dealer pilot", h.lower())
         self.assertIn("subject=Manufacturer%20%2F%20dealer%20pilot", h)
+        self.assertIn("https://calendar.app.google/hvY38eXj8zG1LsnKA", h)
+        self.assertIn(CAL, h)
         self.assertNotRegex(h, r"\$\d")
-        self.assertNotIn(CAL, h)
+        self.assertNotRegex(h, r"(?i)exclusiv")
+        text = re.sub(r"<[^>]+>", " ", h)
+        self.assertNotRegex(text, r"(?i)\bfree\s+(?:\w+\s+){0,4}pilot\b|\bpilot\b(?:\s+\w+){0,6}\s+free\b|\bfree\s+pilot\b")
+        for name in ("carplay-home.webp", "carplay-preview.webp", "carplay-guidance.webp"):
+            self.assertIn(f"/mfg/{name}", h)
+            self.assertTrue(os.path.exists(os.path.join(C.PUB, "mfg", name)), name)
         for n in NAMES: self.assertNotIn(n, h)
         self.assertTrue(os.path.exists(os.path.join(self.out, "for-manufacturers.html")))
 

@@ -1,0 +1,46 @@
+{
+ "poly": [
+  [
+   -88.871,
+   34.197
+  ],
+  [
+   -88.781,
+   34.197
+  ],
+  [
+   -88.781,
+   34.277
+  ],
+  [
+   -88.871,
+   34.277
+  ],
+  [
+   -88.871,
+   34.197
+  ]
+ ],
+ "bans": [],
+ "unverified": [
+  "No Tupelo golf cart or LSV street list was found.",
+  "This box is drawn around the dealer, not the city limits, so it can include roads outside the town. A county or town can still ban a specific road."
+ ],
+ "sources": [
+  "Miss. Code 63-32-3 https://law.justia.com/codes/mississippi/title-63/chapter-32/section-63-32-3/",
+  "OpenStreetMap",
+  "FHWA HPMS speed limits"
+ ],
+ "enforcement": {
+  "checked": "2026-12-17",
+  "result": "none_found",
+  "sources": [
+   {
+    "label": "Miss. Code 63-32-3",
+    "url": "https://law.justia.com/codes/mississippi/title-63/chapter-32/section-63-32-3/"
+   }
+  ],
+  "note": "Miss. Code 63-32-3: golf carts and low-speed vehicles only on public roads a municipality designates by ordinance, not along a state or federal highway except to cross. No Tupelo golf cart or LSV street list was found. No street list is drawn, so roads stay closed. Posted signs do not lift a ban."
+ },
+ "status": "Added (evolution dealers, 2026-12-17)"
+}

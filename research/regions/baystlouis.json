@@ -1,0 +1,51 @@
+{
+ "poly": [
+  [
+   -89.393,
+   30.276
+  ],
+  [
+   -89.303,
+   30.276
+  ],
+  [
+   -89.303,
+   30.356
+  ],
+  [
+   -89.393,
+   30.356
+  ],
+  [
+   -89.393,
+   30.276
+  ]
+ ],
+ "bans": [],
+ "unverified": [
+  "The Bay St. Louis police page says golf carts may be used in most residential areas. It does not name the streets, so roads stay closed.",
+  "This box is drawn around the dealer, not the city limits, so it can include roads outside the town. A county or town can still ban a specific road."
+ ],
+ "sources": [
+  "Miss. Code 63-32-3 https://law.justia.com/codes/mississippi/title-63/chapter-32/section-63-32-3/",
+  "Bay St. Louis golf cart page https://www.baystlouis-ms.gov/police/page/golf-carts",
+  "OpenStreetMap",
+  "FHWA HPMS speed limits"
+ ],
+ "enforcement": {
+  "checked": "2026-12-17",
+  "result": "none_found",
+  "sources": [
+   {
+    "label": "Miss. Code 63-32-3",
+    "url": "https://law.justia.com/codes/mississippi/title-63/chapter-32/section-63-32-3/"
+   },
+   {
+    "label": "Bay St. Louis golf cart page",
+    "url": "https://www.baystlouis-ms.gov/police/page/golf-carts"
+   }
+  ],
+  "note": "Miss. Code 63-32-3: golf carts and low-speed vehicles only on public roads a municipality designates by ordinance, not along a state or federal highway except to cross. The Bay St. Louis police page says golf carts may be used in most residential areas. It does not name the streets, so roads stay closed. No street list is drawn, so roads stay closed. Posted signs do not lift a ban."
+ },
+ "status": "Added (evolution dealers, 2026-12-17)"
+}

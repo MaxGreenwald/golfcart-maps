@@ -1,0 +1,62 @@
+{
+ "poly": [
+  [
+   -97.899,
+   29.983
+  ],
+  [
+   -97.809,
+   29.983
+  ],
+  [
+   -97.809,
+   30.063
+  ],
+  [
+   -97.899,
+   30.063
+  ],
+  [
+   -97.899,
+   29.983
+  ]
+ ],
+ "bans": [],
+ "unverified": [
+  "Kyle allows registered golf carts on city streets posted 35 mph or less with no more than two lanes each way, not state highways. Street lists that open roads to golf carts are not drawn yet.",
+  "Untagged residential, service and unclassified roads are assumed 25 mph. A road posted above the cap would show as legal until a sign or a DOT speed is added. A posted sign still wins.",
+  "This box is drawn around the town, not its city limits, so it can include unincorporated county roads. A county or town can still ban LSVs from a specific road."
+ ],
+ "sources": [
+  "Tex. Transp. Code 551.303 https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.303",
+  "Tex. Transp. Code 551.403 https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.403",
+  "Tex. Transp. Code 551.404 https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404",
+  "Kyle local golf cart rules https://ecode360.com/45541577",
+  "OpenStreetMap",
+  "FHWA HPMS speed limits"
+ ],
+ "enforcement": {
+  "checked": "2026-12-16",
+  "result": "none_found",
+  "sources": [
+   {
+    "label": "Tex. Transp. Code 551.303",
+    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.303"
+   },
+   {
+    "label": "Tex. Transp. Code 551.403",
+    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.403"
+   },
+   {
+    "label": "Tex. Transp. Code 551.404",
+    "url": "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=TN&Value=551.404"
+   },
+   {
+    "label": "Kyle local golf cart rules",
+    "url": "https://ecode360.com/45541577"
+   }
+  ],
+  "note": "Kyle allows registered golf carts on city streets posted 35 mph or less with no more than two lanes each way, not state highways. No town road ban for LSVs was found. Posted signs do not lift a ban. A golf cart street list that is not digitized stays red for plain golf carts."
+ },
+ "status": "Added (evolution dealers, 2026-12-16)"
+}

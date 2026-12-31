@@ -4,9 +4,9 @@ t826u: "change our homepage to remove \"free map\"". t827u: remove the line
 "Works in any browser. App Store live with Apple CarPlay." t829u: remove "design partners get it free at no cost"
 (and its variants) on every static page. The homepage is built by scripts/seo_landing.py; other pages are listed, not changed.
 """
-import glob, os, re, sys, tempfile, unittest
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
-import build_web as B
+import glob, os, re, sys, unittest
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import gcm_built
 
 def read(path, errors="strict"):
     with open(path, encoding="utf-8", errors=errors) as f: return f.read()
@@ -17,7 +17,7 @@ DESIGN_PARTNER_NO_COST = re.compile(r"(?i)design.partner[^.<>]*\b(no cost|free)\
 class HomeNoFree(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.t = tempfile.TemporaryDirectory(); cls.out = os.path.join(cls.t.name, "w"); B.build(out=cls.out, native=False)
+        cls.out = gcm_built.web()
         cls.home = read(os.path.join(cls.out, "index.html"))
 
     def test_homepage_has_no_free(self):
@@ -30,7 +30,8 @@ class HomeNoFree(unittest.TestCase):
         self.assertNotIn("App Store live with Apple CarPlay", self.home)
 
     def test_homepage_keeps_map_meaning(self):
-        self.assertIn('<span class="pill">Golf cart &amp; LSV map · ', self.home)
+        self.assertNotIn('<span class="pill">', self.home)  # guard-change: Max t937u Dec 20 2026 asked to drop the busy homepage chip
+        self.assertNotIn("Golf cart &amp; LSV map · beach &amp; golf towns", self.home)
         self.assertIn("<h1>Know which roads your golf cart can legally ride.</h1>", self.home)
 
     def test_design_partner_no_cost_gone_everywhere(self):

@@ -88,7 +88,7 @@ class RegionDefault(unittest.TestCase):
 
     def test_far_away_fixture_is_outside_every_region(self):
         lat, lng = self.far
-        self.assertEqual((lat, lng), (38.5, -98.5))
+        self.assertEqual((lat, lng), (38.5, -100.5))
         self.assertIsNone(region_at(lat, lng, self.regions, self.limit))
         nearest = min(
             hav(lng, lat, reg["center"][1], reg["center"][0])

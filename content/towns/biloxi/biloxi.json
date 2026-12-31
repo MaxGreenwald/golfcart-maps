@@ -1,0 +1,79 @@
+{
+ "slug": "biloxi",
+ "region": "biloxi",
+ "name": "Biloxi",
+ "state": "MS",
+ "question_title": "Can you drive a golf cart in Biloxi?",
+ "answer_short": "Yes, on the streets Biloxi designates. In Biloxi, golf carts and low-speed vehicles may use roads posted 25 mph or less. State and federal highways stay red except to cross. Named prohibited streets stay red.",
+ "golf_cart": {
+  "allowed": "yes",
+  "roads": "Roads posted 25 mph or less, except banned streets",
+  "speed_line": "25 mph",
+  "notes": "City registration"
+ },
+ "lsv": {
+  "allowed": "yes",
+  "roads": "Same streets as golf carts, posted 25 mph or less",
+  "speed_line": "25 mph",
+  "notes": "City registration"
+ },
+ "rules": [
+  {
+   "topic": "Town rule",
+   "rule": "City of Biloxi: golf carts and low-speed vehicles only on city streets posted 25 mph or less, not on US 90, Pass Road, Popp's Ferry Road, Shriners Boulevard, Old Highway 67, or a state or interstate highway.",
+   "citation": "Biloxi golf cart rules",
+   "source_url": "https://biloxi.ms.us/golfcarts/"
+  },
+  {
+   "topic": "State rule",
+   "rule": "Miss. Code 63-32-3: golf carts and low-speed vehicles only on public roads a municipality designates by ordinance, not along a state or federal highway except to cross.",
+   "citation": "Miss. Code 63-32-3",
+   "source_url": "https://law.justia.com/codes/mississippi/title-63/chapter-32/section-63-32-3/"
+  }
+ ],
+ "banned_roads": [
+  {
+   "name": "State and federal highways",
+   "rule": "Cross only, do not drive along them",
+   "crossings_ok": true
+  },
+  {
+   "name": "Streets the city prohibits",
+   "rule": "Closed",
+   "crossings_ok": false
+  },
+  {
+   "name": "Roads posted over 25 mph",
+   "rule": "Closed",
+   "crossings_ok": true
+  }
+ ],
+ "faq": [
+  {
+   "q": "Where can I drive my LSV in Biloxi?",
+   "a": "Same streets as golf carts, posted 25 mph or less. City registration. A town or county can still ban LSVs from a specific road, and posted signs win."
+  },
+  {
+   "q": "Can I drive a golf cart on a state highway in Biloxi?",
+   "a": "No. You may cross a state or federal highway. You may not drive along it."
+  },
+  {
+   "q": "Does this map cover all of Biloxi?",
+   "a": "No. It covers a box around Biloxi and the nearby streets. Roads outside the box are not drawn."
+  }
+ ],
+ "rental_shops": [],
+ "nearby": [],
+ "map_center": [
+  30.4536,
+  -88.8521
+ ],
+ "zoom": 15,
+ "published": "2026-12-17",
+ "last_checked": "2026-12-17",
+ "checked_by": "Golf Cart Maps",
+ "sources": [
+  "https://biloxi.ms.us/golfcarts/",
+  "https://law.justia.com/codes/mississippi/title-63/chapter-32/section-63-32-3/"
+ ]
+}

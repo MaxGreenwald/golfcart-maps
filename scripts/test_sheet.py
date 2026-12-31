@@ -18,7 +18,7 @@ with sync_playwright() as p:
     drag(-150);print("swipe up",pg.evaluate("getSnap()"),vis())
     pg.tap("#chev");pg.wait_for_timeout(400);print("chevron",pg.evaluate("getSnap()"),vis())
     pg.tap(".grab");pg.wait_for_timeout(400);print("tap handle",pg.evaluate("getSnap()"),vis())
-    my=pg.evaluate("Math.round((Math.max($('top').getBoundingClientRect().bottom,$('chips').getBoundingClientRect().bottom,($('rnote')||$('top')).getBoundingClientRect().bottom)+$('sheet').getBoundingClientRect().top)/2)");pg.tap("#map",position={"x":200,"y":my});pg.wait_for_timeout(400);print("tap map",pg.evaluate("getSnap()"),vis())
+    my=pg.evaluate("Math.round((Math.max($('top').getBoundingClientRect().bottom,$('chips').getBoundingClientRect().bottom)+$('sheet').getBoundingClientRect().top)/2)");pg.tap("#map",position={"x":200,"y":my});pg.wait_for_timeout(400);print("tap map",pg.evaluate("getSnap()"),vis())
     print(pg.evaluate("testRoute([32.8506,-117.2717],[32.8305,-117.2805])"),"after route",pg.evaluate("getSnap()"),vis())
     pg.evaluate("map.fitBounds([[32.826,-117.29],[32.853,-117.262]]);0");pg.wait_for_timeout(4000)
     pg.screenshot(path="/workspace/golfcart-maps/screenshot.png");b.close()

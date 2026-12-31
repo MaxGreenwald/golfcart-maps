@@ -12,12 +12,17 @@ import { handlePlacesRequest, quotaBuckets, quotaAllowed } from '../../../lib/pa
 import { sameTown, pushStops, brandFields, experiencePayload } from '../../../lib/partner_templates.js';
 import { cleanBooking, bookingRow, rulesLines, welcomeEmail, welcomeSms, BOOKING_KEEP_DAYS, validZone, cleanRemindMin, remindMinutes, remindAt, reminderAction, reminderEmail, backLink, DEFAULT_REMIND_MIN } from '../../../lib/partner_bookings.js';
 import { sendMail, sendAccountMail, mailState } from '../../../lib/partner_mail.js';
-import { sendSms, smsProvider } from '../../../lib/partner_sms.js';
+import { smsState } from '../../../lib/partner_sms.js';
+import { ensureTextingTables, textingStoreRoute, textingPublicRoute, enqueueBookingTexts, cancelBookingTexts, moveReminderTexts, nextTextAt, processDueTexts } from '../../../lib/partner_texting_store.js';
 import { cleanReport, reportPhotoKey, reportEmail, reportRow, REPORT_KINDS, REPORT_KEEP_DAYS, REPORTS_PER_CODE_DAY } from '../../../lib/partner_reports.js';
 import { parseCarts, fleetPlan, cleanCartLabel, cartOrder } from '../../../lib/partner_fleet.js';
 import { MAGIC_TTL_S, INVITE_TTL_S, SESSION_TTL_S, MAX_STAFF, GENERIC_SENT, LOGIN_ERRORS, cleanLoginEmail, authMailState, rateBucket, clientIp, slugFromName, cleanLogoUrl, cleanShopName, magicProblem, magicEmail, confirmPage } from '../../../lib/partner_auth.js';
 import { CLAIM_TTL_S, CLAIM_MESSAGES, sha256Hex, botAuthorized, cleanClaimToken, claimProblem, signOAuthState, readOAuthState } from '../../../lib/partner_claim.js';
 import { ensureQrTables, qrStoreRoute, cleanQrCode, defaultTarget, qrShortUrl } from '../../../lib/partner_qr.js';
+import { ensureScanTables, scansStoreRoute, bumpCodeUse, digestState, cleanRange } from '../../../lib/partner_scans.js';
+import { ensureStickerTables, stickerStoreRoute } from '../../../lib/partner_stickers.js';
+import { printRoutes } from '../../../lib/partner_print_routes.js';
+import { ensureCartpageTables, cartpageStoreRoute, cartpageWorkerRoute } from '../../../lib/partner_cartpage.js';
 
 const J = (o, s = 200, extra = {}) => new Response(JSON.stringify(o), {
   status: s,
@@ -95,6 +100,7 @@ export class PartnerStore extends DurableObject {
     super(ctx, env);
     this.sql = ctx.storage.sql;
     this.ensureReports();
+    ensureCartpageTables(this);
     this.sql.exec(`
       CREATE TABLE IF NOT EXISTS shops(
         id TEXT PRIMARY KEY, slug TEXT UNIQUE NOT NULL, name TEXT NOT NULL,
@@ -180,6 +186,7 @@ export class PartnerStore extends DurableObject {
     if (!bkCols.includes('remind_status')) this.sql.exec("ALTER TABLE bookings ADD COLUMN remind_status TEXT DEFAULT 'none'");
     if (!bkCols.includes('reminded_at')) this.sql.exec('ALTER TABLE bookings ADD COLUMN reminded_at INTEGER');
     if (!bkCols.includes('link_origin')) this.sql.exec("ALTER TABLE bookings ADD COLUMN link_origin TEXT DEFAULT ''");
+    ensureTextingTables(this.sql); // texts and review requests (lib/partner_texting_store.js), additive only
     // Fleet stickers: the cart number a code is printed for. Empty for desk codes.
     const codeCols = this.sql.exec('PRAGMA table_info(codes)').toArray().map(c => c.name);
     if (!codeCols.includes('cart_label')) this.sql.exec("ALTER TABLE codes ADD COLUMN cart_label TEXT DEFAULT ''");
@@ -219,6 +226,8 @@ export class PartnerStore extends DurableObject {
     );
     this.ensureAuth();
     ensureQrTables(this.sql); // QR short links (lib/partner_qr.js), additive tables only
+    ensureScanTables(this.sql); // scan dashboard and weekly digest (lib/partner_scans.js), additive tables only
+    ensureStickerTables(this.sql); // sticker orders (lib/partner_stickers.js), additive tables only
   }
   ensureAuth() {
     // Email sign-in tokens (SHA-256 only), send rate buckets, shop staff, and the live flag.
@@ -316,7 +325,8 @@ export class PartnerStore extends DurableObject {
   /** Point the alarm at the next scheduled reminder, or clear it. */
   async armReminders() {
     const next = this.one("SELECT MIN(remind_at) AS t FROM bookings WHERE remind_status='scheduled'");
-    if (next && next.t != null) await this.ctx.storage.setAlarm(Math.max(Number(next.t) * 1000, Date.now() + 1000));
+    const times = [next && next.t != null ? Number(next.t) : null, nextTextAt(this)].filter(x => x != null);
+    if (times.length) await this.ctx.storage.setAlarm(Math.max(Math.min(...times) * 1000, Date.now() + 1000));
     else await this.ctx.storage.deleteAlarm();
   }
 
@@ -343,6 +353,7 @@ export class PartnerStore extends DurableObject {
       const res = await sendMail(this.env, { to: row.email, subject: mail.subject, html: mail.html, text: mail.text, reply_to: shop.owner_email });
       this.sql.exec('UPDATE bookings SET remind_status=?, reminded_at=? WHERE id=?', res.status, now(), row.id);
     }
+    await processDueTexts(this); // due texts and review requests
     await this.armReminders();
   }
 
@@ -444,6 +455,10 @@ export class PartnerStore extends DurableObject {
     try {
       // ---- QR short links (lib/partner_qr.js) ----
       if (path.startsWith('/qr/')) return qrStoreRoute(this, path, method, body, u);
+      if (path.startsWith('/texting/')) return textingStoreRoute(this, path, method, body);
+      if (path.startsWith('/scans/')) return scansStoreRoute(this, path, method, body, u);
+      if (path.startsWith('/stickers/')) return stickerStoreRoute(this, path, method, body, u);
+      if (path.startsWith('/cartpage/')) return cartpageStoreRoute(this, path, method, body);
       // ---- Email sign-in ----
       if (path === '/auth/magic/issue' && method === 'POST') {
         const email = cleanLoginEmail(body.email);
@@ -584,6 +599,7 @@ export class PartnerStore extends DurableObject {
         if (!rm.skip) {
           this.sql.exec('UPDATE shops SET remind_min=? WHERE id=?', rm.value, sid);
           this.sql.exec("UPDATE bookings SET remind_at=return_at-? WHERE shop_id=? AND remind_status='scheduled'", rm.value * 60, sid);
+          moveReminderTexts(this, sid, rm.value);
           await this.armReminders();
         }
         this.sql.exec(
@@ -1033,6 +1049,9 @@ export class PartnerStore extends DurableObject {
           bid, sid, bk.renter_name, bk.email, bk.phone, bk.return_at, bk.tz, code, 'pending', bk.phone ? 'pending' : 'none', now(),
           remindAt(bk.return_at, remindMinutes(sh)), bk.email ? 'scheduled' : 'none', String((body && body.link_origin) || ''),
         );
+        const consent = bk.phone && body && (body.sms_consent === true || body.sms_consent === 'true' || body.sms_consent === 1 || body.sms_consent === '1');
+        if (consent) this.sql.exec('UPDATE bookings SET sms_consent=1, sms_consent_at=? WHERE id=?', now(), bid);
+        enqueueBookingTexts(this, bid);
         await this.armReminders();
         this.sql.exec('DELETE FROM bookings WHERE return_at<?', now() - BOOKING_KEEP_DAYS * 86400);
         return J({ booking: bookingRow(this.one('SELECT * FROM bookings WHERE id=?', bid)), shop: this.shopRow(sh, { rental: true }) }, 201);
@@ -1057,6 +1076,7 @@ export class PartnerStore extends DurableObject {
         return J({ booking: bookingRow(this.one('SELECT * FROM bookings WHERE id=?', bid)) });
       }
       if (path.match(/^\/bookings\/[^/]+$/) && method === 'DELETE') {
+        cancelBookingTexts(this, path.split('/')[2]);
         this.sql.exec('DELETE FROM bookings WHERE id=?', path.split('/')[2]);
         await this.armReminders();
         return J({ ok: true });
@@ -1179,6 +1199,7 @@ export class PartnerStore extends DurableObject {
         if (!c.multi_use && c.uses > 0) return J({ error: 'Code already used', shop }, 403);
         if (c.max_uses > 0 && c.uses >= c.max_uses) return J({ error: 'Code use limit reached', shop }, 403);
         this.sql.exec('UPDATE codes SET uses=uses+1 WHERE code=?', code);
+        bumpCodeUse((...a) => this.sql.exec(...a), code);
         return J({ ...this.unlockAnswer(sh, shop, c, true), slug: sh.slug });
       }
       // Public brand + unlock
@@ -1208,6 +1229,7 @@ export class PartnerStore extends DurableObject {
           if (!c.multi_use && c.uses > 0) return J({ error: 'Code already used', shop }, 403);
           if (c.max_uses > 0 && c.uses >= c.max_uses) return J({ error: 'Code use limit reached', shop }, 403);
           this.sql.exec('UPDATE codes SET uses=uses+1 WHERE code=?', code);
+        bumpCodeUse((...a) => this.sql.exec(...a), code);
           return J(this.unlockAnswer(sh, shop, c, true));
         }
         if (parts[1] === 'redeem') {
@@ -1338,6 +1360,15 @@ const HTML = (t, s = 200) => new Response(t, {
 });
 
 export default {
+  /**
+   * Monday cron (wrangler.toml [triggers]). Does nothing unless WEEKLY_DIGEST is "on" and the mailer
+   * is set up, so a deploy alone never sends mail. Each shop-week is claimed once, so a retry is safe.
+   */
+  async scheduled(event, env) {
+    if (!digestState(env).on) return;
+    const store = await stub(env);
+    await store.fetch(new Request('https://do/scans/digest-run', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ origin: env.PUBLIC_ORIGIN || 'https://golfcartmap.com' }) }));
+  },
   async fetch(req, env) {
     const u = new URL(req.url);
     if (req.method === 'OPTIONS') {
@@ -1364,6 +1395,10 @@ export default {
     // ---- QR short link: golfcartmap.com/q/<code> (Pages function functions/q/[code].js forwards here) ----
     const qrm = /^\/q\/([^/]+)\/?$/.exec(u.pathname);
     if (qrm && (req.method === 'GET' || req.method === 'HEAD')) return qrRedirect(req, env, doFetch, qrm[1]);
+
+    // ---- Renter how-was-it page (golfcartmap.com/r/<token>) and the text provider's STOP webhook ----
+    const textingPublic = await textingPublicRoute(req, env, doFetch, u);
+    if (textingPublic) return textingPublic;
 
     // ---- Auth ----
     if (u.pathname === '/auth/me' && req.method === 'GET') {
@@ -1590,6 +1625,9 @@ export default {
         if (bq[2] === 'qr-popup' && req.method === 'POST') return post('/qr/popup/' + bq[1], who);
         return J({ error: 'method not allowed' }, 405);
       }
+      // Weekly digest preview for one shop (read only; nothing is sent).
+      const bd = /^\/bot\/shops\/([a-f0-9]{8,64})\/digest$/.exec(u.pathname);
+      if (bd && req.method === 'GET') return doFetch('/scans/digest/' + bd[1] + '?origin=' + encodeURIComponent(qrSiteOrigin(req, env)));
       const bl = /^\/bot\/qr\/([^/]+)$/.exec(u.pathname);
       if (bl && (req.method === 'PATCH' || req.method === 'POST')) {
         let b = {}; try { b = await req.json(); } catch { b = {}; }
@@ -1802,6 +1840,9 @@ export default {
       if (!a.shopId) return deny(a);
       return doFetch('/shops/' + a.shopId + '/bundle');
     }
+    // ---- Sticker orders and printables (lib/partner_print_routes.js) ----
+    const printed = await printRoutes({ req, env, u, sess, isSuper, access, deny, doFetch, send, readBody, site: qrSiteOrigin(req, env), dataOrigin: originOf(req, env) });
+    if (printed) return printed;
     // ---- QR codes tab (lib/partner_qr.js decides who may change what) ----
     const qrPath = /^\/shop\/(qr|qr-popup)(?:\/([^/]+))?$/.exec(u.pathname);
     if (qrPath) {
@@ -1822,6 +1863,33 @@ export default {
         return withQrUrls(await send('/qr/link/' + encodeURIComponent(qrPath[2]), 'PATCH', who), site);
       }
       if (qrPath[1] === 'qr-popup' && !qrPath[2] && req.method === 'POST') return send('/qr/popup/' + a.shopId, 'POST', who);
+      return J({ error: 'method not allowed' }, 405);
+    }
+    // ---- Scan dashboard and weekly digest (lib/partner_scans.js) ----
+    const scanPath = /^\/shop\/(scans|digest|digest-pref|digests)$/.exec(u.pathname);
+    if (scanPath) {
+      const kind = scanPath[1];
+      if (kind === 'digests') {
+        if (!isSuper) return J({ error: 'forbidden' }, 403);
+        return doFetch('/scans/digests');
+      }
+      const body = req.method === 'GET' ? null : await readBody();
+      const a = await access(body);
+      if (!a.shopId) return deny(a);
+      const role = isSuper ? 'super' : (((a.owned || []).find(s => s.id === a.shopId) || {}).role || 'owner');
+      if (kind === 'scans' && req.method === 'GET') return doFetch('/scans/shop/' + a.shopId + '?days=' + cleanRange(u.searchParams.get('days')));
+      if (kind === 'digest' && req.method === 'GET') {
+        const r = await doFetch('/scans/digest/' + a.shopId + '?origin=' + encodeURIComponent(qrSiteOrigin(req, env)));
+        const j = await r.json();
+        if (!r.ok) return J(j, r.status);
+        if (u.searchParams.get('format') === 'html') return HTML(j.html);
+        const { html, text, subject, digest, off } = j;
+        return J({ subject, html, text, digest, off, email: digestState(env), role });
+      }
+      if (kind === 'digest-pref' && req.method === 'POST') {
+        if (role === 'staff') return J({ error: 'Only the shop owner can do that.' }, 403);
+        return send('/scans/digest-pref/' + a.shopId, 'POST', { off: !!(body && body.off), actor: sess.email });
+      }
       return J({ error: 'method not allowed' }, 405);
     }
     // ---- Rules quiz ----
@@ -1862,7 +1930,12 @@ export default {
       const slug = bundle.shop && bundle.shop.slug;
       if (!slug) return J({ error: 'not found' }, 404);
       const days = u.searchParams.get('days') || '30';
-      return J(await fetchShopStats(globalThis.fetch.bind(globalThis), {
+      // A workers.dev-to-workers.dev fetch fails with 1042, so the deployed Worker uses the
+      // ANALYTICS service binding. Unit tests have no binding and keep global fetch.
+      const statsFetch = env.ANALYTICS && typeof env.ANALYTICS.fetch === 'function'
+        ? (url, init) => env.ANALYTICS.fetch(url, init)
+        : globalThis.fetch.bind(globalThis);
+      return J(await fetchShopStats(statsFetch, {
         base: env.ANALYTICS_STATS_URL, key: env.ANALYTICS_STATS_KEY, shop: slug, days,
       }));
     }
@@ -1915,7 +1988,8 @@ export default {
     async function deliver(shop, booking) {
       const w = await welcomeFor(shop, booking);
       const mail = await sendMail(env, { to: booking.email, subject: w.email.subject, html: w.email.html, text: w.email.text, reply_to: shop.owner_email });
-      const sms = booking.phone ? await sendSms(env, { to: booking.phone, text: w.sms }) : { status: 'none' };
+      const smsRes = booking.phone ? await send('/texting/welcome', 'POST', { booking_id: booking.id, text: w.sms }) : null;
+      const sms = smsRes ? await smsRes.json() : { status: 'none' };
       const res = await send('/bookings/' + booking.id + '/status', 'POST', { welcome: mail.status, sms: sms.status });
       const j = await res.json();
       return { booking: j.booking, mail, sms: { status: sms.status, reason: sms.reason }, link: w.link };
@@ -1924,8 +1998,25 @@ export default {
       const a = await access(null);
       if (!a.shopId) return deny(a);
       const r = await (await doFetch('/shops/' + a.shopId + '/bookings')).json();
-      const sms = smsProvider(env);
-      return J({ ...r, mail: mailState(env), sms: { on: sms.enabled, reason: sms.reason || '' } });
+      const sms = smsState(env);
+      return J({ ...r, mail: mailState(env), sms: { on: sms.on, reason: sms.reason || '' } });
+    }
+    // Texts and review requests: settings, the message log, and the thumbs-down notes.
+    if (u.pathname === '/shop/texting' && (req.method === 'GET' || req.method === 'POST')) {
+      const body = req.method === 'POST' ? await readBody() : null;
+      const a = await access(body);
+      if (!a.shopId) return deny(a);
+      if (req.method === 'POST') return send('/texting/settings/' + a.shopId, 'POST', body);
+      const r = await (await doFetch('/texting/settings/' + a.shopId)).json();
+      const s = smsState(env);
+      return J({ ...r, sms: { on: s.on, reason: s.reason || '' }, mail: mailState(env) });
+    }
+    if ((u.pathname === '/shop/texting/log' || u.pathname === '/shop/feedback') && req.method === 'GET') {
+      const a = await access(null);
+      if (!a.shopId) return deny(a);
+      const r = await (await doFetch((u.pathname === '/shop/feedback' ? '/texting/feedback/' : '/texting/log/') + a.shopId)).json();
+      const s = smsState(env);
+      return J({ ...r, sms: { on: s.on, reason: s.reason || '' }, mail: mailState(env) });
     }
     if (u.pathname === '/shop/bookings/preview' && req.method === 'POST') {
       const body = await readBody();
@@ -1990,6 +2081,10 @@ export default {
       const payload = req.method === 'PATCH' && rm[1] === 'experiences' ? withPush(body, a) : body;
       return send('/' + rm[1] + '/' + rm[2], req.method, payload);
     }
+
+    // ---- Cart home page: rules sign-off log and shop zones (lib/partner_cartpage.js) ----
+    const cp = await cartpageWorkerRoute({ u, req, send, doFetch, access, deny, readBody, siteOrigin: originOf(req, env) });
+    if (cp) return cp;
 
     // ---- Problem reports ----
     if (u.pathname === '/shop/reports' && req.method === 'GET') {
@@ -2087,6 +2182,12 @@ export default {
     if (gk && req.method === 'POST') {
       let b = {}; try { b = await req.json(); } catch { b = {}; }
       const r = await doFetch('/qr/grant-ok/' + gk[1], { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ grant: String((b && b.grant) || '') }) });
+      return new Response(r.body, { status: r.status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store', 'access-control-allow-origin': '*' } });
+    }
+    // A visit that began on a sticker searched a route (public/qrattrib.js). Just a count on the link and day.
+    if (u.pathname === '/public/qr-route' && req.method === 'POST') {
+      let b = {}; try { b = await req.json(); } catch { b = {}; }
+      const r = await doFetch('/scans/route', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code: String((b && b.code) || '') }) });
       return new Response(r.body, { status: r.status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store', 'access-control-allow-origin': '*' } });
     }
     if (u.pathname.startsWith('/public/')) {

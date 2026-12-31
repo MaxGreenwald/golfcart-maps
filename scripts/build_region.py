@@ -3,7 +3,12 @@
 Input: cache/<id>_osm.json (from pbf_extract.py) + optional research/regions/<id>.json (overrides/bans/notes).
 Priority: overrides/bans > cart paths (OSM golf_cart tags) > Mapillary (2+ signs to flip) > OSM maxspeed > default.
 Output: public/data/<id>/{index.json,pois.json,tiles/*.json}; same segment format as San Diego, plus
-src 'c' = cart path, 'd' = OSM-designated golf cart road (golf_cart=yes|designated on a road)."""
+src 'c' = cart path, 'd' = OSM-designated golf cart road (golf_cart=yes|designated on a road).
+
+New region, after this build: python3 scripts/build_golf.py <id> and python3 scripts/build_golf_maps.py <id>. Then check each course's
+public page for personal-cart rules (allowed vs fleet carts only, tire-size limits, trail fee,
+cart parking) and record them in research/golf_policies.json with source_url and checked_date.
+Leave personal_cart_policy unknown until that page is checked. Do not guess."""
 import json, os, sys, math, gzip, time, re
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, "..")
 sys.path.insert(0, HERE)
@@ -214,6 +219,19 @@ for dsg in CFG.get("designated_names", []):
         if not (bb[0] <= q["lat"] <= bb[2] and bb[1] <= q["lon"] <= bb[3]): continue
         n0 = _norm(nm_)
         if n0 in nl or (dsg.get("fuzzy") and difflib.get_close_matches(n0, nl, 1, dsg["fuzzy"])): DES[wi] = (dsg["url"], dsg["label"])
+# Route-number designation (research/regions/<id>.json "designate_refs"): open only ways whose name or ref
+# matches an official route class. A way with no route number is not designated. designate_max is the
+# highest posted speed that can be marked (default 35, the golf-cart street cap).
+DR = CFG.get("designate_refs")
+if DR:
+    rx = re.compile(DR["refs"]); skip = re.compile(DR["skip"]) if DR.get("skip") else None
+    for wi, w in enumerate(wl):
+        t = w["tags"]
+        if t.get("highway") not in ROADS or str(t.get("highway", "")).startswith("motorway"): continue
+        if t.get("expressway") == "yes": continue   # controlled-access; a statute that excludes those stays closed
+        blob = ";".join(t.get(k, "") for k in ("name", "ref"))
+        if skip and skip.search(blob): continue
+        if rx.search(blob): DES[wi] = (DR["url"], DR["label"])
 print("designated (ordinance list) ways", len(DES))
 # Hand-entered posted limits by road name (research/regions/<id>.json "speed_names"), for main roads OSM doesn't tag:
 # {"names": regex on name/ref, "mph": n, "url": source, "label": text, optional "highway": regex, "bbox": [S,W,N,E],
@@ -333,7 +351,7 @@ for wi, w in enumerate(wl):
     elif wi in mly and not ((s >= 40) != (mly[wi][0] >= 40) and mly[wi][2] < 2):
         s, src = mly[wi][0], "mapillary"; si = src_i(mly[wi][1], f"Mapillary: {mly[wi][2]} posted {s} mph sign(s) detected")
     if src not in ("verified", "cartpath") and t.get("golf_cart") in ("yes", "designated") and s <= 35: src = "designated"
-    if wi in DES and src not in ("cartpath",) and s <= 35 and not lban: src = "designated"; si = src_i(*DES[wi])
+    if wi in DES and src not in ("cartpath",) and s <= CFG.get("designate_max", 35) and not lban: src = "designated"; si = src_i(*DES[wi])
     if hw in ROADS and not lban and src not in ("designated", "cartpath") and w["id"] not in OV:
         mq = w["geometry"][len(w["geometry"])//2]
         for z in CFG.get("designated_only_zones", []):
@@ -487,6 +505,37 @@ if GLI: print("gis_lines: name mismatches skipped:", sorted(GL_NAMEMISS.items(),
 if GLI: print("gis_lines: layer differs from a sign/tag-backed limit but both are <=35 (kept as is):", len(GL_SMALLDIFF), sorted({(n, m, c, k) for n, m, c, k in GL_SMALLDIFF})[:20])
 if GLI: print("gis_lines: %d segments set from the county layer; %d segments where the layer (<=35) disagrees with independent evidence over 35 (kept closed): %s" % (CHG.get("gis_lines", 0), len(GL_CONFLICT), sorted({(n[0], m, c, k) for n, m, c, k in GL_CONFLICT})[:40]))
 print(json.dumps(stats), "tiles", len(tiles), "raw MB %.2f gz MB %.2f index KB %.1f (gz %.1f) pois KB %.1f (gz %.1f)" % (raw/1e6, gz/1e6, len(idx)/1e3, len(gzip.compress(idx.encode()))/1e3, len(pj)/1e3, len(gzip.compress(pj.encode()))/1e3))
+def gis_paths_missing(data_dir, extract_path):
+    """Pieces of a gis_paths extract that data_dir does not hold with the extract's credited source (empty list: all present).
+    Same keys as scripts/add_gis_paths.py: source [source, label + ", retrieved " + retrieved] at segment field 8, name = path_id."""
+    import glob as _glob
+    ext = json.load(open(extract_path))
+    ix = json.load(open(os.path.join(data_dir, "index.json")))
+    src = [ext["source"], ext["label"] + ", retrieved " + ext["retrieved"]]
+    if src not in ix["sources"]: return ["source not in index.json: " + src[1]]
+    si = ix["sources"].index(src)
+    want = [pc["path_id"] if pc.get("path_id") and pc["path_id"] != "0000" else "Cart path" for pc in ext["pieces"]]
+    have = []
+    for f in _glob.glob(os.path.join(data_dir, "tiles", "*.json")):
+        have += [ix["names"][s[0]] for s in json.load(open(f)) if len(s) > 8 and s[8] == si and s[3] == "c"]
+    missing = []
+    for nm in sorted(set(want)):
+        if have.count(nm) < want.count(nm): missing.append("%s (%d of %d)" % (nm, have.count(nm), want.count(nm)))
+    return missing
+
+
+# ---- official cart path pieces (research/regions/<id>.json "gis_paths"): a rebuild from OSM drops them, so add them back here ----
+if CFG.get("gis_paths"):
+    import subprocess
+    _gp = CFG["gis_paths"]
+    print("gis_paths: running %s %s %s on %s" % (_gp["tool"], RID, _gp["extract"], OUT))
+    _rc = subprocess.call([sys.executable, os.path.join(ROOT, _gp["tool"]), RID, os.path.join(ROOT, _gp["extract"])],
+                          env=dict(os.environ, GCM_OUT_DIR=OUT))
+    if _rc: sys.exit("gis_paths: %s failed (exit %d) for %s" % (_gp["tool"], _rc, RID))
+if CFG.get("gis_paths"):
+    # Runs whether or not the step above did: a build that lost the city pieces stops here instead of writing them away.
+    _gis_missing = gis_paths_missing(OUT, os.path.join(ROOT, CFG["gis_paths"]["extract"]))
+    if _gis_missing: sys.exit("gis_paths: %s is missing city GIS cart path pieces (%s): %s" % (RID, CFG["gis_paths"]["tool"], "; ".join(_gis_missing)))
 # ---- post-build data validation (red islands vs baseline, ring codes); VALIDATE=warn to report only ----
 import validate_data as _VD
 if _VD.main([RID]) and os.environ.get("VALIDATE") != "warn": sys.exit("data validation failed for " + RID)

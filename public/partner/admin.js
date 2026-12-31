@@ -379,7 +379,8 @@ function superView() {
   </div>
   <div class="card"><h2>Shops</h2>
     <table><thead><tr><th>Shop</th><th>Owner</th><th>Status</th><th></th></tr></thead><tbody>${rows}</tbody></table>
-  </div>`;
+  </div>
+  ${window.GCMStickerAdmin ? GCMStickerAdmin.card() : ''}`;
 }
 
 function dashCard() {
@@ -741,11 +742,15 @@ function shopView() {
     <label for="rentalRulesEs">Cart rules in Spanish (optional)</label><textarea id="rentalRulesEs" maxlength="800" lang="es" placeholder="Reglas del carrito para quienes leen en español">${esc((s.rental && s.rental.rules_es) || '')}</textarea>
     <div class="muted">Renters who switch the page to Español see this instead of your cart rules.</div>
     <label for="rentalDies">If the cart dies</label><textarea id="rentalDies" maxlength="800" placeholder="Call the shop. Stay with the cart.">${esc((s.rental && s.rental.if_cart_dies) || '')}</textarea>
+    <label for="rentalCharging">Battery and charging tips</label><textarea id="rentalCharging" maxlength="600" placeholder="Plug in at the shop charger overnight. Head back at a quarter charge.">${esc((s.rental && s.rental.charging) || '')}</textarea>
+    <div class="muted">Shown on each cart's sticker page. Leave it empty for our short default tips.</div>
     <p style="margin-top:12px"><button class="btn" id="saveRental" type="button">Save rental info</button></p>
   </div>
   ${window.GCMBookings ? GCMBookings.card() : ''}
+  ${window.GCMTexting ? GCMTexting.card() : ''}
   ${rentalCard(s)}
   ${window.GCMReports ? GCMReports.card() : ''}
+  ${window.GCMSignoffs ? GCMSignoffs.card() : ''}
   <div class="card"><h2>Experiences</h2>
     <p class="muted">Ordered joyride stops. Search a place or drop a pin and name it yourself. Edit an experience to change a stop or its order.</p>
     ${starterBlock()}
@@ -809,6 +814,9 @@ function shopView() {
   ${window.GCMQuizAdmin ? GCMQuizAdmin.card(s) : ''}
   ${shopCodeCard(s, b.codes)}
   ${window.GCMQrLinks ? GCMQrLinks.card() : ''}
+  ${window.GCMScans ? GCMScans.card() : ''}
+  ${window.GCMStickers ? GCMStickers.card() : ''}
+  ${window.GCMPrintables ? GCMPrintables.card() : ''}
   <div class="card"><h2>Renter access codes</h2>
     <p class="muted">Give this link after they pay the extra $5–10 in your own checkout. Multi-use.</p>
     <label for="codeDays">Code lasts</label>
@@ -1348,16 +1356,45 @@ function wireAffiliatePicker() {
   });
 }
 
+/** Signed-out /partner/ keeps #partnerLanding. Signed-in admin hides it and uses #app only. */
+function setPortalMode(signedIn) {
+  document.body.classList.toggle('signed-in', !!signedIn);
+  const land = document.getElementById('partnerLanding');
+  if (land) land.hidden = !!signedIn;
+  document.title = signedIn ? 'Partner admin · Golf Cart Maps' : 'For rental shops and dealers · Golf Cart Maps';
+}
+
+function bindLandingCtas() {
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('[data-scroll-login]').forEach(a => {
+    a.onclick = (ev) => {
+      ev.preventDefault();
+      const login = $('#login');
+      if (login && login.scrollIntoView) login.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      const focusEl = $('#loginEmail') || $('#devEmail') || $('#googleStart');
+      if (focusEl) setTimeout(() => focusEl.focus({ preventScroll: true }), reduce ? 0 : 400);
+    };
+  });
+}
+
 function render() {
   const who = $('#who');
   const logout = $('#logoutBtn');
+  const mount = $('#loginMount');
   if (!me || !me.user) {
     who.textContent = '';
     logout.classList.add('hidden');
-    app.innerHTML = loginView();
+    setPortalMode(false);
+    const html = loginView();
+    if (mount) {
+      app.innerHTML = '';
+      mount.innerHTML = html;
+    } else app.innerHTML = html;
     bindLogin();
     return;
   }
+  if (mount) mount.innerHTML = '';
+  setPortalMode(true);
   who.textContent = me.user.email + (me.user.super ? ' · super admin' : ' · shop admin');
   logout.classList.remove('hidden');
   if (me.user.super && state.view !== 'shop') app.innerHTML = superView();
@@ -1564,6 +1601,7 @@ async function runRouteCheck() {
 }
 
 function bindLogin() {
+  bindLandingCtas();
   // A claim link (?invite=) rides through Google sign-in in the signed OAuth state (t701s3633).
   const gs = $('#googleStart');
   const inviteQ = new URLSearchParams(location.search).get('invite');
@@ -1737,6 +1775,7 @@ function bindApp() {
         rules: $('#rentalRules').value,
         if_cart_dies: $('#rentalDies').value,
         rules_es: $('#rentalRulesEs') ? $('#rentalRulesEs').value : '',
+        charging: $('#rentalCharging') ? $('#rentalCharging').value : '',
       } }) });
       await refreshShop();
       flash(true, 'Rental info saved');
@@ -1891,8 +1930,14 @@ function bindApp() {
   if (daysIn) daysIn.oninput = () => chips.forEach(x => x.classList.toggle('on', x.dataset.days === daysIn.value));
   wireDash();
   if (window.GCMBookings) GCMBookings.bind();
+  if (window.GCMTexting) GCMTexting.bind();
   if (window.GCMReports) GCMReports.bind();
+  if (window.GCMSignoffs) GCMSignoffs.bind();
   if (window.GCMQrLinks) GCMQrLinks.bind();
+  if (window.GCMScans) GCMScans.bind();
+  if (window.GCMStickers) GCMStickers.bind();
+  if (window.GCMPrintables) GCMPrintables.bind();
+  if (window.GCMStickerAdmin) GCMStickerAdmin.bind();
   const regionSel = $('#brandRegion');
   if (regionSel) regionSel.addEventListener('change', () => loadStarters());
   const vehSel = $('#brandVehicle');
@@ -2033,7 +2078,7 @@ async function refreshShop() {
 
 $('#logoutBtn').onclick = async () => {
   await api('/auth/logout', { method: 'POST', body: '{}' });
-  me = { user: null, dev_auth: me && me.dev_auth, google: me && me.google };
+  me = { user: null, dev_auth: me && me.dev_auth, google: me && me.google, email_login: me && me.email_login };
   state = { view: 'home', shopBundle: null, shops: [], msg: '', err: '' };
   render();
 };
@@ -2088,4 +2133,11 @@ async function boot() {
   }
 }
 
-boot().catch(e => { app.innerHTML = `<div class="card msg err">${esc(e.message)}</div>`; });
+boot().catch(e => {
+  const msg = `<div class="card msg err">${esc(e.message)}</div>`;
+  const mount = $('#loginMount');
+  if (mount && !(me && me.user)) {
+    setPortalMode(false);
+    mount.innerHTML = msg;
+  } else app.innerHTML = msg;
+});

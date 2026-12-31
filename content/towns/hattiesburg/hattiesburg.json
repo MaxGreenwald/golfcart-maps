@@ -1,0 +1,79 @@
+{
+ "slug": "hattiesburg",
+ "region": "hattiesburg",
+ "name": "Hattiesburg",
+ "state": "MS",
+ "question_title": "Can you drive a golf cart in Hattiesburg?",
+ "answer_short": "Yes, on the streets Hattiesburg designates. In Hattiesburg, golf carts and low-speed vehicles may use roads posted 30 mph or less. State and federal highways stay red except to cross. Named prohibited streets stay red.",
+ "golf_cart": {
+  "allowed": "yes",
+  "roads": "Roads posted 30 mph or less, except banned streets",
+  "speed_line": "30 mph",
+  "notes": "City registration"
+ },
+ "lsv": {
+  "allowed": "yes",
+  "roads": "Same streets as golf carts, posted 30 mph or less",
+  "speed_line": "30 mph",
+  "notes": "City registration"
+ },
+ "rules": [
+  {
+   "topic": "Town rule",
+   "rule": "City of Hattiesburg Ordinance 3316: golf carts and low-speed vehicles only on public roads posted 30 mph or less, not on the streets the Traffic Committee listed and not on an MDOT highway or interstate.",
+   "citation": "Hattiesburg golf cart rules",
+   "source_url": "https://www.hattiesburgms.com/cityclerk/golfcarts/"
+  },
+  {
+   "topic": "State rule",
+   "rule": "Miss. Code 63-32-3: golf carts and low-speed vehicles only on public roads a municipality designates by ordinance, not along a state or federal highway except to cross.",
+   "citation": "Miss. Code 63-32-3",
+   "source_url": "https://law.justia.com/codes/mississippi/title-63/chapter-32/section-63-32-3/"
+  }
+ ],
+ "banned_roads": [
+  {
+   "name": "State and federal highways",
+   "rule": "Cross only, do not drive along them",
+   "crossings_ok": true
+  },
+  {
+   "name": "Streets the city prohibits",
+   "rule": "Closed",
+   "crossings_ok": false
+  },
+  {
+   "name": "Roads posted over 30 mph",
+   "rule": "Closed",
+   "crossings_ok": true
+  }
+ ],
+ "faq": [
+  {
+   "q": "Where can I drive my LSV in Hattiesburg?",
+   "a": "Same streets as golf carts, posted 30 mph or less. City registration. A town or county can still ban LSVs from a specific road, and posted signs win."
+  },
+  {
+   "q": "Can I drive a golf cart on a state highway in Hattiesburg?",
+   "a": "No. You may cross a state or federal highway. You may not drive along it."
+  },
+  {
+   "q": "Does this map cover all of Hattiesburg?",
+   "a": "No. It covers a box around Hattiesburg and the nearby streets. Roads outside the box are not drawn."
+  }
+ ],
+ "rental_shops": [],
+ "nearby": [],
+ "map_center": [
+  31.3166,
+  -89.4382
+ ],
+ "zoom": 15,
+ "published": "2026-12-17",
+ "last_checked": "2026-12-17",
+ "checked_by": "Golf Cart Maps",
+ "sources": [
+  "https://law.justia.com/codes/mississippi/title-63/chapter-32/section-63-32-3/",
+  "https://www.hattiesburgms.com/cityclerk/golfcarts/"
+ ]
+}
