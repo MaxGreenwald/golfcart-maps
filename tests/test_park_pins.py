@@ -18,6 +18,9 @@ try:
     from playwright.sync_api import sync_playwright
 except ImportError:
     sync_playwright = None
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _env import need_playwright  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUB = os.path.join(ROOT, "public")
@@ -56,7 +59,7 @@ def meters(a, b):
     return math.hypot((a[0] - b[0]) * 111320, (a[1] - b[1]) * 111320 * math.cos(math.radians(a[0])))
 
 
-@unittest.skipIf(sync_playwright is None, "playwright not installed (runs in the browser CI job)")
+@need_playwright()
 class ParkPins(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

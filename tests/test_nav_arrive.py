@@ -15,6 +15,9 @@ try:
     from playwright.sync_api import sync_playwright
 except ImportError:
     sync_playwright = None
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _env import need_playwright  # noqa: E402
 
 try:
     from test_live_nav import _S, _Quiet, PUB
@@ -45,7 +48,7 @@ def along(path, step):
 LINE_M = "(() => { const p = routeLines[2].getLatLngs(); let d = 0; for (let i = 1; i < p.length; i++) d += p[i-1].distanceTo(p[i]); return d; })()"
 
 
-@unittest.skipIf(sync_playwright is None, "playwright not installed")
+@need_playwright()
 class NavArrive(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -141,7 +144,7 @@ if __name__ == "__main__":
     unittest.main()
 
 
-@unittest.skipIf(sync_playwright is None, "playwright not installed")
+@need_playwright()
 class ArriveBannerFits(unittest.TestCase):
     """Max t454u: the banner is two lines and never clipped, at CarPlay-like widths and phone portrait/landscape."""
     SIZES = [(800, 480), (1280, 480), (390, 844), (844, 390), (375, 667), (667, 375)]

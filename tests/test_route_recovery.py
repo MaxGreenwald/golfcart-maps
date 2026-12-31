@@ -7,6 +7,10 @@ the vehicle or local-road-rules helper notes.
 """
 import os
 import unittest
+import os as _env_os, sys as _env_sys
+if _env_os.path.dirname(_env_os.path.abspath(__file__)) not in _env_sys.path:
+    _env_sys.path.insert(0, _env_os.path.dirname(_env_os.path.abspath(__file__)))
+from _env import need_playwright
 
 try:
     from playwright.sync_api import sync_playwright
@@ -27,7 +31,7 @@ def shot(pg, name):
         pg.screenshot(path=os.path.join(SHOTS, name))
 
 
-@unittest.skipIf(sync_playwright is None, "playwright not installed")
+@need_playwright()
 class RouteRecovery(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -168,7 +172,7 @@ SEA_A, SEA_B = (30.59, -81.42), (30.68, -81.42)
 REC_SINK = "window.__ev=[];window.GCM_TRACK_SINK=(o)=>{window.__ev.push(o)};try{Object.defineProperty(navigator,'webdriver',{configurable:true,get:()=>false})}catch(e){}"
 
 
-@unittest.skipIf(sync_playwright is None, "playwright not installed")
+@need_playwright()
 class DesignatedDeadEnd(unittest.TestCase):
     """Golf Cart mode in a designated-only town with no cart roads near the pins.
 

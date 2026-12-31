@@ -6,6 +6,11 @@ import os
 import re
 import sys
 import unittest
+import os as _env_os, sys as _env_sys
+_env_dir = _env_os.path.dirname(_env_os.path.abspath(__file__))
+if _env_dir not in _env_sys.path:
+    _env_sys.path.insert(0, _env_dir)
+from _env import need_node, need_playwright
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
@@ -34,7 +39,8 @@ def shot(target, name):
         target.screenshot(path=os.path.join(SHOTS, name))
 
 
-@unittest.skipIf(sync_playwright is None or not node_ok(), "needs playwright and node 22+ (browser CI job)")
+@need_playwright()
+@need_node()
 class TextingAndReviews(unittest.TestCase):
     def add_renter(self, pg, name, email, phone, when, consent):
         pg.fill("#bkName", name)

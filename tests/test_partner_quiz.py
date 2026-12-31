@@ -6,12 +6,13 @@ import sys
 import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from partner_dev_server import PartnerDev, node_ok, sign_in
+from partner_dev_server import PartnerDev, sign_in
 
 try:
     from playwright.sync_api import sync_playwright
 except ImportError:
     sync_playwright = None
+from _env import need_node, need_playwright  # noqa: E402
 
 SHOTS = os.environ.get("SHOTS_DIR") or os.environ.get("SHOTS") or ""
 SEED = {"slug": "beachmode", "name": "Beach Mode Rentals", "owner": "owner@example.com", "region_id": "gulfshores",
@@ -25,7 +26,8 @@ def shot(target, name):
         target.screenshot(path=os.path.join(SHOTS, name))
 
 
-@unittest.skipIf(sync_playwright is None or not node_ok(), "needs playwright and node 22+ (browser CI job)")
+@need_playwright()
+@need_node()
 class RulesQuiz(unittest.TestCase):
     def test_quiz_gates_the_map_and_records_the_pass(self):
         with PartnerDev(SEED) as dev, sync_playwright() as pw:

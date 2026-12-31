@@ -1,3 +1,7 @@
+import os as _env_os, sys as _env_sys
+if _env_os.path.dirname(_env_os.path.abspath(__file__)) not in _env_sys.path:
+    _env_sys.path.insert(0, _env_os.path.dirname(_env_os.path.abspath(__file__)))
+from _env import need_playwright
 """Golf courses layer: default pins, one free sample course, teaser cards, and course maps.
 
 A free visitor sees golf course pins by default. The Golf courses toggle shows
@@ -83,7 +87,7 @@ class _S(socketserver.ThreadingMixIn, http.server.HTTPServer):
     daemon_threads = True
 
 
-@unittest.skipIf(sync_playwright is None, "playwright not installed (runs in the browser CI job)")
+@need_playwright()
 class GolfLayer(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
