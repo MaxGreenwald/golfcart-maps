@@ -5,6 +5,10 @@ import json
 import os
 import sys
 import unittest
+import os as _env_os, sys as _env_sys
+_env_dir = _env_os.path.dirname(_env_os.path.abspath(__file__))
+if _env_dir not in _env_sys.path:
+    _env_sys.path.insert(0, _env_dir)
 from _env import need_node, need_playwright
 import urllib.request
 
