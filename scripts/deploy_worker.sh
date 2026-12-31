@@ -60,7 +60,7 @@ esac
 
 case "$mode" in
   production)
-    bash scripts/prod_gate.sh --max-ok "$max_ok" --paths "$dir" \
+    bash scripts/prod_gate.sh --step worker --max-ok "$max_ok" --paths "$dir" \
       --dirty-msg "uncommitted changes in $dir; commit first"
     ;;
   preview)
@@ -78,7 +78,7 @@ fi
 
 if [ "$mode" = production ]; then
   ( cd "$dir" && $W deploy )
-  bash scripts/prod_gate.sh --mark-used --max-ok "$max_ok"
+  bash scripts/prod_gate.sh --mark-used --step worker --max-ok "$max_ok"
 else
   ( cd "$dir" && $W deploy --env preview )
 fi

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Render town pages from content/towns/<region>/<town>.json to dist/<region>/<town>.html (served at /<region>/<town>),
 and add them to dist/sitemap.xml with lastmod = last_checked. content/towns/_example.json renders to /_preview/ (noindex)."""
-import glob, os, re, sys
+import glob, math, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from seo_common import *
 import town_videos
@@ -14,6 +14,47 @@ def check(t, path):
     if len(t["answer_short"].split()) > 60: raise SystemExit(f"{path}: answer_short is over 60 words")
     for k in ("published", "last_checked"):
         if not re.match(r"^\d{4}-\d{2}-\d{2}$", t[k]): raise SystemExit(f"{path}: {k} must be YYYY-MM-DD")
+
+# Nearby links for town guides that do not list "nearby" themselves (Gary GTM internal-linking pass, Dec 28 2026).
+# A guide in a region with other guides links its same-region siblings. A guide that is the only one in its region
+# links the closest town guides in other regions within NEAR_MILES, and always links its parent region page.
+NEAR_MILES = 75
+NEAR_MAX = 6
+_INDEX = {}
+
+def town_index(root=TOWNS):
+    if root not in _INDEX:
+        out = []
+        for f in sorted(glob.glob(os.path.join(root, "*", "*.json"))):
+            t = json.load(open(f, encoding="utf-8"))
+            if os.path.basename(os.path.dirname(f)) == t.get("region"): out.append(t)
+        _INDEX[root] = out
+    return _INDEX[root]
+
+def miles(a, b):
+    la1, lo1 = a; la2, lo2 = b
+    h = math.sin(math.radians(la2 - la1) / 2) ** 2 + math.cos(math.radians(la1)) * math.cos(math.radians(la2)) * math.sin(math.radians(lo2 - lo1) / 2) ** 2
+    return 3958.8 * 2 * math.asin(math.sqrt(h))
+
+def nearby_block(t, reg, root=TOWNS):
+    """HTML for the nearby links of a town guide. Authored "nearby" lists render exactly as before."""
+    rslug = t["region"]
+    if t.get("nearby"):
+        near = "".join(f"<li><a href=\"/{rslug}/{e(s)}\">{e(s.replace('-', ' ').title())}</a></li>" for s in t["nearby"])
+        return "<h2>Nearby towns</h2><ul>" + near + "</ul>"
+    allt = town_index(root)
+    sibs = sorted((o for o in allt if o["region"] == rslug and o["slug"] != t["slug"]), key=lambda o: (miles(t["map_center"], o["map_center"]), o["slug"]))
+    if sibs:
+        lis = "".join(f"<li><a href=\"/{rslug}/{e(o['slug'])}\">{e(o['name'])}</a></li>" for o in sibs)
+        return "<h2>Nearby towns</h2><ul>" + lis + "</ul>"
+    names = {}
+    for o in allt: names[o["name"]] = names.get(o["name"], 0) + 1
+    close = sorted(((miles(t["map_center"], o["map_center"]), o["region"], o["slug"], o) for o in allt if o["region"] != rslug), key=lambda x: x[:3])
+    close = [o for d, _r, _s, o in close if d <= NEAR_MILES][:NEAR_MAX]
+    label = lambda o: o["name"] + (f" ({o['state']})" if names[o["name"]] > 1 else "")
+    lis = "".join(f"<li><a href=\"/{e(o['region'])}/{e(o['slug'])}\">{e(label(o))}</a></li>" for o in close)
+    parent = f"<li><a href=\"/{e(rslug)}\">{e(reg['name'])} golf cart map</a></li>"
+    return "<h2>Nearby town guides</h2><ul>" + lis + parent + "</ul>"
 
 def town_page(t, reg, path, noindex=False):
     rslug, n = t["region"], t["name"]
@@ -28,7 +69,7 @@ def town_page(t, reg, path, noindex=False):
     banned = "".join(f"<li>{e(b['name'])}: {e(b['rule'])}{' (crossing at intersections OK)' if b.get('crossings_ok') else ''}</li>" for b in t.get("banned_roads", []))
     shops = "".join(f"<li><a href=\"{e(s['url'])}\" rel=nofollow>{e(s['name'])}</a></li>" for s in t.get("rental_shops", []))
     res = "".join(f"<li>{e(r['lead'])} See <a href=\"{e(r['url'])}\">{e(r['name'])}</a>.</li>" for r in t.get("local_resources", []))
-    near = "".join(f"<li><a href=\"/{rslug}/{e(s)}\">{e(s.replace('-', ' ').title())}</a></li>" for s in t.get("nearby", []))
+    near = nearby_block(t, reg)
     body = f"""<nav aria-label="Breadcrumb" class="muted"><a href="/">Home</a> › <a href="/{rslug}">{e(reg['name'])}</a> › {e(n)}</nav>
 <h1>{e(t['question_title'])}</h1>
 <p>{e(t['answer_short'])}</p>
@@ -40,7 +81,7 @@ def town_page(t, reg, path, noindex=False):
 {('<h2>FAQ</h2>' + ''.join(f'<h3>{e(q)}</h3><p>{e(a)}</p>' for q, a in faq)) if faq else ''}
 {('<h2>Golf cart rentals</h2><ul>' + shops + '</ul>') if shops else ''}
 {('<h2>Local resources</h2><ul>' + res + '</ul>') if res else ''}
-{('<h2>Nearby towns</h2><ul>' + near + '</ul>') if near else ''}
+{near}
 <p class="muted">Not legal advice; posted signs win.</p>"""
     webpage = {"@context":"https://schema.org","@type":"WebPage","name":t["question_title"],"url":SITE+url,"datePublished":t["published"],"dateModified":t["last_checked"],"isPartOf":{"@id":SITE+"/#website"}}
     ld = [webpage, crumbs([("Home", "/"), (reg["name"], "/" + rslug), (n, url)])] + ([faq_schema(faq)] if faq else [])

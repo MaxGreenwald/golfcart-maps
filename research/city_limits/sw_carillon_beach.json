@@ -1,0 +1,51 @@
+{
+ "name": "Carillon Beach (South Walton Golf Cart Rentals shop map, Dec 4 2026, shop note: Cannot Rent. Vendor is Coastal Cars & Carts)",
+ "source": "Google My Map mid=1MhmjGNBHnBapMGvZk_m8kWItwvVQySs, KML placemark \"Carillon Beach\"; untrusted shop data",
+ "geojson": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -85.983801,
+     30.266894
+    ],
+    [
+     -85.984541,
+     30.265819
+    ],
+    [
+     -85.984509,
+     30.264827
+    ],
+    [
+     -85.975014,
+     30.26101
+    ],
+    [
+     -85.974896,
+     30.261862
+    ],
+    [
+     -85.975765,
+     30.264373
+    ],
+    [
+     -85.977407,
+     30.26555
+    ],
+    [
+     -85.979198,
+     30.267153
+    ],
+    [
+     -85.983157,
+     30.26719
+    ],
+    [
+     -85.983801,
+     30.266894
+    ]
+   ]
+  ]
+ }
+}

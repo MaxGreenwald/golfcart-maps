@@ -86,3 +86,39 @@ test('Worker /auth/start 302s to accounts.google.com; /auth/google stays an alia
     assert.equal(await readOAuthState(p.env.PARTNER_SESSION_SECRET, url.searchParams.get('state'), 'other-nonce', Math.floor(Date.now() / 1000)), null);
   }
 });
+
+test('preview-like env (DEV_AUTH_EMAIL set, no Google secrets, no ALLOW_DEV_AUTH) keeps /auth/dev off', async () => {
+  const p = makePartner({
+    env: { ALLOW_DEV_AUTH: '', DEV_AUTH_EMAIL: 'maxgreenwald.assistant@gmail.com' },
+  });
+  const health = await p.call('/health');
+  assert.equal(health.status, 200);
+  assert.equal(health.body.google, false);
+  assert.equal(health.body.dev_auth, false);
+  const me = await p.call('/auth/me');
+  assert.equal(me.body.dev_auth, false);
+  const login = await p.call('/auth/dev', { json: { email: 'max@golfcartmap.com', expect: 'max@golfcartmap.com' } });
+  assert.equal(login.status, 403);
+  assert.equal(login.body.error, 'Dev auth is off');
+  assert.equal(login.headers.get('set-cookie'), null);
+});
+
+test('ALLOW_DEV_AUTH must be 1 or true; other values stay off even without Google secrets', async () => {
+  for (const v of ['0', 'yes', 'on']) {
+    const p = makePartner({
+      env: { ALLOW_DEV_AUTH: v, DEV_AUTH_EMAIL: 'maxgreenwald.assistant@gmail.com' },
+    });
+    const login = await p.call('/auth/dev', { json: { email: 'max@golfcartmap.com' } });
+    assert.equal(login.status, 403, v);
+    assert.equal((await p.call('/health')).body.dev_auth, false, v);
+  }
+});
+
+test('explicit ALLOW_DEV_AUTH=1 still allows local mock login when Google secrets are missing', async () => {
+  const p = makePartner();
+  const health = await p.call('/health');
+  assert.equal(health.body.dev_auth, true);
+  const login = await p.call('/auth/dev', { json: { email: 'max@golfcartmap.com', expect: 'max@golfcartmap.com' } });
+  assert.equal(login.status, 200);
+  assert.ok((login.headers.get('set-cookie') || '').startsWith('gcm_partner='));
+});

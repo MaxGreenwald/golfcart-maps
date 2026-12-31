@@ -77,3 +77,24 @@ test('partner proxy allows any origin on /public/ (the app runs at capacitor://l
   const p = read('functions/api/partner/[[path]].js');
   assert.match(p, /path\.startsWith\('\/public\/'\)[\s\S]{0,120}access-control-allow-origin', '\*'/);
 });
+
+test('assetlinks.json is valid JSON for the Android app and served as application/json', () => {
+  const a = JSON.parse(read('public/.well-known/assetlinks.json'));
+  assert.equal(a.length, 1);
+  assert.deepEqual(a[0].relation, ['delegate_permission/common.handle_all_urls']);
+  assert.equal(a[0].target.namespace, 'android_app');
+  assert.equal(a[0].target.package_name, 'com.matchimus.golfcartmaps');
+  assert.deepEqual(a[0].target.sha256_cert_fingerprints,
+    ['4C:96:A1:16:36:DF:F6:09:BF:BA:9D:07:B5:AB:94:AF:7C:4D:63:CD:A5:53:04:AD:4E:38:4F:D8:01:B2:E6:87']);
+  const m = read('public/_headers').match(/^\/\.well-known\/assetlinks\.json\n((?:[ \t]+.+\n?)+)/m);
+  assert.ok(m, 'header block present');
+  assert.match(m[1], /Content-Type: application\/json/);
+});
+
+test('Google Play link is the com.matchimus.golfcartmaps listing', () => {
+  assert.equal(AL.PLAY_STORE, 'https://play.google.com/store/apps/details?id=com.matchimus.golfcartmaps');
+  const p = read('public/p.js');
+  assert.match(p, /\/Android\/i\.test\(navigator\.userAgent[^)]*\)/);
+  assert.match(p, /AL\.PLAY_STORE/);
+  assert.match(read('public/i18n.js'), /'Get it on Google Play': 'Descárgala en Google Play'/);
+});

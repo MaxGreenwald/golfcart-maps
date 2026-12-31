@@ -1,0 +1,69 @@
+{
+ "slug": "winston-salem",
+ "region": "winstonsalem",
+ "name": "Winston-Salem",
+ "state": "NC",
+ "question_title": "Can you drive a golf cart in Winston-Salem?",
+ "answer_short": "Street-legal LSVs yes. Plain golf carts are red on this map for now. In Winston-Salem, LSVs may use roads posted 35 mph or less. North Carolina allows plain golf carts only by town or county ordinance, and Winston-Salem's rules are not drawn here yet.",
+ "golf_cart": {
+  "allowed": "limited",
+  "roads": "Only where a town ordinance allows",
+  "speed_line": "n/a",
+  "notes": "Not drawn on this map yet"
+ },
+ "lsv": {
+  "allowed": "yes",
+  "roads": "Roads posted 35 mph or less",
+  "speed_line": "35 mph",
+  "notes": "Registered and insured"
+ },
+ "rules": [
+  {
+   "topic": "LSV roads",
+   "rule": "Registered, insured LSVs on roads posted 35 mph or less; may cross faster roads at intersections",
+   "citation": "N.C.G.S. 20-121.1",
+   "source_url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_20/GS_20-121.1.html"
+  },
+  {
+   "topic": "Golf carts",
+   "rule": "Golf carts on public streets only where a town or county ordinance allows them",
+   "citation": "N.C.G.S. 160A-300.6",
+   "source_url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_160A/GS_160A-300.6.html"
+  }
+ ],
+ "banned_roads": [
+  {
+   "name": "Roads posted over 35 mph",
+   "rule": "LSVs cross only, at an intersection",
+   "crossings_ok": true
+  }
+ ],
+ "faq": [
+  {
+   "q": "Where can I drive my LSV in Winston-Salem?",
+   "a": "Roads posted 35 mph or less. Registered and insured. A town or county can still ban LSVs from a specific road, and posted signs win."
+  },
+  {
+   "q": "Can I drive a regular golf cart in Winston-Salem?",
+   "a": "No, not on this map yet. North Carolina leaves golf carts to town and county ordinances, and those are not drawn here. Cart paths tagged for golf carts still show."
+  },
+  {
+   "q": "Does this map cover all of Winston-Salem?",
+   "a": "No. It covers a box around Winston-Salem and the nearby streets. Roads outside the box are not drawn."
+  }
+ ],
+ "rental_shops": [],
+ "nearby": [],
+ "map_center": [
+  36.0703,
+  -80.2687
+ ],
+ "zoom": 15,
+ "published": "2026-12-16",
+ "last_checked": "2026-12-16",
+ "checked_by": "Golf Cart Maps",
+ "sources": [
+  "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_160A/GS_160A-300.6.html",
+  "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_20/GS_20-121.1.html"
+ ]
+}

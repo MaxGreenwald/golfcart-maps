@@ -1,0 +1,52 @@
+{
+ "poly": [
+  [
+   -90.008,
+   38.741
+  ],
+  [
+   -89.918,
+   38.741
+  ],
+  [
+   -89.918,
+   38.821
+  ],
+  [
+   -90.008,
+   38.821
+  ],
+  [
+   -90.008,
+   38.741
+  ]
+ ],
+ "bans": [],
+ "unverified": [
+  "Untagged residential, service and unclassified roads are assumed 25 mph. A road posted above the cap would show as legal until a sign or a DOT speed is added. A posted sign still wins.",
+  "This box is drawn around the town, not its city limits, so it can include unincorporated county roads. A county or town can still ban LSVs from a specific road.",
+  "An Illinois town may open streets posted 31 to 35 mph to LSVs by ordinance with signs. No such ordinance is drawn, so this map uses the 30 mph default."
+ ],
+ "sources": [
+  "625 ILCS 5/11-1426.2 https://www.ilga.gov/documents/legislation/ilcs/documents/062500050K11-1426.2.htm",
+  "625 ILCS 5/11-1426.1 https://www.ilga.gov/documents/legislation/ilcs/documents/062500050K11-1426.1.htm",
+  "OpenStreetMap",
+  "FHWA HPMS speed limits"
+ ],
+ "enforcement": {
+  "checked": "2026-12-16",
+  "result": "none_found",
+  "sources": [
+   {
+    "label": "625 ILCS 5/11-1426.2",
+    "url": "https://www.ilga.gov/documents/legislation/ilcs/documents/062500050K11-1426.2.htm"
+   },
+   {
+    "label": "625 ILCS 5/11-1426.1",
+    "url": "https://www.ilga.gov/documents/legislation/ilcs/documents/062500050K11-1426.1.htm"
+   }
+  ],
+  "note": "Batch 3 (Dec 16 2026): web search results (titles and snippets) were screened for a town LSV road ban, and none showed; town codes were not read in full. A town golf cart ordinance may exist; plain golf carts stay red here until its street list is drawn. No town road ban for LSVs was found. Posted signs do not lift a ban. A golf cart street list that is not digitized stays red for plain golf carts."
+ },
+ "status": "Added (evolution dealers, 2026-12-16)"
+}

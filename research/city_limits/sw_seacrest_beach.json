@@ -1,0 +1,55 @@
+{
+ "name": "Seacrest Beach (South Walton Golf Cart Rentals shop map, Dec 4 2026, shop note: Cannor Rent)",
+ "source": "Google My Map mid=1MhmjGNBHnBapMGvZk_m8kWItwvVQySs, KML placemark \"Seacrest Beach\"; untrusted shop data",
+ "geojson": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -86.025187,
+     30.28092
+    ],
+    [
+     -86.019843,
+     30.278799
+    ],
+    [
+     -86.016015,
+     30.284742
+    ],
+    [
+     -86.016741,
+     30.285056
+    ],
+    [
+     -86.017994,
+     30.28526
+    ],
+    [
+     -86.019269,
+     30.285649
+    ],
+    [
+     -86.021855,
+     30.286292
+    ],
+    [
+     -86.023925,
+     30.287511
+    ],
+    [
+     -86.024891,
+     30.286325
+    ],
+    [
+     -86.024983,
+     30.283431
+    ],
+    [
+     -86.025187,
+     30.28092
+    ]
+   ]
+  ]
+ }
+}

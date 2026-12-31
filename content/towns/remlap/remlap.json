@@ -1,0 +1,62 @@
+{
+ "slug": "remlap",
+ "region": "remlap",
+ "name": "Remlap",
+ "state": "AL",
+ "question_title": "Can you drive a golf cart in Remlap?",
+ "answer_short": "Roads are closed on this map. Alabama gives Remlap no statewide right to drive an LSV or a plain golf cart, and no local street list is on file.",
+ "golf_cart": {
+  "allowed": "no",
+  "roads": "Not on public roads",
+  "speed_line": "n/a",
+  "notes": "No street list on file"
+ },
+ "lsv": {
+  "allowed": "no",
+  "roads": "Not on public roads",
+  "speed_line": "n/a",
+  "notes": "No local LSV street list"
+ },
+ "rules": [
+  {
+   "topic": "State rule",
+   "rule": "Ala. Code 11-73-2: a Class 2 municipality may authorize low-speed vehicles by ordinance. It is not a statewide right, and no street list is on file here.",
+   "citation": "Ala. Code 11-73-2",
+   "source_url": "https://law.justia.com/codes/alabama/title-11/title-2/chapter-73/section-11-73-2/"
+  }
+ ],
+ "banned_roads": [
+  {
+   "name": "Public roads",
+   "rule": "Closed on this map until an official street list is drawn",
+   "crossings_ok": false
+  }
+ ],
+ "faq": [
+  {
+   "q": "Where can I drive my LSV in Remlap?",
+   "a": "Not on public roads. No local LSV street list. A town or county can still ban LSVs from a specific road, and posted signs win."
+  },
+  {
+   "q": "Can I drive a golf cart in Remlap?",
+   "a": "Not on this map. A local ordinance and a street list would be required, and none is drawn here."
+  },
+  {
+   "q": "Does this map cover all of Remlap?",
+   "a": "No. It covers a box around Remlap and the nearby streets. Roads outside the box are not drawn."
+  }
+ ],
+ "rental_shops": [],
+ "nearby": [],
+ "map_center": [
+  33.7668,
+  -86.6328
+ ],
+ "zoom": 15,
+ "published": "2026-12-17",
+ "last_checked": "2026-12-17",
+ "checked_by": "Golf Cart Maps",
+ "sources": [
+  "https://law.justia.com/codes/alabama/title-11/title-2/chapter-73/section-11-73-2/"
+ ]
+}

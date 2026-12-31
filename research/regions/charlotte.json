@@ -1,0 +1,62 @@
+{
+ "poly": [
+  [
+   -80.907,
+   35.18
+  ],
+  [
+   -80.817,
+   35.18
+  ],
+  [
+   -80.817,
+   35.26
+  ],
+  [
+   -80.907,
+   35.26
+  ],
+  [
+   -80.907,
+   35.18
+  ]
+ ],
+ "bans": [],
+ "unverified": [
+  "Charlotte-Mecklenburg Police guidance: Charlotte has no golf cart ordinance, so golf carts may only cross streets. Street lists that open roads to golf carts are not drawn yet.",
+  "Untagged residential, service and unclassified roads are assumed 25 mph. A road posted above the cap would show as legal until a sign or a DOT speed is added. A posted sign still wins.",
+  "This box is drawn around the town, not its city limits, so it can include unincorporated county roads. A county or town can still ban LSVs from a specific road."
+ ],
+ "sources": [
+  "N.C.G.S. 20-121.1 https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_20/GS_20-121.1.html",
+  "N.C.G.S. 160A-300.6 https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_160A/GS_160A-300.6.html",
+  "N.C.G.S. 153A-245 https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_153A/GS_153A-245.html",
+  "Charlotte local golf cart rules https://www.charlottenc.gov/files/assets/police/v/1/documents/pvhdocs/geninfo_non-pvhtranspo.pdf",
+  "OpenStreetMap",
+  "FHWA HPMS speed limits"
+ ],
+ "enforcement": {
+  "checked": "2026-12-16",
+  "result": "none_found",
+  "sources": [
+   {
+    "label": "N.C.G.S. 20-121.1",
+    "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_20/GS_20-121.1.html"
+   },
+   {
+    "label": "N.C.G.S. 160A-300.6",
+    "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_160A/GS_160A-300.6.html"
+   },
+   {
+    "label": "N.C.G.S. 153A-245",
+    "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_153A/GS_153A-245.html"
+   },
+   {
+    "label": "Charlotte local golf cart rules",
+    "url": "https://www.charlottenc.gov/files/assets/police/v/1/documents/pvhdocs/geninfo_non-pvhtranspo.pdf"
+   }
+  ],
+  "note": "Charlotte-Mecklenburg Police guidance: Charlotte has no golf cart ordinance, so golf carts may only cross streets. No town road ban for LSVs was found. Posted signs do not lift a ban. A golf cart street list that is not digitized stays red for plain golf carts."
+ },
+ "status": "Added (evolution dealers, 2026-12-16)"
+}

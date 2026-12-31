@@ -7,6 +7,9 @@ content/videos.json is the map. One line adds a video:
 Then run scripts/fetch_video_meta.py so content/video_meta.json picks up the title,
 description, thumbnail and upload date from YouTube. A slug with no line renders
 the same HTML it does without this module.
+
+content/video_meta.json stores YouTube's YYYY-MM-DD upload date. VideoObject
+uploadDate adds midnight UTC so the value is ISO-8601 with a timezone.
 """
 import datetime, json, os, re
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
@@ -151,6 +154,11 @@ def video_head():
     return HEAD
 
 
+def upload_datetime(date):
+    """Turn YouTube's YYYY-MM-DD into ISO-8601 with a timezone for VideoObject."""
+    return normalize_upload_date(date)
+
+
 def video_ld(video):
     vid = video["id"]
     return {
@@ -159,7 +167,7 @@ def video_ld(video):
         "name": video["title"],
         "description": video["description"],
         "thumbnailUrl": video["thumbnailUrl"],
-        "uploadDate": video["uploadDate"],
+        "uploadDate": upload_datetime(video["uploadDate"]),
         "embedUrl": f"https://www.youtube-nocookie.com/embed/{vid}",
         "contentUrl": f"https://www.youtube.com/watch?v={vid}",
     }

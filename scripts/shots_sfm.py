@@ -7,7 +7,7 @@ with sync_playwright() as p:
   b=p.chromium.launch();c=b.new_context(viewport={'width':390,'height':844},device_scale_factor=2,has_touch=True,is_mobile=True);pg=c.new_page()
   pg.goto(url('sandiego','sd'));pg.wait_for_function('window.ready===true',timeout=60000);pg.wait_for_timeout(2000)
   print('idle useme',pg.is_visible('#useme'),'chg in chips',pg.locator('#chips #cChg').count());pg.screenshot(path=S+'sfm_idle.png')
-  pg.evaluate('setMenu(true)');pg.wait_for_timeout(800);print('settings',pg.is_visible('#setPanel'),pg.is_visible('#cChg'),pg.inner_text('#rnote')[:60]);pg.screenshot(path=S+'sfm_settings.png')
+  pg.evaluate('setMenu(true)');pg.wait_for_timeout(800);print('settings',pg.is_visible('#setPanel'),pg.is_visible('#cChg'),pg.inner_text('#vehTitle'));pg.screenshot(path=S+'sfm_settings.png')
   print('settings above tips',pg.evaluate("document.getElementById('setPanel').nextElementSibling.id"),'cSet gone',pg.locator('#cSet').count()==0);pg.evaluate("setSnap('collapsed');0");pg.wait_for_timeout(500)
   pg.focus('#qf');pg.wait_for_timeout(500);print('planning useme',pg.is_visible('#useme'),pg.inner_text('#useme'));pg.screenshot(path=S+'sfm_planning.png')
   pg.evaluate("document.activeElement.blur()")

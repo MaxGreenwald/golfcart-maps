@@ -19,7 +19,8 @@
   "Town of Pawleys Island golf cart and LSV rules https://www.townofpawleysisland.com/golf-cart-restrictions/",
   "Georgetown County Sheriff: golf cart rules https://www.gcsheriff.org/blog/21210525-gcso-know-the-rules-for-golf-carts-and-the-beach/",
   "OpenStreetMap",
-  "FHWA HPMS speed limits"
+  "FHWA HPMS speed limits",
+  "S.C. Code 56-2-90 https://www.scstatehouse.gov/code/t56c002.php"
  ],
  "enforcement": {
   "checked": "2026-10-22",
@@ -36,5 +37,12 @@
   ],
   "note": "Local ordinance sources checked in the regions-25-batch research (Oct 22 2026); bans/rules recorded into this region. Posted signs never lift a ban."
  },
- "status": "Added (regions-25-batch, 2026-10-22)"
+ "status": "Added (regions-25-batch, 2026-10-22)",
+ "cart_only_bans": [
+  {
+   "names": "^US 17 Business$",
+   "url": "https://www.gcsheriff.org/blog/21210525-gcso-know-the-rules-for-golf-carts-and-the-beach/",
+   "label": "Georgetown County Sheriff: US 17 Business in Murrells Inlet (by the MarshWalk) is a primary highway, so golf carts may not drive on it, only cross (S.C. Code 56-2-90(D))"
+  }
+ ]
 }

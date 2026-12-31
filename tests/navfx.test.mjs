@@ -28,6 +28,7 @@ test('arrive: once per trip, again after a new trip', () => {
   X.resetTrip();
   assert.equal(X.arrive(trip, { place: 'Crystal Pier' }), true);
   off();
+  X.stopAudio();
   assert.deepEqual(seen, ['Crystal Pier', 'Crystal Pier']);
 });
 

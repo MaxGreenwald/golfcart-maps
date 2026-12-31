@@ -213,10 +213,13 @@ def check_video_object(page, typ, node):
 def check_organization(page, typ, node):
     if not is_text(node.get("name")):
         miss(page, typ, "name", FMT_TEXT)
-    if not is_url(node.get("url")):
+    if "url" in node and not is_url(node.get("url")):
         miss(page, typ, "url", FMT_URL)
-    if "logo" in node and not is_url(node.get("logo")):
-        miss(page, typ, "logo", FMT_URL)
+    if "logo" in node:
+        logo = node.get("logo")
+        logo_ok = is_url(logo) or (isinstance(logo, dict) and is_url(logo.get("url")))
+        if not logo_ok:
+            miss(page, typ, "logo", FMT_URL)
 
 
 def check_website(page, typ, node):
@@ -319,7 +322,41 @@ def check_offer_type(page, typ, node):
     check_offer(page, typ, "price", node)
 
 
+def check_article(page, typ, node):
+    if not is_text(node.get("headline")):
+        miss(page, typ, "headline", FMT_TEXT)
+    for field in ("datePublished", "dateModified"):
+        if field in node and not is_date_or_datetime(node.get(field)):
+            miss(page, typ, field, FMT_DATE_OR_DT)
+
+
+def check_dataset(page, typ, node):
+    if not is_text(node.get("name")):
+        miss(page, typ, "name", FMT_TEXT)
+    if not is_text(node.get("description")):
+        miss(page, typ, "description", FMT_TEXT)
+    if "url" in node and not is_url(node.get("url")):
+        miss(page, typ, "url", FMT_URL)
+    for field in ("datePublished", "dateModified"):
+        if field in node and not is_date_or_datetime(node.get(field)):
+            miss(page, typ, field, FMT_DATE_OR_DT)
+
+
+def check_place(page, typ, node):
+    if not is_text(node.get("name")):
+        miss(page, typ, "name", FMT_TEXT)
+
+
+def check_image_object(page, typ, node):
+    if not is_url(node.get("url")):
+        miss(page, typ, "url", FMT_URL)
+
+
 TYPE_CHECKS = {
+    "Article": check_article,
+    "Dataset": check_dataset,
+    "Place": check_place,
+    "ImageObject": check_image_object,
     "VideoObject": check_video_object,
     "Organization": check_organization,
     "WebSite": check_website,

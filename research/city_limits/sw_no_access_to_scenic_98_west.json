@@ -1,0 +1,35 @@
+{
+ "name": "No Access to Scenic 98 (west) (South Walton Golf Cart Rentals shop map, Dec 4 2026, shop note: Cannot Rent)",
+ "source": "Google My Map mid=1MhmjGNBHnBapMGvZk_m8kWItwvVQySs, KML placemark \"No Access to Scenic 98\"; untrusted shop data",
+ "geojson": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -86.348551,
+     30.376435
+    ],
+    [
+     -86.348722,
+     30.37252
+    ],
+    [
+     -86.334346,
+     30.370169
+    ],
+    [
+     -86.335004,
+     30.377421
+    ],
+    [
+     -86.344846,
+     30.376299
+    ],
+    [
+     -86.348551,
+     30.376435
+    ]
+   ]
+  ]
+ }
+}

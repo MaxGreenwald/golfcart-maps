@@ -1,0 +1,69 @@
+{
+ "slug": "gloucester-va",
+ "region": "gloucesterva",
+ "name": "Gloucester",
+ "state": "VA",
+ "question_title": "Can you drive a golf cart in Gloucester?",
+ "answer_short": "Street-legal LSVs yes. Plain golf carts are red here until town rules are drawn. In Gloucester, LSVs may use roads posted 35 mph or less. Virginia allows plain golf carts only on highways a county, city or town has designated by ordinance.",
+ "golf_cart": {
+  "allowed": "limited",
+  "roads": "Only where the town or county allows",
+  "speed_line": "n/a",
+  "notes": "Not drawn on this map yet"
+ },
+ "lsv": {
+  "allowed": "yes",
+  "roads": "Roads posted 35 mph or less",
+  "speed_line": "35 mph",
+  "notes": "Registered and insured"
+ },
+ "rules": [
+  {
+   "topic": "LSV roads",
+   "rule": "LSVs on highways posted 35 mph or less; they may cross faster highways",
+   "citation": "Va. Code 46.2-908.3",
+   "source_url": "https://law.lis.virginia.gov/vacode/title46.2/chapter8/section46.2-908.3/"
+  },
+  {
+   "topic": "Golf carts",
+   "rule": "Golf carts only on highways a county, city or town designates by ordinance",
+   "citation": "Va. Code 46.2-916.2",
+   "source_url": "https://law.lis.virginia.gov/vacode/title46.2/chapter8/section46.2-916.2/"
+  }
+ ],
+ "banned_roads": [
+  {
+   "name": "Roads posted over 35 mph",
+   "rule": "LSVs cross only, at an intersection",
+   "crossings_ok": true
+  }
+ ],
+ "faq": [
+  {
+   "q": "Where can I drive my LSV in Gloucester?",
+   "a": "Roads posted 35 mph or less. Registered and insured. A town or county can still ban LSVs from a specific road, and posted signs win."
+  },
+  {
+   "q": "Can I drive a regular golf cart in Gloucester?",
+   "a": "No, not on this map yet. Virginia allows plain golf carts only on highways a county, city or town has designated by ordinance. The town's own rules are not drawn here. Cart paths tagged for golf carts still show."
+  },
+  {
+   "q": "Does this map cover all of Gloucester?",
+   "a": "No. It covers a box around Gloucester and the nearby streets. Roads outside the box are not drawn."
+  }
+ ],
+ "rental_shops": [],
+ "nearby": [],
+ "map_center": [
+  37.394,
+  -76.5289
+ ],
+ "zoom": 15,
+ "published": "2026-12-16",
+ "last_checked": "2026-12-16",
+ "checked_by": "Golf Cart Maps",
+ "sources": [
+  "https://law.lis.virginia.gov/vacode/title46.2/chapter8/section46.2-908.3/",
+  "https://law.lis.virginia.gov/vacode/title46.2/chapter8/section46.2-916.2/"
+ ]
+}

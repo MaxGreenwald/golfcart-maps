@@ -78,6 +78,21 @@ def no_prompt(page):
     )
 
 
+CHAT = ("usemessages.com", "hubspot.com/conversations", "hs-banner.com/chat")
+
+
+def chat(hits):
+    return any(any(part in url for part in CHAT) for url in hits)
+
+
+def open_map(context, path):
+    page = context.new_page()
+    hits = arm(page)
+    page.goto(ORIGIN + path, wait_until="domcontentloaded")
+    page.wait_for_function("window.__gcmHs !== undefined", timeout=8000)
+    return page, hits
+
+
 def open_public(context, path):
     page = context.new_page()
     hits = arm(page)
@@ -115,15 +130,26 @@ with sync_playwright() as p:
     ck("town requests the portal script", portal(town_hits))
     ck("town has no site consent prompt", no_prompt(town))
 
-    map_page, map_hits = open_public(context, "/map")
+    map_page, map_hits = open_map(context, "/map")
     try:
         map_page.wait_for_function("window.ready===true", timeout=120000)
         ck("map still boots", True)
     except Exception as err:
         fail("map still boots", str(err))
     ck("map requests /hubspot.js", asked(map_hits, "/hubspot.js"))
-    ck("map requests the portal script", portal(map_hits))
+    ck("map does not request the portal script (no chat widget)", not portal(map_hits))
+    ck("map has no loader element", map_page.evaluate("document.getElementById('hs-script-loader')") is None)
     ck("map has no site consent prompt", no_prompt(map_page))
+
+    qr, qr_hits = open_map(context, "/map/grandstrand?src=qr&shop=beach-golf-cart-rentals")
+    qr.wait_for_timeout(1500)
+    ck("QR map requests /hubspot.js", asked(qr_hits, "/hubspot.js"))
+    ck("QR map does not request the portal script (no chat widget)", not portal(qr_hits))
+    ck("QR map requests no HubSpot chat script", not chat(qr_hits), [u for u in qr_hits if chat([u])])
+    ck("QR map has no chat widget frame", qr.locator("#hubspot-messages-iframe-container").count() == 0)
+
+    shop, shop_hits = open_public(context, "/for-rental-shops")
+    ck("rental shop page requests the portal script", portal(shop_hits))
 
     partner = context.new_page()
     partner_hits = arm(partner)

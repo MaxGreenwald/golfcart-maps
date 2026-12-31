@@ -81,6 +81,7 @@
     'That was the last stop.': 'Esa fue la última parada.',
     'Open in the Golf Cart Maps app': 'Abrir en la app Golf Cart Maps',
     'Get it on the App Store': 'Descárgala en el App Store',
+    'Get it on Google Play': 'Descárgala en Google Play',
     'Missing shop': 'Falta la tienda', 'This link needs a shop name on the end.': 'A este enlace le falta el nombre de la tienda al final.',
     'Shop not found': 'No encontramos la tienda', 'That link doesn’t match a rental shop.': 'Ese enlace no es de una tienda de renta.',
     'Street-legal LSV rules: roads up to 35 mph.': 'Reglas para LSV legal en calle: calles de hasta 35 mph.',

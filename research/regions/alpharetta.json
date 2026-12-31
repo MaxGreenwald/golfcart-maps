@@ -1,0 +1,51 @@
+{
+ "poly": [
+  [
+   -84.35,
+   34.021
+  ],
+  [
+   -84.26,
+   34.021
+  ],
+  [
+   -84.26,
+   34.101
+  ],
+  [
+   -84.35,
+   34.101
+  ],
+  [
+   -84.35,
+   34.021
+  ]
+ ],
+ "bans": [],
+ "unverified": [
+  "Untagged residential, service and unclassified roads are assumed 25 mph. A road posted above the cap would show as legal until a sign or a DOT speed is added. A posted sign still wins.",
+  "This box is drawn around the town, not its city limits, so it can include unincorporated county roads. A county or town can still ban LSVs from a specific road."
+ ],
+ "sources": [
+  "O.C.G.A. 40-6-362 https://law.justia.com/codes/georgia/title-40/chapter-6/article-13/part-1/section-40-6-362/",
+  "O.C.G.A. 40-6-331 https://law.justia.com/codes/georgia/title-40/chapter-6/article-13/part-1/section-40-6-331/",
+  "OpenStreetMap",
+  "FHWA HPMS speed limits"
+ ],
+ "enforcement": {
+  "checked": "2026-12-16",
+  "result": "none_found",
+  "sources": [
+   {
+    "label": "O.C.G.A. 40-6-362",
+    "url": "https://law.justia.com/codes/georgia/title-40/chapter-6/article-13/part-1/section-40-6-362/"
+   },
+   {
+    "label": "O.C.G.A. 40-6-331",
+    "url": "https://law.justia.com/codes/georgia/title-40/chapter-6/article-13/part-1/section-40-6-331/"
+   }
+  ],
+  "note": "The Dec 16 search results (titles and snippets) did not show a town golf cart ordinance or LSV road ban; town codes were not read in full. No town road ban for LSVs was found. Posted signs do not lift a ban. A golf cart street list that is not digitized stays red for plain golf carts."
+ },
+ "status": "Added (evolution dealers, 2026-12-16)"
+}

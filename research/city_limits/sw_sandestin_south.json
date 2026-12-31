@@ -1,0 +1,55 @@
+{
+ "name": "Sandestin Resort (south) (South Walton Golf Cart Rentals shop map, Dec 4 2026, shop note: Cannot Rent)",
+ "source": "Google My Map mid=1MhmjGNBHnBapMGvZk_m8kWItwvVQySs, KML placemark \"Sandestin Resort\"; untrusted shop data",
+ "geojson": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -86.330858,
+     30.377444
+    ],
+    [
+     -86.335343,
+     30.376815
+    ],
+    [
+     -86.334721,
+     30.373668
+    ],
+    [
+     -86.334699,
+     30.369965
+    ],
+    [
+     -86.314744,
+     30.365022
+    ],
+    [
+     -86.316246,
+     30.369766
+    ],
+    [
+     -86.318982,
+     30.37146
+    ],
+    [
+     -86.32175,
+     30.372488
+    ],
+    [
+     -86.323287,
+     30.378113
+    ],
+    [
+     -86.328086,
+     30.37774
+    ],
+    [
+     -86.330858,
+     30.377444
+    ]
+   ]
+  ]
+ }
+}
