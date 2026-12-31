@@ -1,0 +1,51 @@
+{
+ "poly": [
+  [
+   -88.23,
+   36.79
+  ],
+  [
+   -88.09,
+   36.79
+  ],
+  [
+   -88.09,
+   36.91
+  ],
+  [
+   -88.23,
+   36.91
+  ],
+  [
+   -88.23,
+   36.79
+  ]
+ ],
+ "bans": [],
+ "unverified": [
+  "Untagged residential, service and unclassified roads are assumed 25 mph. A road posted above the cap would show as legal until a sign or a DOT speed is added. A posted sign still wins.",
+  "This box is drawn around the town, not its city limits, so it can include unincorporated county roads. A county or town can still ban LSVs from a specific road."
+ ],
+ "sources": [
+  "KRS 189.282 https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=6359",
+  "KRS 189.286 https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=50004",
+  "OpenStreetMap",
+  "FHWA HPMS speed limits"
+ ],
+ "enforcement": {
+  "checked": "2026-12-31",
+  "result": "none_found",
+  "sources": [
+   {
+    "label": "KRS 189.282",
+    "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=6359"
+   },
+   {
+    "label": "KRS 189.286",
+    "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=50004"
+   }
+  ],
+  "note": "Outside-town dealer batch 4 (Dec 31 2026): Kentucky state rules apply (LSVs on roads posted 35 mph or less under KRS 189.282; plain golf carts only on roads named by local ordinance under KRS 189.286). No Kentucky Lake LSV road ban was found; plain golf carts stay red."
+ },
+ "status": "Added (outside-town dealers batch 4, 2026-12-31)"
+}

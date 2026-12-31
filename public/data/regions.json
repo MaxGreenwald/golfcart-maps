@@ -9815,5 +9815,245 @@
   "cover": "Muskegon and the streets around it only, not all of Muskegon County. Pick another city in the menu above.",
   "slug": "muskegon",
   "beta": true
+ },
+ {
+  "id": "appleton",
+  "name": "Appleton, WI",
+  "short": "Appleton",
+  "state": "WI",
+  "center": [
+   44.2619,
+   -88.4154
+  ],
+  "zoom": 13,
+  "bbox": [
+   44.222,
+   -88.465,
+   44.302,
+   -88.365
+  ],
+  "cover": "Appleton and the streets around it only, not all of Outagamie County. Pick another city in the menu above.",
+  "slug": "appleton",
+  "beta": true
+ },
+ {
+  "id": "deforest",
+  "name": "DeForest, WI",
+  "short": "DeForest",
+  "state": "WI",
+  "center": [
+   43.2478,
+   -89.3437
+  ],
+  "zoom": 13,
+  "bbox": [
+   43.208,
+   -89.389,
+   43.288,
+   -89.299
+  ],
+  "cover": "DeForest and the streets around it only, not all of Dane County. Pick another city in the menu above.",
+  "slug": "deforest",
+  "beta": true
+ },
+ {
+  "id": "easttroy",
+  "name": "East Troy, WI",
+  "short": "East Troy",
+  "state": "WI",
+  "center": [
+   42.7853,
+   -88.4051
+  ],
+  "zoom": 13,
+  "bbox": [
+   42.745,
+   -88.45,
+   42.825,
+   -88.36
+  ],
+  "cover": "East Troy and the streets around it only, not all of Walworth County. Pick another city in the menu above.",
+  "slug": "easttroy",
+  "beta": true
+ },
+ {
+  "id": "fonddulac",
+  "name": "Fond du Lac, WI",
+  "short": "Fond du Lac",
+  "state": "WI",
+  "center": [
+   43.775,
+   -88.4388
+  ],
+  "zoom": 13,
+  "bbox": [
+   43.735,
+   -88.485,
+   43.815,
+   -88.395
+  ],
+  "cover": "Fond du Lac and the streets around it only, not all of Fond du Lac County. Pick another city in the menu above.",
+  "slug": "fonddulac",
+  "beta": true
+ },
+ {
+  "id": "oxfordwi",
+  "name": "Oxford, WI",
+  "short": "Oxford",
+  "state": "WI",
+  "center": [
+   43.7811,
+   -89.5704
+  ],
+  "zoom": 13,
+  "bbox": [
+   43.741,
+   -89.615,
+   43.821,
+   -89.525
+  ],
+  "cover": "Oxford and the streets around it only, not all of Marquette County. Pick another city in the menu above.",
+  "slug": "oxfordwi",
+  "beta": true
+ },
+ {
+  "id": "congers",
+  "name": "Congers, NY",
+  "short": "Congers",
+  "state": "NY",
+  "center": [
+   41.1506,
+   -73.9454
+  ],
+  "zoom": 13,
+  "bbox": [
+   41.111,
+   -73.99,
+   41.191,
+   -73.9
+  ],
+  "cover": "Congers and the streets around it only, not all of Rockland County. Pick another city in the menu above.",
+  "slug": "congers",
+  "beta": true,
+  "rule": {
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "The New York DMV says a golf cart cannot be registered or driven on public streets. Congers's own golf cart rules are not drawn on this map yet, so plain golf carts stay red here.",
+    "cite": "NY DMV unregistered vehicles: a golf cart cannot be registered or driven on New York streets.",
+    "url": "https://dmv.ny.gov/registration/electric-scooters-and-bicycles-and-other-unregistered-vehicles"
+   }
+  }
+ },
+ {
+  "id": "lakegeorge",
+  "name": "Lake George, NY",
+  "short": "Lake George",
+  "state": "NY",
+  "center": [
+   43.4262,
+   -73.7123
+  ],
+  "zoom": 13,
+  "bbox": [
+   43.386,
+   -73.758,
+   43.466,
+   -73.666
+  ],
+  "cover": "Lake George and the streets around it only, not all of Warren County. Pick another city in the menu above.",
+  "slug": "lakegeorge",
+  "beta": true,
+  "rule": {
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "The New York DMV says a golf cart cannot be registered or driven on public streets. Lake George's own golf cart rules are not drawn on this map yet, so plain golf carts stay red here.",
+    "cite": "NY DMV unregistered vehicles: a golf cart cannot be registered or driven on New York streets.",
+    "url": "https://dmv.ny.gov/registration/electric-scooters-and-bicycles-and-other-unregistered-vehicles"
+   }
+  }
+ },
+ {
+  "id": "newportnews",
+  "name": "Newport News, VA",
+  "short": "Newport News",
+  "state": "VA",
+  "center": [
+   36.9804,
+   -76.4297
+  ],
+  "zoom": 13,
+  "bbox": [
+   36.945,
+   -76.475,
+   37.025,
+   -76.385
+  ],
+  "cover": "Newport News and the streets around it only, not all of Hampton Roads. Pick another city in the menu above.",
+  "slug": "newportnews",
+  "beta": true,
+  "rule": {
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "Virginia allows plain golf carts only on highways a county, city or town has designated by ordinance. Newport News's own golf cart rules are not drawn on this map yet, so plain golf carts stay red here.",
+    "cite": "Va. Code 46.2-916.2: golf carts only on highways a county, city or town designates by ordinance.",
+    "url": "https://law.lis.virginia.gov/vacode/title46.2/chapter8/section46.2-916.2/"
+   }
+  }
+ },
+ {
+  "id": "kentuckylake",
+  "name": "Kentucky Lake, KY",
+  "short": "Kentucky Lake",
+  "state": "KY",
+  "center": [
+   36.85,
+   -88.15
+  ],
+  "zoom": 12,
+  "bbox": [
+   36.79,
+   -88.23,
+   36.91,
+   -88.09
+  ],
+  "cover": "Kentucky Lake and the streets around it only, not all of Marshall and Trigg Counties. Pick another city in the menu above.",
+  "slug": "kentuckylake",
+  "beta": true,
+  "rule": {
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "Kentucky allows plain golf carts only on roads a local ordinance names, with a permit. Kentucky Lake's own golf cart rules are not drawn on this map yet, so plain golf carts stay red here.",
+    "cite": "KRS 189.286: golf carts only on roads a local ordinance names, with a permit and inspection.",
+    "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=50004"
+   }
+  }
+ },
+ {
+  "id": "saco",
+  "name": "Saco, ME",
+  "short": "Saco",
+  "state": "ME",
+  "center": [
+   43.5009,
+   -70.4428
+  ],
+  "zoom": 13,
+  "bbox": [
+   43.465,
+   -70.505,
+   43.545,
+   -70.431
+  ],
+  "cover": "Saco and the streets around it only, not all of York County. Pick another city in the menu above.",
+  "slug": "saco",
+  "beta": true
  }
 ]

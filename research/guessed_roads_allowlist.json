@@ -24744,6 +24744,102 @@
    "known_mph": 35,
    "status": "unreviewed",
    "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "appleton",
+   "road": "West Evergreen Drive",
+   "at": [
+    44.30107,
+    -88.42901
+   ],
+   "assumed_mi": 1.1,
+   "known_mph": 35,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "easttroy",
+   "road": "Bowers Road",
+   "at": [
+    42.75652,
+    -88.44574
+   ],
+   "assumed_mi": 1.31,
+   "known_mph": 45,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "fonddulac",
+   "road": "Lakeshore Drive",
+   "at": [
+    43.80709,
+    -88.47347
+   ],
+   "assumed_mi": 0.2,
+   "known_mph": 50,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "saco",
+   "road": "Industrial Park Road",
+   "at": [
+    43.5273,
+    -70.44673
+   ],
+   "assumed_mi": 0.5,
+   "known_mph": 40,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "saco",
+   "road": "Landry Street",
+   "at": [
+    43.46477,
+    -70.47592
+   ],
+   "assumed_mi": 0.39,
+   "known_mph": 35,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "saco",
+   "road": "Main Street",
+   "at": [
+    43.49695,
+    -70.47473
+   ],
+   "assumed_mi": 1.26,
+   "known_mph": 35,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "saco",
+   "road": "Morin Street",
+   "at": [
+    43.47178,
+    -70.48982
+   ],
+   "assumed_mi": 0.05,
+   "known_mph": 35,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "saco",
+   "road": "Mountain Road",
+   "at": [
+    43.47506,
+    -70.49482
+   ],
+   "assumed_mi": 0.07,
+   "known_mph": 35,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
   }
  ],
  "enforcement_hits": [
