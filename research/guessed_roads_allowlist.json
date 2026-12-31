@@ -24084,6 +24084,498 @@
    "known_mph": 35,
    "status": "unreviewed",
    "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "carrollton",
+   "road": "Cottage Hill Road",
+   "at": [
+    33.55499,
+    -85.07881
+   ],
+   "assumed_mi": 0.31,
+   "known_mph": 35,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "carrollton",
+   "road": "Lovvorn Road",
+   "at": [
+    33.58083,
+    -85.10584
+   ],
+   "assumed_mi": 0.42,
+   "known_mph": 45,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "carrollton",
+   "road": "Shady Grove Road",
+   "at": [
+    33.64032,
+    -85.02761
+   ],
+   "assumed_mi": 3.85,
+   "known_mph": 45,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "chocowinity",
+   "road": "Washington Street",
+   "at": [
+    35.54811,
+    -77.06187
+   ],
+   "assumed_mi": 0.17,
+   "known_mph": 35,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "covington",
+   "road": "Access Road",
+   "at": [
+    33.60638,
+    -83.87832
+   ],
+   "assumed_mi": 0.05,
+   "known_mph": 45,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "covington",
+   "road": "City Pond Road",
+   "at": [
+    33.61912,
+    -83.84958
+   ],
+   "assumed_mi": 1.2,
+   "known_mph": 35,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "covington",
+   "road": "Elm Street Northeast",
+   "at": [
+    33.5994,
+    -83.85843
+   ],
+   "assumed_mi": 0.18,
+   "known_mph": 35,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "covington",
+   "road": "Emory Street",
+   "at": [
+    33.59371,
+    -83.86377
+   ],
+   "assumed_mi": 0.24,
+   "known_mph": 45,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "covington",
+   "road": "Geiger Street Northwest",
+   "at": [
+    33.6099,
+    -83.87459
+   ],
+   "assumed_mi": 0.47,
+   "known_mph": 35,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "covington",
+   "road": "Herring Street Northwest",
+   "at": [
+    33.60481,
+    -83.86585
+   ],
+   "assumed_mi": 0.16,
+   "known_mph": 40,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "covington",
+   "road": "Washington Street Southwest",
+   "at": [
+    33.59606,
+    -83.86036
+   ],
+   "assumed_mi": 0.23,
+   "known_mph": 45,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "covington",
+   "road": "Williams Street Northeast",
+   "at": [
+    33.60095,
+    -83.85125
+   ],
+   "assumed_mi": 0.29,
+   "known_mph": 35,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "goldsboro",
+   "road": "Claridge Nursery Road",
+   "at": [
+    35.40423,
+    -78.02252
+   ],
+   "assumed_mi": 0.18,
+   "known_mph": 55,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "goldsboro",
+   "road": "North Herman Street",
+   "at": [
+    35.38206,
+    -77.98293
+   ],
+   "assumed_mi": 0.21,
+   "known_mph": 35,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "goldsboro",
+   "road": "Peterson Avenue",
+   "at": [
+    35.35317,
+    -77.97204
+   ],
+   "assumed_mi": 0.48,
+   "known_mph": 35,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "goldsboro",
+   "road": "Salem Church Road",
+   "at": [
+    35.41817,
+    -77.99717
+   ],
+   "assumed_mi": 1.44,
+   "known_mph": 45,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "goldsboro",
+   "road": "Wright Avenue",
+   "at": [
+    35.36578,
+    -77.95804
+   ],
+   "assumed_mi": 0.01,
+   "known_mph": 35,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "hollysprings",
+   "road": "Avent Ferry Road",
+   "at": [
+    35.65292,
+    -78.83518
+   ],
+   "assumed_mi": 0.79,
+   "known_mph": 35,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "hollysprings",
+   "road": "Herbert Akins Road",
+   "at": [
+    35.62437,
+    -78.80376
+   ],
+   "assumed_mi": 0.05,
+   "known_mph": 45,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "hollysprings",
+   "road": "Honeycutt Road",
+   "at": [
+    35.62072,
+    -78.85689
+   ],
+   "assumed_mi": 1.23,
+   "known_mph": 45,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "hollysprings",
+   "road": "Midhope Drive",
+   "at": [
+    35.67993,
+    -78.79619
+   ],
+   "assumed_mi": 0.05,
+   "known_mph": 45,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "hollysprings",
+   "road": "Old Holly Springs Apex Road",
+   "at": [
+    35.68231,
+    -78.863
+   ],
+   "assumed_mi": 0.52,
+   "known_mph": 45,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "hollysprings",
+   "road": "Stewart Street",
+   "at": [
+    35.62161,
+    -78.79263
+   ],
+   "assumed_mi": 0.31,
+   "known_mph": 45,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "inverness",
+   "road": "South Old Floral City Road",
+   "at": [
+    28.81046,
+    -82.2959
+   ],
+   "assumed_mi": 0.16,
+   "known_mph": 35,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "kenly",
+   "road": "East 2nd Street",
+   "at": [
+    35.59052,
+    -78.1207
+   ],
+   "assumed_mi": 0.14,
+   "known_mph": 45,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "kenly",
+   "road": "Johnston Parkway",
+   "at": [
+    35.58164,
+    -78.14755
+   ],
+   "assumed_mi": 0.06,
+   "known_mph": 55,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "kenly",
+   "road": "Piney Grove Church Road",
+   "at": [
+    35.55891,
+    -78.08249
+   ],
+   "assumed_mi": 0.91,
+   "known_mph": 55,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "rocklin",
+   "road": "Berry Street",
+   "at": [
+    38.75947,
+    -121.26539
+   ],
+   "assumed_mi": 0.02,
+   "known_mph": 35,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "rocklin",
+   "road": "Delmar Avenue",
+   "at": [
+    38.81196,
+    -121.21945
+   ],
+   "assumed_mi": 0.02,
+   "known_mph": 35,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "rocklin",
+   "road": "Farrier Road",
+   "at": [
+    38.81378,
+    -121.27302
+   ],
+   "assumed_mi": 0.1,
+   "known_mph": 35,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "rocklin",
+   "road": "Granite Drive",
+   "at": [
+    38.80658,
+    -121.20701
+   ],
+   "assumed_mi": 0.27,
+   "known_mph": 40,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "rocklin",
+   "road": "Medical Plaza Drive",
+   "at": [
+    38.76406,
+    -121.2444
+   ],
+   "assumed_mi": 0.21,
+   "known_mph": 40,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "rocklin",
+   "road": "Painted Pony Lane",
+   "at": [
+    38.82907,
+    -121.2637
+   ],
+   "assumed_mi": 0.15,
+   "known_mph": 35,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "rocklin",
+   "road": "Reserve Drive",
+   "at": [
+    38.7667,
+    -121.27108
+   ],
+   "assumed_mi": 0.03,
+   "known_mph": 35,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "rocklin",
+   "road": "Rocklin Road",
+   "at": [
+    38.78859,
+    -121.20463
+   ],
+   "assumed_mi": 0.15,
+   "known_mph": 40,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "rocklin",
+   "road": "Rocky Ridge Drive",
+   "at": [
+    38.75295,
+    -121.24272
+   ],
+   "assumed_mi": 0.01,
+   "known_mph": 40,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "rocklin",
+   "road": "Sierra Meadows Drive",
+   "at": [
+    38.79185,
+    -121.22257
+   ],
+   "assumed_mi": 0.09,
+   "known_mph": 35,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "rocklin",
+   "road": "Stone Point Drive",
+   "at": [
+    38.75791,
+    -121.25202
+   ],
+   "assumed_mi": 0.04,
+   "known_mph": 35,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "rocklin",
+   "road": "Sunset Boulevard",
+   "at": [
+    38.77999,
+    -121.23973
+   ],
+   "assumed_mi": 0.24,
+   "known_mph": 45,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "rocklin",
+   "road": "Whitney Boulevard",
+   "at": [
+    38.80672,
+    -121.25428
+   ],
+   "assumed_mi": 0.03,
+   "known_mph": 35,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "rocklin",
+   "road": "Wyckford Boulevard",
+   "at": [
+    38.82602,
+    -121.25899
+   ],
+   "assumed_mi": 0.12,
+   "known_mph": 35,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
   }
  ],
  "enforcement_hits": [

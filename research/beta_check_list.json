@@ -6845,6 +6845,192 @@
    }
   ]
  },
+ "carrollton": {
+  "reports": [],
+  "conflicts": [],
+  "gap": [
+   {
+    "name": "GA 16",
+    "mi": 5.37,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Tyus Carrollton Road",
+    "mi": 5.26,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Horsley Mill Road",
+    "mi": 4.82,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Old Newnan Road",
+    "mi": 4.41,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Whooping Creek Road",
+    "mi": 3.96,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Shady Grove Road",
+    "mi": 3.85,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Stripling Chapel Road",
+    "mi": 3.76,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Hays Mill Road",
+    "mi": 3.0,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Blandenburg Road",
+    "mi": 2.82,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Beulah Church Road",
+    "mi": 2.57,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Carrollton Bypass",
+    "mi": 2.53,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Pleasant Ridge Road",
+    "mi": 2.35,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Columbia Drive",
+    "mi": 2.32,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Maple Street",
+    "mi": 2.16,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Stewart Street",
+    "mi": 1.94,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "GA 113",
+    "mi": 1.93,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "Bonner Road",
+    "mi": 1.88,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Old Bremen Road",
+    "mi": 1.79,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Cedar Street",
+    "mi": 1.72,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Bankhead Highway",
+    "mi": 1.58,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Kingsbridge Road",
+    "mi": 1.55,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Lovvorn Road",
+    "mi": 1.55,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "South Park Street",
+    "mi": 1.44,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "Bowdon Road",
+    "mi": 1.38,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Dixie Street",
+    "mi": 1.3,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Bankhead Highway",
+    "mi": 1.29,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "West Georgia Drive",
+    "mi": 1.27,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Newnan Road",
+    "mi": 1.27,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "Alabama Street",
+    "mi": 1.19,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Central High Road",
+    "mi": 1.15,
+    "mph": 25,
+    "conflict": false
+   }
+  ]
+ },
  "casagrande": {
   "reports": [],
   "conflicts": [
@@ -8162,6 +8348,42 @@
    {
     "name": "Morgan Avenue",
     "mi": 2.13,
+    "mph": 25,
+    "conflict": false
+   }
+  ]
+ },
+ "chocowinity": {
+  "reports": [],
+  "conflicts": [],
+  "gap": [
+   {
+    "name": "NC 33",
+    "mi": 9.9,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "NC 33",
+    "mi": 4.71,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "US 17 BUS",
+    "mi": 2.84,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Carrow Road",
+    "mi": 2.81,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Old Blounts Creek Road;Old Blount Creek Road",
+    "mi": 1.7,
     "mph": 25,
     "conflict": false
    }
@@ -11693,6 +11915,192 @@
     "name": "Indianapolis Avenue",
     "mi": 0.65,
     "mph": 40,
+    "conflict": false
+   }
+  ]
+ },
+ "covington": {
+  "reports": [],
+  "conflicts": [],
+  "gap": [
+   {
+    "name": "Covington Bypass Road",
+    "mi": 3.48,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "John R. Williams Highway",
+    "mi": 3.33,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Dr. Martin Luther King, Junior Avenue",
+    "mi": 2.73,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Flat Shoals Road",
+    "mi": 2.55,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Emory Street",
+    "mi": 2.42,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "GA 81",
+    "mi": 2.38,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "Hazelbrand Road Northeast",
+    "mi": 2.16,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Cook Road",
+    "mi": 2.13,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Highway 36",
+    "mi": 1.81,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "Alcovy Road",
+    "mi": 1.75,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "John R. Williams Highway",
+    "mi": 1.7,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "Highway 278 Northeast",
+    "mi": 1.64,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Floyd Street Northeast",
+    "mi": 1.39,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Brown Bridge Road",
+    "mi": 1.39,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "Alcovy Road",
+    "mi": 1.33,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "US 278;GA 12;GA 142",
+    "mi": 1.32,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "US 278;GA 12;GA 142",
+    "mi": 1.3,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Access Road Northwest",
+    "mi": 1.17,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "South Dearing Street",
+    "mi": 1.15,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "Jackson Highway Southwest",
+    "mi": 1.11,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "East End Road",
+    "mi": 1.07,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Washington Street Southwest",
+    "mi": 1.05,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Oxford Road",
+    "mi": 1.02,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Alcovy Road Northeast",
+    "mi": 0.95,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Crowell Road",
+    "mi": 0.91,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "West Street Northwest",
+    "mi": 0.88,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Washington Street Southwest",
+    "mi": 0.86,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Newton Drive Northeast",
+    "mi": 0.84,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Flat Shoals Road Southwest",
+    "mi": 0.8,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Highway 278 Northwest",
+    "mi": 0.77,
+    "mph": 45,
     "conflict": false
    }
   ]
@@ -18485,6 +18893,216 @@
    }
   ]
  },
+ "goldsboro": {
+  "reports": [],
+  "conflicts": [],
+  "gap": [
+   {
+    "name": "Tommys Road",
+    "mi": 4.31,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "East Ash Street",
+    "mi": 4.23,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "US 70",
+    "mi": 4.17,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "US 70",
+    "mi": 4.02,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Royall Avenue",
+    "mi": 3.15,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Patetown Road",
+    "mi": 2.96,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "East Elm Street",
+    "mi": 2.58,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "South Slocumb Street",
+    "mi": 2.5,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Wayne Memorial Drive",
+    "mi": 2.36,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "North William Street",
+    "mi": 2.3,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "South John Street",
+    "mi": 2.21,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "West Ash Street",
+    "mi": 2.06,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "North William Street",
+    "mi": 1.82,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "South George Street",
+    "mi": 1.67,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Claridge Nursery Road",
+    "mi": 1.47,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "Arrington Bridge Road",
+    "mi": 1.46,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Salem Church Road",
+    "mi": 1.44,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "West New Hope Road",
+    "mi": 1.34,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "East Country Day Road",
+    "mi": 1.24,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "North Spence Avenue",
+    "mi": 1.12,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Patetown Road",
+    "mi": 1.1,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Vermont Garrison Street",
+    "mi": 1.06,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "Blakeslee Avenue",
+    "mi": 1.05,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Harris Street",
+    "mi": 1.03,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "11th Street",
+    "mi": 1.01,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "O Berry Center Road",
+    "mi": 0.99,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Perkins Mill Road",
+    "mi": 0.95,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Stevens Mill Road",
+    "mi": 0.94,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Old Smithfield Road",
+    "mi": 0.91,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "North Berkeley Boulevard",
+    "mi": 0.87,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "South Center Street",
+    "mi": 0.85,
+    "mph": 20,
+    "conflict": false
+   },
+   {
+    "name": "Dixie Trail",
+    "mi": 0.85,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "West Elm Street",
+    "mi": 0.81,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Fedelon Trail",
+    "mi": 0.81,
+    "mph": 25,
+    "conflict": false
+   }
+  ]
+ },
  "goosecreek": {
   "reports": [],
   "conflicts": [
@@ -21582,6 +22200,126 @@
    }
   ]
  },
+ "hollysprings": {
+  "reports": [],
+  "conflicts": [],
+  "gap": [
+   {
+    "name": "Holly Springs Road",
+    "mi": 3.21,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Bass Lake Road",
+    "mi": 3.0,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Holly Springs Road",
+    "mi": 2.56,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Avent Ferry Road",
+    "mi": 2.32,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Sunset Lake Road",
+    "mi": 2.28,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Cass Holt Road",
+    "mi": 2.07,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Old Holly Springs Apex Road",
+    "mi": 1.96,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Sunset Lake Road",
+    "mi": 1.92,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Avent Ferry Road",
+    "mi": 1.81,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Piney Grove-Wilbon Road",
+    "mi": 1.76,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Herbert Akins Road",
+    "mi": 1.73,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Holly Springs Road",
+    "mi": 1.69,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Ralph Stephens Road",
+    "mi": 1.69,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "North Main Street",
+    "mi": 1.61,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Green Oaks Parkway",
+    "mi": 1.54,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Green Oaks Parkway",
+    "mi": 1.53,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Kildaire Farm Road",
+    "mi": 1.5,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "West Holly Springs Road",
+    "mi": 1.39,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "New Hill Road",
+    "mi": 1.38,
+    "mph": 45,
+    "conflict": false
+   }
+  ]
+ },
  "horseshoebay": {
   "reports": [],
   "conflicts": [],
@@ -22065,6 +22803,120 @@
     "name": "Jordan Lane Southwest",
     "mi": 0.61,
     "mph": 99,
+    "conflict": false
+   }
+  ]
+ },
+ "inverness": {
+  "reports": [],
+  "conflicts": [],
+  "gap": [
+   {
+    "name": "East Turner Camp Road",
+    "mi": 4.23,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "East Gospel Island Road",
+    "mi": 4.16,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "South Apopka Avenue",
+    "mi": 3.56,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Florida Avenue",
+    "mi": 2.55,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Florida Avenue",
+    "mi": 2.48,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Old Floral City Road",
+    "mi": 2.1,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "South Pleasant Grove Road",
+    "mi": 2.02,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "South Old Floral City Road",
+    "mi": 1.8,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "West Highland Boulevard",
+    "mi": 1.76,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Florida Avenue",
+    "mi": 1.6,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "North Independence Highway",
+    "mi": 1.38,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Forest Drive",
+    "mi": 1.26,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "East Dawson Drive",
+    "mi": 1.25,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "East Sandpiper Drive",
+    "mi": 1.12,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "East Arbor Street",
+    "mi": 1.08,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "South Border Avenue",
+    "mi": 1.02,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Haven Street",
+    "mi": 1.02,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Florida Avenue",
+    "mi": 0.95,
+    "mph": 35,
     "conflict": false
    }
   ]
@@ -23965,6 +24817,66 @@
     "name": "East Bayshore Road",
     "mi": 2.38,
     "mph": 45,
+    "conflict": false
+   }
+  ]
+ },
+ "kenly": {
+  "reports": [],
+  "conflicts": [],
+  "gap": [
+   {
+    "name": "NC 222",
+    "mi": 7.18,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "Princeton Kenly Road",
+    "mi": 6.39,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "Old Route 22",
+    "mi": 3.96,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "NC 581",
+    "mi": 3.72,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "NC 222",
+    "mi": 3.06,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "Saint Marys Church Road",
+    "mi": 2.59,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "Spring Hill Church Road",
+    "mi": 2.38,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "Glendale Road",
+    "mi": 2.07,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "Saint Marys Church Road",
+    "mi": 1.85,
+    "mph": 55,
     "conflict": false
    }
   ]
@@ -41529,6 +42441,372 @@
    }
   ]
  },
+ "rocklin": {
+  "reports": [],
+  "conflicts": [],
+  "gap": [
+   {
+    "name": "Sierra College Boulevard",
+    "mi": 7.23,
+    "mph": 50,
+    "conflict": false
+   },
+   {
+    "name": "Barton Road",
+    "mi": 3.61,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "Park Drive",
+    "mi": 3.55,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Cavitt Stallman Road",
+    "mi": 3.06,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "Secret Ravine Parkway",
+    "mi": 3.05,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Pacific Street",
+    "mi": 2.86,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "Midas Avenue",
+    "mi": 2.35,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "Whitney Boulevard",
+    "mi": 2.19,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "North Sunrise Avenue",
+    "mi": 2.18,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "Granite Drive",
+    "mi": 2.08,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "Fairway Drive",
+    "mi": 1.97,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "Park Drive",
+    "mi": 1.84,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Park Drive",
+    "mi": 1.84,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Roseville Parkway",
+    "mi": 1.79,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Olive Ranch Road",
+    "mi": 1.73,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Roseville Parkway",
+    "mi": 1.72,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Atlantic Street",
+    "mi": 1.61,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "Sunset Boulevard",
+    "mi": 1.61,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "Sunset Boulevard",
+    "mi": 1.61,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "Stanford Ranch Road",
+    "mi": 1.56,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "Crest Drive",
+    "mi": 1.54,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "Stanford Ranch Road",
+    "mi": 1.54,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "East Roseville Parkway",
+    "mi": 1.51,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Sunset Boulevard",
+    "mi": 1.47,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Sunset Boulevard",
+    "mi": 1.47,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Argonaut Avenue",
+    "mi": 1.46,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "East Roseville Parkway",
+    "mi": 1.46,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Sierra College Boulevard",
+    "mi": 1.41,
+    "mph": 50,
+    "conflict": false
+   },
+   {
+    "name": "West Oaks Boulevard",
+    "mi": 1.32,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Springview Drive",
+    "mi": 1.31,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "Pacific Street",
+    "mi": 1.3,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Rawhide Road",
+    "mi": 1.3,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "Five Star Boulevard",
+    "mi": 1.22,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "Pacific Street",
+    "mi": 1.2,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "Rocklin Road",
+    "mi": 1.18,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "Stanford Ranch Road",
+    "mi": 1.13,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Galleria Boulevard",
+    "mi": 1.13,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Stanford Ranch Road",
+    "mi": 1.12,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Alexandra Drive",
+    "mi": 1.11,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "Scarborough Drive",
+    "mi": 1.11,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "King Road",
+    "mi": 1.08,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Taylor Road",
+    "mi": 1.08,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Wells Avenue",
+    "mi": 1.0,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "Gibson Drive",
+    "mi": 1.0,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "Rocklin Road",
+    "mi": 1.0,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Taylor Road",
+    "mi": 0.95,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "Whitney Oaks Drive",
+    "mi": 0.95,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Stanford Ranch Road",
+    "mi": 0.93,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Stanford Ranch Road",
+    "mi": 0.93,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Eureka Road",
+    "mi": 0.87,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "Eureka Road",
+    "mi": 0.87,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "Rocky Ridge Drive",
+    "mi": 0.86,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "5th Street",
+    "mi": 0.81,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "South Whitney Boulevard",
+    "mi": 0.79,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "South Whitney Boulevard",
+    "mi": 0.78,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "West Oaks Boulevard",
+    "mi": 0.78,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "West Oaks Boulevard",
+    "mi": 0.77,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Fairway Drive",
+    "mi": 0.74,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Casa Grande Avenue",
+    "mi": 0.74,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Wyckford Boulevard",
+    "mi": 0.72,
+    "mph": 35,
+    "conflict": false
+   }
+  ]
+ },
  "rockport": {
   "reports": [],
   "conflicts": [
@@ -55269,6 +56547,42 @@
    }
   ]
  },
+ "webster": {
+  "reports": [],
+  "conflicts": [],
+  "gap": [
+   {
+    "name": "CR 478A",
+    "mi": 5.91,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "CR 478",
+    "mi": 4.5,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "SR 471",
+    "mi": 2.9,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "CR 48",
+    "mi": 2.84,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "CR 478",
+    "mi": 2.51,
+    "mph": 25,
+    "conflict": false
+   }
+  ]
+ },
  "wellington": {
   "reports": [],
   "conflicts": [
@@ -55398,6 +56712,42 @@
     "name": "Birkdale Drive",
     "mi": 1.3,
     "mph": 25,
+    "conflict": false
+   }
+  ]
+ },
+ "westend": {
+  "reports": [],
+  "conflicts": [],
+  "gap": [
+   {
+    "name": "Carthage Road",
+    "mi": 8.86,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "NC 211 Highway",
+    "mi": 7.88,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "NC 73",
+    "mi": 7.49,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Dowd Road",
+    "mi": 4.77,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "NC 73",
+    "mi": 3.41,
+    "mph": 55,
     "conflict": false
    }
   ]
