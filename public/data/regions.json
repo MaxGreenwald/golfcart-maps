@@ -9555,5 +9555,265 @@
    }
   },
   "beta": true
+ },
+ {
+  "id": "douglasville",
+  "name": "Douglasville, GA",
+  "short": "Douglasville",
+  "state": "GA",
+  "center": [
+   33.7515,
+   -84.7477
+  ],
+  "zoom": 13,
+  "bbox": [
+   33.712,
+   -84.793,
+   33.791,
+   -84.703
+  ],
+  "cover": "Douglasville and the streets around it only, not all of Douglas County. Pick another city in the menu above.",
+  "slug": "douglasville",
+  "rule": {
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "Georgia allows plain golf carts (PTVs) on public streets only where a local ordinance allows them. Douglasville's PTV street list is not drawn on this map yet, so plain golf carts stay red here.",
+    "cite": "O.C.G.A. 40-6-331: personal transportation vehicles only where a local ordinance allows them.",
+    "url": "https://law.justia.com/codes/georgia/title-40/chapter-6/article-13/part-1/section-40-6-331/"
+   }
+  },
+  "beta": true
+ },
+ {
+  "id": "kingsland",
+  "name": "Kingsland, GA",
+  "short": "Kingsland",
+  "state": "GA",
+  "center": [
+   30.8,
+   -81.6898
+  ],
+  "zoom": 13,
+  "bbox": [
+   30.76,
+   -81.735,
+   30.84,
+   -81.645
+  ],
+  "cover": "Kingsland and the streets around it only, not all of Camden County. Pick another city in the menu above.",
+  "slug": "kingsland",
+  "rule": {
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "Georgia allows plain golf carts (PTVs) on public streets only where a local ordinance allows them. Kingsland's PTV street list is not drawn on this map yet, so plain golf carts stay red here.",
+    "cite": "O.C.G.A. 40-6-331: personal transportation vehicles only where a local ordinance allows them.",
+    "url": "https://law.justia.com/codes/georgia/title-40/chapter-6/article-13/part-1/section-40-6-331/"
+   }
+  },
+  "beta": true
+ },
+ {
+  "id": "oakwood",
+  "name": "Oakwood, GA",
+  "short": "Oakwood",
+  "state": "GA",
+  "center": [
+   34.2276,
+   -83.8843
+  ],
+  "zoom": 13,
+  "bbox": [
+   34.188,
+   -83.929,
+   34.268,
+   -83.839
+  ],
+  "cover": "Oakwood and the streets around it only, not all of Hall County. Pick another city in the menu above.",
+  "slug": "oakwood",
+  "rule": {
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "Georgia allows plain golf carts (PTVs) on public streets only where a local ordinance allows them. Oakwood's PTV street list is not drawn on this map yet, so plain golf carts stay red here.",
+    "cite": "O.C.G.A. 40-6-331: personal transportation vehicles only where a local ordinance allows them.",
+    "url": "https://law.justia.com/codes/georgia/title-40/chapter-6/article-13/part-1/section-40-6-331/"
+   }
+  },
+  "beta": true
+ },
+ {
+  "id": "stonemountain",
+  "name": "Stone Mountain, GA",
+  "short": "Stone Mountain",
+  "state": "GA",
+  "center": [
+   33.8062,
+   -84.1458
+  ],
+  "zoom": 13,
+  "bbox": [
+   33.766,
+   -84.191,
+   33.846,
+   -84.101
+  ],
+  "cover": "Stone Mountain and the streets around it only, not all of DeKalb County. Pick another city in the menu above.",
+  "slug": "stonemountain",
+  "rule": {
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "Georgia allows plain golf carts (PTVs) on public streets only where a local ordinance allows them. Stone Mountain's PTV street list is not drawn on this map yet, so plain golf carts stay red here.",
+    "cite": "O.C.G.A. 40-6-331: personal transportation vehicles only where a local ordinance allows them.",
+    "url": "https://law.justia.com/codes/georgia/title-40/chapter-6/article-13/part-1/section-40-6-331/"
+   }
+  },
+  "beta": true
+ },
+ {
+  "id": "branchville",
+  "name": "Branchville, NJ",
+  "short": "Branchville",
+  "state": "NJ",
+  "center": [
+   41.1465,
+   -74.7524
+  ],
+  "zoom": 13,
+  "bbox": [
+   41.107,
+   -74.797,
+   41.187,
+   -74.707
+  ],
+  "cover": "Branchville and the streets around it only, not all of Sussex County. Pick another city in the menu above.",
+  "slug": "branchville",
+  "rule": {
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "New Jersey allows only titled, registered LSVs on public roads, not plain golf carts. Branchville's own golf cart rules are not drawn on this map yet, so plain golf carts stay red here.",
+    "cite": "NJ MVC low-speed vehicles: only titled, registered LSVs; plain golf carts are not street-legal.",
+    "url": "https://www.nj.gov/mvc/vehicletopics/lowspeed.htm"
+   }
+  },
+  "beta": true
+ },
+ {
+  "id": "waretown",
+  "name": "Waretown, NJ",
+  "short": "Waretown",
+  "state": "NJ",
+  "center": [
+   39.7915,
+   -74.1951
+  ],
+  "zoom": 13,
+  "bbox": [
+   39.782,
+   -74.24,
+   39.855,
+   -74.15
+  ],
+  "cover": "Waretown and the streets around it only, not all of Ocean County. Pick another city in the menu above.",
+  "slug": "waretown",
+  "rule": {
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "New Jersey allows only titled, registered LSVs on public roads, not plain golf carts. Waretown's own golf cart rules are not drawn on this map yet, so plain golf carts stay red here.",
+    "cite": "NJ MVC low-speed vehicles: only titled, registered LSVs; plain golf carts are not street-legal.",
+    "url": "https://www.nj.gov/mvc/vehicletopics/lowspeed.htm"
+   }
+  },
+  "beta": true
+ },
+ {
+  "id": "boynecity",
+  "name": "Boyne City, MI",
+  "short": "Boyne City",
+  "state": "MI",
+  "center": [
+   45.2167,
+   -85.0139
+  ],
+  "zoom": 13,
+  "bbox": [
+   45.177,
+   -85.059,
+   45.257,
+   -84.969
+  ],
+  "cover": "Boyne City and the streets around it only, not all of Charlevoix County. Pick another city in the menu above.",
+  "slug": "boynecity",
+  "beta": true
+ },
+ {
+  "id": "kalkaska",
+  "name": "Kalkaska, MI",
+  "short": "Kalkaska",
+  "state": "MI",
+  "center": [
+   44.7342,
+   -85.1759
+  ],
+  "zoom": 13,
+  "bbox": [
+   44.694,
+   -85.221,
+   44.774,
+   -85.131
+  ],
+  "cover": "Kalkaska and the streets around it only, not all of Kalkaska County. Pick another city in the menu above.",
+  "slug": "kalkaska",
+  "beta": true
+ },
+ {
+  "id": "kimball",
+  "name": "Kimball, MI",
+  "short": "Kimball",
+  "state": "MI",
+  "center": [
+   42.9481,
+   -82.5624
+  ],
+  "zoom": 13,
+  "bbox": [
+   42.908,
+   -82.607,
+   42.988,
+   -82.517
+  ],
+  "cover": "Kimball and the streets around it only, not all of St. Clair County. Pick another city in the menu above.",
+  "slug": "kimball",
+  "beta": true
+ },
+ {
+  "id": "muskegon",
+  "name": "Muskegon, MI",
+  "short": "Muskegon",
+  "state": "MI",
+  "center": [
+   43.2342,
+   -86.2484
+  ],
+  "zoom": 13,
+  "bbox": [
+   43.194,
+   -86.293,
+   43.274,
+   -86.203
+  ],
+  "cover": "Muskegon and the streets around it only, not all of Muskegon County. Pick another city in the menu above.",
+  "slug": "muskegon",
+  "beta": true
  }
 ]

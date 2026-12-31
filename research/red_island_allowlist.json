@@ -9479,6 +9479,74 @@
    ],
    "kind": "gap",
    "status": "unreviewed"
+  },
+  {
+   "region": "douglasville",
+   "road": "Office Park Drive",
+   "at": [
+    33.75407,
+    -84.73134
+   ],
+   "m": 210,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "gap",
+   "status": "unreviewed"
+  },
+  {
+   "region": "douglasville",
+   "road": "Malone Street",
+   "at": [
+    33.76334,
+    -84.74694
+   ],
+   "m": 135,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "gap",
+   "status": "unreviewed"
+  },
+  {
+   "region": "stonemountain",
+   "road": "Juliette Road",
+   "at": [
+    33.82918,
+    -84.17816
+   ],
+   "m": 111,
+   "mph": [
+    65
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "single",
+   "status": "unreviewed"
+  },
+  {
+   "region": "branchville",
+   "road": "Broad Street",
+   "at": [
+    41.14649,
+    -74.75234
+   ],
+   "m": 23,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "gap",
+   "status": "unreviewed"
   }
  ]
 }

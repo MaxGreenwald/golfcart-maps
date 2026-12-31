@@ -2618,6 +2618,76 @@
    "assumed_pct": 79.88,
    "assumed_miles": 292.4,
    "road_miles": 366.1
+  },
+  "douglasville": {
+   "tertiary_unclassified_roads": 45,
+   "tertiary_unclassified_miles": 46.83,
+   "assumed_pct": 90.62,
+   "assumed_miles": 375.7,
+   "road_miles": 414.6
+  },
+  "kingsland": {
+   "tertiary_unclassified_roads": 23,
+   "tertiary_unclassified_miles": 21.49,
+   "assumed_pct": 83.49,
+   "assumed_miles": 177.6,
+   "road_miles": 212.8
+  },
+  "oakwood": {
+   "tertiary_unclassified_roads": 47,
+   "tertiary_unclassified_miles": 53.55,
+   "assumed_pct": 89.2,
+   "assumed_miles": 352.3,
+   "road_miles": 394.9
+  },
+  "stonemountain": {
+   "tertiary_unclassified_roads": 36,
+   "tertiary_unclassified_miles": 30.31,
+   "assumed_pct": 90.06,
+   "assumed_miles": 345.5,
+   "road_miles": 383.6
+  },
+  "branchville": {
+   "tertiary_unclassified_roads": 11,
+   "tertiary_unclassified_miles": 23.14,
+   "assumed_pct": 89.64,
+   "assumed_miles": 136.9,
+   "road_miles": 152.8
+  },
+  "waretown": {
+   "tertiary_unclassified_roads": 12,
+   "tertiary_unclassified_miles": 12.57,
+   "assumed_pct": 50.11,
+   "assumed_miles": 103.6,
+   "road_miles": 206.7
+  },
+  "boynecity": {
+   "tertiary_unclassified_roads": 35,
+   "tertiary_unclassified_miles": 33.31,
+   "assumed_pct": 93.25,
+   "assumed_miles": 110.2,
+   "road_miles": 118.1
+  },
+  "kalkaska": {
+   "tertiary_unclassified_roads": 31,
+   "tertiary_unclassified_miles": 40.09,
+   "assumed_pct": 73.91,
+   "assumed_miles": 110.8,
+   "road_miles": 150.0
+  },
+  "kimball": {
+   "tertiary_unclassified_roads": 7,
+   "tertiary_unclassified_miles": 37.38,
+   "assumed_pct": 91.59,
+   "assumed_miles": 122.1,
+   "road_miles": 133.3
+  },
+  "muskegon": {
+   "tertiary_unclassified_roads": 28,
+   "tertiary_unclassified_miles": 21.88,
+   "assumed_pct": 85.23,
+   "assumed_miles": 433.5,
+   "road_miles": 508.7
   }
  }
 }
