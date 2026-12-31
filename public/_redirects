@@ -354,6 +354,14 @@
 /kalispell/ /kalispell 301
 /missoula/ /missoula 301
 /casper/ /casper 301
+/pleasantville/ /pleasantville 301
+/leesburg/ /leesburg 301
+/evans/ /evans 301
+/hotsprings/ /hotsprings 301
+/orangepark/ /orangepark 301
+/sneadsferry/ /sneadsferry 301
+/lakegeneva/ /lakegeneva 301
+/fennville/ /fennville 301
 /map/ /map 301
 /map/:slug /map 200
 /map/:slug/ /map 200

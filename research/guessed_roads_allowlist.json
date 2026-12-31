@@ -7011,7 +7011,7 @@
   },
   {
    "region": "galveston",
-   "road": "7 \u00bd Mile Road",
+   "road": "7 ½ Mile Road",
    "at": [
     29.23854,
     -94.87769
@@ -22335,7 +22335,7 @@
   },
   {
    "region": "tucson",
-   "road": "Kino\u2013Ajo Connection Ramp",
+   "road": "Kino–Ajo Connection Ramp",
    "at": [
     32.18025,
     -110.94457
@@ -23829,6 +23829,258 @@
     -114.60303
    ],
    "assumed_mi": 0.05,
+   "known_mph": 35,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "evans",
+   "road": "North Belair Road",
+   "at": [
+    33.56863,
+    -82.1175
+   ],
+   "assumed_mi": 0.37,
+   "known_mph": 45,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "fennville",
+   "road": "64th Street",
+   "at": [
+    42.62997,
+    -86.17782
+   ],
+   "assumed_mi": 1.7,
+   "known_mph": 55,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "fennville",
+   "road": "66th Street",
+   "at": [
+    42.615,
+    -86.19212
+   ],
+   "assumed_mi": 1.85,
+   "known_mph": 55,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "hotsprings",
+   "road": "East Grand Avenue",
+   "at": [
+    34.51726,
+    -93.02073
+   ],
+   "assumed_mi": 1.88,
+   "known_mph": 55,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "hotsprings",
+   "road": "East Grand Avenue",
+   "at": [
+    34.51844,
+    -93.02181
+   ],
+   "assumed_mi": 1.92,
+   "known_mph": 55,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "lakegeneva",
+   "road": "County Highway BB",
+   "at": [
+    42.54908,
+    -88.46259
+   ],
+   "assumed_mi": 0.76,
+   "known_mph": 35,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "lakegeneva",
+   "road": "County Road H",
+   "at": [
+    42.60383,
+    -88.44379
+   ],
+   "assumed_mi": 0.61,
+   "known_mph": 55,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "lakegeneva",
+   "road": "East Sheridan Springs Road",
+   "at": [
+    42.60418,
+    -88.42983
+   ],
+   "assumed_mi": 0.2,
+   "known_mph": 35,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "lakegeneva",
+   "road": "South Lake Shore Drive",
+   "at": [
+    42.55969,
+    -88.44276
+   ],
+   "assumed_mi": 0.53,
+   "known_mph": 55,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "orangepark",
+   "road": "Blanding Boulevard",
+   "at": [
+    30.16775,
+    -81.74751
+   ],
+   "assumed_mi": 0.02,
+   "known_mph": 45,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "orangepark",
+   "road": "Collins Road",
+   "at": [
+    30.20216,
+    -81.73298
+   ],
+   "assumed_mi": 3.19,
+   "known_mph": 40,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "orangepark",
+   "road": "Kingsley Avenue",
+   "at": [
+    30.16602,
+    -81.69927
+   ],
+   "assumed_mi": 0.65,
+   "known_mph": 40,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "orangepark",
+   "road": "Lake Gray Boulevard",
+   "at": [
+    30.20237,
+    -81.74751
+   ],
+   "assumed_mi": 0.06,
+   "known_mph": 40,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "orangepark",
+   "road": "Park Avenue",
+   "at": [
+    30.17163,
+    -81.70124
+   ],
+   "assumed_mi": 0.01,
+   "known_mph": 45,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "pleasantville",
+   "road": "Doughty Road",
+   "at": [
+    39.38906,
+    -74.53432
+   ],
+   "assumed_mi": 0.43,
+   "known_mph": 50,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "sneadsferry",
+   "road": "Chadwick Acres Road",
+   "at": [
+    34.5169,
+    -77.38176
+   ],
+   "assumed_mi": 0.08,
+   "known_mph": 45,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "sneadsferry",
+   "road": "Charles Creek Road",
+   "at": [
+    34.54346,
+    -77.38521
+   ],
+   "assumed_mi": 0.1,
+   "known_mph": 35,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "sneadsferry",
+   "road": "Grandview Drive",
+   "at": [
+    34.51885,
+    -77.37269
+   ],
+   "assumed_mi": 0.61,
+   "known_mph": 45,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "sneadsferry",
+   "road": "Hill Lane",
+   "at": [
+    34.54976,
+    -77.37935
+   ],
+   "assumed_mi": 0.14,
+   "known_mph": 35,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "sneadsferry",
+   "road": "New River Inlet Road",
+   "at": [
+    34.52418,
+    -77.35276
+   ],
+   "assumed_mi": 0.08,
+   "known_mph": 45,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "sneadsferry",
+   "road": "Sneads Ferry Road",
+   "at": [
+    34.5586,
+    -77.4015
+   ],
+   "assumed_mi": 0.15,
    "known_mph": 35,
    "status": "unreviewed",
    "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
