@@ -9649,6 +9649,36 @@
    ],
    "kind": "gap",
    "status": "unreviewed"
+  },
+  {
+   "region": "branford",
+   "road": "Elizabeth Street",
+   "at": [
+    41.26758,
+    -72.78701
+   ],
+   "kind": "gap",
+   "status": "unreviewed"
+  },
+  {
+   "region": "branford",
+   "road": "Pine Orchard Road",
+   "at": [
+    41.26807,
+    -72.7799
+   ],
+   "kind": "gap",
+   "status": "unreviewed"
+  },
+  {
+   "region": "branford",
+   "road": "Montowese Street",
+   "at": [
+    41.2785,
+    -72.8069
+   ],
+   "kind": "gap",
+   "status": "unreviewed"
   }
  ]
 }

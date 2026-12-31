@@ -397,7 +397,15 @@
   "lakegeorge": 0,
   "newportnews": 0,
   "kentuckylake": 0,
-  "saco": 0
+  "saco": 0,
+  "wareham": 1,
+  "branford": 2,
+  "brookfield": 0,
+  "newhartford": 0,
+  "bownh": 1,
+  "ossipee": 0,
+  "woonsocket": 0,
+  "attica": 0
  },
  "ring_code_errors": {
   "evans": 0,

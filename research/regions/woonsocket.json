@@ -1,0 +1,46 @@
+{
+ "poly": [
+  [
+   -71.555,
+   41.965
+  ],
+  [
+   -71.475,
+   41.965
+  ],
+  [
+   -71.475,
+   42.018
+  ],
+  [
+   -71.555,
+   42.018
+  ],
+  [
+   -71.555,
+   41.965
+  ]
+ ],
+ "bans": [],
+ "unverified": [
+  "Untagged residential, service and unclassified roads are assumed 25 mph. A road posted above the cap would show as legal until a sign or a DOT speed is added. A posted sign still wins.",
+  "This box is drawn around the town, not its city limits, so it can include unincorporated county roads. A county or town can still ban LSVs from a specific road."
+ ],
+ "sources": [
+  "R.I. Gen. Laws 31-19.6-1 https://webserver.rilegislature.gov/Statutes/TITLE31/31-19.6/31-19.6-1.htm",
+  "OpenStreetMap",
+  "FHWA HPMS speed limits"
+ ],
+ "enforcement": {
+  "checked": "2026-12-31",
+  "result": "none_found",
+  "sources": [
+   {
+    "label": "R.I. Gen. Laws 31-19.6-1",
+    "url": "https://webserver.rilegislature.gov/Statutes/TITLE31/31-19.6/31-19.6-1.htm"
+   }
+  ],
+  "note": "Outside-town dealer batch 5 (Dec 31 2026): Rhode Island state rules apply (LSVs on public highways posted 35 mph or less under R.I. Gen. Laws 31-19.6-1; plain golf carts are not street-legal on RI public roads). North edge trimmed at 42.018 to stay inside Rhode Island. No Woonsocket LSV road ban was found; plain golf carts stay red."
+ },
+ "status": "Added (outside-town dealers batch 5, 2026-12-31)"
+}

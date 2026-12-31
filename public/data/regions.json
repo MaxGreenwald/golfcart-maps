@@ -10055,5 +10055,195 @@
   "cover": "Saco and the streets around it only, not all of York County. Pick another city in the menu above.",
   "slug": "saco",
   "beta": true
+ },
+ {
+  "id": "wareham",
+  "name": "Wareham, MA",
+  "short": "Wareham",
+  "state": "MA",
+  "center": [
+   41.7626,
+   -70.7217
+  ],
+  "zoom": 13,
+  "bbox": [
+   41.723,
+   -70.767,
+   41.803,
+   -70.677
+  ],
+  "cover": "Wareham and the streets around it only, not all of Plymouth County. Pick another city in the menu above.",
+  "slug": "wareham",
+  "beta": true
+ },
+ {
+  "id": "branford",
+  "name": "Branford, CT",
+  "short": "Branford",
+  "state": "CT",
+  "center": [
+   41.2795,
+   -72.8151
+  ],
+  "zoom": 13,
+  "bbox": [
+   41.24,
+   -72.86,
+   41.32,
+   -72.77
+  ],
+  "cover": "Branford and the streets around it only, not all of New Haven County. Pick another city in the menu above.",
+  "slug": "branford",
+  "beta": true
+ },
+ {
+  "id": "brookfield",
+  "name": "Brookfield, CT",
+  "short": "Brookfield",
+  "state": "CT",
+  "center": [
+   41.4826,
+   -73.4096
+  ],
+  "zoom": 13,
+  "bbox": [
+   41.443,
+   -73.455,
+   41.523,
+   -73.365
+  ],
+  "cover": "Brookfield and the streets around it only, not all of Fairfield County. Pick another city in the menu above.",
+  "slug": "brookfield",
+  "beta": true
+ },
+ {
+  "id": "newhartford",
+  "name": "New Hartford, CT",
+  "short": "New Hartford",
+  "state": "CT",
+  "center": [
+   41.8823,
+   -72.9771
+  ],
+  "zoom": 13,
+  "bbox": [
+   41.842,
+   -73.022,
+   41.922,
+   -72.932
+  ],
+  "cover": "New Hartford and the streets around it only, not all of Litchfield County. Pick another city in the menu above.",
+  "slug": "newhartford",
+  "beta": true
+ },
+ {
+  "id": "bownh",
+  "name": "Bow, NH",
+  "short": "Bow",
+  "state": "NH",
+  "center": [
+   43.132,
+   -71.5492
+  ],
+  "zoom": 13,
+  "bbox": [
+   43.092,
+   -71.594,
+   43.172,
+   -71.504
+  ],
+  "cover": "Bow and the streets around it only, not all of Merrimack County. Pick another city in the menu above.",
+  "slug": "bownh",
+  "beta": true,
+  "rule": {
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "New Hampshire has no state law that opens streets to plain golf carts. Bow's own golf cart rules are not drawn on this map yet, so plain golf carts stay red here.",
+    "cite": "RSA 265:158: covers neighborhood electric vehicles only; no state law opens streets to plain golf carts.",
+    "url": "https://www.gc.nh.gov/rsa/html/XXI/265/265-158.htm"
+   }
+  }
+ },
+ {
+  "id": "ossipee",
+  "name": "Ossipee, NH",
+  "short": "Ossipee",
+  "state": "NH",
+  "center": [
+   43.6854,
+   -71.1167
+  ],
+  "zoom": 13,
+  "bbox": [
+   43.645,
+   -71.162,
+   43.725,
+   -71.072
+  ],
+  "cover": "Ossipee and the streets around it only, not all of Carroll County. Pick another city in the menu above.",
+  "slug": "ossipee",
+  "beta": true,
+  "rule": {
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "New Hampshire has no state law that opens streets to plain golf carts. Ossipee's own golf cart rules are not drawn on this map yet, so plain golf carts stay red here.",
+    "cite": "RSA 265:158: covers neighborhood electric vehicles only; no state law opens streets to plain golf carts.",
+    "url": "https://www.gc.nh.gov/rsa/html/XXI/265/265-158.htm"
+   }
+  }
+ },
+ {
+  "id": "woonsocket",
+  "name": "Woonsocket, RI",
+  "short": "Woonsocket",
+  "state": "RI",
+  "center": [
+   42.0029,
+   -71.5148
+  ],
+  "zoom": 13,
+  "bbox": [
+   41.965,
+   -71.555,
+   42.018,
+   -71.475
+  ],
+  "cover": "Woonsocket and the Rhode Island streets around it only, not all of Providence County. Pick another city in the menu above.",
+  "slug": "woonsocket",
+  "beta": true
+ },
+ {
+  "id": "attica",
+  "name": "Attica, OH",
+  "short": "Attica",
+  "state": "OH",
+  "center": [
+   41.0648,
+   -82.8877
+  ],
+  "zoom": 13,
+  "bbox": [
+   41.025,
+   -82.933,
+   41.105,
+   -82.843
+  ],
+  "cover": "Attica and the streets around it only, not all of Seneca County. Pick another city in the menu above.",
+  "slug": "attica",
+  "beta": true,
+  "rule": {
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "Ohio allows plain golf carts on streets only where the local authority allows them. Attica's own golf cart rules are not drawn on this map yet, so plain golf carts stay red here.",
+    "cite": "ORC 4511.215: under-speed vehicles such as golf carts only where the local authority allows them, on streets posted 35 mph or less.",
+    "url": "https://codes.ohio.gov/ohio-revised-code/section-4511.215"
+   }
+  }
  }
 ]
