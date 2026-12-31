@@ -7,7 +7,7 @@ Also written: Golf Cart Map, GolfCartMap (same site).
 
 ## What it does
 - Colors every road: green = allowed for your vehicle, red = too fast or banned (avoid).
-- LSV map (low speed vehicle map): for street-legal golf carts and other LSVs it shows roads posted 35 mph or less in most regions (25 mph in Atlantic City, NJ; Avalon (Catalina Island), CA; Bayville, NJ; Belgrade, MT; Biloxi, MS; Cape May & the Wildwoods, NJ; Great Falls, MT; Greenwich, CT; Gulf Shores / Orange Beach, AL; Hatfield, PA; Kalispell, MT; Leola, PA; Long Beach Island, NJ; Long Pond, PA; Missoula, MT; Mystic, CT; Ocean City, NJ; Pleasantville, NJ; Poplarville, MS; 30 mph in Amboy, IL; Fairbury, IL; Forsyth, IL; Fulton, IL; Glen Carbon, IL; Hattiesburg, MS; Mahomet, IL; state highways posted 45 mph or less and county roads in Crossville, TN; Dandridge, TN; Franklin, TN; Gallatin, TN; Lebanon, TN; Murfreesboro, TN; Nashville, TN; public roads except interstates in Casper, WY; roads closed on this map in Auburn, AL; Bay St. Louis, MS; Byram, MS; Decatur, AL; Fort Smith, AR; Gadsden, AL; Hot Springs, AR; Huntsville, AL; North Little Rock, AR; Pass Christian, MS; Prattville, AL; Remlap, AL; Springdale, AR; Texarkana, AR; Tupelo, MS; Tuscaloosa, AL), minus roads a town or county bans for LSVs. LSV map app: https://golfcartmap.com/lsv.
+- LSV map (low speed vehicle map): for street-legal golf carts and other LSVs it shows roads posted 35 mph or less in most regions (25 mph in Atlantic City, NJ; Avalon (Catalina Island), CA; Bayville, NJ; Belgrade, MT; Biloxi, MS; Branchville, NJ; Cape May & the Wildwoods, NJ; Great Falls, MT; Greenwich, CT; Gulf Shores / Orange Beach, AL; Hatfield, PA; Kalispell, MT; Leola, PA; Long Beach Island, NJ; Long Pond, PA; Missoula, MT; Mystic, CT; Ocean City, NJ; Pleasantville, NJ; Poplarville, MS; Waretown, NJ; 30 mph in Amboy, IL; Fairbury, IL; Forsyth, IL; Fulton, IL; Glen Carbon, IL; Hattiesburg, MS; Mahomet, IL; state highways posted 45 mph or less and county roads in Crossville, TN; Dandridge, TN; Franklin, TN; Gallatin, TN; Lebanon, TN; Murfreesboro, TN; Nashville, TN; public roads except interstates in Casper, WY; roads closed on this map in Auburn, AL; Bay St. Louis, MS; Byram, MS; Decatur, AL; Fort Smith, AR; Gadsden, AL; Hot Springs, AR; Huntsville, AL; North Little Rock, AR; Pass Christian, MS; Prattville, AL; Remlap, AL; Springdale, AR; Texarkana, AR; Tupelo, MS; Tuscaloosa, AL), minus roads a town or county bans for LSVs. LSV map app: https://golfcartmap.com/lsv.
 - Golf cart map: plain golf carts get their own state and local rules, usually fewer roads.
 - Golf cart maps (plural): https://golfcartmap.com/golf-cart-maps lists every town map.
 - Golf cart guides: https://golfcartmap.com/guides/ lists published evergreen guides.
@@ -182,15 +182,19 @@ Also written: Golf Cart Map, GolfCartMap (same site).
 - [Covington, GA](https://golfcartmap.com/covington)
 - [Dallas, GA](https://golfcartmap.com/dallasga)
 - [Dawsonville, GA](https://golfcartmap.com/dawsonville)
+- [Douglasville, GA](https://golfcartmap.com/douglasville)
 - [Euharlee, GA](https://golfcartmap.com/euharlee)
 - [Evans, GA](https://golfcartmap.com/evans)
 - [Fayetteville, GA](https://golfcartmap.com/fayetteville)
+- [Kingsland, GA](https://golfcartmap.com/kingsland)
 - [Macon, GA](https://golfcartmap.com/macon)
+- [Oakwood, GA](https://golfcartmap.com/oakwood)
 - [Peachtree City, GA](https://golfcartmap.com/peachtreecity)
 - [Savannah, GA](https://golfcartmap.com/savannah)
 - [Senoia, GA](https://golfcartmap.com/senoia)
 - [St. Marys, GA](https://golfcartmap.com/stmarys)
 - [St. Simons / Jekyll Island, GA](https://golfcartmap.com/stsimons)
+- [Stone Mountain, GA](https://golfcartmap.com/stonemountain)
 - [Thomasville, GA](https://golfcartmap.com/thomasvillega)
 - [Tybee Island, GA](https://golfcartmap.com/tybee)
 - [Tyrone, GA](https://golfcartmap.com/tyrone)
@@ -237,10 +241,14 @@ Also written: Golf Cart Map, GolfCartMap (same site).
 - [Boothbay Harbor, ME](https://golfcartmap.com/boothbay)
 - [Old Orchard Beach, ME](https://golfcartmap.com/oldorchardbeach)
 ### Michigan
+- [Boyne City, MI](https://golfcartmap.com/boynecity)
 - [Fennville & Saugatuck, MI](https://golfcartmap.com/fennville)
 - [Holland, MI](https://golfcartmap.com/holland)
 - [Jackson, MI](https://golfcartmap.com/jacksonmi)
+- [Kalkaska, MI](https://golfcartmap.com/kalkaska)
+- [Kimball, MI](https://golfcartmap.com/kimball)
 - [Metamora, MI](https://golfcartmap.com/metamorami)
+- [Muskegon, MI](https://golfcartmap.com/muskegon)
 - [Traverse City, MI](https://golfcartmap.com/traversecity)
 ### Minnesota
 - [Chisago City, MN](https://golfcartmap.com/chisagocity)
@@ -281,10 +289,12 @@ Also written: Golf Cart Map, GolfCartMap (same site).
 ### New Jersey
 - [Atlantic City, NJ](https://golfcartmap.com/atlanticcity)
 - [Bayville, NJ](https://golfcartmap.com/bayvillenj)
+- [Branchville, NJ](https://golfcartmap.com/branchville)
 - [Cape May & the Wildwoods, NJ](https://golfcartmap.com/capemay)
 - [Long Beach Island, NJ](https://golfcartmap.com/lbi)
 - [Ocean City, NJ](https://golfcartmap.com/oceancitynj)
 - [Pleasantville, NJ](https://golfcartmap.com/pleasantville)
+- [Waretown, NJ](https://golfcartmap.com/waretown)
 ### New Mexico
 - [North Albuquerque, NM](https://golfcartmap.com/northalbuquerque)
 - [West Albuquerque, NM](https://golfcartmap.com/westalbuquerque)

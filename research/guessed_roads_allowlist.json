@@ -24576,6 +24576,174 @@
    "known_mph": 35,
    "status": "unreviewed",
    "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "douglasville",
+   "road": "Hospital Drive",
+   "at": [
+    33.75239,
+    -84.73089
+   ],
+   "assumed_mi": 0.14,
+   "known_mph": 45,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "muskegon",
+   "road": "Dykstra Road",
+   "at": [
+    43.27178,
+    -86.28903
+   ],
+   "assumed_mi": 0.53,
+   "known_mph": 45,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "muskegon",
+   "road": "Horton Road",
+   "at": [
+    43.26126,
+    -86.28214
+   ],
+   "assumed_mi": 0.17,
+   "known_mph": 45,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "muskegon",
+   "road": "Lake Avenue",
+   "at": [
+    43.25914,
+    -86.26093
+   ],
+   "assumed_mi": 0.2,
+   "known_mph": 35,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "muskegon",
+   "road": "Marquette Avenue",
+   "at": [
+    43.24651,
+    -86.23835
+   ],
+   "assumed_mi": 0.07,
+   "known_mph": 35,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "muskegon",
+   "road": "Ruddiman Drive",
+   "at": [
+    43.27004,
+    -86.25019
+   ],
+   "assumed_mi": 0.19,
+   "known_mph": 35,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "oakwood",
+   "road": "Martin Road",
+   "at": [
+    34.19415,
+    -83.88428
+   ],
+   "assumed_mi": 0.33,
+   "known_mph": 45,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "oakwood",
+   "road": "Thurmond Tanner Road",
+   "at": [
+    34.21505,
+    -83.89003
+   ],
+   "assumed_mi": 0.58,
+   "known_mph": 45,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "stonemountain",
+   "road": "James B. Rivers Memorial Drive",
+   "at": [
+    33.8128,
+    -84.16848
+   ],
+   "assumed_mi": 0.22,
+   "known_mph": 35,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "stonemountain",
+   "road": "Juliette Road",
+   "at": [
+    33.82376,
+    -84.17973
+   ],
+   "assumed_mi": 1.82,
+   "known_mph": 65,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "stonemountain",
+   "road": "Rockbridge Road",
+   "at": [
+    33.8212,
+    -84.11265
+   ],
+   "assumed_mi": 0.21,
+   "known_mph": 45,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "waretown",
+   "road": "Beach Boulevard",
+   "at": [
+    39.82201,
+    -74.16181
+   ],
+   "assumed_mi": 1.85,
+   "known_mph": 35,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "waretown",
+   "road": "Main Street",
+   "at": [
+    39.787,
+    -74.19445
+   ],
+   "assumed_mi": 0.61,
+   "known_mph": 35,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "waretown",
+   "road": "Station Drive",
+   "at": [
+    39.8378,
+    -74.19456
+   ],
+   "assumed_mi": 0.37,
+   "known_mph": 35,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
   }
  ],
  "enforcement_hits": [

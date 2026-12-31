@@ -1,0 +1,63 @@
+{
+ "slug": "muskegon",
+ "region": "muskegon",
+ "name": "Muskegon",
+ "state": "MI",
+ "question_title": "Can you drive a golf cart in Muskegon?",
+ "answer_short": "Street-legal LSVs yes, plain golf carts no. In Muskegon, a registered low-speed vehicle may use streets posted 35 mph or less and may cross a faster street. Plain golf carts require a local resolution, and none is drawn here yet.",
+ "golf_cart": {
+  "allowed": "no",
+  "roads": "Not on public roads",
+  "speed_line": "n/a",
+  "notes": "Local resolution required"
+ },
+ "lsv": {
+  "allowed": "yes",
+  "roads": "Streets posted 35 mph or less",
+  "speed_line": "35 mph",
+  "notes": "Registered and insured"
+ },
+ "rules": [
+  {
+   "topic": "LSV roads",
+   "rule": "A registered low-speed vehicle may use a street posted 35 mph or less, and may cross a faster street.",
+   "citation": "MCL 257.660(8)",
+   "source_url": "https://www.legislature.mi.gov/Laws/MCL?objectName=MCL-257-660"
+  },
+  {
+   "topic": "Golf carts",
+   "rule": "A city, village or township under 65,000 may allow golf carts only by resolution, on streets posted 30 mph or less.",
+   "citation": "MCL 257.657a",
+   "source_url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-257-657a"
+  }
+ ],
+ "banned_roads": [
+  {
+   "name": "Roads posted over 35 mph",
+   "rule": "LSVs cross only, at an intersection",
+   "crossings_ok": true
+  }
+ ],
+ "faq": [
+  {
+   "q": "Where can I drive my LSV in Muskegon?",
+   "a": "Streets posted 35 mph or less. Registered and insured. You may cross a faster street at an intersection, and posted signs win."
+  },
+  {
+   "q": "Can I drive a regular golf cart in Muskegon?",
+   "a": "No. Michigan allows plain golf carts on public streets only after a city, village or township adopts a resolution, and none is drawn here yet."
+  },
+  {
+   "q": "Does this map cover all of Muskegon?",
+   "a": "It covers Muskegon and the nearby streets inside the map box, not all of Muskegon County."
+  }
+ ],
+ "map_center": [
+  43.2342,
+  -86.2484
+ ],
+ "zoom": 13,
+ "published": "2026-12-31",
+ "last_checked": "2026-12-31",
+ "nearby": []
+}

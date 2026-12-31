@@ -377,7 +377,17 @@
   "kenly": 0,
   "westend": 0,
   "carrollton": 0,
-  "covington": 4
+  "covington": 4,
+  "douglasville": 2,
+  "kingsland": 1,
+  "oakwood": 1,
+  "stonemountain": 0,
+  "branchville": 0,
+  "waretown": 0,
+  "boynecity": 0,
+  "kalkaska": 0,
+  "kimball": 0,
+  "muskegon": 1
  },
  "ring_code_errors": {
   "evans": 0,

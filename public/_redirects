@@ -372,6 +372,16 @@
 /westend/ /westend 301
 /carrollton/ /carrollton 301
 /covington/ /covington 301
+/douglasville/ /douglasville 301
+/kingsland/ /kingsland 301
+/oakwood/ /oakwood 301
+/stonemountain/ /stonemountain 301
+/branchville/ /branchville 301
+/waretown/ /waretown 301
+/boynecity/ /boynecity 301
+/kalkaska/ /kalkaska 301
+/kimball/ /kimball 301
+/muskegon/ /muskegon 301
 /map/ /map 301
 /map/:slug /map 200
 /map/:slug/ /map 200

@@ -5396,6 +5396,66 @@
    }
   ]
  },
+ "boynecity": {
+  "reports": [],
+  "conflicts": [],
+  "gap": [
+   {
+    "name": "Boyne City-Charlevoix Road",
+    "mi": 4.03,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "M 75",
+    "mi": 3.9,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Boyne City-East Jordan Road",
+    "mi": 3.34,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "Wildwood Harbor Road",
+    "mi": 3.2,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "M 75",
+    "mi": 3.06,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "Lake Shore Road",
+    "mi": 1.56,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Pleasant Valley Avenue",
+    "mi": 1.5,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Boyne Avenue",
+    "mi": 1.39,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "State Street",
+    "mi": 1.35,
+    "mph": 99,
+    "conflict": false
+   }
+  ]
+ },
  "boyntonbeach": {
   "reports": [],
   "conflicts": [
@@ -5777,6 +5837,72 @@
    {
     "name": "17th Street West",
     "mi": 1.82,
+    "mph": 25,
+    "conflict": false
+   }
+  ]
+ },
+ "branchville": {
+  "reports": [],
+  "conflicts": [],
+  "gap": [
+   {
+    "name": "Wykertown Road",
+    "mi": 5.52,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Wantage Avenue",
+    "mi": 5.01,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Ross Corner-Sussex Road",
+    "mi": 3.64,
+    "mph": 50,
+    "conflict": false
+   },
+   {
+    "name": "Upper North Shore Road",
+    "mi": 3.27,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Kemah - Mecca Lake Road",
+    "mi": 3.16,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Morris Turnpike",
+    "mi": 2.64,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Kemah Lake Road",
+    "mi": 2.06,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "West Owassa Turnpike",
+    "mi": 1.72,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Newton Avenue",
+    "mi": 1.69,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Branchville - Lawson Road",
+    "mi": 1.57,
     "mph": 25,
     "conflict": false
    }
@@ -13302,6 +13428,186 @@
    {
     "name": "Beach Drive",
     "mi": 1.17,
+    "mph": 25,
+    "conflict": false
+   }
+  ]
+ },
+ "douglasville": {
+  "reports": [],
+  "conflicts": [],
+  "gap": [
+   {
+    "name": "Cedar Mountain Road",
+    "mi": 4.34,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Veterans Memorial Highway",
+    "mi": 3.33,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Bright Star Road",
+    "mi": 3.31,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Chapel Hill Road",
+    "mi": 3.01,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Maroney Mill Road",
+    "mi": 2.95,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Burnt Hickory Road",
+    "mi": 2.58,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Cave Springs Road",
+    "mi": 2.27,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Hiram Douglasville Highway",
+    "mi": 2.21,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Bomar Road",
+    "mi": 2.07,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Veterans Memorial Highway",
+    "mi": 1.95,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Bill Arp Road",
+    "mi": 1.91,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Campbellton Street",
+    "mi": 1.87,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Prestley Mill Road",
+    "mi": 1.83,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Riley Road",
+    "mi": 1.76,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Dallas Highway",
+    "mi": 1.72,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Bakers Bridge Road",
+    "mi": 1.62,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Bill Arp Road",
+    "mi": 1.61,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Hospital Drive",
+    "mi": 1.57,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Rose Avenue",
+    "mi": 1.52,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Dorris Road",
+    "mi": 1.49,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Fairburn Road",
+    "mi": 1.48,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Veterans Memorial Highway",
+    "mi": 1.4,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Austin Bridge Road",
+    "mi": 1.29,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Slater Mill Road",
+    "mi": 1.28,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Stewarts Mill Road",
+    "mi": 1.26,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Fairburn Road",
+    "mi": 1.26,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Dallas Highway",
+    "mi": 1.24,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Sweetwater Church Road",
+    "mi": 1.07,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "South Burnt Hickory Road",
+    "mi": 1.02,
     "mph": 25,
     "conflict": false
    }
@@ -24429,6 +24735,42 @@
    }
   ]
  },
+ "kalkaska": {
+  "reports": [],
+  "conflicts": [],
+  "gap": [
+   {
+    "name": "Nash Road",
+    "mi": 5.75,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Saunders Road Southeast",
+    "mi": 4.01,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "M-66",
+    "mi": 3.02,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Valley Road Northwest",
+    "mi": 2.35,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Seeley Road Northwest",
+    "mi": 1.9,
+    "mph": 25,
+    "conflict": false
+   }
+  ]
+ },
  "katy": {
   "reports": [],
   "conflicts": [
@@ -25335,6 +25677,84 @@
     "name": "Simonton Street",
     "mi": 1.08,
     "mph": 20,
+    "conflict": false
+   }
+  ]
+ },
+ "kimball": {
+  "reports": [],
+  "conflicts": [],
+  "gap": [
+   {
+    "name": "Smiths Creek Road",
+    "mi": 14.12,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Wadhams Road",
+    "mi": 8.46,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Griswold Road",
+    "mi": 6.05,
+    "mph": 25,
+    "conflict": false
+   }
+  ]
+ },
+ "kingsland": {
+  "reports": [],
+  "conflicts": [],
+  "gap": [
+   {
+    "name": "State Route 40 East",
+    "mi": 11.24,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Martin Luther King Boulevard",
+    "mi": 5.18,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Vacuna Road",
+    "mi": 4.76,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "East King Avenue",
+    "mi": 4.49,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Ocean Highway",
+    "mi": 3.27,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "Colerain Road",
+    "mi": 3.02,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Ocean Highway",
+    "mi": 3.0,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "Scrubby Bluff Road",
+    "mi": 2.56,
+    "mph": 45,
     "conflict": false
    }
   ]
@@ -32473,6 +32893,162 @@
    }
   ]
  },
+ "muskegon": {
+  "reports": [],
+  "conflicts": [],
+  "gap": [
+   {
+    "name": "East Broadway Avenue",
+    "mi": 3.97,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Fenner Road",
+    "mi": 3.48,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "Peck Street",
+    "mi": 3.0,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Sanford Street",
+    "mi": 2.49,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Veteran's Memorial Causeway",
+    "mi": 2.41,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "South Getty Street",
+    "mi": 2.39,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "Ruddiman Drive",
+    "mi": 2.11,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "Henry Street",
+    "mi": 1.86,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "West Laketon Avenue",
+    "mi": 1.85,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "West Summit Avenue",
+    "mi": 1.4,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "West Sherman Boulevard",
+    "mi": 1.4,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Airline Road",
+    "mi": 1.39,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Dykstra Road",
+    "mi": 1.26,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Marquette Avenue",
+    "mi": 1.21,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "West Broadway Avenue",
+    "mi": 1.18,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Holton Road",
+    "mi": 1.18,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "East Apple Avenue",
+    "mi": 1.14,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "East Sherman Boulevard",
+    "mi": 1.13,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Access Highway",
+    "mi": 1.13,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "Roosevelt Road",
+    "mi": 1.06,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "West Muskegon Avenue",
+    "mi": 1.02,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "East Laketon Avenue",
+    "mi": 1.0,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "East Sherman Boulevard",
+    "mi": 1.0,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "Horton Road",
+    "mi": 1.0,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "South Getty Street",
+    "mi": 1.0,
+    "mph": 45,
+    "conflict": false
+   }
+  ]
+ },
  "myrtle": {
   "reports": [],
   "conflicts": [
@@ -35257,6 +35833,168 @@
     "name": "Dixie Freeway",
     "mi": 1.67,
     "mph": 55,
+    "conflict": false
+   }
+  ]
+ },
+ "oakwood": {
+  "reports": [],
+  "conflicts": [],
+  "gap": [
+   {
+    "name": "McEver Road",
+    "mi": 5.83,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "Atlanta Highway",
+    "mi": 4.68,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Winder Highway",
+    "mi": 4.29,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Winder Highway",
+    "mi": 4.27,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "McEver Road",
+    "mi": 3.51,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Flat Creek Road",
+    "mi": 3.35,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Falcon Parkway",
+    "mi": 3.18,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Stephens Road",
+    "mi": 3.17,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Millside Parkway",
+    "mi": 2.86,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Thurmon Tanner Parkway",
+    "mi": 2.85,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Thurmon Tanner Parkway",
+    "mi": 2.85,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Mountain View Road",
+    "mi": 2.85,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Mundy Mill Road",
+    "mi": 2.81,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Mundy Mill Road",
+    "mi": 2.81,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "J M Turk Road",
+    "mi": 2.63,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Jim Crow Road",
+    "mi": 2.56,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Browns Bridge Road",
+    "mi": 2.41,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Old Oakwood Road",
+    "mi": 2.25,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Sloan Mill Road",
+    "mi": 2.23,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Thurmon Tanner Parkway",
+    "mi": 1.96,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Thurmon Tanner Parkway",
+    "mi": 1.95,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Strickland Drive",
+    "mi": 1.93,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Atlanta Road",
+    "mi": 1.57,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Martin Road",
+    "mi": 1.56,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Chamblee Road",
+    "mi": 1.48,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Poplar Springs Road",
+    "mi": 1.36,
+    "mph": 99,
     "conflict": false
    }
   ]
@@ -51009,6 +51747,162 @@
    }
   ]
  },
+ "stonemountain": {
+  "reports": [],
+  "conflicts": [],
+  "gap": [
+   {
+    "name": "Robert E. Lee Boulevard",
+    "mi": 4.8,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Rockbridge Road",
+    "mi": 3.74,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Silver Hill Road",
+    "mi": 2.57,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Stephenson Road",
+    "mi": 2.55,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Hugh Howell Road",
+    "mi": 2.32,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Martin Road",
+    "mi": 2.22,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Pounds Road Southwest",
+    "mi": 1.86,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Rockbridge Road Southwest",
+    "mi": 1.79,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Sheppard Road",
+    "mi": 1.63,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "South Stone Mountain Lithonia Road",
+    "mi": 1.56,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Jefferson Davis Drive",
+    "mi": 1.4,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Brownlee Road Southwest",
+    "mi": 1.34,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "East Ponce de Leon Avenue",
+    "mi": 1.29,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Lilburn-Stone Mountain Road",
+    "mi": 1.21,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Rockbridge Road",
+    "mi": 1.17,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Old Stone Mountain Road",
+    "mi": 1.15,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "South Deshon Road",
+    "mi": 1.08,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "West Park Place Boulevard",
+    "mi": 1.07,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "South Deshon Road",
+    "mi": 1.07,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Rockbridge Road",
+    "mi": 1.01,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Memorial Drive",
+    "mi": 0.9,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "East Park Place Boulevard",
+    "mi": 0.87,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "North Stone Mountain Lithonia Road",
+    "mi": 0.87,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Memorial Drive",
+    "mi": 0.8,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Old Hugh Howell Road",
+    "mi": 0.75,
+    "mph": 25,
+    "conflict": false
+   }
+  ]
+ },
  "stpete": {
   "reports": [],
   "conflicts": [
@@ -56333,6 +57227,84 @@
     "mi": 5.01,
     "mph": 35,
     "conflict": true
+   }
+  ]
+ },
+ "waretown": {
+  "reports": [],
+  "conflicts": [],
+  "gap": [
+   {
+    "name": "Wells Mills Road",
+    "mi": 2.66,
+    "mph": 50,
+    "conflict": false
+   },
+   {
+    "name": "Beach Boulevard",
+    "mi": 1.64,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Lakeside Drive South",
+    "mi": 1.52,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Bay Parkway",
+    "mi": 1.49,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "7th Street",
+    "mi": 1.3,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "East Lacey Road",
+    "mi": 1.17,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Lighthouse Drive",
+    "mi": 1.11,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Lacey Road",
+    "mi": 1.02,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Main Street",
+    "mi": 0.97,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Barnegat Beach Drive",
+    "mi": 0.9,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Beach Boulevard",
+    "mi": 0.9,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Wells Mills Road",
+    "mi": 0.84,
+    "mph": 35,
+    "conflict": false
    }
   ]
  },
