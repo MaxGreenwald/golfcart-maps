@@ -2532,6 +2532,24 @@
    }
   ]
  },
+ "attica": {
+  "reports": [],
+  "conflicts": [],
+  "gap": [
+   {
+    "name": "SR 4",
+    "mi": 6.26,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "Columbus-Sandusky Road",
+    "mi": 4.13,
+    "mph": 55,
+    "conflict": false
+   }
+  ]
+ },
  "auburnal": {
   "reports": [],
   "conflicts": [],
@@ -5708,6 +5726,60 @@
    }
   ]
  },
+ "bownh": {
+  "reports": [],
+  "conflicts": [],
+  "gap": [
+   {
+    "name": "Bow Bog Road",
+    "mi": 3.78,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Page Road",
+    "mi": 2.88,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "Robert Rogers Road",
+    "mi": 2.76,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "South Bow Road",
+    "mi": 2.66,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "Twist Hill Road",
+    "mi": 2.49,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "Clinton Street",
+    "mi": 2.37,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "White Rock Hill Road",
+    "mi": 2.17,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "Bow Center Road",
+    "mi": 1.81,
+    "mph": 99,
+    "conflict": false
+   }
+  ]
+ },
  "boynecity": {
   "reports": [],
   "conflicts": [],
@@ -6220,6 +6292,132 @@
    }
   ]
  },
+ "branford": {
+  "reports": [],
+  "conflicts": [],
+  "gap": [
+   {
+    "name": "North High Street",
+    "mi": 3.39,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "East Main Street",
+    "mi": 3.07,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "West Main Street",
+    "mi": 2.01,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Twin Lakes Road",
+    "mi": 1.91,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "North Main Street",
+    "mi": 1.85,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Brushy Plain Road",
+    "mi": 1.8,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Pine Orchard Road",
+    "mi": 1.65,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Branford Road",
+    "mi": 1.49,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Damascus Road",
+    "mi": 1.49,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Stony Creek Road",
+    "mi": 1.35,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Alps Road",
+    "mi": 1.35,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Strong Street",
+    "mi": 1.29,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Short Beach Road",
+    "mi": 1.24,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Short Beach Road",
+    "mi": 1.06,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "South Montowese Street",
+    "mi": 1.05,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Northford Road",
+    "mi": 1.02,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Shore Drive",
+    "mi": 0.98,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Indian Neck Avenue",
+    "mi": 0.88,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Mill Plain Road",
+    "mi": 0.87,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Featherbed Lane",
+    "mi": 0.87,
+    "mph": 25,
+    "conflict": false
+   }
+  ]
+ },
  "branson": {
   "reports": [],
   "conflicts": [
@@ -6403,6 +6601,72 @@
     "name": "West Roundbunch Road",
     "mi": 1.49,
     "mph": 60,
+    "conflict": false
+   }
+  ]
+ },
+ "brookfield": {
+  "reports": [],
+  "conflicts": [],
+  "gap": [
+   {
+    "name": "Candlewood Lake Road South",
+    "mi": 2.51,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Whisconier Road",
+    "mi": 2.4,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "Obtuse Hill Road",
+    "mi": 2.31,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Federal Road",
+    "mi": 1.7,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "Stony Hill Road",
+    "mi": 1.54,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Candlewood Lake Road",
+    "mi": 1.53,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Whisconier Road",
+    "mi": 1.5,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Candlewood Lake Road",
+    "mi": 1.13,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Candlewood Lake Road",
+    "mi": 0.98,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "Federal Road",
+    "mi": 0.94,
+    "mph": 40,
     "conflict": false
    }
   ]
@@ -35393,6 +35657,54 @@
    }
   ]
  },
+ "newhartford": {
+  "reports": [],
+  "conflicts": [],
+  "gap": [
+   {
+    "name": "East River Road",
+    "mi": 4.09,
+    "mph": 20,
+    "conflict": false
+   },
+   {
+    "name": "Town Hill Road",
+    "mi": 3.98,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Reservoir Road",
+    "mi": 2.42,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "Bruning Road",
+    "mi": 2.02,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "West Hill Road",
+    "mi": 1.96,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Saville Dam Road",
+    "mi": 1.65,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "West River Road",
+    "mi": 1.22,
+    "mph": 25,
+    "conflict": false
+   }
+  ]
+ },
  "newiberia": {
   "reports": [],
   "conflicts": [
@@ -39143,6 +39455,30 @@
     "name": "Broad Street",
     "mi": 0.45,
     "mph": 35,
+    "conflict": false
+   }
+  ]
+ },
+ "ossipee": {
+  "reports": [],
+  "conflicts": [],
+  "gap": [
+   {
+    "name": "Center Street",
+    "mi": 5.91,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Browns Ridge Road",
+    "mi": 4.53,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Water Village Road",
+    "mi": 3.58,
+    "mph": 99,
     "conflict": false
    }
   ]
@@ -58376,6 +58712,72 @@
    }
   ]
  },
+ "wareham": {
+  "reports": [],
+  "conflicts": [],
+  "gap": [
+   {
+    "name": "Cranberry Highway",
+    "mi": 4.37,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Point Road",
+    "mi": 3.75,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Cranberry Highway",
+    "mi": 2.46,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Main Street",
+    "mi": 2.36,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Marion Road",
+    "mi": 2.12,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Wareham Road",
+    "mi": 1.98,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Cromesett Road",
+    "mi": 1.95,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Sandwich Road",
+    "mi": 1.89,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Hathaway Street",
+    "mi": 1.85,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Swifts Beach Road",
+    "mi": 1.43,
+    "mph": 25,
+    "conflict": false
+   }
+  ]
+ },
  "waretown": {
   "reports": [],
   "conflicts": [],
@@ -59712,6 +60114,234 @@
    }
   ],
   "gap": []
+ },
+ "woonsocket": {
+  "reports": [],
+  "conflicts": [],
+  "gap": [
+   {
+    "name": "Mendon Road",
+    "mi": 3.5,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Providence Pike",
+    "mi": 3.49,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "Manville Road",
+    "mi": 1.75,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Saint Paul Street",
+    "mi": 1.7,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Federal Street",
+    "mi": 1.65,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Greenville Road",
+    "mi": 1.5,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Mendon Street",
+    "mi": 1.48,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Great Road",
+    "mi": 1.48,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Park Avenue",
+    "mi": 1.45,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Greenville Road",
+    "mi": 1.42,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Diamond Hill Road",
+    "mi": 1.42,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Farm Street",
+    "mi": 1.4,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Old River Road",
+    "mi": 1.36,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Elder Ballou Meeting House Road",
+    "mi": 1.34,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Park East Drive",
+    "mi": 1.26,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Mendon Road",
+    "mi": 1.26,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Eddie Dowling Highway",
+    "mi": 1.25,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Logee Street",
+    "mi": 1.24,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Cumberland Hill Road",
+    "mi": 1.22,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Pound Hill Road",
+    "mi": 1.19,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "South Main Street",
+    "mi": 1.14,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "River Street",
+    "mi": 1.05,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Cass Avenue",
+    "mi": 1.05,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Railroad Street",
+    "mi": 1.05,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Smithfield Road",
+    "mi": 1.0,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Main Street",
+    "mi": 0.99,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "Elm Street",
+    "mi": 0.93,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Rathbun Street",
+    "mi": 0.9,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Harris Avenue",
+    "mi": 0.88,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Social Street",
+    "mi": 0.88,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Highland Corporate Drive",
+    "mi": 0.87,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Front Street",
+    "mi": 0.81,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Clinton Street",
+    "mi": 0.79,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Providence Street",
+    "mi": 0.76,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "North Main Street",
+    "mi": 0.75,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Follett Street",
+    "mi": 0.74,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Winter Street",
+    "mi": 0.74,
+    "mph": 99,
+    "conflict": false
+   }
+  ]
  },
  "yorksc": {
   "reports": [],

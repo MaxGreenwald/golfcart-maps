@@ -392,6 +392,14 @@
 /newportnews/ /newportnews 301
 /kentuckylake/ /kentuckylake 301
 /saco/ /saco 301
+/wareham/ /wareham 301
+/branford/ /branford 301
+/brookfield/ /brookfield 301
+/newhartford/ /newhartford 301
+/bownh/ /bownh 301
+/ossipee/ /ossipee 301
+/woonsocket/ /woonsocket 301
+/attica/ /attica 301
 /map/ /map 301
 /map/:slug /map 200
 /map/:slug/ /map 200

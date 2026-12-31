@@ -771,5 +771,24 @@
    "cite": "W.S. 31-5-102 and 31-5-124: a golf cart used away from a golf course is a multipurpose vehicle and may use public streets and highways except interstates",
    "url": "https://law.justia.com/codes/wyoming/title-31/chapter-5/article-1/section-31-5-124/"
   }
+ },
+ "MA": {
+  "name": "Massachusetts",
+  "lsv": {
+   "max_posted": 30,
+   "cross": true,
+   "who": "street-legal LSVs",
+   "note": "Registered, titled, insured, inspected, with a slow-moving vehicle emblem. A municipality may prohibit LSVs on specific ways by ordinance with posted signs.",
+   "cite": "M.G.L. c. 90, s. 1F: low-speed motor vehicles on public ways posted 30 mph or less; may cross ways posted 30 to 45 mph at signalized or stop-sign intersections",
+   "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXIV/Chapter90/Section1F"
+  },
+  "golf_cart": {
+   "not_street_legal": true,
+   "max_posted": 0,
+   "cross": false,
+   "note": "Plain golf carts do not meet FMVSS 500 and are not street-legal on Massachusetts public ways. Switch to LSV if yours is registered.",
+   "cite": "M.G.L. c. 90, s. 1F: covers 49 C.F.R. 571.500 low-speed motor vehicles only; plain golf carts cannot be registered for public ways",
+   "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXIV/Chapter90/Section1F"
+  }
  }
 }

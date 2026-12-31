@@ -2758,6 +2758,62 @@
    "assumed_pct": 81.94,
    "assumed_miles": 223.0,
    "road_miles": 272.1
+  },
+  "wareham": {
+   "tertiary_unclassified_roads": 11,
+   "tertiary_unclassified_miles": 14.06,
+   "assumed_pct": 83.06,
+   "assumed_miles": 188.5,
+   "road_miles": 227.0
+  },
+  "branford": {
+   "tertiary_unclassified_roads": 24,
+   "tertiary_unclassified_miles": 15.93,
+   "assumed_pct": 93.16,
+   "assumed_miles": 184.2,
+   "road_miles": 197.7
+  },
+  "brookfield": {
+   "tertiary_unclassified_roads": 3,
+   "tertiary_unclassified_miles": 1.59,
+   "assumed_pct": 85.65,
+   "assumed_miles": 186.5,
+   "road_miles": 217.7
+  },
+  "newhartford": {
+   "tertiary_unclassified_roads": 3,
+   "tertiary_unclassified_miles": 5.27,
+   "assumed_pct": 61.48,
+   "assumed_miles": 63.6,
+   "road_miles": 103.4
+  },
+  "bownh": {
+   "tertiary_unclassified_roads": 6,
+   "tertiary_unclassified_miles": 10.21,
+   "assumed_pct": 51.94,
+   "assumed_miles": 66.1,
+   "road_miles": 127.2
+  },
+  "ossipee": {
+   "tertiary_unclassified_roads": 11,
+   "tertiary_unclassified_miles": 13.62,
+   "assumed_pct": 87.86,
+   "assumed_miles": 66.1,
+   "road_miles": 75.2
+  },
+  "woonsocket": {
+   "tertiary_unclassified_roads": 56,
+   "tertiary_unclassified_miles": 34.55,
+   "assumed_pct": 95.35,
+   "assumed_miles": 250.1,
+   "road_miles": 262.3
+  },
+  "attica": {
+   "tertiary_unclassified_roads": 1,
+   "tertiary_unclassified_miles": 2.99,
+   "assumed_pct": 76.73,
+   "assumed_miles": 70.6,
+   "road_miles": 92.0
   }
  }
 }

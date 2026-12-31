@@ -24840,6 +24840,30 @@
    "known_mph": 35,
    "status": "unreviewed",
    "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "brookfield",
+   "road": "Silvermine Road",
+   "at": [
+    41.46736,
+    -73.39435
+   ],
+   "assumed_mi": 0.59,
+   "known_mph": 35,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
+  },
+  {
+   "region": "newhartford",
+   "road": "East West Hill Road",
+   "at": [
+    41.89143,
+    -73.01282
+   ],
+   "assumed_mi": 0.52,
+   "known_mph": 35,
+   "status": "unreviewed",
+   "reason": "unreviewed (seeded Dec 1 2026 from the data at that time)"
   }
  ],
  "enforcement_hits": [
