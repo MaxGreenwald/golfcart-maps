@@ -507986,15 +507986,6 @@
    "reason": "Record: Laguna Woods bars carts from El Toro, Moulton, Santa Maria and Ridge Route roadways (designated paths/crossings only)."
   },
   {
-   "region": "pcb",
-   "missing": "Hutchison Blvd: city bans LSVs",
-   "road": "^Hutchison Boulevard$",
-   "vehicle": "lsv",
-   "max_mi": 0.07,
-   "status": "unreviewed",
-   "reason": "Record: city bans LSVs on Hutchison Blvd; a 0.07 mi piece posted 30 mph still shows allowed."
-  },
-  {
    "region": "ptc",
    "missing": "Peachtree Parkway / N Peachtree Parkway",
    "road": "Peachtree Parkway$",
@@ -508002,15 +507993,6 @@
    "max_mi": 0.0,
    "status": "unreviewed",
    "reason": "Record: ordinance bars carts from Peachtree Parkway except at crossings."
-  },
-  {
-   "region": "siesta",
-   "missing": "Midnight Pass Road: Res. 2014-150",
-   "road": "^Midnight Pass Road$",
-   "vehicle": "lsv",
-   "max_mi": 4.64,
-   "status": "unreviewed",
-   "reason": "Record: Res. 2014-150 bans LSVs from Vista Hermosa Cir to Sanderling Rd. The cap covers the whole road because the stretch endpoints still need a location check."
   }
  ]
 }
