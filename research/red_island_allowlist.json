@@ -9547,6 +9547,108 @@
    ],
    "kind": "gap",
    "status": "unreviewed"
+  },
+  {
+   "region": "appleton",
+   "road": "North Appleton Street",
+   "at": [
+    44.26239,
+    -88.40727
+   ],
+   "m": 591,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "gap",
+   "status": "unreviewed"
+  },
+  {
+   "region": "appleton",
+   "road": "North Oneida Street",
+   "at": [
+    44.26402,
+    -88.40596
+   ],
+   "m": 500,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "gap",
+   "status": "unreviewed"
+  },
+  {
+   "region": "fonddulac",
+   "road": "South Marr Street",
+   "at": [
+    43.77278,
+    -88.44455
+   ],
+   "m": 123,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "gap",
+   "status": "unreviewed"
+  },
+  {
+   "region": "fonddulac",
+   "road": "5th Street",
+   "at": [
+    43.77278,
+    -88.44455
+   ],
+   "m": 39,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "gap",
+   "status": "unreviewed"
+  },
+  {
+   "region": "fonddulac",
+   "road": "North Main Street",
+   "at": [
+    43.78104,
+    -88.44706
+   ],
+   "m": 301,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "gap",
+   "status": "unreviewed"
+  },
+  {
+   "region": "fonddulac",
+   "road": "South Marr Street",
+   "at": [
+    43.77678,
+    -88.44444
+   ],
+   "m": 505,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "gap",
+   "status": "unreviewed"
   }
  ]
 }

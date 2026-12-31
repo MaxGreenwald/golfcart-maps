@@ -1,0 +1,67 @@
+{
+ "slug": "newport-news",
+ "region": "newportnews",
+ "name": "Newport News",
+ "state": "VA",
+ "question_title": "Can you drive a golf cart in Newport News?",
+ "answer_short": "Street-legal LSVs yes. Plain golf carts are red here until town rules are drawn. In Newport News, LSVs may use roads posted 35 mph or less. Virginia allows plain golf carts only on highways a county, city or town has designated by ordinance.",
+ "golf_cart": {
+  "allowed": "limited",
+  "roads": "Only where the town or county allows",
+  "speed_line": "n/a",
+  "notes": "Not drawn on this map yet"
+ },
+ "lsv": {
+  "allowed": "yes",
+  "roads": "Roads posted 35 mph or less",
+  "speed_line": "35 mph",
+  "notes": "Registered and insured"
+ },
+ "rules": [
+  {
+   "topic": "LSV roads",
+   "rule": "LSVs on highways posted 35 mph or less; they may cross faster highways.",
+   "citation": "Va. Code 46.2-908.3",
+   "source_url": "https://law.lis.virginia.gov/vacode/title46.2/chapter8/section46.2-908.3/"
+  },
+  {
+   "topic": "Golf carts",
+   "rule": "Golf carts only on highways a county, city or town designates by ordinance.",
+   "citation": "Va. Code 46.2-916.2",
+   "source_url": "https://law.lis.virginia.gov/vacode/title46.2/chapter8/section46.2-916.2/"
+  }
+ ],
+ "banned_roads": [
+  {
+   "name": "Roads posted over 35 mph",
+   "rule": "LSVs cross only, at an intersection",
+   "crossings_ok": true
+  }
+ ],
+ "faq": [
+  {
+   "q": "Where can I drive my LSV in Newport News?",
+   "a": "Roads posted 35 mph or less. Registered and insured. A city or county can still ban LSVs from a specific road, and posted signs win."
+  },
+  {
+   "q": "Can I drive a regular golf cart in Newport News?",
+   "a": "No, not on this map yet. Virginia allows plain golf carts only on highways a county, city or town has designated by ordinance. Cart paths tagged for golf carts still show."
+  },
+  {
+   "q": "Does this map cover all of Newport News?",
+   "a": "It covers Newport News and the nearby streets inside the map box, not all of Hampton Roads."
+  }
+ ],
+ "nearby": [],
+ "map_center": [
+  36.9804,
+  -76.4297
+ ],
+ "zoom": 13,
+ "published": "2026-12-31",
+ "last_checked": "2026-12-31",
+ "sources": [
+  "https://law.lis.virginia.gov/vacode/title46.2/chapter8/section46.2-908.3/",
+  "https://law.lis.virginia.gov/vacode/title46.2/chapter8/section46.2-916.2/"
+ ]
+}

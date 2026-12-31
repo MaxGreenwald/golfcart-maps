@@ -1,0 +1,67 @@
+{
+ "slug": "kentucky-lake",
+ "region": "kentuckylake",
+ "name": "Kentucky Lake",
+ "state": "KY",
+ "question_title": "Can you drive a golf cart in Kentucky Lake?",
+ "answer_short": "Street-legal LSVs yes. Plain golf carts are red here until local rules are drawn. In Kentucky Lake, LSVs may use roads posted 35 mph or less. Kentucky allows plain golf carts only on roads a local ordinance names, with a permit.",
+ "golf_cart": {
+  "allowed": "limited",
+  "roads": "Only where the town or county allows",
+  "speed_line": "n/a",
+  "notes": "Not drawn on this map yet"
+ },
+ "lsv": {
+  "allowed": "yes",
+  "roads": "Roads posted 35 mph or less",
+  "speed_line": "35 mph",
+  "notes": "Registered and insured"
+ },
+ "rules": [
+  {
+   "topic": "LSV roads",
+   "rule": "LSVs on roads posted 35 mph or less; they cross faster roads only at a signalized intersection.",
+   "citation": "KRS 189.282",
+   "source_url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=6359"
+  },
+  {
+   "topic": "Golf carts",
+   "rule": "Golf carts only on roads a local ordinance names, with a permit and inspection.",
+   "citation": "KRS 189.286",
+   "source_url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=50004"
+  }
+ ],
+ "banned_roads": [
+  {
+   "name": "Roads posted over 35 mph",
+   "rule": "LSVs cross faster roads only at a signalized intersection",
+   "crossings_ok": false
+  }
+ ],
+ "faq": [
+  {
+   "q": "Where can I drive my LSV in Kentucky Lake?",
+   "a": "Roads posted 35 mph or less. Registered and insured. A town or county can still ban LSVs from a specific road, and posted signs win."
+  },
+  {
+   "q": "Can I drive a regular golf cart in Kentucky Lake?",
+   "a": "No, not on this map yet. Kentucky allows plain golf carts only on roads a local ordinance names, with a permit. Cart paths tagged for golf carts still show."
+  },
+  {
+   "q": "Does this map cover all of Kentucky Lake?",
+   "a": "It covers Kentucky Lake and the nearby streets inside the map box, not all of Marshall and Trigg Counties."
+  }
+ ],
+ "nearby": [],
+ "map_center": [
+  36.85,
+  -88.15
+ ],
+ "zoom": 12,
+ "published": "2026-12-31",
+ "last_checked": "2026-12-31",
+ "sources": [
+  "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=50004",
+  "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=6359"
+ ]
+}

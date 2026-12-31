@@ -227,6 +227,7 @@ Also written: Golf Cart Map, GolfCartMap (same site).
 - [Iola, KS](https://golfcartmap.com/iolaks)
 - [West Wichita, KS](https://golfcartmap.com/westwichita)
 ### Kentucky
+- [Kentucky Lake, KY](https://golfcartmap.com/kentuckylake)
 - [Smiths Grove, KY](https://golfcartmap.com/smithsgrove)
 ### Louisiana
 - [Baton Rouge, LA](https://golfcartmap.com/batonrouge)
@@ -240,6 +241,7 @@ Also written: Golf Cart Map, GolfCartMap (same site).
 ### Maine
 - [Boothbay Harbor, ME](https://golfcartmap.com/boothbay)
 - [Old Orchard Beach, ME](https://golfcartmap.com/oldorchardbeach)
+- [Saco, ME](https://golfcartmap.com/saco)
 ### Michigan
 - [Boyne City, MI](https://golfcartmap.com/boynecity)
 - [Fennville & Saugatuck, MI](https://golfcartmap.com/fennville)
@@ -301,7 +303,9 @@ Also written: Golf Cart Map, GolfCartMap (same site).
 ### New York
 - [Canandaigua, NY](https://golfcartmap.com/canandaigua)
 - [Commack, NY](https://golfcartmap.com/commack)
+- [Congers, NY](https://golfcartmap.com/congers)
 - [Fort Ann, NY](https://golfcartmap.com/fortann)
+- [Lake George, NY](https://golfcartmap.com/lakegeorge)
 ### North Carolina
 - [Beaufort, NC](https://golfcartmap.com/beaufortnc)
 - [Brunswick Islands, NC](https://golfcartmap.com/brunswickislands)
@@ -446,6 +450,7 @@ Also written: Golf Cart Map, GolfCartMap (same site).
 - [Colonial Beach, VA](https://golfcartmap.com/colonialbeach)
 - [Fredericksburg, VA](https://golfcartmap.com/fredericksburgva)
 - [Gloucester, VA](https://golfcartmap.com/gloucesterva)
+- [Newport News, VA](https://golfcartmap.com/newportnews)
 - [North Dinwiddie, VA](https://golfcartmap.com/northdinwiddie)
 ### Washington
 - [Kennewick, WA](https://golfcartmap.com/kennewick)
@@ -453,8 +458,13 @@ Also written: Golf Cart Map, GolfCartMap (same site).
 - [Spokane Valley, WA](https://golfcartmap.com/spokanevalley)
 - [Sumas, WA](https://golfcartmap.com/sumas)
 ### Wisconsin
+- [Appleton, WI](https://golfcartmap.com/appleton)
+- [DeForest, WI](https://golfcartmap.com/deforest)
+- [East Troy, WI](https://golfcartmap.com/easttroy)
+- [Fond du Lac, WI](https://golfcartmap.com/fonddulac)
 - [Lake Geneva, WI](https://golfcartmap.com/lakegeneva)
 - [Madison, WI](https://golfcartmap.com/madison)
+- [Oxford, WI](https://golfcartmap.com/oxfordwi)
 ### Wyoming
 - [Casper, WY](https://golfcartmap.com/casper)
 

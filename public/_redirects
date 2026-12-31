@@ -382,6 +382,16 @@
 /kalkaska/ /kalkaska 301
 /kimball/ /kimball 301
 /muskegon/ /muskegon 301
+/appleton/ /appleton 301
+/deforest/ /deforest 301
+/easttroy/ /easttroy 301
+/fonddulac/ /fonddulac 301
+/oxfordwi/ /oxfordwi 301
+/congers/ /congers 301
+/lakegeorge/ /lakegeorge 301
+/newportnews/ /newportnews 301
+/kentuckylake/ /kentuckylake 301
+/saco/ /saco 301
 /map/ /map 301
 /map/:slug /map 200
 /map/:slug/ /map 200

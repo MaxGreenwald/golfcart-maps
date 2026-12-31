@@ -1882,6 +1882,318 @@
    }
   ]
  },
+ "appleton": {
+  "reports": [],
+  "conflicts": [],
+  "gap": [
+   {
+    "name": "North Lynndale Drive",
+    "mi": 4.53,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "West Wisconsin Avenue",
+    "mi": 4.34,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "North Ballard Road",
+    "mi": 3.6,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "West Northland Avenue",
+    "mi": 3.11,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Midway Road",
+    "mi": 3.03,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "North Meade Street",
+    "mi": 3.01,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "East Wisconsin Avenue",
+    "mi": 2.99,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "West Capitol Drive",
+    "mi": 2.82,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "West Spencer Street",
+    "mi": 2.7,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "South Oneida Street",
+    "mi": 2.56,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "South Memorial Drive",
+    "mi": 2.52,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "East Northland Avenue",
+    "mi": 2.49,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "East Calumet Street",
+    "mi": 2.15,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "North Richmond Street",
+    "mi": 2.11,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "West Prospect Avenue",
+    "mi": 2.1,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "North Bluemound Drive",
+    "mi": 2.0,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "East Capitol Drive",
+    "mi": 1.89,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "East Glendale Avenue",
+    "mi": 1.85,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "North Mason Street",
+    "mi": 1.77,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "South Telulah Avenue",
+    "mi": 1.73,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "West College Avenue",
+    "mi": 1.57,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "West College Avenue",
+    "mi": 1.57,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "South Oneida Street",
+    "mi": 1.4,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "West Butte Des Morts Beach Road",
+    "mi": 1.4,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "North Oneida Street",
+    "mi": 1.39,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "North Westhill Boulevard",
+    "mi": 1.38,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "South Bluemound Drive",
+    "mi": 1.33,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Midway Road",
+    "mi": 1.31,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "West Packard Street",
+    "mi": 1.31,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "North Division Street",
+    "mi": 1.29,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "North Richmond Street",
+    "mi": 1.29,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "West College Avenue",
+    "mi": 1.29,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "North Linwood Avenue",
+    "mi": 1.28,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "North Drew Street",
+    "mi": 1.26,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "East John Street",
+    "mi": 1.23,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "East Taft Avenue",
+    "mi": 1.21,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "East College Avenue",
+    "mi": 1.19,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "East Fremont Street",
+    "mi": 1.18,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Appleton Road",
+    "mi": 1.14,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "North Perkins Street",
+    "mi": 1.11,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "East South River Street",
+    "mi": 1.11,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "North Badger Avenue",
+    "mi": 1.1,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "North Owaissa Street",
+    "mi": 1.06,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "West Evergreen Drive",
+    "mi": 1.04,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "East Pershing Street",
+    "mi": 1.03,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Valley Road",
+    "mi": 1.02,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "North Gillett Street",
+    "mi": 1.02,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "South Matthias Street",
+    "mi": 1.02,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Valley Road",
+    "mi": 1.0,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "East Newberry Street",
+    "mi": 0.98,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "West College Avenue",
+    "mi": 0.95,
+    "mph": 25,
+    "conflict": false
+   }
+  ]
+ },
  "archbold": {
   "reports": [],
   "conflicts": [],
@@ -10609,6 +10921,108 @@
    }
   ]
  },
+ "congers": {
+  "reports": [],
+  "conflicts": [],
+  "gap": [
+   {
+    "name": "US 9W",
+    "mi": 4.5,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "South Mountain Road",
+    "mi": 4.06,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "Kings Highway",
+    "mi": 2.84,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "State Highway 304",
+    "mi": 2.72,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "State Highway 304",
+    "mi": 2.33,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Strawtown Road",
+    "mi": 2.26,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "Old Route 304",
+    "mi": 1.99,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Old Mill Road",
+    "mi": 1.9,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Germonds Road",
+    "mi": 1.87,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Lake Road",
+    "mi": 1.68,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Old Haverstraw Road",
+    "mi": 1.62,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Brewery Road",
+    "mi": 1.57,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "North Main Street",
+    "mi": 1.55,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "Congers Road",
+    "mi": 1.45,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "Strawtown Road",
+    "mi": 1.42,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Ridge Road",
+    "mi": 1.42,
+    "mph": 25,
+    "conflict": false
+   }
+  ]
+ },
  "conroe": {
   "reports": [],
   "conflicts": [
@@ -13143,6 +13557,90 @@
    }
   ]
  },
+ "deforest": {
+  "reports": [],
+  "conflicts": [],
+  "gap": [
+   {
+    "name": "Vinburn Road",
+    "mi": 8.94,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "County Highway V",
+    "mi": 4.42,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "North Towne Road",
+    "mi": 3.19,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Mueller Road",
+    "mi": 3.14,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "County Highway I",
+    "mi": 3.01,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "River Road",
+    "mi": 2.48,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "County Road DM",
+    "mi": 1.78,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Windsor Road",
+    "mi": 1.69,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Lake Road",
+    "mi": 1.68,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "County Highway DM",
+    "mi": 1.46,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "River Road",
+    "mi": 1.44,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Windsor Road",
+    "mi": 1.28,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "CTH V;CTH I",
+    "mi": 1.22,
+    "mph": 99,
+    "conflict": false
+   }
+  ]
+ },
  "delbeaches": {
   "reports": [],
   "conflicts": [
@@ -14002,6 +14500,66 @@
     "name": "Rock Springs Road",
     "mi": 1.42,
     "mph": 25,
+    "conflict": false
+   }
+  ]
+ },
+ "easttroy": {
+  "reports": [],
+  "conflicts": [],
+  "gap": [
+   {
+    "name": "County Hwy D",
+    "mi": 7.08,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "State Highway 120",
+    "mi": 5.2,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "County Highway ES",
+    "mi": 3.26,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "County Highway L",
+    "mi": 2.98,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Townline Road",
+    "mi": 2.53,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "County Road ES",
+    "mi": 2.53,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "State Highway 20",
+    "mi": 1.95,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "Bowers Road",
+    "mi": 1.47,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "North Street",
+    "mi": 1.41,
+    "mph": 45,
     "conflict": false
    }
   ]
@@ -15204,6 +15762,180 @@
     "name": "Bon Secour Highway",
     "mi": 2.36,
     "mph": 25,
+    "conflict": false
+   }
+  ]
+ },
+ "fonddulac": {
+  "reports": [],
+  "conflicts": [],
+  "gap": [
+   {
+    "name": "County Road V",
+    "mi": 12.75,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "US Highway 151",
+    "mi": 3.6,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "Winnebago Drive",
+    "mi": 3.52,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "East Johnson Street",
+    "mi": 3.23,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Lakeshore Drive",
+    "mi": 2.81,
+    "mph": 50,
+    "conflict": false
+   },
+   {
+    "name": "State Highway 175",
+    "mi": 2.64,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Rolling Meadows Drive",
+    "mi": 2.28,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "County Road K",
+    "mi": 1.98,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "South Main Street",
+    "mi": 1.86,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "County Road K",
+    "mi": 1.83,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "South Hickory Street",
+    "mi": 1.76,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "4th Street Road",
+    "mi": 1.64,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "West Scott Street",
+    "mi": 1.57,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "North Pioneer Road",
+    "mi": 1.56,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "West Johnson Street",
+    "mi": 1.49,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "South Pioneer Road",
+    "mi": 1.46,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "East Pioneer Road",
+    "mi": 1.45,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Western Avenue",
+    "mi": 1.42,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Rienzi Road",
+    "mi": 1.41,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "West Johnson Street",
+    "mi": 1.39,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "Prospect Avenue",
+    "mi": 1.33,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "South Military Road",
+    "mi": 1.3,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "4th Street",
+    "mi": 1.29,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "South Military Road",
+    "mi": 1.28,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "County Road D",
+    "mi": 1.27,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "North Peters Avenue",
+    "mi": 1.26,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "South National Avenue",
+    "mi": 1.22,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "North Rolling Meadows Drive",
+    "mi": 1.21,
+    "mph": 99,
     "conflict": false
    }
   ]
@@ -25590,6 +26322,30 @@
    }
   ]
  },
+ "kentuckylake": {
+  "reports": [],
+  "conflicts": [],
+  "gap": [
+   {
+    "name": "US 68",
+    "mi": 12.32,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Olive Creek Road",
+    "mi": 6.09,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Barge Island Road",
+    "mi": 5.39,
+    "mph": 25,
+    "conflict": false
+   }
+  ]
+ },
  "keylargo": {
   "reports": [],
   "conflicts": [],
@@ -26021,6 +26777,54 @@
     "name": "State Highway 120",
     "mi": 1.2,
     "mph": 55,
+    "conflict": false
+   }
+  ]
+ },
+ "lakegeorge": {
+  "reports": [],
+  "conflicts": [],
+  "gap": [
+   {
+    "name": "Prospect Mountain Veterans Memorial Highway",
+    "mi": 5.62,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "NY 9N",
+    "mi": 3.5,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "Main Street",
+    "mi": 3.36,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "Lake Shore Drive",
+    "mi": 3.35,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "East Shore Drive",
+    "mi": 2.98,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Goggins Road",
+    "mi": 1.91,
+    "mph": 55,
+    "conflict": false
+   },
+   {
+    "name": "State Highway 9L",
+    "mi": 1.76,
+    "mph": 99,
     "conflict": false
    }
   ]
@@ -35107,6 +35911,204 @@
    }
   ]
  },
+ "newportnews": {
+  "reports": [],
+  "conflicts": [],
+  "gap": [
+   {
+    "name": "Aberdeen Road",
+    "mi": 3.55,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "Warwick Boulevard",
+    "mi": 3.37,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Marshall Avenue",
+    "mi": 3.29,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Briarfield Road",
+    "mi": 3.08,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Jefferson Avenue",
+    "mi": 2.69,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Jefferson Avenue",
+    "mi": 2.62,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Huntington Avenue",
+    "mi": 2.45,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Chestnut Avenue",
+    "mi": 2.27,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "25th Street",
+    "mi": 2.26,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Big Bethel Road",
+    "mi": 2.21,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "Roanoke Avenue",
+    "mi": 2.01,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "West Pembroke Avenue",
+    "mi": 1.92,
+    "mph": 45,
+    "conflict": false
+   },
+   {
+    "name": "Shell Road",
+    "mi": 1.91,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Victoria Boulevard",
+    "mi": 1.89,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "Victoria Boulevard",
+    "mi": 1.89,
+    "mph": 40,
+    "conflict": false
+   },
+   {
+    "name": "28th Street",
+    "mi": 1.84,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "39th Street",
+    "mi": 1.72,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "27th Street",
+    "mi": 1.54,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "Chestnut Avenue",
+    "mi": 1.4,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "16th Street",
+    "mi": 1.31,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Whealton Road",
+    "mi": 1.29,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "26th Street",
+    "mi": 1.24,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "Washington Avenue",
+    "mi": 1.22,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "35th Street",
+    "mi": 1.19,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Roanoke Avenue",
+    "mi": 1.18,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "West Weaver Road",
+    "mi": 1.15,
+    "mph": 30,
+    "conflict": false
+   },
+   {
+    "name": "Orcutt Avenue",
+    "mi": 1.09,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Madison Avenue",
+    "mi": 1.08,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Hampton Avenue",
+    "mi": 1.07,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "West Mercury Boulevard",
+    "mi": 1.03,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "Chesapeake Avenue",
+    "mi": 1.02,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Kecoughtan Road",
+    "mi": 1.0,
+    "mph": 35,
+    "conflict": false
+   }
+  ]
+ },
  "newportri": {
   "reports": [],
   "conflicts": [
@@ -38141,6 +39143,60 @@
     "name": "Broad Street",
     "mi": 0.45,
     "mph": 35,
+    "conflict": false
+   }
+  ]
+ },
+ "oxfordwi": {
+  "reports": [],
+  "conflicts": [],
+  "gap": [
+   {
+    "name": "County Road I",
+    "mi": 6.23,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "County Road A",
+    "mi": 4.94,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "County Road D",
+    "mi": 3.7,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "County Road A",
+    "mi": 3.5,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "County Highway O",
+    "mi": 3.39,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "State Highway 82",
+    "mi": 3.33,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "State Highway 82",
+    "mi": 3.21,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "County Road EE",
+    "mi": 2.69,
+    "mph": 25,
     "conflict": false
    }
   ]
@@ -43595,6 +44651,96 @@
    {
     "name": "Loop 1781",
     "mi": 5.79,
+    "mph": 25,
+    "conflict": false
+   }
+  ]
+ },
+ "saco": {
+  "reports": [],
+  "conflicts": [],
+  "gap": [
+   {
+    "name": "Buxton Road",
+    "mi": 5.01,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Boom Road",
+    "mi": 4.69,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Pool Street",
+    "mi": 3.88,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Mountain Road",
+    "mi": 3.39,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "New County Road",
+    "mi": 2.86,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "South Street",
+    "mi": 2.46,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Hill Street",
+    "mi": 2.45,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Elm Street",
+    "mi": 1.91,
+    "mph": 35,
+    "conflict": false
+   },
+   {
+    "name": "North Street",
+    "mi": 1.69,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Alfred Street",
+    "mi": 1.46,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Elm Street",
+    "mi": 1.31,
+    "mph": 25,
+    "conflict": false
+   },
+   {
+    "name": "Bradley Street",
+    "mi": 1.3,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Main Street",
+    "mi": 1.19,
+    "mph": 99,
+    "conflict": false
+   },
+   {
+    "name": "Main Street",
+    "mi": 1.16,
     "mph": 25,
     "conflict": false
    }

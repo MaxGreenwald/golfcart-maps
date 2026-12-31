@@ -2688,6 +2688,76 @@
    "assumed_pct": 85.23,
    "assumed_miles": 433.5,
    "road_miles": 508.7
+  },
+  "appleton": {
+   "tertiary_unclassified_roads": 132,
+   "tertiary_unclassified_miles": 66.54,
+   "assumed_pct": 89.87,
+   "assumed_miles": 572.9,
+   "road_miles": 637.5
+  },
+  "deforest": {
+   "tertiary_unclassified_roads": 17,
+   "tertiary_unclassified_miles": 33.3,
+   "assumed_pct": 86.23,
+   "assumed_miles": 196.5,
+   "road_miles": 227.9
+  },
+  "easttroy": {
+   "tertiary_unclassified_roads": 7,
+   "tertiary_unclassified_miles": 17.84,
+   "assumed_pct": 76.25,
+   "assumed_miles": 123.3,
+   "road_miles": 161.6
+  },
+  "fonddulac": {
+   "tertiary_unclassified_roads": 37,
+   "tertiary_unclassified_miles": 36.77,
+   "assumed_pct": 84.64,
+   "assumed_miles": 359.5,
+   "road_miles": 424.8
+  },
+  "oxfordwi": {
+   "tertiary_unclassified_roads": 15,
+   "tertiary_unclassified_miles": 46.44,
+   "assumed_pct": 100.0,
+   "assumed_miles": 99.7,
+   "road_miles": 99.7
+  },
+  "congers": {
+   "tertiary_unclassified_roads": 37,
+   "tertiary_unclassified_miles": 34.06,
+   "assumed_pct": 93.14,
+   "assumed_miles": 224.4,
+   "road_miles": 240.9
+  },
+  "lakegeorge": {
+   "tertiary_unclassified_roads": 10,
+   "tertiary_unclassified_miles": 12.53,
+   "assumed_pct": 64.35,
+   "assumed_miles": 77.0,
+   "road_miles": 119.7
+  },
+  "newportnews": {
+   "tertiary_unclassified_roads": 53,
+   "tertiary_unclassified_miles": 18.84,
+   "assumed_pct": 56.9,
+   "assumed_miles": 142.7,
+   "road_miles": 250.7
+  },
+  "kentuckylake": {
+   "tertiary_unclassified_roads": 11,
+   "tertiary_unclassified_miles": 30.06,
+   "assumed_pct": 100.0,
+   "assumed_miles": 145.4,
+   "road_miles": 145.4
+  },
+  "saco": {
+   "tertiary_unclassified_roads": 21,
+   "tertiary_unclassified_miles": 15.76,
+   "assumed_pct": 81.94,
+   "assumed_miles": 223.0,
+   "road_miles": 272.1
   }
  }
 }
