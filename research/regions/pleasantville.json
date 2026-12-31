@@ -1,0 +1,52 @@
+{
+ "poly": [
+  [
+   -74.57,
+   39.35
+  ],
+  [
+   -74.48,
+   39.35
+  ],
+  [
+   -74.48,
+   39.43
+  ],
+  [
+   -74.57,
+   39.43
+  ],
+  [
+   -74.57,
+   39.35
+  ]
+ ],
+ "bans": [],
+ "unverified": [
+  "Untagged residential, service and unclassified roads are assumed 25 mph. A road posted above the cap would show as legal until a sign or a DOT speed is added. A posted sign still wins.",
+  "This box is drawn around the town, not its city limits, so it can include unincorporated county roads. A county or town can still ban LSVs from a specific road.",
+  "A town, county or NJDOT may open roads posted 26 to 35 mph to LSVs. None is drawn, so this map uses the 25 mph default."
+ ],
+ "sources": [
+  "N.J.S.A. 39:4-31.1 https://www.nj.gov/mvc/vehicletopics/lowspeed.htm",
+  "NJ MVC low-speed vehicles https://www.nj.gov/mvc/vehicletopics/lowspeed.htm",
+  "OpenStreetMap",
+  "FHWA HPMS speed limits"
+ ],
+ "enforcement": {
+  "checked": "2026-12-31",
+  "result": "none_found",
+  "sources": [
+   {
+    "label": "N.J.S.A. 39:4-31.1",
+    "url": "https://www.nj.gov/mvc/vehicletopics/lowspeed.htm"
+   },
+   {
+    "label": "NJ MVC low-speed vehicles",
+    "url": "https://www.nj.gov/mvc/vehicletopics/lowspeed.htm"
+   }
+  ],
+  "note": "Outside-town dealer batch 1 (Dec 31 2026): New Jersey state rules apply (LSVs on roads posted 25 mph or less; plain golf carts not street-legal). No Pleasantville LSV road ban was found. Posted signs do not lift a ban."
+ },
+ "status": "Added (outside-town dealers batch 1, 2026-12-31)"
+}

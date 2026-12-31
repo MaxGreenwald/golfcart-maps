@@ -736,6 +736,13 @@
    "assumed_miles": 81.7,
    "road_miles": 106.5
   },
+  "evans": {
+   "tertiary_unclassified_roads": 34,
+   "tertiary_unclassified_miles": 25.69,
+   "assumed_pct": 88.76,
+   "assumed_miles": 376.3,
+   "road_miles": 424.0
+  },
   "fairburyil": {
    "tertiary_unclassified_roads": 21,
    "tertiary_unclassified_miles": 89.58,
@@ -756,6 +763,13 @@
    "assumed_pct": 65.38,
    "assumed_miles": 313.8,
    "road_miles": 479.9
+  },
+  "fennville": {
+   "tertiary_unclassified_roads": 18,
+   "tertiary_unclassified_miles": 38.01,
+   "assumed_pct": 61.55,
+   "assumed_miles": 186.8,
+   "road_miles": 303.5
   },
   "flaglerbeach": {
    "tertiary_unclassified_roads": 0,
@@ -1114,6 +1128,13 @@
    "assumed_miles": 139.1,
    "road_miles": 165.0
   },
+  "hotsprings": {
+   "tertiary_unclassified_roads": 60,
+   "tertiary_unclassified_miles": 58.75,
+   "assumed_pct": 98.02,
+   "assumed_miles": 442.3,
+   "road_miles": 451.3
+  },
   "howey": {
    "tertiary_unclassified_roads": 2,
    "tertiary_unclassified_miles": 5.94,
@@ -1268,6 +1289,13 @@
    "assumed_miles": 85.4,
    "road_miles": 101.8
   },
+  "lakegeneva": {
+   "tertiary_unclassified_roads": 23,
+   "tertiary_unclassified_miles": 39.48,
+   "assumed_pct": 70.01,
+   "assumed_miles": 177.3,
+   "road_miles": 253.3
+  },
   "lakehavasucity": {
    "tertiary_unclassified_roads": 36,
    "tertiary_unclassified_miles": 33.59,
@@ -1323,6 +1351,13 @@
    "assumed_pct": 89.97,
    "assumed_miles": 325.7,
    "road_miles": 362.1
+  },
+  "leesburg": {
+   "tertiary_unclassified_roads": 23,
+   "tertiary_unclassified_miles": 21.39,
+   "assumed_pct": 86.51,
+   "assumed_miles": 255.1,
+   "road_miles": 294.8
   },
   "leola": {
    "tertiary_unclassified_roads": 36,
@@ -1702,6 +1737,13 @@
    "assumed_miles": 137.7,
    "road_miles": 183.3
   },
+  "orangepark": {
+   "tertiary_unclassified_roads": 22,
+   "tertiary_unclassified_miles": 26.06,
+   "assumed_pct": 80.95,
+   "assumed_miles": 275.7,
+   "road_miles": 340.5
+  },
   "oriental": {
    "tertiary_unclassified_roads": 0,
    "tertiary_unclassified_miles": 0.0,
@@ -1799,6 +1841,13 @@
    "assumed_pct": 72.6,
    "assumed_miles": 772.2,
    "road_miles": 1063.6
+  },
+  "pleasantville": {
+   "tertiary_unclassified_roads": 31,
+   "tertiary_unclassified_miles": 19.99,
+   "assumed_pct": 80.5,
+   "assumed_miles": 275.9,
+   "road_miles": 342.7
   },
   "poinciana": {
    "tertiary_unclassified_roads": 28,
@@ -2114,6 +2163,13 @@
    "assumed_pct": 75.06,
    "assumed_miles": 89.5,
    "road_miles": 119.3
+  },
+  "sneadsferry": {
+   "tertiary_unclassified_roads": 3,
+   "tertiary_unclassified_miles": 6.49,
+   "assumed_pct": 66.23,
+   "assumed_miles": 104.3,
+   "road_miles": 157.5
   },
   "southbay": {
    "tertiary_unclassified_roads": 185,

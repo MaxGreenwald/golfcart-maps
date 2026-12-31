@@ -9340,6 +9340,75 @@
    "kind": "gap",
    "status": "unreviewed",
    "cite": []
+  },
+  {
+   "region": "pleasantville",
+   "road": "South New Road",
+   "at": [
+    39.41983,
+    -74.50955
+   ],
+   "m": 525,
+   "mph": [
+    45
+   ],
+   "sides": [
+    35
+   ],
+   "kind": "single",
+   "status": "unreviewed"
+  },
+  {
+   "region": "hotsprings",
+   "road": "Summer Street",
+   "at": [
+    34.49741,
+    -93.07038
+   ],
+   "m": 508,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "gap",
+   "status": "unreviewed"
+  },
+  {
+   "region": "hotsprings",
+   "road": "East Grand Avenue",
+   "at": [
+    34.51925,
+    -93.03416
+   ],
+   "m": 77,
+   "mph": [
+    99
+   ],
+   "sides": [
+    25
+   ],
+   "kind": "gap",
+   "status": "unreviewed"
+  },
+  {
+   "region": "fennville",
+   "road": "Blue Star Highway",
+   "at": [
+    42.6518,
+    -86.19222
+   ],
+   "m": 433,
+   "mph": [
+    50
+   ],
+   "sides": [
+    15,
+    35
+   ],
+   "kind": "single",
+   "status": "unreviewed"
   }
  ]
 }

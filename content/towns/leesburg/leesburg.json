@@ -1,0 +1,62 @@
+{
+ "slug": "leesburg",
+ "region": "leesburg",
+ "name": "Leesburg",
+ "state": "FL",
+ "question_title": "Can you drive a golf cart in Leesburg?",
+ "answer_short": "Street-legal LSVs yes. Plain golf carts only on designated streets. In Leesburg, LSVs may use roads posted 35 mph or less. Florida allows plain golf carts only on streets a city or county has designated and signed, and no designated street list is drawn here yet.",
+ "golf_cart": {
+  "allowed": "limited",
+  "roads": "Designated streets only",
+  "speed_line": "n/a",
+  "notes": "Street list not drawn yet"
+ },
+ "lsv": {
+  "allowed": "yes",
+  "roads": "Roads posted 35 mph or less",
+  "speed_line": "35 mph",
+  "notes": "Registered and insured"
+ },
+ "rules": [
+  {
+   "topic": "Golf carts",
+   "rule": "Plain golf carts only on roads a city or county has designated and signed for carts",
+   "citation": "F.S. 316.212",
+   "source_url": "https://www.flsenate.gov/Laws/Statutes/2025/316.212"
+  },
+  {
+   "topic": "LSV roads",
+   "rule": "Registered, insured LSVs on roads posted 35 mph or less; cross faster roads only at intersections",
+   "citation": "F.S. 316.2122",
+   "source_url": "https://www.flsenate.gov/Laws/Statutes/2025/316.2122"
+  }
+ ],
+ "banned_roads": [
+  {
+   "name": "Roads posted over 35 mph",
+   "rule": "LSVs cross only, at an intersection",
+   "crossings_ok": true
+  }
+ ],
+ "faq": [
+  {
+   "q": "Where can I drive my LSV in Leesburg?",
+   "a": "Roads posted 35 mph or less. Registered and insured. Cross faster roads only at intersections, and posted signs win."
+  },
+  {
+   "q": "Can I drive a regular golf cart in Leesburg?",
+   "a": "Only on roads Leesburg or Lake County has designated and signed for golf carts. Those street lists are not drawn on this map yet, so plain golf carts stay red here."
+  },
+  {
+   "q": "Does this map cover all of Leesburg?",
+   "a": "It covers Leesburg and the nearby streets inside the map box, not all of Lake County."
+  }
+ ],
+ "map_center": [
+  28.8108,
+  -81.8779
+ ],
+ "zoom": 13,
+ "published": "2026-12-31",
+ "last_checked": "2026-12-31"
+}

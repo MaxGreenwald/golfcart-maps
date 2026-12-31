@@ -9095,5 +9095,187 @@
    }
   },
   "beta": true
+ },
+ {
+  "id": "pleasantville",
+  "name": "Pleasantville, NJ",
+  "short": "Pleasantville",
+  "state": "NJ",
+  "center": [
+   39.3898,
+   -74.524
+  ],
+  "zoom": 13,
+  "bbox": [
+   39.35,
+   -74.57,
+   39.43,
+   -74.48
+  ],
+  "cover": "Pleasantville and the streets around it only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "pleasantville",
+  "rule": {
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "New Jersey allows only titled, registered LSVs on public roads, not plain golf carts. Pleasantville's own golf cart rules are not drawn on this map yet, so plain golf carts stay red here.",
+    "cite": "NJ MVC low-speed vehicles: only titled, registered LSVs; plain golf carts are not street-legal.",
+    "url": "https://www.nj.gov/mvc/vehicletopics/lowspeed.htm"
+   }
+  }
+ },
+ {
+  "id": "leesburg",
+  "name": "Leesburg, FL",
+  "short": "Leesburg",
+  "state": "FL",
+  "center": [
+   28.8108,
+   -81.8779
+  ],
+  "zoom": 13,
+  "bbox": [
+   28.771,
+   -81.923,
+   28.851,
+   -81.833
+  ],
+  "cover": "Leesburg and the streets around it only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "leesburg"
+ },
+ {
+  "id": "evans",
+  "name": "Evans, GA",
+  "short": "Evans",
+  "state": "GA",
+  "center": [
+   33.5337,
+   -82.1307
+  ],
+  "zoom": 13,
+  "bbox": [
+   33.494,
+   -82.176,
+   33.574,
+   -82.086
+  ],
+  "cover": "Evans and the streets around it only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "evans",
+  "rule": {
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "Georgia allows plain golf carts (PTVs) on public streets only where a local ordinance allows them. Columbia County's PTV street list is not drawn on this map yet, so plain golf carts stay red here.",
+    "cite": "O.C.G.A. 40-6-331: personal transportation vehicles only where a local ordinance allows them.",
+    "url": "https://law.justia.com/codes/georgia/title-40/chapter-6/article-13/part-1/section-40-6-331/"
+   }
+  }
+ },
+ {
+  "id": "hotsprings",
+  "name": "Hot Springs, AR",
+  "short": "Hot Springs",
+  "state": "AR",
+  "center": [
+   34.5037,
+   -93.0552
+  ],
+  "zoom": 13,
+  "bbox": [
+   34.464,
+   -93.1,
+   34.544,
+   -93.01
+  ],
+  "cover": "Hot Springs and the streets around it only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "hotsprings"
+ },
+ {
+  "id": "orangepark",
+  "name": "Orange Park, FL",
+  "short": "Orange Park",
+  "state": "FL",
+  "center": [
+   30.1661,
+   -81.7065
+  ],
+  "zoom": 13,
+  "bbox": [
+   30.126,
+   -81.752,
+   30.206,
+   -81.662
+  ],
+  "cover": "Orange Park and the streets around it only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "orangepark"
+ },
+ {
+  "id": "sneadsferry",
+  "name": "Sneads Ferry, NC",
+  "short": "Sneads Ferry",
+  "state": "NC",
+  "center": [
+   34.5527,
+   -77.3972
+  ],
+  "zoom": 13,
+  "bbox": [
+   34.513,
+   -77.442,
+   34.593,
+   -77.352
+  ],
+  "cover": "Sneads Ferry and the streets around it only, not the whole county. Pick another city in the menu above.",
+  "slug": "sneadsferry",
+  "rule": {
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "North Carolina allows plain golf carts on streets only where a town or county ordinance allows them. Sneads Ferry's rules are not drawn on this map yet, so plain golf carts stay red here.",
+    "cite": "N.C.G.S. 160A-300.6 / 153A-245: golf carts on public streets only where a town or county ordinance allows them.",
+    "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_160A/GS_160A-300.6.html"
+   }
+  }
+ },
+ {
+  "id": "lakegeneva",
+  "name": "Lake Geneva, WI",
+  "short": "Lake Geneva",
+  "state": "WI",
+  "center": [
+   42.5917,
+   -88.4334
+  ],
+  "zoom": 13,
+  "bbox": [
+   42.552,
+   -88.478,
+   42.632,
+   -88.388
+  ],
+  "cover": "Lake Geneva and the streets around it only, not the whole county. Pick another city in the menu above.",
+  "slug": "lakegeneva"
+ },
+ {
+  "id": "fennville",
+  "name": "Fennville & Saugatuck, MI",
+  "short": "Fennville",
+  "state": "MI",
+  "center": [
+   42.624,
+   -86.152
+  ],
+  "zoom": 12,
+  "bbox": [
+   42.565,
+   -86.23,
+   42.675,
+   -86.075
+  ],
+  "cover": "Fennville, Saugatuck, Douglas and the streets around them only, not the whole county. Pick another city in the menu above.",
+  "slug": "fennville"
  }
 ]
