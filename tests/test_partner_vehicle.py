@@ -17,6 +17,9 @@ try:
     from playwright.sync_api import sync_playwright
 except ImportError:  # unit-test CI job has no browser; the browser job runs this file
     sync_playwright = None
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _env import need_playwright  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUB = os.path.join(ROOT, "public")
@@ -57,7 +60,7 @@ EXP = {"id": "e1", "shop_id": "s1", "title": "Grand Ave run", "description": "",
                  {"name": "Grand & Ingraham", "lat": 32.7990, "lon": -117.2330}]}
 
 
-@unittest.skipIf(sync_playwright is None, "playwright not installed (runs in the browser CI job)")
+@need_playwright()
 class ShopVehicle(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

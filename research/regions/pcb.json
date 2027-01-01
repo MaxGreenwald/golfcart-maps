@@ -1,21 +1,28 @@
 {
  "unverified": [
-  "City-level cart designations not digitized; app applies the state LSV rule (posted \u226435)."
+  "Most city streets designated for plain golf carts by Panama City Beach Code Sec. 22-107 are not digitized; golf cart mode uses 25 mph and shows only tagged cart paths and recorded designated roads. The map also covers areas outside the city limits."
  ],
  "bans": [
   {
    "names": "^US ?98|Back Beach|Panama City Beach P",
    "url": "https://www.flhouse.gov/Statutes/2025/0316.212/",
    "label": "US 98 / Back Beach Rd: FDOT, 45+ mph"
+  },
+  {
+   "names": "^(Hutchison|Hutchinson) (Boulevard|Blvd)$|^Middle Beach (Road|Rd)$",
+   "url": "https://www.pcbfl.gov/183/Low-Speed-Vehicles-LSVs",
+   "label": "Hutchison Boulevard (Middle Beach Road): City of Panama City Beach bans golf carts and LSVs"
   }
  ],
  "sources": [
-  "F.S. 316.212/316.2122"
+  "F.S. 316.212/316.2122",
+  "Panama City Beach Code Sec. 22-107 and 22-108",
+  "City of Panama City Beach LSV page: golf carts 25 mph or less; LSVs 35 mph or less"
  ],
  "status": "Beta (regions15, 2026-10-17)",
  "enforcement": {
-  "checked": "2026-10-21",
-  "result": "bans_pending",
+  "checked": "2026-12-29",
+  "result": "bans_applied",
   "sources": [
    {
     "label": "PCB Ord. 1434 / Code \u00a722-107 golf cart prohibited streets",
@@ -24,11 +31,30 @@
    {
     "label": "PCB LSV page (no LSVs on US 98 or Hutchison Blvd)",
     "url": "https://www.pcbfl.gov/183/Low-Speed-Vehicles-LSVs"
+   },
+   {
+    "label": "PCB Code Sec. 22-108 (Ord. 1629)",
+    "url": "https://mcclibraryfunctions.azurewebsites.us/api/ordinanceDownload/14445/1237943/pdf?forceDownload=true"
    }
   ],
-  "note": "US 98 / Back Beach ban applied. The \u00a722-107 golf cart street list is already red in golf-cart mode (Florida golf-cart mode is designated-only). Hutchison LSV ban mostly covered by its 45 mph posting.",
-  "missing": [
-   "Hutchison Blvd: city bans LSVs; we show 0.07 mi (posted 30) as OK for LSVs."
-  ]
- }
+  "note": "Applied the Sec. 22-107 golf cart prohibited streets to plain golf carts. Hutchison Boulevard and Panama City Beach Parkway / US 98 are closed to both golf carts and LSVs. The city's LSV page limits plain golf carts to roads posted 25 mph or less and LSVs to 35 mph or less."
+ },
+ "cart_only_bans": [
+  {
+   "names": "^(Front Beach (Road|Rd)|Thomas Drive|South Thomas Drive|North Lagoon Drive|Beach (Boulevard|Blvd)|Churchwell (Road|Rd|Drive)|Beckrich Road|Alf Coleman Road|Clara Avenue|Hills? Road|Powell Adams Road|Highway 79|SR 79|FL[- ]79|Arnold Road|North Arnold Road)$",
+   "url": "https://mcclibraryfunctions.azurewebsites.us/api/ordinanceDownload/14445/857499/pdf?forceDownload=true",
+   "label": "Panama City Beach Code Sec. 22-107(a): street closed to plain golf carts"
+  },
+  {
+   "names": "^Richard Jackson Boulevard$",
+   "bbox": [
+    30.1,
+    -85.97,
+    30.1961,
+    -85.7
+   ],
+   "url": "https://mcclibraryfunctions.azurewebsites.us/api/ordinanceDownload/14445/857499/pdf?forceDownload=true",
+   "label": "Panama City Beach Code Sec. 22-107(a): street closed to plain golf carts"
+  }
+ ]
 }

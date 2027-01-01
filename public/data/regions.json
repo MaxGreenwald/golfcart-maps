@@ -471,7 +471,50 @@
   ],
   "beta": true,
   "cover": "Panama City Beach only. Pick another city in the menu above.",
-  "slug": "panamacitybeach"
+  "slug": "panamacitybeach",
+  "rule": {
+   "golf_cart": {
+    "max_posted": 25,
+    "designated_only": true,
+    "cross": true,
+    "cross_text": "Cross the streets closed to golf carts only at designated crossings marked with official signs.",
+    "note": "These city rules apply within Panama City Beach city limits",
+    "cite": "Panama City Beach Code Sec. 22-107 (designated streets, Ord. 980 as amended by Ord. 1434) and Sec. 22-108; City of Panama City Beach: no golf carts on roads over 25 mph; F.S. 316.212(1)-(2), (5), (7)",
+    "url": "https://www.pcbfl.gov/183/Low-Speed-Vehicles-LSVs",
+    "local_details": [
+     "Plain golf carts in Panama City Beach: designated city streets posted 25 mph or less. The city designated the streets located within the city on February 23, 2017, except the prohibited streets below.",
+     "No plain golf carts on Front Beach Road (State Road 30), Hutchison Boulevard (Middle Beach Road), Panama City Beach Parkway (US 98 / Back Beach Road), Thomas Drive, South Thomas Drive, North Lagoon Drive, Beach Boulevard (from South Thomas Drive to Front Beach Road), Churchwell Road, Richard Jackson Boulevard (formerly Beckrich Road, south of Panama City Beach Parkway), Alf Coleman Road, Clara Avenue, Hill Road, Powell Adams Road, or Highway 79.",
+     "Cross those prohibited streets only at designated crossings marked with official signs. No golf carts or LSVs in tram lanes.",
+     "Plain golf cart mode on this map shows only tagged cart paths and roads already recorded as designated; most streets designated by the city ordinance have not been added to the map. Outside the city limits, the Panama City Beach ordinance does not apply.",
+     "Drivers 18 or older need government-issued photo ID; younger drivers need a valid learner's driver license or driver license."
+    ],
+    "local_sources": [
+     {
+      "name": "City of Panama City Beach: golf cart and LSV rules",
+      "url": "https://www.pcbfl.gov/183/Low-Speed-Vehicles-LSVs"
+     },
+     {
+      "name": "Panama City Beach Ordinance 1434: Sec. 22-107 designated streets",
+      "url": "https://mcclibraryfunctions.azurewebsites.us/api/ordinanceDownload/14445/857499/pdf?forceDownload=true"
+     },
+     {
+      "name": "Panama City Beach Ordinance 1629: Sec. 22-108 operating requirements",
+      "url": "https://mcclibraryfunctions.azurewebsites.us/api/ordinanceDownload/14445/1237943/pdf?forceDownload=true"
+     },
+     {
+      "name": "Florida Statutes 316.212: golf carts",
+      "url": "https://www.leg.state.fl.us/Statutes/index.cfm?App_mode=Display_Statute&URL=0300-0399/0316/Sections/0316.212.html"
+     }
+    ]
+   },
+   "lsv": {
+    "max_posted": 35,
+    "cross": true,
+    "note": "Not allowed on Panama City Beach Parkway (US 98 / Back Beach Road), Hutchison Boulevard (Middle Beach Road), or tram lanes",
+    "cite": "F.S. 316.2122(1)(a); City of Panama City Beach low-speed vehicle rules",
+    "url": "https://www.pcbfl.gov/183/Low-Speed-Vehicles-LSVs"
+   }
+  }
  },
  {
   "id": "staug",
@@ -9052,5 +9095,1155 @@
    }
   },
   "beta": true
+ },
+ {
+  "id": "pleasantville",
+  "name": "Pleasantville, NJ",
+  "short": "Pleasantville",
+  "state": "NJ",
+  "center": [
+   39.3898,
+   -74.524
+  ],
+  "zoom": 13,
+  "bbox": [
+   39.35,
+   -74.57,
+   39.43,
+   -74.491
+  ],
+  "cover": "Pleasantville and the streets around it only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "pleasantville",
+  "rule": {
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "New Jersey allows only titled, registered LSVs on public roads, not plain golf carts. Pleasantville's own golf cart rules are not drawn on this map yet, so plain golf carts stay red here.",
+    "cite": "NJ MVC low-speed vehicles: only titled, registered LSVs; plain golf carts are not street-legal.",
+    "url": "https://www.nj.gov/mvc/vehicletopics/lowspeed.htm"
+   }
+  },
+  "beta": true
+ },
+ {
+  "id": "leesburg",
+  "name": "Leesburg, FL",
+  "short": "Leesburg",
+  "state": "FL",
+  "center": [
+   28.8108,
+   -81.8779
+  ],
+  "zoom": 13,
+  "bbox": [
+   28.771,
+   -81.899,
+   28.851,
+   -81.815
+  ],
+  "cover": "Leesburg and the streets around it only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "leesburg",
+  "beta": true
+ },
+ {
+  "id": "evans",
+  "name": "Evans, GA",
+  "short": "Evans",
+  "state": "GA",
+  "center": [
+   33.5337,
+   -82.1307
+  ],
+  "zoom": 13,
+  "bbox": [
+   33.521,
+   -82.185,
+   33.595,
+   -82.085
+  ],
+  "cover": "Evans and the streets around it only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "evans",
+  "rule": {
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "Georgia allows plain golf carts (PTVs) on public streets only where a local ordinance allows them. Columbia County's PTV street list is not drawn on this map yet, so plain golf carts stay red here.",
+    "cite": "O.C.G.A. 40-6-331: personal transportation vehicles only where a local ordinance allows them.",
+    "url": "https://law.justia.com/codes/georgia/title-40/chapter-6/article-13/part-1/section-40-6-331/"
+   }
+  },
+  "beta": true
+ },
+ {
+  "id": "hotsprings",
+  "name": "Hot Springs, AR",
+  "short": "Hot Springs",
+  "state": "AR",
+  "center": [
+   34.5037,
+   -93.0552
+  ],
+  "zoom": 13,
+  "bbox": [
+   34.464,
+   -93.1,
+   34.544,
+   -93.01
+  ],
+  "cover": "Hot Springs and the streets around it only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "hotsprings",
+  "beta": true
+ },
+ {
+  "id": "orangepark",
+  "name": "Orange Park, FL",
+  "short": "Orange Park",
+  "state": "FL",
+  "center": [
+   30.1661,
+   -81.7065
+  ],
+  "zoom": 13,
+  "bbox": [
+   30.126,
+   -81.755,
+   30.206,
+   -81.666
+  ],
+  "cover": "Orange Park and the streets around it only, not the whole metro area. Pick another city in the menu above.",
+  "slug": "orangepark",
+  "beta": true
+ },
+ {
+  "id": "sneadsferry",
+  "name": "Sneads Ferry, NC",
+  "short": "Sneads Ferry",
+  "state": "NC",
+  "center": [
+   34.5527,
+   -77.3972
+  ],
+  "zoom": 13,
+  "bbox": [
+   34.551,
+   -77.442,
+   34.62,
+   -77.352
+  ],
+  "cover": "Sneads Ferry and the streets around it only, not the whole county. Pick another city in the menu above.",
+  "slug": "sneadsferry",
+  "rule": {
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "North Carolina allows plain golf carts on streets only where a town or county ordinance allows them. Sneads Ferry's rules are not drawn on this map yet, so plain golf carts stay red here.",
+    "cite": "N.C.G.S. 160A-300.6 / 153A-245: golf carts on public streets only where a town or county ordinance allows them.",
+    "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_160A/GS_160A-300.6.html"
+   }
+  },
+  "beta": true
+ },
+ {
+  "id": "lakegeneva",
+  "name": "Lake Geneva, WI",
+  "short": "Lake Geneva",
+  "state": "WI",
+  "center": [
+   42.5917,
+   -88.4334
+  ],
+  "zoom": 13,
+  "bbox": [
+   42.552,
+   -88.478,
+   42.632,
+   -88.388
+  ],
+  "cover": "Lake Geneva and the streets around it only, not the whole county. Pick another city in the menu above.",
+  "slug": "lakegeneva",
+  "beta": true
+ },
+ {
+  "id": "fennville",
+  "name": "Fennville & Saugatuck, MI",
+  "short": "Fennville",
+  "state": "MI",
+  "center": [
+   42.624,
+   -86.152
+  ],
+  "zoom": 12,
+  "bbox": [
+   42.565,
+   -86.23,
+   42.675,
+   -86.075
+  ],
+  "cover": "Fennville, Saugatuck, Douglas and the streets around them only, not the whole county. Pick another city in the menu above.",
+  "slug": "fennville",
+  "beta": true
+ },
+ {
+  "id": "inverness",
+  "name": "Inverness, FL",
+  "short": "Inverness",
+  "state": "FL",
+  "center": [
+   28.8358,
+   -82.3304
+  ],
+  "zoom": 13,
+  "bbox": [
+   28.796,
+   -82.375,
+   28.876,
+   -82.285
+  ],
+  "cover": "Inverness and the streets around it only, not all of Citrus County. Pick another city in the menu above.",
+  "slug": "inverness",
+  "beta": true
+ },
+ {
+  "id": "webster",
+  "name": "Webster, FL",
+  "short": "Webster",
+  "state": "FL",
+  "center": [
+   28.61,
+   -82.0551
+  ],
+  "zoom": 13,
+  "bbox": [
+   28.57,
+   -82.1,
+   28.65,
+   -82.01
+  ],
+  "cover": "Webster and the streets around it only, not all of Sumter County. Pick another city in the menu above.",
+  "slug": "webster",
+  "beta": true
+ },
+ {
+  "id": "rocklin",
+  "name": "Rocklin, CA",
+  "short": "Rocklin",
+  "state": "CA",
+  "center": [
+   38.7907,
+   -121.2358
+  ],
+  "zoom": 13,
+  "bbox": [
+   38.751,
+   -121.281,
+   38.831,
+   -121.191
+  ],
+  "cover": "Rocklin and the streets around it only, not all of Placer County. Pick another city in the menu above.",
+  "slug": "rocklin",
+  "beta": true
+ },
+ {
+  "id": "chocowinity",
+  "name": "Chocowinity, NC",
+  "short": "Chocowinity",
+  "state": "NC",
+  "center": [
+   35.5127,
+   -77.1005
+  ],
+  "zoom": 13,
+  "bbox": [
+   35.473,
+   -77.146,
+   35.553,
+   -77.056
+  ],
+  "cover": "Chocowinity and the streets around it only, not all of Beaufort County. Pick another city in the menu above.",
+  "slug": "chocowinity",
+  "rule": {
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "North Carolina allows plain golf carts on public streets only where a town or county ordinance allows them. Chocowinity's own golf cart rules are not drawn on this map yet, so plain golf carts stay red here.",
+    "cite": "N.C.G.S. 160A-300.6: golf carts on public streets only by town or county ordinance.",
+    "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_160A/GS_160A-300.6.html"
+   }
+  },
+  "beta": true
+ },
+ {
+  "id": "goldsboro",
+  "name": "Goldsboro, NC",
+  "short": "Goldsboro",
+  "state": "NC",
+  "center": [
+   35.3849,
+   -77.9928
+  ],
+  "zoom": 13,
+  "bbox": [
+   35.345,
+   -78.038,
+   35.425,
+   -77.948
+  ],
+  "cover": "Goldsboro and the streets around it only, not all of Wayne County. Pick another city in the menu above.",
+  "slug": "goldsboro",
+  "rule": {
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "North Carolina allows plain golf carts on public streets only where a town or county ordinance allows them. Goldsboro's own golf cart rules are not drawn on this map yet, so plain golf carts stay red here.",
+    "cite": "N.C.G.S. 160A-300.6: golf carts on public streets only by town or county ordinance.",
+    "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_160A/GS_160A-300.6.html"
+   }
+  },
+  "beta": true
+ },
+ {
+  "id": "hollysprings",
+  "name": "Holly Springs, NC",
+  "short": "Holly Springs",
+  "state": "NC",
+  "center": [
+   35.6513,
+   -78.8336
+  ],
+  "zoom": 13,
+  "bbox": [
+   35.611,
+   -78.879,
+   35.691,
+   -78.789
+  ],
+  "cover": "Holly Springs and the streets around it only, not all of Wake County. Pick another city in the menu above.",
+  "slug": "hollysprings",
+  "rule": {
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "North Carolina allows plain golf carts on public streets only where a town or county ordinance allows them. Holly Springs's own golf cart rules are not drawn on this map yet, so plain golf carts stay red here.",
+    "cite": "N.C.G.S. 160A-300.6: golf carts on public streets only by town or county ordinance.",
+    "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_160A/GS_160A-300.6.html"
+   }
+  },
+  "beta": true
+ },
+ {
+  "id": "kenly",
+  "name": "Kenly, NC",
+  "short": "Kenly",
+  "state": "NC",
+  "center": [
+   35.5963,
+   -78.1242
+  ],
+  "zoom": 13,
+  "bbox": [
+   35.556,
+   -78.169,
+   35.636,
+   -78.079
+  ],
+  "cover": "Kenly and the streets around it only, not all of Johnston County. Pick another city in the menu above.",
+  "slug": "kenly",
+  "rule": {
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "North Carolina allows plain golf carts on public streets only where a town or county ordinance allows them. Kenly's own golf cart rules are not drawn on this map yet, so plain golf carts stay red here.",
+    "cite": "N.C.G.S. 160A-300.6: golf carts on public streets only by town or county ordinance.",
+    "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_160A/GS_160A-300.6.html"
+   }
+  },
+  "beta": true
+ },
+ {
+  "id": "westend",
+  "name": "West End, NC",
+  "short": "West End",
+  "state": "NC",
+  "center": [
+   35.2399,
+   -79.5675
+  ],
+  "zoom": 13,
+  "bbox": [
+   35.2,
+   -79.613,
+   35.28,
+   -79.523
+  ],
+  "cover": "West End and the streets around it only, not all of Moore County. Pick another city in the menu above.",
+  "slug": "westend",
+  "rule": {
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "North Carolina allows plain golf carts on public streets only where a town or county ordinance allows them. West End's own golf cart rules are not drawn on this map yet, so plain golf carts stay red here.",
+    "cite": "N.C.G.S. 160A-300.6: golf carts on public streets only by town or county ordinance.",
+    "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_160A/GS_160A-300.6.html"
+   }
+  },
+  "beta": true
+ },
+ {
+  "id": "carrollton",
+  "name": "Carrollton, GA",
+  "short": "Carrollton",
+  "state": "GA",
+  "center": [
+   33.5801,
+   -85.0766
+  ],
+  "zoom": 13,
+  "bbox": [
+   33.54,
+   -85.122,
+   33.62,
+   -85.032
+  ],
+  "cover": "Carrollton and the streets around it only, not all of Carroll County. Pick another city in the menu above.",
+  "slug": "carrollton",
+  "rule": {
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "Georgia allows plain golf carts (PTVs) on public streets only where a local ordinance allows them. Carrollton's PTV street list is not drawn on this map yet, so plain golf carts stay red here.",
+    "cite": "O.C.G.A. 40-6-331: personal transportation vehicles only where a local ordinance allows them.",
+    "url": "https://law.justia.com/codes/georgia/title-40/chapter-6/article-13/part-1/section-40-6-331/"
+   }
+  },
+  "beta": true
+ },
+ {
+  "id": "covington",
+  "name": "Covington, GA",
+  "short": "Covington",
+  "state": "GA",
+  "center": [
+   33.5968,
+   -83.8602
+  ],
+  "zoom": 13,
+  "bbox": [
+   33.557,
+   -83.905,
+   33.637,
+   -83.815
+  ],
+  "cover": "Covington and the streets around it only, not all of Newton County. Pick another city in the menu above.",
+  "slug": "covington",
+  "rule": {
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "Georgia allows plain golf carts (PTVs) on public streets only where a local ordinance allows them. Covington's PTV street list is not drawn on this map yet, so plain golf carts stay red here.",
+    "cite": "O.C.G.A. 40-6-331: personal transportation vehicles only where a local ordinance allows them.",
+    "url": "https://law.justia.com/codes/georgia/title-40/chapter-6/article-13/part-1/section-40-6-331/"
+   }
+  },
+  "beta": true
+ },
+ {
+  "id": "douglasville",
+  "name": "Douglasville, GA",
+  "short": "Douglasville",
+  "state": "GA",
+  "center": [
+   33.7515,
+   -84.7477
+  ],
+  "zoom": 13,
+  "bbox": [
+   33.712,
+   -84.793,
+   33.791,
+   -84.703
+  ],
+  "cover": "Douglasville and the streets around it only, not all of Douglas County. Pick another city in the menu above.",
+  "slug": "douglasville",
+  "rule": {
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "Georgia allows plain golf carts (PTVs) on public streets only where a local ordinance allows them. Douglasville's PTV street list is not drawn on this map yet, so plain golf carts stay red here.",
+    "cite": "O.C.G.A. 40-6-331: personal transportation vehicles only where a local ordinance allows them.",
+    "url": "https://law.justia.com/codes/georgia/title-40/chapter-6/article-13/part-1/section-40-6-331/"
+   }
+  },
+  "beta": true
+ },
+ {
+  "id": "kingsland",
+  "name": "Kingsland, GA",
+  "short": "Kingsland",
+  "state": "GA",
+  "center": [
+   30.8,
+   -81.6898
+  ],
+  "zoom": 13,
+  "bbox": [
+   30.76,
+   -81.735,
+   30.84,
+   -81.645
+  ],
+  "cover": "Kingsland and the streets around it only, not all of Camden County. Pick another city in the menu above.",
+  "slug": "kingsland",
+  "rule": {
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "Georgia allows plain golf carts (PTVs) on public streets only where a local ordinance allows them. Kingsland's PTV street list is not drawn on this map yet, so plain golf carts stay red here.",
+    "cite": "O.C.G.A. 40-6-331: personal transportation vehicles only where a local ordinance allows them.",
+    "url": "https://law.justia.com/codes/georgia/title-40/chapter-6/article-13/part-1/section-40-6-331/"
+   }
+  },
+  "beta": true
+ },
+ {
+  "id": "oakwood",
+  "name": "Oakwood, GA",
+  "short": "Oakwood",
+  "state": "GA",
+  "center": [
+   34.2276,
+   -83.8843
+  ],
+  "zoom": 13,
+  "bbox": [
+   34.188,
+   -83.929,
+   34.268,
+   -83.839
+  ],
+  "cover": "Oakwood and the streets around it only, not all of Hall County. Pick another city in the menu above.",
+  "slug": "oakwood",
+  "rule": {
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "Georgia allows plain golf carts (PTVs) on public streets only where a local ordinance allows them. Oakwood's PTV street list is not drawn on this map yet, so plain golf carts stay red here.",
+    "cite": "O.C.G.A. 40-6-331: personal transportation vehicles only where a local ordinance allows them.",
+    "url": "https://law.justia.com/codes/georgia/title-40/chapter-6/article-13/part-1/section-40-6-331/"
+   }
+  },
+  "beta": true
+ },
+ {
+  "id": "stonemountain",
+  "name": "Stone Mountain, GA",
+  "short": "Stone Mountain",
+  "state": "GA",
+  "center": [
+   33.8062,
+   -84.1458
+  ],
+  "zoom": 13,
+  "bbox": [
+   33.766,
+   -84.191,
+   33.846,
+   -84.101
+  ],
+  "cover": "Stone Mountain and the streets around it only, not all of DeKalb County. Pick another city in the menu above.",
+  "slug": "stonemountain",
+  "rule": {
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "Georgia allows plain golf carts (PTVs) on public streets only where a local ordinance allows them. Stone Mountain's PTV street list is not drawn on this map yet, so plain golf carts stay red here.",
+    "cite": "O.C.G.A. 40-6-331: personal transportation vehicles only where a local ordinance allows them.",
+    "url": "https://law.justia.com/codes/georgia/title-40/chapter-6/article-13/part-1/section-40-6-331/"
+   }
+  },
+  "beta": true
+ },
+ {
+  "id": "branchville",
+  "name": "Branchville, NJ",
+  "short": "Branchville",
+  "state": "NJ",
+  "center": [
+   41.1465,
+   -74.7524
+  ],
+  "zoom": 13,
+  "bbox": [
+   41.107,
+   -74.797,
+   41.187,
+   -74.707
+  ],
+  "cover": "Branchville and the streets around it only, not all of Sussex County. Pick another city in the menu above.",
+  "slug": "branchville",
+  "rule": {
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "New Jersey allows only titled, registered LSVs on public roads, not plain golf carts. Branchville's own golf cart rules are not drawn on this map yet, so plain golf carts stay red here.",
+    "cite": "NJ MVC low-speed vehicles: only titled, registered LSVs; plain golf carts are not street-legal.",
+    "url": "https://www.nj.gov/mvc/vehicletopics/lowspeed.htm"
+   }
+  },
+  "beta": true
+ },
+ {
+  "id": "waretown",
+  "name": "Waretown, NJ",
+  "short": "Waretown",
+  "state": "NJ",
+  "center": [
+   39.7915,
+   -74.1951
+  ],
+  "zoom": 13,
+  "bbox": [
+   39.782,
+   -74.24,
+   39.855,
+   -74.15
+  ],
+  "cover": "Waretown and the streets around it only, not all of Ocean County. Pick another city in the menu above.",
+  "slug": "waretown",
+  "rule": {
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "New Jersey allows only titled, registered LSVs on public roads, not plain golf carts. Waretown's own golf cart rules are not drawn on this map yet, so plain golf carts stay red here.",
+    "cite": "NJ MVC low-speed vehicles: only titled, registered LSVs; plain golf carts are not street-legal.",
+    "url": "https://www.nj.gov/mvc/vehicletopics/lowspeed.htm"
+   }
+  },
+  "beta": true
+ },
+ {
+  "id": "boynecity",
+  "name": "Boyne City, MI",
+  "short": "Boyne City",
+  "state": "MI",
+  "center": [
+   45.2167,
+   -85.0139
+  ],
+  "zoom": 13,
+  "bbox": [
+   45.177,
+   -85.059,
+   45.257,
+   -84.969
+  ],
+  "cover": "Boyne City and the streets around it only, not all of Charlevoix County. Pick another city in the menu above.",
+  "slug": "boynecity",
+  "beta": true
+ },
+ {
+  "id": "kalkaska",
+  "name": "Kalkaska, MI",
+  "short": "Kalkaska",
+  "state": "MI",
+  "center": [
+   44.7342,
+   -85.1759
+  ],
+  "zoom": 13,
+  "bbox": [
+   44.694,
+   -85.221,
+   44.774,
+   -85.131
+  ],
+  "cover": "Kalkaska and the streets around it only, not all of Kalkaska County. Pick another city in the menu above.",
+  "slug": "kalkaska",
+  "beta": true
+ },
+ {
+  "id": "kimball",
+  "name": "Kimball, MI",
+  "short": "Kimball",
+  "state": "MI",
+  "center": [
+   42.9481,
+   -82.5624
+  ],
+  "zoom": 13,
+  "bbox": [
+   42.908,
+   -82.607,
+   42.988,
+   -82.517
+  ],
+  "cover": "Kimball and the streets around it only, not all of St. Clair County. Pick another city in the menu above.",
+  "slug": "kimball",
+  "beta": true
+ },
+ {
+  "id": "muskegon",
+  "name": "Muskegon, MI",
+  "short": "Muskegon",
+  "state": "MI",
+  "center": [
+   43.2342,
+   -86.2484
+  ],
+  "zoom": 13,
+  "bbox": [
+   43.194,
+   -86.293,
+   43.274,
+   -86.203
+  ],
+  "cover": "Muskegon and the streets around it only, not all of Muskegon County. Pick another city in the menu above.",
+  "slug": "muskegon",
+  "beta": true
+ },
+ {
+  "id": "appleton",
+  "name": "Appleton, WI",
+  "short": "Appleton",
+  "state": "WI",
+  "center": [
+   44.2619,
+   -88.4154
+  ],
+  "zoom": 13,
+  "bbox": [
+   44.222,
+   -88.465,
+   44.302,
+   -88.365
+  ],
+  "cover": "Appleton and the streets around it only, not all of Outagamie County. Pick another city in the menu above.",
+  "slug": "appleton",
+  "beta": true
+ },
+ {
+  "id": "deforest",
+  "name": "DeForest, WI",
+  "short": "DeForest",
+  "state": "WI",
+  "center": [
+   43.2478,
+   -89.3437
+  ],
+  "zoom": 13,
+  "bbox": [
+   43.208,
+   -89.389,
+   43.288,
+   -89.299
+  ],
+  "cover": "DeForest and the streets around it only, not all of Dane County. Pick another city in the menu above.",
+  "slug": "deforest",
+  "beta": true
+ },
+ {
+  "id": "easttroy",
+  "name": "East Troy, WI",
+  "short": "East Troy",
+  "state": "WI",
+  "center": [
+   42.7853,
+   -88.4051
+  ],
+  "zoom": 13,
+  "bbox": [
+   42.745,
+   -88.45,
+   42.825,
+   -88.36
+  ],
+  "cover": "East Troy and the streets around it only, not all of Walworth County. Pick another city in the menu above.",
+  "slug": "easttroy",
+  "beta": true
+ },
+ {
+  "id": "fonddulac",
+  "name": "Fond du Lac, WI",
+  "short": "Fond du Lac",
+  "state": "WI",
+  "center": [
+   43.775,
+   -88.4388
+  ],
+  "zoom": 13,
+  "bbox": [
+   43.735,
+   -88.485,
+   43.815,
+   -88.395
+  ],
+  "cover": "Fond du Lac and the streets around it only, not all of Fond du Lac County. Pick another city in the menu above.",
+  "slug": "fonddulac",
+  "beta": true
+ },
+ {
+  "id": "oxfordwi",
+  "name": "Oxford, WI",
+  "short": "Oxford",
+  "state": "WI",
+  "center": [
+   43.7811,
+   -89.5704
+  ],
+  "zoom": 13,
+  "bbox": [
+   43.741,
+   -89.615,
+   43.821,
+   -89.525
+  ],
+  "cover": "Oxford and the streets around it only, not all of Marquette County. Pick another city in the menu above.",
+  "slug": "oxfordwi",
+  "beta": true
+ },
+ {
+  "id": "congers",
+  "name": "Congers, NY",
+  "short": "Congers",
+  "state": "NY",
+  "center": [
+   41.1506,
+   -73.9454
+  ],
+  "zoom": 13,
+  "bbox": [
+   41.111,
+   -73.99,
+   41.191,
+   -73.9
+  ],
+  "cover": "Congers and the streets around it only, not all of Rockland County. Pick another city in the menu above.",
+  "slug": "congers",
+  "beta": true,
+  "rule": {
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "The New York DMV says a golf cart cannot be registered or driven on public streets. Congers's own golf cart rules are not drawn on this map yet, so plain golf carts stay red here.",
+    "cite": "NY DMV unregistered vehicles: a golf cart cannot be registered or driven on New York streets.",
+    "url": "https://dmv.ny.gov/registration/electric-scooters-and-bicycles-and-other-unregistered-vehicles"
+   }
+  }
+ },
+ {
+  "id": "lakegeorge",
+  "name": "Lake George, NY",
+  "short": "Lake George",
+  "state": "NY",
+  "center": [
+   43.4262,
+   -73.7123
+  ],
+  "zoom": 13,
+  "bbox": [
+   43.386,
+   -73.758,
+   43.466,
+   -73.666
+  ],
+  "cover": "Lake George and the streets around it only, not all of Warren County. Pick another city in the menu above.",
+  "slug": "lakegeorge",
+  "beta": true,
+  "rule": {
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "The New York DMV says a golf cart cannot be registered or driven on public streets. Lake George's own golf cart rules are not drawn on this map yet, so plain golf carts stay red here.",
+    "cite": "NY DMV unregistered vehicles: a golf cart cannot be registered or driven on New York streets.",
+    "url": "https://dmv.ny.gov/registration/electric-scooters-and-bicycles-and-other-unregistered-vehicles"
+   }
+  }
+ },
+ {
+  "id": "newportnews",
+  "name": "Newport News, VA",
+  "short": "Newport News",
+  "state": "VA",
+  "center": [
+   36.9804,
+   -76.4297
+  ],
+  "zoom": 13,
+  "bbox": [
+   36.945,
+   -76.475,
+   37.025,
+   -76.385
+  ],
+  "cover": "Newport News and the streets around it only, not all of Hampton Roads. Pick another city in the menu above.",
+  "slug": "newportnews",
+  "beta": true,
+  "rule": {
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "Virginia allows plain golf carts only on highways a county, city or town has designated by ordinance. Newport News's own golf cart rules are not drawn on this map yet, so plain golf carts stay red here.",
+    "cite": "Va. Code 46.2-916.2: golf carts only on highways a county, city or town designates by ordinance.",
+    "url": "https://law.lis.virginia.gov/vacode/title46.2/chapter8/section46.2-916.2/"
+   }
+  }
+ },
+ {
+  "id": "kentuckylake",
+  "name": "Kentucky Lake, KY",
+  "short": "Kentucky Lake",
+  "state": "KY",
+  "center": [
+   36.85,
+   -88.15
+  ],
+  "zoom": 12,
+  "bbox": [
+   36.79,
+   -88.23,
+   36.91,
+   -88.09
+  ],
+  "cover": "Kentucky Lake and the streets around it only, not all of Marshall and Trigg Counties. Pick another city in the menu above.",
+  "slug": "kentuckylake",
+  "beta": true,
+  "rule": {
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "Kentucky allows plain golf carts only on roads a local ordinance names, with a permit. Kentucky Lake's own golf cart rules are not drawn on this map yet, so plain golf carts stay red here.",
+    "cite": "KRS 189.286: golf carts only on roads a local ordinance names, with a permit and inspection.",
+    "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=50004"
+   }
+  }
+ },
+ {
+  "id": "saco",
+  "name": "Saco, ME",
+  "short": "Saco",
+  "state": "ME",
+  "center": [
+   43.5009,
+   -70.4428
+  ],
+  "zoom": 13,
+  "bbox": [
+   43.465,
+   -70.505,
+   43.545,
+   -70.431
+  ],
+  "cover": "Saco and the streets around it only, not all of York County. Pick another city in the menu above.",
+  "slug": "saco",
+  "beta": true
+ },
+ {
+  "id": "wareham",
+  "name": "Wareham, MA",
+  "short": "Wareham",
+  "state": "MA",
+  "center": [
+   41.7626,
+   -70.7217
+  ],
+  "zoom": 13,
+  "bbox": [
+   41.723,
+   -70.767,
+   41.803,
+   -70.677
+  ],
+  "cover": "Wareham and the streets around it only, not all of Plymouth County. Pick another city in the menu above.",
+  "slug": "wareham",
+  "beta": true
+ },
+ {
+  "id": "branford",
+  "name": "Branford, CT",
+  "short": "Branford",
+  "state": "CT",
+  "center": [
+   41.2795,
+   -72.8151
+  ],
+  "zoom": 13,
+  "bbox": [
+   41.24,
+   -72.86,
+   41.32,
+   -72.77
+  ],
+  "cover": "Branford and the streets around it only, not all of New Haven County. Pick another city in the menu above.",
+  "slug": "branford",
+  "beta": true
+ },
+ {
+  "id": "brookfield",
+  "name": "Brookfield, CT",
+  "short": "Brookfield",
+  "state": "CT",
+  "center": [
+   41.4826,
+   -73.4096
+  ],
+  "zoom": 13,
+  "bbox": [
+   41.443,
+   -73.455,
+   41.523,
+   -73.365
+  ],
+  "cover": "Brookfield and the streets around it only, not all of Fairfield County. Pick another city in the menu above.",
+  "slug": "brookfield",
+  "beta": true
+ },
+ {
+  "id": "newhartford",
+  "name": "New Hartford, CT",
+  "short": "New Hartford",
+  "state": "CT",
+  "center": [
+   41.8823,
+   -72.9771
+  ],
+  "zoom": 13,
+  "bbox": [
+   41.842,
+   -73.022,
+   41.922,
+   -72.932
+  ],
+  "cover": "New Hartford and the streets around it only, not all of Litchfield County. Pick another city in the menu above.",
+  "slug": "newhartford",
+  "beta": true
+ },
+ {
+  "id": "bownh",
+  "name": "Bow, NH",
+  "short": "Bow",
+  "state": "NH",
+  "center": [
+   43.132,
+   -71.5492
+  ],
+  "zoom": 13,
+  "bbox": [
+   43.092,
+   -71.594,
+   43.172,
+   -71.504
+  ],
+  "cover": "Bow and the streets around it only, not all of Merrimack County. Pick another city in the menu above.",
+  "slug": "bownh",
+  "beta": true,
+  "rule": {
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "New Hampshire has no state law that opens streets to plain golf carts. Bow's own golf cart rules are not drawn on this map yet, so plain golf carts stay red here.",
+    "cite": "RSA 265:158: covers neighborhood electric vehicles only; no state law opens streets to plain golf carts.",
+    "url": "https://www.gc.nh.gov/rsa/html/XXI/265/265-158.htm"
+   }
+  }
+ },
+ {
+  "id": "ossipee",
+  "name": "Ossipee, NH",
+  "short": "Ossipee",
+  "state": "NH",
+  "center": [
+   43.6854,
+   -71.1167
+  ],
+  "zoom": 13,
+  "bbox": [
+   43.645,
+   -71.162,
+   43.725,
+   -71.072
+  ],
+  "cover": "Ossipee and the streets around it only, not all of Carroll County. Pick another city in the menu above.",
+  "slug": "ossipee",
+  "beta": true,
+  "rule": {
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "New Hampshire has no state law that opens streets to plain golf carts. Ossipee's own golf cart rules are not drawn on this map yet, so plain golf carts stay red here.",
+    "cite": "RSA 265:158: covers neighborhood electric vehicles only; no state law opens streets to plain golf carts.",
+    "url": "https://www.gc.nh.gov/rsa/html/XXI/265/265-158.htm"
+   }
+  }
+ },
+ {
+  "id": "woonsocket",
+  "name": "Woonsocket, RI",
+  "short": "Woonsocket",
+  "state": "RI",
+  "center": [
+   42.0029,
+   -71.5148
+  ],
+  "zoom": 13,
+  "bbox": [
+   41.965,
+   -71.555,
+   42.018,
+   -71.475
+  ],
+  "cover": "Woonsocket and the Rhode Island streets around it only, not all of Providence County. Pick another city in the menu above.",
+  "slug": "woonsocket",
+  "beta": true
+ },
+ {
+  "id": "attica",
+  "name": "Attica, OH",
+  "short": "Attica",
+  "state": "OH",
+  "center": [
+   41.0648,
+   -82.8877
+  ],
+  "zoom": 13,
+  "bbox": [
+   41.025,
+   -82.933,
+   41.105,
+   -82.843
+  ],
+  "cover": "Attica and the streets around it only, not all of Seneca County. Pick another city in the menu above.",
+  "slug": "attica",
+  "beta": true,
+  "rule": {
+   "golf_cart": {
+    "not_street_legal": true,
+    "max_posted": 0,
+    "cross": false,
+    "note": "Ohio allows plain golf carts on streets only where the local authority allows them. Attica's own golf cart rules are not drawn on this map yet, so plain golf carts stay red here.",
+    "cite": "ORC 4511.215: under-speed vehicles such as golf carts only where the local authority allows them, on streets posted 35 mph or less.",
+    "url": "https://codes.ohio.gov/ohio-revised-code/section-4511.215"
+   }
+  }
  }
 ]

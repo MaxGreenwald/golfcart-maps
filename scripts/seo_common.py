@@ -108,7 +108,7 @@ DQ, SQ = chr(34), chr(39)  # quote characters for the data-ev and data-p attribu
 
 # First path segments that are site pages, not town guides. /guides/* is always a guide.
 GUIDE_RESERVED = {
-    "map", "golf-cart-maps", "lsv", "compare", "app", "privacy", "partner",
+    "map", "golf-cart-maps", "lsv", "compare", "golf-cart-statistics", "app", "privacy", "partner",
     "for-rental-shops", "for-manufacturers", "road-coverage", "evolution",
     "mfg", "video", "p", "s", "q", "cart", "data", "api", "_preview",
 }
@@ -201,7 +201,7 @@ NAV_JS = ("<script>(function(){var b=document.querySelector('.nav-toggle'),n=doc
           "document.addEventListener('click',function(ev){if(!b.contains(ev.target)&&!n.contains(ev.target))set(false)});"
           "document.addEventListener('keydown',function(ev){if(ev.key==='Escape'||ev.key==='Esc')set(false)})})();</script>")
 
-def page(title, desc, path, body, ld, extra_head="", footer_status=None, og_type="website"):
+def page(title, desc, path, body, ld, extra_head="", footer_status=None, og_type="website", og_title=None):
     # Max, Dec 15 2026: /for-manufacturers may promise Android Auto. Other pages still block it.
     banned = re.compile(r"(?i)\bbeta\b|verified") if path == "/for-manufacturers" else BANNED
     for t in (title, desc, body, json.dumps(ld)):
@@ -217,7 +217,7 @@ def page(title, desc, path, body, ld, extra_head="", footer_status=None, og_type
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{SITE}{path}">
-<meta property="og:type" content="{e(og_type)}"><meta property="og:site_name" content="{BRAND}"><meta property="og:url" content="{SITE}{path}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:image" content="{SITE}/og-v4.png">
+<meta property="og:type" content="{e(og_type)}"><meta property="og:site_name" content="{BRAND}"><meta property="og:url" content="{SITE}{path}"><meta property="og:title" content="{e(og_title or title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:image" content="{SITE}/og-v4.png">
 <meta name="twitter:card" content="summary_large_image">{twitter}
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#e8f7f8"><meta name="apple-itunes-app" content="app-id={APP_ID}">{extra_head}
@@ -228,7 +228,7 @@ def page(title, desc, path, body, ld, extra_head="", footer_status=None, og_type
 <main>
 {body}
 </main>
-<footer><p class="muted">{BRAND} (golfcartmap.com){POS.FOOTER_STATUS if footer_status is None else footer_status}. Not legal advice; posted signs and local law win. Updated {e(today())}. &copy; {LEGAL}. <a href="/guides/">Guides</a> · <a href="/privacy">Privacy</a> · <a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a> · <a href="{GOLF_CAR_OPTIONS}" target="_blank" rel="noopener">Golf Car Options</a> · Contact: <a href="mailto:{CONTACT}">{CONTACT}</a></p></footer>
+<footer><p class="muted">{BRAND} (golfcartmap.com){POS.FOOTER_STATUS if footer_status is None else footer_status}. Not legal advice; posted signs and local law win. Updated {e(today())}. &copy; {LEGAL}. <a href="/guides/">Guides</a> · <a href="/compare">Compare apps</a> · <a href="/golf-cart-statistics">Golf cart statistics</a> · <a href="/privacy">Privacy</a> · <a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a> · <a href="{GOLF_CAR_OPTIONS}" target="_blank" rel="noopener">Golf Car Options</a> · Contact: <a href="mailto:{CONTACT}">{CONTACT}</a></p></footer>
 <script defer src="/track.js"></script>{guide_js}<script>addEventListener('load',function(){{var T=window.GCMTrack;if(!T)return;document.addEventListener('click',function(ev){{var a=ev.target.closest&&ev.target.closest('a[data-ev]');if(a)T.track(a.dataset.ev,JSON.parse(a.dataset.p||'{{}}'))}})}})</script>
 <script defer src="/hubspot.js"></script>
 {NAV_JS}

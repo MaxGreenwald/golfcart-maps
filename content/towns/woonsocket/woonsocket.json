@@ -1,0 +1,66 @@
+{
+ "slug": "woonsocket",
+ "region": "woonsocket",
+ "name": "Woonsocket",
+ "state": "RI",
+ "question_title": "Can you drive a golf cart in Woonsocket?",
+ "answer_short": "Street-legal LSVs yes. Plain golf carts are not street-legal on Rhode Island public roads. In Woonsocket, registered LSVs may use public highways posted 35 mph or less, and may cross 35 to 45 mph highways at a signal or stop sign.",
+ "golf_cart": {
+  "allowed": "no",
+  "roads": "Not street-legal on RI public roads",
+  "speed_line": "n/a",
+  "notes": "Switch to LSV if yours is factory-certified"
+ },
+ "lsv": {
+  "allowed": "yes",
+  "roads": "Public highways posted 35 mph or less",
+  "speed_line": "35 mph",
+  "notes": "Registered, insured, and inspected"
+ },
+ "rules": [
+  {
+   "topic": "LSV roads",
+   "rule": "Registered LSVs on public highways posted 35 mph or less; they may cross highways posted 35 to 45 mph at a signal or stop sign.",
+   "citation": "R.I. Gen. Laws 31-19.6-1",
+   "source_url": "https://webserver.rilegislature.gov/Statutes/TITLE31/31-19.6/31-19.6-1.htm"
+  },
+  {
+   "topic": "Golf carts",
+   "rule": "A plain golf cart is not manufactured to the low-speed vehicle standard and may not be registered for Rhode Island public roads.",
+   "citation": "R.I. Gen. Laws 31-19.6-1",
+   "source_url": "https://webserver.rilegislature.gov/Statutes/TITLE31/31-19.6/31-19.6-1.htm"
+  }
+ ],
+ "banned_roads": [
+  {
+   "name": "Roads posted over 35 mph",
+   "rule": "LSVs may cross 35 to 45 mph highways at a signal or stop sign only",
+   "crossings_ok": true
+  }
+ ],
+ "faq": [
+  {
+   "q": "Where can I drive my LSV in Woonsocket?",
+   "a": "Public highways posted 35 mph or less. Registered, insured, and inspected. A city may prohibit LSVs on a specific road and must post that ban."
+  },
+  {
+   "q": "Can I drive a regular golf cart in Woonsocket?",
+   "a": "No. A plain golf cart is not an LSV and cannot be registered for Rhode Island public roads. Cart paths tagged for golf carts still show."
+  },
+  {
+   "q": "Does this map cover all of Woonsocket?",
+   "a": "It covers Woonsocket and the nearby Rhode Island streets inside the map box, not all of Providence County."
+  }
+ ],
+ "nearby": [],
+ "map_center": [
+  42.0029,
+  -71.5148
+ ],
+ "zoom": 13,
+ "published": "2026-12-31",
+ "last_checked": "2026-12-31",
+ "sources": [
+  "https://webserver.rilegislature.gov/Statutes/TITLE31/31-19.6/31-19.6-1.htm"
+ ]
+}

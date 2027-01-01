@@ -1,0 +1,51 @@
+{
+ "poly": [
+  [
+   -72.86,
+   41.24
+  ],
+  [
+   -72.77,
+   41.24
+  ],
+  [
+   -72.77,
+   41.32
+  ],
+  [
+   -72.86,
+   41.32
+  ],
+  [
+   -72.86,
+   41.24
+  ]
+ ],
+ "bans": [],
+ "unverified": [
+  "Untagged residential, service and unclassified roads are assumed 25 mph. A road posted above the cap would show as legal until a sign or a DOT speed is added. A posted sign still wins.",
+  "This box is drawn around the town, not its city limits, so it can include unincorporated county roads. A county or town can still ban LSVs from a specific road."
+ ],
+ "sources": [
+  "Conn. Gen. Stat. Sec. 14-289m https://www.cga.ct.gov/current/pub/chap_248.htm#sec_14-289m",
+  "Conn. Gen. Stat. Sec. 14-300g https://www.cga.ct.gov/current/pub/chap_249.htm#sec_14-300g",
+  "OpenStreetMap",
+  "FHWA HPMS speed limits"
+ ],
+ "enforcement": {
+  "checked": "2026-12-31",
+  "result": "none_found",
+  "sources": [
+   {
+    "label": "Conn. Gen. Stat. Sec. 14-289m",
+    "url": "https://www.cga.ct.gov/current/pub/chap_248.htm#sec_14-289m"
+   },
+   {
+    "label": "Conn. Gen. Stat. Sec. 14-300g",
+    "url": "https://www.cga.ct.gov/current/pub/chap_249.htm#sec_14-300g"
+   }
+  ],
+  "note": "Outside-town dealer batch 5 (Dec 31 2026): Connecticut state rules apply (LSVs on highways posted 25 mph or less under Conn. Gen. Stat. Sec. 14-289m; plain golf carts only where a local traffic authority permits them under Conn. Gen. Stat. Sec. 14-300g). No Branford LSV road ban was found; plain golf carts stay red."
+ },
+ "status": "Added (outside-town dealers batch 5, 2026-12-31)"
+}

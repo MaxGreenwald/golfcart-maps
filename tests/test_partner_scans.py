@@ -5,6 +5,11 @@ import json
 import os
 import sys
 import unittest
+import os as _env_os, sys as _env_sys
+_env_dir = _env_os.path.dirname(_env_os.path.abspath(__file__))
+if _env_dir not in _env_sys.path:
+    _env_sys.path.insert(0, _env_dir)
+from _env import need_node, need_playwright
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -50,7 +55,8 @@ def get_json(url, cookie):
         return json.loads(r.read())
 
 
-@unittest.skipIf(sync_playwright is None or not node_ok(), "needs playwright and node 22+ (browser CI job)")
+@need_playwright()
+@need_node()
 class ScanDashboard(unittest.TestCase):
     def test_dashboard_digest_and_route_attribution(self):
         with PartnerDev(SEED) as dev, sync_playwright() as pw:

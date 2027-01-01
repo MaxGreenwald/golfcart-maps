@@ -6,19 +6,21 @@ import sys
 import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from partner_dev_server import PartnerDev, node_ok, sign_in
+from partner_dev_server import PartnerDev, sign_in
 
 try:
     from playwright.sync_api import sync_playwright
 except ImportError:
     sync_playwright = None
+from _env import need_node, need_playwright  # noqa: E402
 
 SHOTS = os.environ.get("SHOTS_DIR") or os.environ.get("SHOTS") or ""
 SEED = {"slug": "lajollacartco", "name": "La Jolla Cart Co", "owner": "owner@example.com",
         "shop": {"color": "#0b6e86"}, "codes": [{"code": "DESKCODE"}]}
 
 
-@unittest.skipIf(sync_playwright is None or not node_ok(), "needs playwright and node 22+ (browser CI job)")
+@need_playwright()
+@need_node()
 class FleetStickers(unittest.TestCase):
     def test_make_cart_codes_print_sheet_and_png(self):
         with PartnerDev(SEED) as dev, sync_playwright() as pw:

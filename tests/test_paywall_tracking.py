@@ -9,6 +9,10 @@ import re
 import threading
 import time
 import unittest
+import os as _env_os, sys as _env_sys
+if _env_os.path.dirname(_env_os.path.abspath(__file__)) not in _env_sys.path:
+    _env_sys.path.insert(0, _env_os.path.dirname(_env_os.path.abspath(__file__)))
+from _env import need_playwright
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlsplit
 
@@ -48,7 +52,7 @@ class _Quiet(SimpleHTTPRequestHandler):
         return super().do_GET()
 
 
-@unittest.skipIf(sync_playwright is None, "playwright not installed (runs in the browser CI job)")
+@need_playwright()
 class PaywallTracking(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

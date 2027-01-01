@@ -1,0 +1,67 @@
+{
+ "slug": "attica",
+ "region": "attica",
+ "name": "Attica",
+ "state": "OH",
+ "question_title": "Can you drive a golf cart in Attica?",
+ "answer_short": "Street-legal LSVs yes. Plain golf carts are red here until town rules are drawn. In Attica, LSVs may use roads posted 35 mph or less. Ohio allows plain golf carts on streets only where the local authority allows them.",
+ "golf_cart": {
+  "allowed": "limited",
+  "roads": "Only where the town or county allows",
+  "speed_line": "n/a",
+  "notes": "Not drawn on this map yet"
+ },
+ "lsv": {
+  "allowed": "yes",
+  "roads": "Roads posted 35 mph or less",
+  "speed_line": "35 mph",
+  "notes": "Registered and insured"
+ },
+ "rules": [
+  {
+   "topic": "LSV roads",
+   "rule": "LSVs not on streets posted over 35 mph; they may cross faster streets.",
+   "citation": "ORC 4511.214",
+   "source_url": "https://codes.ohio.gov/ohio-revised-code/section-4511.214"
+  },
+  {
+   "topic": "Golf carts",
+   "rule": "Under-speed vehicles such as golf carts only where the local authority allows them, on streets posted 35 mph or less.",
+   "citation": "ORC 4511.215",
+   "source_url": "https://codes.ohio.gov/ohio-revised-code/section-4511.215"
+  }
+ ],
+ "banned_roads": [
+  {
+   "name": "Roads posted over 35 mph",
+   "rule": "LSVs cross only, at an intersection",
+   "crossings_ok": true
+  }
+ ],
+ "faq": [
+  {
+   "q": "Where can I drive my LSV in Attica?",
+   "a": "Roads posted 35 mph or less. Registered and insured. A local authority can still restrict specific roads, and posted signs win."
+  },
+  {
+   "q": "Can I drive a regular golf cart in Attica?",
+   "a": "No, not on this map yet. Ohio allows plain golf carts on streets only where the local authority allows them. Cart paths tagged for golf carts still show."
+  },
+  {
+   "q": "Does this map cover all of Attica?",
+   "a": "It covers Attica and the nearby streets inside the map box, not all of Seneca County."
+  }
+ ],
+ "nearby": [],
+ "map_center": [
+  41.0648,
+  -82.8877
+ ],
+ "zoom": 13,
+ "published": "2026-12-31",
+ "last_checked": "2026-12-31",
+ "sources": [
+  "https://codes.ohio.gov/ohio-revised-code/section-4511.214",
+  "https://codes.ohio.gov/ohio-revised-code/section-4511.215"
+ ]
+}

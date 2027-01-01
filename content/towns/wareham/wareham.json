@@ -1,0 +1,66 @@
+{
+ "slug": "wareham",
+ "region": "wareham",
+ "name": "Wareham",
+ "state": "MA",
+ "question_title": "Can you drive a golf cart in Wareham?",
+ "answer_short": "Street-legal LSVs yes. Plain golf carts are not street-legal on public roads in Massachusetts. In Wareham, registered LSVs may use public ways posted 30 mph or less, and may cross ways posted 30 to 45 mph at signalized or stop-sign intersections.",
+ "golf_cart": {
+  "allowed": "no",
+  "roads": "Not street-legal on public ways",
+  "speed_line": "n/a",
+  "notes": "Switch to LSV if yours is FMVSS 500 registered"
+ },
+ "lsv": {
+  "allowed": "yes",
+  "roads": "Public ways posted 30 mph or less",
+  "speed_line": "30 mph",
+  "notes": "Registered, titled, insured, slow-moving vehicle emblem"
+ },
+ "rules": [
+  {
+   "topic": "LSV roads",
+   "rule": "LSVs on public ways posted 30 mph or less; they may cross ways posted 30 to 45 mph at a signal or stop sign.",
+   "citation": "M.G.L. c. 90, s. 1F",
+   "source_url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXIV/Chapter90/Section1F"
+  },
+  {
+   "topic": "Golf carts",
+   "rule": "Plain golf carts do not meet 49 C.F.R. 571.500 and cannot be registered as low-speed motor vehicles for Massachusetts public ways.",
+   "citation": "M.G.L. c. 90, s. 1F",
+   "source_url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXIV/Chapter90/Section1F"
+  }
+ ],
+ "banned_roads": [
+  {
+   "name": "Roads posted over 30 mph",
+   "rule": "LSVs may cross 30 to 45 mph ways at signal or stop-sign intersections only",
+   "crossings_ok": true
+  }
+ ],
+ "faq": [
+  {
+   "q": "Where can I drive my LSV in Wareham?",
+   "a": "Public ways posted 30 mph or less. Registered, titled, insured, inspected, with a slow-moving vehicle emblem. A municipality can prohibit LSVs on specific ways by ordinance with posted signs."
+  },
+  {
+   "q": "Can I drive a regular golf cart in Wareham?",
+   "a": "No. Plain golf carts are not street-legal on Massachusetts public ways. Cart paths tagged for golf carts still show."
+  },
+  {
+   "q": "Does this map cover all of Wareham?",
+   "a": "It covers Wareham and the nearby streets inside the map box, not all of Plymouth County."
+  }
+ ],
+ "nearby": [],
+ "map_center": [
+  41.7626,
+  -70.7217
+ ],
+ "zoom": 13,
+ "published": "2026-12-31",
+ "last_checked": "2026-12-31",
+ "sources": [
+  "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXIV/Chapter90/Section1F"
+ ]
+}

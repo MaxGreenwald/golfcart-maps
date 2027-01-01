@@ -182,3 +182,18 @@ test('only route_failed may carry cells; other events never keep from/to', () =>
   for (const e of Object.keys(EVENTS)) if (e !== 'route_failed') assert.ok(!EVENTS[e].includes('from') && !EVENTS[e].includes('to'), e);
   assert.deepEqual(sanitize({ ...base, e: 'route_searched', p: { ok: false, from: '32.96,-117.27' } }).props, { ok: false });
 });
+
+test('route_recovery_click keeps only action try_lsv or allow_risky', () => {
+  assert.deepEqual(EVENTS.route_recovery_click, ['action']);
+  for (const action of ['try_lsv', 'allow_risky']) {
+    const r = sanitize({ ...base, e: 'route_recovery_click', t: 'annamaria', p: { action, lat: 27.54, lon: -82.74, from: '27.54,-82.74' } });
+    assert.equal(r.event, 'route_recovery_click');
+    assert.equal(r.town, 'annamaria');
+    assert.deepEqual(r.props, { action });
+  }
+  const bad = sanitize({ ...base, e: 'route_recovery_click', p: { action: 'my house 27.54' } });
+  assert.equal(bad.event, 'route_recovery_click');
+  assert.deepEqual(bad.props, {});
+  const other = sanitize({ ...base, e: 'route_recovery_click', p: { action: 'report' } });
+  assert.deepEqual(other.props, {});
+});

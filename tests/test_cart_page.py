@@ -7,6 +7,11 @@ import os
 import sys
 import time
 import unittest
+import os as _env_os, sys as _env_sys
+_env_dir = _env_os.path.dirname(_env_os.path.abspath(__file__))
+if _env_dir not in _env_sys.path:
+    _env_sys.path.insert(0, _env_dir)
+from _env import need_node, need_playwright
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from partner_dev_server import PartnerDev, node_ok, sign_in
@@ -48,7 +53,8 @@ def block_net(ctx):
         ctx.route("**://" + host + "/**", lambda r: r.abort())
 
 
-@unittest.skipIf(sync_playwright is None or not node_ok(), "needs playwright and node 22+ (browser CI job)")
+@need_playwright()
+@need_node()
 class CartPage(unittest.TestCase):
     def test_cart_page_signoff_log_csv_and_main_map_zones(self):
         with PartnerDev(seed()) as dev, sync_playwright() as pw:

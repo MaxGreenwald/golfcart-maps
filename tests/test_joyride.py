@@ -9,6 +9,10 @@ import re
 import tempfile
 import threading
 import unittest
+import os as _env_os, sys as _env_sys
+if _env_os.path.dirname(_env_os.path.abspath(__file__)) not in _env_sys.path:
+    _env_sys.path.insert(0, _env_os.path.dirname(_env_os.path.abspath(__file__)))
+from _env import need_playwright
 
 try:
     from playwright.sync_api import sync_playwright
@@ -27,7 +31,7 @@ TILES = re.compile(r"https://[a-c]?\.?tile|basemaps|openstreetmap|photon|nominat
 SOUTH_DEST = "32.7966,-117.2545"
 
 
-@unittest.skipIf(sync_playwright is None, "playwright not installed")
+@need_playwright()
 class Joyride(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

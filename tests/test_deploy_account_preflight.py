@@ -17,6 +17,10 @@ are skipped where Chromium cannot launch (the data CI job) and run in the browse
 import os
 import subprocess
 import unittest
+import os as _env_os, sys as _env_sys
+if _env_os.path.dirname(_env_os.path.abspath(__file__)) not in _env_sys.path:
+    _env_sys.path.insert(0, _env_os.path.dirname(_env_os.path.abspath(__file__)))
+from _env import need_playwright
 
 from tests import test_deploy_chromium_preflight as base
 
@@ -76,14 +80,14 @@ class AccountPreflight(base.ChromiumPreflight):
         self.write_dotenv("CLOUDFLARE_ACCOUNT_ID=%s\n" % DUMMY)
         self.assert_refused(self.deploy(), "EMPTY-ENV-DOTENV-SET")
 
-    @unittest.skipUnless(base.chromium_launches(), "Playwright Chromium not installed here (runs in the browser CI job)")
+    @need_playwright()
     def test_present_account_id_passes_the_check(self):
         self.env["CLOUDFLARE_ACCOUNT_ID"] = DUMMY
         proc = self.deploy()
         print("PRESENT-ACCOUNT-ID exit=%s" % proc.returncode, flush=True)
         self.assert_passed_account_check(proc)
 
-    @unittest.skipUnless(base.chromium_launches(), "Playwright Chromium not installed here (runs in the browser CI job)")
+    @need_playwright()
     def test_account_id_only_in_dotenv_passes_the_check(self):
         self.write_dotenv('OTHER=1\nexport CLOUDFLARE_ACCOUNT_ID="%s"\n' % DUMMY)
         proc = self.deploy()

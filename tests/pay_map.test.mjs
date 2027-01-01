@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import {
   MAP_LOOKUP, MAP_PRICE_ID, MAP_PRODUCT_ID, CHARGER_LOOKUP,
   checkoutPlan, priceFromLookup, priceIdFor, planOfSub, tokenFor, check, sign,
@@ -11,7 +11,6 @@ import { onRequestPost as checkout } from '../functions/api/checkout.js';
 import { onRequestPost as restore } from '../functions/api/restore.js';
 import { onRequestGet as verify } from '../functions/api/verify.js';
 import { onRequestPost as refresh } from '../functions/api/refresh.js';
-import { target } from '../functions/index.js';
 
 const require = createRequire(import.meta.url);
 const Limit = require('../public/routelimit.js');
@@ -206,9 +205,10 @@ test('verify and refresh stamp the plan; restore by email prefers the $1/month p
   } finally { chargerOnly.restore(); }
 });
 
-test('home page ?upgrade=map opens the map', () => {
-  assert.deepEqual(target('https://golfcartmap.com/?upgrade=map', ''), { location: '/map?upgrade=map', reason: 'param' });
-  assert.equal(target('https://golfcartmap.com/?utm_source=qr', ''), null);
+test('home page ?upgrade=map is redirected without a Pages Function on /', () => {
+  assert.equal(existsSync(new URL('../functions/index.js', import.meta.url)), false);
+  const serve = read(new URL('../scripts/serve_dist.py', import.meta.url));
+  assert.match(serve, /"upgrade"/);
 });
 
 test('route counter stores distinct completed pairs and ignores repeats and bad points', () => {

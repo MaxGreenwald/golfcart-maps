@@ -92,3 +92,48 @@ test('the map probes LSV and risky before showing recovery buttons', () => {
   assert.equal(html.includes('roads posted over 35 mph to bridge gaps'), false);
   assert.equal(app.includes('bridge gaps between legal streets'), false);
 });
+
+test('Golf Cart mode dead ends beside an LSV street offer recovery, offshore pins stay no road nearby', () => {
+  const app = fs.readFileSync(path.join(ROOT, 'public/app.js'), 'utf8');
+  assert.match(app, /function designatedDeadEnd\(a,b\)/);
+  assert.match(app, /if\(why==='no_road_nearby'&&designatedDeadEnd\(a,b\)\)why='no_legal_route'/);
+  assert.match(app, /why==='no_road_nearby'\?'No road near one of those points/);
+  assert.match(app, /route_recovery_click',\{action:'try_lsv'\}/);
+  assert.match(app, /route_recovery_click',\{action:'allow_risky'\}/);
+});
+
+async function snapRegion(rid, veh, a, b) {
+  const region = regions.find(r => r.id === rid);
+  const rule = Rule.modeRule(rules, region, veh);
+  const o = { cls: s => Rule.cls(s, rule), unk: () => false, rule, risky: false, G: R.G };
+  const index = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/data', rid, 'index.json'), 'utf8'));
+  const D = { meta: index.meta, names: index.names || [], segs: [] };
+  const buckets = {};
+  const net = R.create();
+  const pad = 0.06;
+  for (const k of R.tilesIn(index.meta, Math.min(a.lat, b.lat) - pad, Math.min(a.lon, b.lon) - pad, Math.max(a.lat, b.lat) + pad, Math.max(a.lon, b.lon) + pad)) {
+    const p = path.join(ROOT, 'public/data', rid, 'tiles', k + '.json');
+    if (!fs.existsSync(p)) continue;
+    const from = D.segs.length;
+    D.segs.push(...JSON.parse(fs.readFileSync(p, 'utf8')));
+    R.bucketize(buckets, D.segs, from);
+    net.build(D, from, o);
+  }
+  const near = ll => net.nearest(D, buckets, { lat: ll.lat, lng: ll.lon }, o)[0] != null;
+  return { rule, a: near(a), b: near(b) };
+}
+
+test('Anna Maria Island has no Golf Cart roads to snap to, but LSV streets are beside both pins', { timeout: 30000 }, async () => {
+  const A = { lat: 27.54, lon: -82.74 }, B = { lat: 27.51, lon: -82.71 };
+  const cart = await snapRegion('annamaria', 'golf_cart', A, B);
+  assert.equal(cart.rule.designated_only, true);
+  assert.equal(cart.a || cart.b, false);
+  const lsv = await snapRegion('annamaria', 'lsv', A, B);
+  assert.equal(lsv.a && lsv.b, true);
+});
+
+test('Amelia Island ocean pins have no LSV street beside the south pin', { timeout: 30000 }, async () => {
+  const A = { lat: 30.59, lon: -81.42 }, B = { lat: 30.68, lon: -81.42 };
+  const lsv = await snapRegion('amelia', 'lsv', A, B);
+  assert.equal(lsv.a, false);
+});

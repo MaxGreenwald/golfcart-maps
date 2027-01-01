@@ -43,8 +43,8 @@ t('vehicle names and popup reasons',()=>{a.equal(R.vname(cart),'golf carts');a.e
 t('unknown vehicle falls back to golf cart; default is a known vehicle',()=>{a.equal(R.ruleFor(rules,CA,'bogus').veh,'golf_cart');a.ok(R.VEHICLES.includes(R.DEFAULT_VEH))});
 t('LSV cap is the region rule, else the state cap, else 35; closed towns are 0',()=>{
   // NJ: N.J.S.A. 39:4-31.1. CT: Conn. Gen. Stat. Sec. 14-289m (P.A. 24-20). PA: 75 Pa.C.S. 3593. IL: 625 ILCS 5/11-1426.2.
-  // MT: MCA 61-8-378 (25). TN: Tenn. Code Ann. 55-8-185 (45, numbered routes only). WY: W.S. 31-5-124 (no posted cap; map ceiling 75).
-  const CAP={NJ:25,CT:25,PA:25,IL:30,MT:25,TN:45,WY:75};
+  // MT: MCA 61-8-378 (25). MA: M.G.L. c. 90, s. 1F (30). TN: Tenn. Code Ann. 55-8-185 (45, numbered routes only). WY: W.S. 31-5-124 (no posted cap; map ceiling 75).
+  const CAP={NJ:25,CT:25,PA:25,IL:30,MA:30,MT:25,TN:45,WY:75};
   for(const r of regs){const l=R.ruleFor(rules,r,'lsv');
     const veh=r.rule&&r.rule.lsv&&r.rule.lsv.max_posted,flat=r.rule&&r.rule.max_posted;
     const expect=l.not_street_legal?0:(veh!=null?veh:(flat!=null?flat:(CAP[r.state]||35)));

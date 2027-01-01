@@ -138,6 +138,8 @@ def build(src=os.path.join(ROOT, "public"), out=os.path.join(ROOT, "dist"), nati
         seo_towns.build(out)   # static /<region>/<town> pages from content/towns/ (not precached)
         import seo_compare
         seo_compare.build(out)   # static /compare page (not precached)
+        import seo_stats
+        seo_stats.build(out)   # static /golf-cart-statistics page (not precached)
         import seo_hubs
         seo_hubs.build(out)   # /golf-cart-maps and /lsv (not precached)
         import seo_guides
