@@ -34,11 +34,11 @@ class Landing(unittest.TestCase):
     def test_checkout_and_manifest_point_at_map(self):
         self.assertIn("/map?paid=", open(os.path.join(B.ROOT, "functions", "api", "checkout.js")).read())
         self.assertEqual(json.load(open(os.path.join(C.PUB, "site.webmanifest")))["start_url"], "/map")
-    def test_root_function(self):
-        js = ("import('%s').then(m=>{const o=[m.target('https://x/?lat=1&lon=2&z=3',''),m.target('https://x/?utm_source=qr',''),"
-              "m.target('https://x/','a=1; gcm_skip=1'),m.target('https://x/?paid=cancel',''),m.target('https://x/','gcm_skip=0'),"
-              "m.target('https://x/?upgrade=map','')];console.log(JSON.stringify(o))})") % os.path.join(B.ROOT, "functions", "index.js")
-        o = json.loads(subprocess.run(["node", "--input-type=module", "-e", js], capture_output=True, text=True, check=True).stdout)
-        self.assertEqual(o, [{"location": "/map?lat=1&lon=2&z=3", "reason": "param"}, None, {"location": "/map", "reason": "cookie"},
-                             {"location": "/map?paid=cancel", "reason": "param"}, None, {"location": "/map?upgrade=map", "reason": "param"}])
+    def test_root_is_static(self):
+        # "/" must stay pure static so query-string floods cannot burn Pages Functions quota;
+        # map-param and gcm_skip=1 redirects run in Cloudflare Dynamic Redirect Rules (and serve_dist.py locally).
+        self.assertFalse(os.path.exists(os.path.join(B.ROOT, "functions", "index.js")))
+        serve = open(os.path.join(B.ROOT, "scripts", "serve_dist.py")).read()
+        for p in ("r", "veh", "lat", "lon", "z", "paid", "upgrade"):
+            self.assertIn(f'"{p}"', serve)
 if __name__ == "__main__": unittest.main()

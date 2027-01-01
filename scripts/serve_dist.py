@@ -1,6 +1,6 @@
 """Serve dist/ the way Cloudflare Pages does, for CI and local browser tests.
 /map, /map/ and /map/<slug> -> map.html; /<path> -> <path>.html when it exists; / with map-state
-params (r, veh, lat, lon, z, paid) -> 302 /map?... (same rule as functions/index.js).
+params (r, veh, lat, lon, z, paid) -> 302 /map?... (mirrors Cloudflare Dynamic Redirect Rule for /).
 Usage: python3 scripts/serve_dist.py [port] [dir]   (defaults 8765, dist)"""
 import http.server, os, sys, urllib.parse
 
