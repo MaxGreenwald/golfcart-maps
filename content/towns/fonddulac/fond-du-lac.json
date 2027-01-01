@@ -1,0 +1,67 @@
+{
+ "slug": "fond-du-lac",
+ "region": "fonddulac",
+ "name": "Fond du Lac",
+ "state": "WI",
+ "question_title": "Can you drive a golf cart in Fond du Lac?",
+ "answer_short": "Street-legal low-speed vehicles yes, plain golf carts no. In Fond du Lac, Wisconsin rules allow LSVs on local roadways posted 35 mph or less. Plain golf carts require a municipal ordinance, and none is drawn on this map yet.",
+ "golf_cart": {
+  "allowed": "no",
+  "roads": "Not on public roads",
+  "speed_line": "n/a",
+  "notes": "Municipal ordinance required"
+ },
+ "lsv": {
+  "allowed": "yes",
+  "roads": "Roadways posted 35 mph or less",
+  "speed_line": "35 mph",
+  "notes": "Registered and insured"
+ },
+ "rules": [
+  {
+   "topic": "LSV roads",
+   "rule": "A municipality may allow a low-speed vehicle on a roadway posted 35 mph or less; where no ordinance applies, WisDOT allows local roads posted 35 mph or less.",
+   "citation": "Wis. Stat. 349.26",
+   "source_url": "https://docs.legis.wisconsin.gov/statutes/statutes/349/ii/26"
+  },
+  {
+   "topic": "Golf carts",
+   "rule": "A municipality may allow golf carts on highways posted 25 mph or less by ordinance. Without that ordinance, a golf cart is not a low-speed vehicle.",
+   "citation": "Wis. Stat. 349.18(1m)",
+   "source_url": "https://docs.legis.wisconsin.gov/statutes/statutes/349/ii/18"
+  }
+ ],
+ "banned_roads": [
+  {
+   "name": "Roads posted over 35 mph",
+   "rule": "LSVs cross only, at an intersection",
+   "crossings_ok": true
+  }
+ ],
+ "faq": [
+  {
+   "q": "Where can I drive my LSV in Fond du Lac?",
+   "a": "Local roadways posted 35 mph or less. A connecting highway or state trunk crossing may require WisDOT consent, and posted signs win."
+  },
+  {
+   "q": "Can I drive a regular golf cart in Fond du Lac?",
+   "a": "No. Wisconsin requires a municipal ordinance for plain golf carts on public streets, and none is drawn on this map yet."
+  },
+  {
+   "q": "Does this map cover all of Fond du Lac?",
+   "a": "It covers Fond du Lac and the nearby streets inside the map box, not all of Fond du Lac County."
+  }
+ ],
+ "nearby": [],
+ "map_center": [
+  43.775,
+  -88.4388
+ ],
+ "zoom": 13,
+ "published": "2026-12-31",
+ "last_checked": "2026-12-31",
+ "sources": [
+  "https://docs.legis.wisconsin.gov/statutes/statutes/349/ii/18",
+  "https://docs.legis.wisconsin.gov/statutes/statutes/349/ii/26"
+ ]
+}

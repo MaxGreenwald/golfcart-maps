@@ -36,6 +36,7 @@ def render():
 <p><a class="cta" href="/" data-ev="cta_try_map_click" data-p='{{"position":"compare"}}'>Try Golf Cart Maps</a></p>
 <div style="overflow-x:auto"><table><thead><tr><th>App</th><th>Area / focus</th><th>Pricing (as listed)</th><th>Notable features (from release notes)</th></tr></thead><tbody>{rows}</tbody></table></div>
 <p class="muted">Other apps as of {AS_OF}; Golf Cart Maps row updated {OURS_AS_OF}. Information comes from each app's public App Store page and release notes and may have changed since. App names are trademarks of their owners; no affiliation is implied. Corrections: maxgreenwald.assistant@gmail.com.</p>
+<p class="sources"><a href="/golf-cart-statistics">Sources and statistics</a>: see the road-legality data and published research behind golf cart and street-legal cart rules.</p>
 <h2>FAQ</h2>{''.join(f'<h3>{e(q)}</h3><p>{e(a)}</p>' for q, a in faq)}"""
     ld = [org(), website(), faq_schema(faq), crumbs([("Home", "/"), ("Compare", "/compare")])]
     return page("Golf Cart Navigation Apps Compared (" + month(AS_OF) + ") | Golf Cart Maps",

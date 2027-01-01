@@ -1,0 +1,51 @@
+{
+ "poly": [
+  [
+   -76.475,
+   36.945
+  ],
+  [
+   -76.385,
+   36.945
+  ],
+  [
+   -76.385,
+   37.025
+  ],
+  [
+   -76.475,
+   37.025
+  ],
+  [
+   -76.475,
+   36.945
+  ]
+ ],
+ "bans": [],
+ "unverified": [
+  "Untagged residential, service and unclassified roads are assumed 25 mph. A road posted above the cap would show as legal until a sign or a DOT speed is added. A posted sign still wins.",
+  "This box is drawn around the town, not its city limits, so it can include unincorporated county roads. A county or town can still ban LSVs from a specific road."
+ ],
+ "sources": [
+  "Va. Code 46.2-908.3 https://law.lis.virginia.gov/vacode/title46.2/chapter8/section46.2-908.3/",
+  "Va. Code 46.2-916.2 https://law.lis.virginia.gov/vacode/title46.2/chapter8/section46.2-916.2/",
+  "OpenStreetMap",
+  "FHWA HPMS speed limits"
+ ],
+ "enforcement": {
+  "checked": "2026-12-31",
+  "result": "none_found",
+  "sources": [
+   {
+    "label": "Va. Code 46.2-908.3",
+    "url": "https://law.lis.virginia.gov/vacode/title46.2/chapter8/section46.2-908.3/"
+   },
+   {
+    "label": "Va. Code 46.2-916.2",
+    "url": "https://law.lis.virginia.gov/vacode/title46.2/chapter8/section46.2-916.2/"
+   }
+  ],
+  "note": "Outside-town dealer batch 4 (Dec 31 2026): Virginia state rules apply (LSVs on highways posted 35 mph or less under Va. Code 46.2-908.3; plain golf carts only on designated highways under Va. Code 46.2-916.2). No Newport News LSV road ban was found; plain golf carts stay red."
+ },
+ "status": "Added (outside-town dealers batch 4, 2026-12-31)"
+}

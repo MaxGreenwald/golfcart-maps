@@ -22,6 +22,10 @@ import shutil
 import subprocess
 import tempfile
 import unittest
+import os as _env_os, sys as _env_sys
+if _env_os.path.dirname(_env_os.path.abspath(__file__)) not in _env_sys.path:
+    _env_sys.path.insert(0, _env_os.path.dirname(_env_os.path.abspath(__file__)))
+from _env import need_playwright
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 SCRIPTS = (
@@ -113,7 +117,7 @@ class ChromiumPreflight(unittest.TestCase):
         self.assertNotIn("chromium preflight OK", proc.stdout)
         self.assert_nothing_deployed(proc)
 
-    @unittest.skipUnless(chromium_launches(), "Playwright Chromium not installed here (runs in the browser CI job)")
+    @need_playwright()
     def test_present_chromium_passes_the_check(self):
         proc = self.deploy()
         print("PRESENT-CHROMIUM exit=%s" % proc.returncode, flush=True)

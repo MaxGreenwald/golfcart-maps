@@ -7,20 +7,91 @@
    "label": "CA 111 / I-10 state highways"
   }
  ],
+ "speed_names": [
+  {
+   "names": "^Haystack Road$",
+   "mph": 45,
+   "url": "https://ecode360.com/43846537",
+   "label": "Palm Desert Municipal Code 10.36.010: Haystack Road from Highway 74 to Portola Avenue posted 45 mph",
+   "bbox": [33.7018, -116.3980, 33.7035, -116.3738]
+  },
+  {
+   "names": "^Mesa View Drive$",
+   "mph": 40,
+   "url": "https://ecode360.com/43846537",
+   "label": "Palm Desert Municipal Code 10.36.010: Mesa View Drive from Highway 74 to Portola Avenue posted 40 mph",
+   "bbox": [33.6945, -116.4005, 33.6968, -116.3860]
+  },
+  {
+   "names": "^Alamo Drive$",
+   "mph": 35,
+   "url": "https://ecode360.com/43846537",
+   "label": "Palm Desert Municipal Code 10.36.010: Alamo Drive from Haystack Road to Mesa View Drive posted 35 mph",
+   "bbox": [33.6954, -116.3916, 33.7050, -116.3905]
+  },
+  {
+   "names": "^Shadow Mountain Drive$",
+   "mph": 30,
+   "url": "https://ecode360.com/43846537",
+   "label": "Palm Desert Municipal Code 10.36.010: Shadow Mountain Drive from Highway 74 to Portola Avenue posted 30 mph",
+   "bbox": [33.7108, -116.3962, 33.7185, -116.3724]
+  },
+  {
+   "names": "^Grapevine Street$",
+   "mph": 30,
+   "url": "https://ecode360.com/43846537",
+   "label": "Palm Desert Municipal Code 10.36.010: Grapevine Street from Highway 74 to Portola Avenue posted 30 mph",
+   "bbox": [33.7102, -116.3780, 33.7110, -116.3733]
+  },
+  {
+   "names": "^Fairway Drive$",
+   "mph": 30,
+   "url": "https://ecode360.com/43846537",
+   "label": "Palm Desert Municipal Code 10.36.010: Fairway Drive from Portola Avenue to Cook Street posted 30 mph",
+   "bbox": [33.7138, -116.3745, 33.7156, -116.3555]
+  },
+  {
+   "names": "^Portola Avenue$",
+   "mph": 40,
+   "url": "https://ecode360.com/43846537",
+   "label": "Palm Desert Municipal Code 10.36.010: Portola Avenue from Grapevine Street to Mesa View Drive posted 40 mph",
+   "bbox": [33.6922, -116.3790, 33.7105, -116.3764]
+  },
+  {
+   "names": "^Portola Avenue$",
+   "mph": 35,
+   "url": "https://ecode360.com/43846537",
+   "label": "Palm Desert Municipal Code 10.36.010: Portola Avenue from Highway 111 to Grapevine Street posted 35 mph",
+   "bbox": [33.7105, -116.3745, 33.7208, -116.3728]
+  },
+  {
+   "names": "^Portola Avenue$",
+   "mph": 40,
+   "url": "https://ecode360.com/43846537",
+   "label": "Palm Desert Municipal Code 10.36.010: Portola Avenue from Magnesia Falls Drive to Highway 111 posted 40 mph",
+   "bbox": [33.7208, -116.3745, 33.7358, -116.3728]
+  }
+ ],
  "sources": [
   "CVC 21260 (LSV \u226435)",
-  "https://www.palmdesert.gov/ (Palm Desert golf cart program; route map not digitized)"
+  "https://www.palmdesert.gov/ (Palm Desert golf cart program; route map not digitized)",
+  "Palm Desert Municipal Code 10.36.010 speed zones https://ecode360.com/43846537",
+  "Palm Desert Municipal Code 10.76 golf carts https://ecode360.com/43846799"
  ],
  "status": "HIDDEN beta on expansion-15 test branch (2026-10-14); ?r=coachella loads it",
  "enforcement": {
-  "checked": "2026-10-21",
+  "checked": "2026-12-20",
   "result": "bans_applied",
   "sources": [
    {
     "label": "Palm Desert Code ch. 10.76 Golf Carts",
     "url": "https://ecode360.com/43846799"
+   },
+   {
+    "label": "Palm Desert Code ch. 10.36 Speed Zones",
+    "url": "https://ecode360.com/43846537"
    }
   ],
-  "note": "SR 111/74, I-10 bans applied. Palm Desert's 2010 golf cart route map is not digitized (designation, not a ban list)."
+  "note": "SR 111/74, I-10 bans applied. Palm Desert speed zones from Code 10.36.010 applied on Haystack Road, Mesa View Drive, Alamo Drive, Shadow Mountain Drive, Grapevine Street, Fairway Drive, and Portola Avenue. Palm Desert golf carts may use designated routes above 25 mph; the 2010 route map is not digitized, and golf cart mode still caps public roads at 25 mph."
  }
 }

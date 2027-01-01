@@ -10,7 +10,10 @@ City of Galveston Code (research/galveston_ordinance/) and the label says where 
    ("trust mark, whatever he says update").
 4. Stewart Road is red from 85th St west to the cross street 0.58 mi east of 99th St and green on both sides of that stretch.
 """
-import glob, json, math, os, re, shutil, subprocess, unittest
+import glob, json, math, os, re, shutil, subprocess, sys, unittest
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _env import need_node  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 MARK = "Mark Searcy, Mark's Karts, call with Max Dec 8 2026"
@@ -71,7 +74,7 @@ class SameRule(unittest.TestCase):
         self.assertIn("galvestontx.gov", rule["url"])
         self.assertNotIn("\u2014", rule["cite"])
 
-    @unittest.skipUnless(shutil.which("node"), "node not installed")
+    @need_node(sqlite=False)
     def test_golf_cart_and_lsv_classify_every_galveston_segment_the_same(self):
         js = """
 const R=require(process.argv[1]),fs=require('fs');

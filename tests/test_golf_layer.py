@@ -1,3 +1,7 @@
+import os as _env_os, sys as _env_sys
+if _env_os.path.dirname(_env_os.path.abspath(__file__)) not in _env_sys.path:
+    _env_sys.path.insert(0, _env_os.path.dirname(_env_os.path.abspath(__file__)))
+from _env import need_playwright
 """Golf courses layer: default pins, one free sample course, teaser cards, and course maps.
 
 A free visitor sees golf course pins by default. The Golf courses toggle shows
@@ -83,7 +87,7 @@ class _S(socketserver.ThreadingMixIn, http.server.HTTPServer):
     daemon_threads = True
 
 
-@unittest.skipIf(sync_playwright is None, "playwright not installed (runs in the browser CI job)")
+@need_playwright()
 class GolfLayer(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -196,9 +200,10 @@ class GolfLayer(unittest.TestCase):
         pg.click(".gunlock")
         pg.wait_for_selector("#paySheet")
         sheet = pg.inner_text("#paySheet")
-        self.assertIn("Unlimited Golf Cart Routing", sheet)
-        self.assertIn("$1/month, cancel anytime", sheet)
-        self.assertEqual(pg.locator("#payMapSub").inner_text(), "Upgrade for $1/month")
+        # guard-change: paywall copy updated to an outcome headline and "Subscribe for $1/month" (Max t919u, t920u); price stays $1/month
+        self.assertIn("See every golf course cart policy", sheet)
+        self.assertIn("Renews monthly at $1. Cancel anytime.", sheet)
+        self.assertEqual(pg.locator("#payMapSub").inner_text(), "Subscribe for $1/month")
         self.assertNotIn("beta", sheet.lower())
         self.assertNotIn("verified", sheet.lower())
         shot = os.environ.get("SHOTS_DIR") or "/tmp"

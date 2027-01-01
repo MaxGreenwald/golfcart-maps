@@ -174,11 +174,54 @@ def merge_aliases(events):
     return sorted(out.values(), key=lambda r: -r["n"])
 
 
+
+GIT_TIMEOUT = 5  # seconds; the staleness check must never be what makes a scheduled run hang
+
+
+def _git(repo, *args):
+    """Run a local git command. Returns stdout, or None when git is missing, slow, or fails."""
+    import subprocess
+    try:
+        p = subprocess.run(["git", "-C", repo, *args], capture_output=True, text=True, timeout=GIT_TIMEOUT)
+    except Exception:
+        return None
+    return p.stdout.strip() if p.returncode == 0 else None
+
+
+def checkout_problem(repo=None, script=None):
+    """Why this checkout must not run the scheduled dashboard, or None when it is fine.
+
+    Stale (HEAD is behind origin/master) or a locally modified scripts/dashboard.py made the
+    weekday morning dashboard hang on Dec 21-25, 2026. Detached HEAD is fine when it is current.
+    Skips quietly when git or origin/master is unavailable (for example a source tarball)."""
+    repo = repo or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    script = script or os.path.abspath(__file__)
+    if _git(repo, "rev-parse", "--is-inside-work-tree") != "true":
+        return None
+    problems = []
+    if _git(repo, "rev-parse", "--verify", "--quiet", "origin/master") is not None:
+        behind = _git(repo, "rev-list", "--count", "HEAD..origin/master")
+        if behind and behind.isdigit() and int(behind) > 0:
+            head = (_git(repo, "rev-parse", "--short", "HEAD") or "?")
+            problems.append(f"checkout is stale: HEAD {head} is {behind} commit(s) behind origin/master")
+    rel = os.path.relpath(script, repo)
+    dirty = _git(repo, "status", "--porcelain", "--", rel)
+    if dirty:
+        problems.append(f"{rel} has uncommitted local changes ({dirty.splitlines()[0].strip()})")
+    if not problems:
+        return None
+    return ("dashboard refused to run: " + "; ".join(problems) + ". "
+            f"Fix the checkout at {repo} (archive local changes, then move it to clean origin/master) "
+            "or run scripts/dashboard.py from a current master worktree.")
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--prod", action="store_true"); ap.add_argument("--days", type=int, default=30)
     ap.add_argument("--out"); ap.add_argument("--url", help="override the Worker base URL")
     a = ap.parse_args()
+    problem = checkout_problem()
+    if problem:
+        sys.exit(problem)
     env = "production" if a.prod else "preview"; base = a.url or URLS[env]
     today = datetime.datetime.now(ZoneInfo("America/Los_Angeles")).date().isoformat()
     md = render(fetch(base, a.days), env, base, today, failed=fetch_failed(base, a.days))

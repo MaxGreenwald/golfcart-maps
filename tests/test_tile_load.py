@@ -11,6 +11,10 @@ import socketserver
 import threading
 import time
 import unittest
+import os as _env_os, sys as _env_sys
+if _env_os.path.dirname(_env_os.path.abspath(__file__)) not in _env_sys.path:
+    _env_sys.path.insert(0, _env_os.path.dirname(_env_os.path.abspath(__file__)))
+from _env import need_playwright
 
 try:
     from playwright.sync_api import sync_playwright
@@ -80,7 +84,7 @@ class RegionTileFiles(unittest.TestCase):
         self.assertGreaterEqual(len(coachella["meta"]["tiles"]), 8)
 
 
-@unittest.skipIf(sync_playwright is None, "playwright not installed (runs in the browser CI job)")
+@need_playwright()
 class TileLoadUi(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

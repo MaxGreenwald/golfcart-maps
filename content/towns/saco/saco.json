@@ -1,0 +1,67 @@
+{
+ "slug": "saco",
+ "region": "saco",
+ "name": "Saco",
+ "state": "ME",
+ "question_title": "Can you drive a golf cart in Saco?",
+ "answer_short": "Street-legal LSVs yes, plain golf carts no. In Saco, Maine allows registered LSVs on roads posted 35 mph or less. Plain golf carts stay off mainland public roads.",
+ "golf_cart": {
+  "allowed": "no",
+  "roads": "Not on public roads",
+  "speed_line": "n/a",
+  "notes": "Mainland golf carts are not road-legal"
+ },
+ "lsv": {
+  "allowed": "yes",
+  "roads": "Roads posted 35 mph or less",
+  "speed_line": "35 mph",
+  "notes": "Registered. The town can still close a road for safety."
+ },
+ "rules": [
+  {
+   "topic": "LSV roads",
+   "rule": "A low-speed vehicle may be operated only on a road posted 35 mph or less, and may cross a faster road at an intersection.",
+   "citation": "29-A M.R.S. section 2089",
+   "source_url": "https://legislature.maine.gov/legis/statutes/29-a/title29-Asec2089.html"
+  },
+  {
+   "topic": "Golf carts",
+   "rule": "A golf cart registration for public roads is limited to islands that have no state-maintained roads.",
+   "citation": "29-A M.R.S. section 501(2-A)",
+   "source_url": "https://legislature.maine.gov/statutes/29-a/title29-Asec501.html"
+  }
+ ],
+ "banned_roads": [
+  {
+   "name": "Roads posted over 35 mph",
+   "rule": "LSVs cross only, at an intersection",
+   "crossings_ok": true
+  }
+ ],
+ "faq": [
+  {
+   "q": "Where can I drive my LSV in Saco?",
+   "a": "Roads posted 35 mph or less. Registered. The city can still close a road for safety, and posted signs win."
+  },
+  {
+   "q": "Can I drive a regular golf cart in Saco?",
+   "a": "No. Maine limits public-road golf cart registration to islands without state-maintained roads."
+  },
+  {
+   "q": "Does this map cover all of Saco?",
+   "a": "It covers Saco and the nearby streets inside the map box, not all of York County."
+  }
+ ],
+ "nearby": [],
+ "map_center": [
+  43.5009,
+  -70.4428
+ ],
+ "zoom": 13,
+ "published": "2026-12-31",
+ "last_checked": "2026-12-31",
+ "sources": [
+  "https://legislature.maine.gov/legis/statutes/29-a/title29-Asec2089.html",
+  "https://legislature.maine.gov/statutes/29-a/title29-Asec501.html"
+ ]
+}

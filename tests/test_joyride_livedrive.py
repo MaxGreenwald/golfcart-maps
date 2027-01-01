@@ -11,6 +11,10 @@ import os
 import tempfile
 import threading
 import unittest
+import os as _env_os, sys as _env_sys
+if _env_os.path.dirname(_env_os.path.abspath(__file__)) not in _env_sys.path:
+    _env_sys.path.insert(0, _env_os.path.dirname(_env_os.path.abspath(__file__)))
+from _env import need_playwright
 
 try:
     from playwright.sync_api import sync_playwright
@@ -40,7 +44,7 @@ def overlap(a, b):
                 or a["y"] + a["height"] <= b["y"] + 0.5 or b["y"] + b["height"] <= a["y"] + 0.5)
 
 
-@unittest.skipIf(sync_playwright is None, "playwright not installed")
+@need_playwright()
 class JoyrideLiveDrive(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

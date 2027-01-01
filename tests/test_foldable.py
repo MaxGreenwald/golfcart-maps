@@ -18,6 +18,9 @@ try:
     from playwright.sync_api import sync_playwright
 except ImportError:
     sync_playwright = None
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _env import need_playwright  # noqa: E402
 
 try:
     from test_live_nav import _Quiet, _S, hav
@@ -41,7 +44,7 @@ GEOM = """(() => { const r = s => { const e = document.querySelector(s); if (!e)
     map: r('#map'), sheet: r('#sheet'), top: r('#top'), mapSize: z ? [z.x, z.y] : null } })()"""
 
 
-@unittest.skipIf(sync_playwright is None, "playwright not installed (runs in the browser CI job)")
+@need_playwright()
 class Foldable(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

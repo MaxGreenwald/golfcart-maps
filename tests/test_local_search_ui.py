@@ -7,6 +7,9 @@ try:
     from playwright.sync_api import sync_playwright
 except ImportError:
     sync_playwright = None
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _env import need_playwright  # noqa: E402
 PUB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "public")
 SHOTS = os.environ.get("SHOTS_DIR")
 
@@ -20,7 +23,7 @@ NEAR_FAR = {"features": [feat("Starbucks", "Seattle", 47.61, -122.33), feat("Sta
                          feat("Starbucks", "San Diego", 32.7975, -117.2510), feat("Starbucks", "New York", 40.75, -73.99)]}
 PB = (32.7975, -117.2525)
 
-@unittest.skipIf(sync_playwright is None, "playwright not installed (runs in the browser CI job)")
+@need_playwright()
 class LocalSearch(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

@@ -12,6 +12,10 @@ import tempfile
 import threading
 import time
 import unittest
+import os as _env_os, sys as _env_sys
+if _env_os.path.dirname(_env_os.path.abspath(__file__)) not in _env_sys.path:
+    _env_sys.path.insert(0, _env_os.path.dirname(_env_os.path.abspath(__file__)))
+from _env import need_playwright
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlsplit
 
@@ -57,7 +61,7 @@ class _Quiet(SimpleHTTPRequestHandler):
         return super().do_GET()
 
 
-@unittest.skipIf(sync_playwright is None, "playwright not installed (runs in the browser CI job)")
+@need_playwright()
 class RouteLimit(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -115,13 +119,14 @@ class RouteLimit(unittest.TestCase):
         self.assertEqual(pg.evaluate("PAY.uses()"), 3)
         self.assertEqual(pg.evaluate("window.lastRoute.mi"), third["mi"])
         sheet = pg.inner_text("#paySheet")
-        self.assertIn("Unlimited Golf Cart Routing", sheet)
-        self.assertIn("$1/month, cancel anytime", sheet)
-        self.assertIn("golf course pins and their cart policies", sheet)
-        self.assertIn("public EV chargers", sheet)
+        # guard-change: paywall copy updated to an outcome headline, value list and "Subscribe for $1/month" (Max t919u, t920u); price stays $1/month
+        self.assertIn("Keep getting cart-legal routes", sheet)
+        self.assertIn("Renews monthly at $1. Cancel anytime.", sheet)
+        self.assertIn("Golf course cart policies and course maps", sheet)
+        self.assertIn("Public EV chargers", sheet)
         self.assertNotIn("$10/year", sheet)
         self.assertNotIn("$10/yr", sheet)
-        self.assertEqual(pg.locator("#payMapSub").inner_text(), "Upgrade for $1/month")
+        self.assertEqual(pg.locator("#payMapSub").inner_text(), "Subscribe for $1/month")
         self.assertEqual(pg.locator("#payMapExt").count(), 0)
         self.assertNotIn("\u2014", sheet)
         self.assertNotIn("beta", sheet.lower())
@@ -206,7 +211,7 @@ class RouteLimit(unittest.TestCase):
         pg.goto(self.base + "/map?r=villages&upgrade=map")
         pg.wait_for_selector("#payMapSub")
         self.assertNotIn("upgrade=", pg.url)
-        self.assertIn("$1/month, cancel anytime", pg.inner_text("#paySheet"))
+        self.assertIn("Renews monthly at $1. Cancel anytime.", pg.inner_text("#paySheet"))
         self.assertEqual(pg.locator("#payMapExt").count(), 0)
         self.assertEqual(pg.errs, [])
         ctx.close()
@@ -247,7 +252,7 @@ class RouteLimit(unittest.TestCase):
         pg.evaluate("""() => { const p = JSON.parse(localStorage.getItem('gcm_partner_pass')); p.exp = Date.now() - 1000; localStorage.setItem('gcm_partner_pass', JSON.stringify(p)); }""")
         blocked = self.route(pg, C, D)
         self.assertIsNone(blocked)
-        self.assertIn("Upgrade for $1/month", pg.inner_text("#paySheet"))
+        self.assertIn("Subscribe for $1/month", pg.inner_text("#paySheet"))
         pg.goto(self.base + "/map?r=villages&partner=othership")
         pg.wait_for_function("() => { const p = JSON.parse(localStorage.getItem('gcm_partner_pass')||'null'); return !!(p && p.slug==='othership' && p.exp > Date.now()); }")
         self.assertEqual(pg.errs, [])

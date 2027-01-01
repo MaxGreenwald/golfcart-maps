@@ -226,6 +226,9 @@ def load_all(root=SRC):
         check(g, f, regs, towns)
         if g["slug"] in seen:
             _die(f, "duplicate slug %s" % g["slug"])
+        if root == SRC:
+            import seo_stats
+            seo_stats.check_laws_markets(g)
         seen.add(g["slug"])
         out.append(g)
     out.sort(key=lambda g: (g["updated"], g["title"]), reverse=True)
@@ -234,7 +237,7 @@ def load_all(root=SRC):
 
 STATIC_PATHS = {
     "/", "/map", "/lsv", "/golf-cart-maps", "/app", "/guides/", "/guides",
-    "/privacy", "/compare", "/for-rental-shops", "/for-manufacturers",
+    "/privacy", "/compare", "/golf-cart-statistics", "/for-rental-shops", "/for-manufacturers",
 }
 LINK_RE = re.compile(r"\[([^\]]+)\]\(([^)]+)\)")
 
@@ -588,6 +591,9 @@ def check_public():
     sm = open(os.path.join(PUB, "sitemap.xml"), encoding="utf-8").read()
     if patch_sitemap(sm, guides) != sm:
         stale.append("public/sitemap.xml")
+    import seo_stats
+    if seo_stats.patch_sitemap(sm) != sm and "public/sitemap.xml" not in stale:
+        stale.append("public/sitemap.xml")
     return stale
 
 
@@ -599,6 +605,8 @@ def main(a):
         print("RESULT", "ALL PASS (guides match content/guides)" if not stale else "%d STALE" % len(stale))
         return 1 if stale else 0
     guides = build(PUB)
+    import seo_stats
+    seo_stats.write_sitemap(PUB)
     print("wrote public/guides/ (%d published)" % len(guides))
     return 0
 

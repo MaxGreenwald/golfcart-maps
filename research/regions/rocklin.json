@@ -1,0 +1,51 @@
+{
+ "poly": [
+  [
+   -121.281,
+   38.751
+  ],
+  [
+   -121.191,
+   38.751
+  ],
+  [
+   -121.191,
+   38.831
+  ],
+  [
+   -121.281,
+   38.831
+  ],
+  [
+   -121.281,
+   38.751
+  ]
+ ],
+ "bans": [],
+ "unverified": [
+  "Untagged residential, service and unclassified roads are assumed 25 mph. A road posted above the cap would show as legal until a sign or a DOT speed is added. A posted sign still wins.",
+  "This box is drawn around the town, not its city limits, so it can include unincorporated county roads. A county or town can still ban LSVs from a specific road."
+ ],
+ "sources": [
+  "CVC 21260 https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21260",
+  "CVC 21716 https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21716",
+  "OpenStreetMap",
+  "FHWA HPMS speed limits"
+ ],
+ "enforcement": {
+  "checked": "2026-12-31",
+  "result": "none_found",
+  "sources": [
+   {
+    "label": "CVC 21260",
+    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21260"
+   },
+   {
+    "label": "CVC 21716",
+    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21716"
+   }
+  ],
+  "note": "Outside-town dealer batch 2 (Dec 31 2026): California state rules apply (LSVs on roads posted 35 mph or less under CVC 21260; golf carts on streets posted 25 mph or less in a business or residence district under CVC 21716). No Rocklin LSV road ban was found."
+ },
+ "status": "Added (outside-town dealers batch 2, 2026-12-31)"
+}

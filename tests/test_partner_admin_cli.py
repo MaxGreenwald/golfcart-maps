@@ -11,12 +11,12 @@ import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tests"))
-from partner_dev_server import node_ok  # noqa: E402
+from _env import need_node  # noqa: E402
 
 TOKEN = "c" * 64
 
 
-@unittest.skipUnless(node_ok(), "needs Node 22.5+ (node:sqlite)")
+@need_node()
 class PartnerAdminCli(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
