@@ -32,6 +32,9 @@ class CarAppManifestTest {
         // Google Play rejected versionCode 4 because this was missing (Dec 25 2026).
         assertTrue(xml.contains("androidx.car.app.minCarApiLevel"))
         assertTrue(xml.contains("android:exported=\"true\""))
+        // Google Play rejected versionCode 5 because CarAppService did not handle navigation intents (Dec 31 2026).
+        assertTrue(xml.contains("androidx.car.app.action.NAVIGATE"))
+        assertTrue(xml.contains("android:scheme=\"geo\""))
     }
 
     @Test

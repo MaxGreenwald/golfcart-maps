@@ -4,6 +4,7 @@ import androidx.car.app.CarContext
 import androidx.car.app.Screen
 import androidx.car.app.model.Action
 import androidx.car.app.model.ActionStrip
+import androidx.car.app.model.CarColor
 import androidx.car.app.model.CarIcon
 import androidx.car.app.model.Header
 import androidx.car.app.model.ItemList
@@ -67,7 +68,7 @@ class GCMHomeScreen(carContext: CarContext, private val session: GCMCarSession) 
             .addAction(Action.Builder(Action.PAN).build())
             .addAction(
                 Action.Builder()
-                    .setIcon(CarIcon.Builder(IconCompat.createWithResource(carContext, R.drawable.ic_recenter)).build())
+                    .setIcon(CarIcon.Builder(IconCompat.createWithResource(carContext, R.drawable.ic_recenter)).setTint(CarColor.DEFAULT).build())
                     .setOnClickListener {
                         session.renderer.follow = true
                         session.renderer.setCenter(session.lastLat, session.lastLon, keepFollow = true)

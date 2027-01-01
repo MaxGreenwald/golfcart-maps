@@ -60,4 +60,51 @@ class GCMJsonTest {
         val nav = GCMJson.parseNavIntent("google.navigation:q=32.8,-117.2")
         assertEquals(-117.2, nav!!.lon, 0.0001)
     }
+
+    @Test
+    fun parseNavTargetHandlesAllStandardGeoFormats() {
+        val direct = GCMJson.parseNavTarget("geo:32.7157,-117.1611")
+        assertNotNull(direct)
+        assertEquals(32.7157, direct!!.lat!!, 0.0001)
+        assertEquals(-117.1611, direct.lon!!, 0.0001)
+        assertEquals(null, direct.query)
+
+        val biasedQuery = GCMJson.parseNavTarget("geo:32.7157,-117.1611?q=Coronado")
+        assertNotNull(biasedQuery)
+        assertEquals(32.7157, biasedQuery!!.lat!!, 0.0001)
+        assertEquals(-117.1611, biasedQuery.lon!!, 0.0001)
+        assertEquals("Coronado", biasedQuery.query)
+
+        val voiceQuery = GCMJson.parseNavTarget("geo:0,0?q=Starbucks")
+        assertNotNull(voiceQuery)
+        assertEquals(null, voiceQuery!!.lat)
+        assertEquals(null, voiceQuery.lon)
+        assertEquals("Starbucks", voiceQuery.query)
+
+        val labeledCoords = GCMJson.parseNavTarget("geo:0,0?q=32.71,-117.16(Beach)")
+        assertNotNull(labeledCoords)
+        assertEquals(32.71, labeledCoords!!.lat!!, 0.0001)
+        assertEquals(-117.16, labeledCoords.lon!!, 0.0001)
+        assertEquals("Beach", labeledCoords.label)
+        assertEquals(null, labeledCoords.query)
+
+        val noBaseCoords = GCMJson.parseNavTarget("geo:?q=123+Main+St")
+        assertNotNull(noBaseCoords)
+        assertEquals("123 Main St", noBaseCoords!!.query)
+
+        val googleNavText = GCMJson.parseNavTarget("google.navigation:q=Starbucks+Coronado")
+        assertNotNull(googleNavText)
+        assertEquals("Starbucks Coronado", googleNavText!!.query)
+    }
+
+    @Test
+    fun parseNavTargetRejectsMalformedAndEmptyUrisSafely() {
+        assertEquals(null, GCMJson.parseNavTarget(null))
+        assertEquals(null, GCMJson.parseNavTarget(""))
+        assertEquals(null, GCMJson.parseNavTarget("   "))
+        assertEquals(null, GCMJson.parseNavTarget("geo:0,0"))
+        assertEquals(null, GCMJson.parseNavTarget("geo:abc,def"))
+        assertEquals(null, GCMJson.parseNavTarget("geo:999,999"))
+        assertEquals(null, GCMJson.parseNavTarget("https://example.com"))
+    }
 }

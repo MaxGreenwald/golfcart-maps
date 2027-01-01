@@ -1,5 +1,6 @@
 package com.matchimus.golfcartmaps.car
 
+import androidx.car.app.model.CarColor
 import androidx.car.app.model.CarIcon
 import androidx.car.app.navigation.model.Maneuver
 import androidx.car.app.navigation.model.Step
@@ -34,6 +35,6 @@ object GCMStepMap {
     }
 
     fun icon(context: android.content.Context, type: String): CarIcon {
-        return CarIcon.Builder(IconCompat.createWithResource(context, iconRes(type))).build()
+        return CarIcon.Builder(IconCompat.createWithResource(context, iconRes(type))).setTint(CarColor.DEFAULT).build()
     }
 }

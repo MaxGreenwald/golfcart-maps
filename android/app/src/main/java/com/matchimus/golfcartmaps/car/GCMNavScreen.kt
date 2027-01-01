@@ -37,7 +37,7 @@ class GCMNavScreen(carContext: CarContext, private val session: GCMCarSession) :
         val plan = session.plan
         val nav = session.lastFix
         val builder = NavigationTemplate.Builder()
-            .setBackgroundColor(CarColor.SECONDARY)
+            .setBackgroundColor(GCMMapPalette.navigationCardColor())
             .setActionStrip(
                 ActionStrip.Builder()
                     .addAction(Action.Builder().setTitle("End").setOnClickListener {

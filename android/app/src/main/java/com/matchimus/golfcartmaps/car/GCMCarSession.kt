@@ -3,6 +3,7 @@ package com.matchimus.golfcartmaps.car
 import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.content.res.Configuration
 import android.location.Location
 import android.os.Handler
 import android.os.Looper
@@ -28,6 +29,7 @@ import com.matchimus.golfcartmaps.bridge.GCMBridge
 import com.matchimus.golfcartmaps.bridge.GCMJson
 import com.matchimus.golfcartmaps.bridge.GCMLatLon
 import com.matchimus.golfcartmaps.bridge.GCMNavFix
+import com.matchimus.golfcartmaps.bridge.GCMNavTarget
 import com.matchimus.golfcartmaps.bridge.GCMPlace
 import com.matchimus.golfcartmaps.bridge.GCMPlan
 import com.matchimus.golfcartmaps.nav.GCMNavService
@@ -60,6 +62,7 @@ class GCMCarSession : Session(), DefaultLifecycleObserver {
         // Each startup step is isolated: a failure in voice, the map surface, the hidden WebView or
         // location must never take down the car session (Android Auto would show an error screen).
         safely("voice") { voice = GCMVoice(carContext) }
+        safely("dark mode") { renderer.setDarkMode(carContext.isDarkMode) }
         safely("surface") { carContext.getCarService(AppManager::class.java).setSurfaceCallback(renderer) }
         safely("navigation callback") {
             carContext.getCarService(NavigationManager::class.java).setNavigationManagerCallback(object : NavigationManagerCallback {
@@ -107,19 +110,68 @@ class GCMCarSession : Session(), DefaultLifecycleObserver {
         }
     }
 
+    override fun onCarConfigurationChanged(newConfiguration: Configuration) {
+        super.onCarConfigurationChanged(newConfiguration)
+        safely("dark mode") {
+            val nightMask = newConfiguration.uiMode and Configuration.UI_MODE_NIGHT_MASK
+            val dark = when (nightMask) {
+                Configuration.UI_MODE_NIGHT_YES -> true
+                Configuration.UI_MODE_NIGHT_NO -> false
+                else -> try { carContext.isDarkMode } catch (_: Throwable) { false }
+            }
+            renderer.setDarkMode(dark)
+            carContext.getCarService(androidx.car.app.ScreenManager::class.java).top.invalidate()
+        }
+    }
+
     override fun onCreateScreen(intent: Intent): Screen {
-        safely("nav intent") { handleNavIntent(intent) }
-        return GCMHomeScreen(carContext, this)
+        safely("dark mode") { renderer.setDarkMode(carContext.isDarkMode) }
+        val home = GCMHomeScreen(carContext, this)
+        val target = extractNavTarget(intent)
+        if (target != null) {
+            return try {
+                carContext.getCarService(androidx.car.app.ScreenManager::class.java).push(home)
+                createNavTargetScreen(target)
+            } catch (t: Throwable) {
+                android.util.Log.e("GCMCarSession", "Could not open navigation intent screen", t)
+                home
+            }
+        }
+        return home
     }
 
     override fun onNewIntent(intent: Intent) {
-        handleNavIntent(intent)
-        carContext.getCarService(androidx.car.app.ScreenManager::class.java).push(GCMHomeScreen(carContext, this))
+        val target = extractNavTarget(intent) ?: return
+        safely("new nav intent") {
+            if (guiding) endGuidance()
+            val sm = carContext.getCarService(androidx.car.app.ScreenManager::class.java)
+            sm.popToRoot()
+            sm.push(createNavTargetScreen(target))
+        }
     }
 
-    private fun handleNavIntent(intent: Intent) {
-        val place = GCMJson.parseNavIntent(intent.dataString) ?: return
-        preview(place)
+    private fun extractNavTarget(intent: Intent?): GCMNavTarget? {
+        if (intent == null) return null
+        val action = intent.action
+        val uri = intent.dataString
+        val isNavAction = action == androidx.car.app.CarContext.ACTION_NAVIGATE ||
+            (action == Intent.ACTION_VIEW && (intent.data?.scheme.equals("geo", ignoreCase = true) ||
+                intent.data?.scheme.equals("google.navigation", ignoreCase = true)))
+        if (!isNavAction && uri.isNullOrBlank()) return null
+        return GCMJson.parseNavTarget(uri)
+    }
+
+    private fun createNavTargetScreen(target: GCMNavTarget): Screen {
+        if (target.hasCoordinates && !target.hasQuery) {
+            val place = GCMPlace(
+                name = target.label?.ifBlank { "Destination" } ?: "Destination",
+                sub = "",
+                lat = target.lat!!,
+                lon = target.lon!!,
+            )
+            return startPreviewScreen(place)
+        }
+        return GCMNavIntentScreen(carContext, this, target)
     }
 
     fun startLocation() {
@@ -152,7 +204,16 @@ class GCMCarSession : Session(), DefaultLifecycleObserver {
     }
 
     fun preview(place: GCMPlace) {
+        val screen = startPreviewScreen(place)
+        carContext.getCarService(androidx.car.app.ScreenManager::class.java).push(screen)
+    }
+
+    private fun startPreviewScreen(place: GCMPlace): GCMPreviewScreen {
         dest = place
+        plan = null
+        renderer.route = emptyList()
+        renderer.setCenter(place.lat, place.lon, keepFollow = false)
+        val screen = GCMPreviewScreen(carContext, this)
         val from = JSONObject().put("lat", lastLat).put("lon", lastLon)
         val to = JSONObject().put("lat", place.lat).put("lon", place.lon)
         GCMBridge.call(
@@ -167,8 +228,9 @@ class GCMCarSession : Session(), DefaultLifecycleObserver {
                 renderer.setCenter(p.line[p.line.size / 2].lat, p.line[p.line.size / 2].lon, keepFollow = false)
             }
             renderer.draw()
-            carContext.getCarService(androidx.car.app.ScreenManager::class.java).push(GCMPreviewScreen(carContext, this))
+            screen.invalidate()
         }
+        return screen
     }
 
     fun startGuidance() {

@@ -3,7 +3,8 @@ package com.matchimus.golfcartmaps.car
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Canvas
-import android.graphics.Color
+import android.graphics.ColorMatrix
+import android.graphics.ColorMatrixColorFilter
 import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.Rect
@@ -24,7 +25,6 @@ import kotlin.math.atan
 import kotlin.math.cos
 import kotlin.math.ln
 import kotlin.math.max
-import kotlin.math.min
 import kotlin.math.pow
 import kotlin.math.sinh
 import kotlin.math.tan
@@ -35,6 +35,9 @@ class GCMMapRenderer : SurfaceCallback {
     private val tiles = LruCache<String, Bitmap>(80)
     private var container: SurfaceContainer? = null
     private var visible = Rect()
+    var isDarkMode: Boolean = false
+        private set
+    private var theme: GCMMapTheme = GCMMapPalette.DAY
     var lat = 32.84
     var lon = -117.27
     var zoom = 14.0
@@ -46,30 +49,51 @@ class GCMMapRenderer : SurfaceCallback {
     var overlay: GCMOverlay = GCMOverlay(emptyList(), emptyList())
     private var lastOverlayAt = 0L
     private val tilePaint = Paint(Paint.FILTER_BITMAP_FLAG)
+    private val darkFilter = ColorMatrixColorFilter(ColorMatrix(GCMMapPalette.darkTileMatrix()))
     private val okPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = Color.parseColor("#12a150")
+        color = theme.legalRoad
         strokeWidth = 5f
         style = Paint.Style.STROKE
         strokeCap = Paint.Cap.ROUND
     }
     private val badPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = Color.parseColor("#e5484d")
+        color = theme.avoidRoad
         strokeWidth = 5f
         style = Paint.Style.STROKE
         strokeCap = Paint.Cap.ROUND
     }
+    private val routeCasingPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        color = theme.routeCasing
+        strokeWidth = 14f
+        style = Paint.Style.STROKE
+        strokeCap = Paint.Cap.ROUND
+        strokeJoin = Paint.Join.ROUND
+    }
     private val routePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = Color.parseColor("#1d6fe0")
+        color = theme.routeLine
         strokeWidth = 10f
         style = Paint.Style.STROKE
         strokeCap = Paint.Cap.ROUND
         strokeJoin = Paint.Join.ROUND
     }
-    private val puckFill = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.parseColor("#1d6fe0") }
+    private val puckFill = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = theme.puckFill }
     private val puckStroke = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = Color.WHITE
+        color = theme.puckStroke
         style = Paint.Style.STROKE
         strokeWidth = 4f
+    }
+
+    fun setDarkMode(dark: Boolean) {
+        isDarkMode = dark
+        theme = GCMMapPalette.forMode(dark)
+        tilePaint.colorFilter = if (dark) darkFilter else null
+        okPaint.color = theme.legalRoad
+        badPaint.color = theme.avoidRoad
+        routeCasingPaint.color = theme.routeCasing
+        routePaint.color = theme.routeLine
+        puckFill.color = theme.puckFill
+        puckStroke.color = theme.puckStroke
+        draw()
     }
 
     override fun onSurfaceAvailable(surfaceContainer: SurfaceContainer) {
@@ -95,9 +119,8 @@ class GCMMapRenderer : SurfaceCallback {
         follow = false
         val z = zoom.toInt().coerceIn(3, 18)
         val scale = 256.0 * 2.0.pow(zoom - z)
-        val world = 256.0 * 2.0.pow(z)
-        var x = lonToX(lon, z) * scale - distanceX
-        var y = latToY(lat, z) * scale - distanceY
+        val x = lonToX(lon, z) * scale - distanceX
+        val y = latToY(lat, z) * scale - distanceY
         lon = xToLon(x / scale, z)
         lat = yToLat(y / scale, z)
         draw()
@@ -139,11 +162,14 @@ class GCMMapRenderer : SurfaceCallback {
             null
         } ?: return
         try {
-            canvas.drawColor(Color.parseColor("#cdeef3"))
+            canvas.drawColor(theme.background)
             drawTiles(canvas, c.width, c.height)
             drawLines(canvas, c.width, c.height, overlay.ok, okPaint)
             drawLines(canvas, c.width, c.height, overlay.bad, badPaint)
-            if (route.size >= 2) drawLine(canvas, c.width, c.height, route, routePaint)
+            if (route.size >= 2) {
+                drawLine(canvas, c.width, c.height, route, routeCasingPaint)
+                drawLine(canvas, c.width, c.height, route, routePaint)
+            }
             drawPuck(canvas, c.width, c.height)
         } finally {
             try {
@@ -186,7 +212,7 @@ class GCMMapRenderer : SurfaceCallback {
             try {
                 val url = URL("https://tile.openstreetmap.org/$z/$x/$y.png")
                 val conn = url.openConnection() as HttpURLConnection
-                conn.setRequestProperty("User-Agent", "GolfCartMaps/1.3 (https://golfcartmap.com)")
+                conn.setRequestProperty("User-Agent", "GolfCartMaps/1.4.1 (https://golfcartmap.com)")
                 conn.connectTimeout = 8000
                 conn.readTimeout = 8000
                 conn.inputStream.use { stream ->

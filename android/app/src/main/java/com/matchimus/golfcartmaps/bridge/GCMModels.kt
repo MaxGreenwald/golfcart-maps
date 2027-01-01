@@ -56,6 +56,16 @@ data class GCMPlace(
     val lon: Double,
 )
 
+data class GCMNavTarget(
+    val query: String?,
+    val lat: Double?,
+    val lon: Double?,
+    val label: String?,
+) {
+    val hasCoordinates: Boolean get() = lat != null && lon != null
+    val hasQuery: Boolean get() = !query.isNullOrBlank()
+}
+
 data class GCMStatus(
     val region: String?,
     val regionName: String?,
@@ -183,22 +193,120 @@ object GCMJson {
         return GCMOverlay(polyList(d.optJSONArray("ok")), polyList(d.optJSONArray("bad")))
     }
 
-    fun parseNavIntent(uri: String?): GCMPlace? {
-        if (uri.isNullOrBlank()) return null
-        val u = uri.trim()
-        val geo = Regex("""geo:(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)""", RegexOption.IGNORE_CASE).find(u)
-        if (geo != null) {
-            return GCMPlace("Dropped pin", "", geo.groupValues[1].toDouble(), geo.groupValues[2].toDouble())
+    private fun validLatLon(lat: Double?, lon: Double?): Pair<Double, Double>? {
+        if (lat == null || lon == null || !lat.isFinite() || !lon.isFinite()) return null
+        if (lat < -90.0 || lat > 90.0 || lon < -180.0 || lon > 180.0) return null
+        return lat to lon
+    }
+
+    private fun decodeUriComponent(raw: String): String {
+        return try {
+            java.net.URLDecoder.decode(raw, "UTF-8").trim()
+        } catch (_: Exception) {
+            raw.replace('+', ' ').trim()
         }
-        val nav = Regex("""google\.navigation:q=(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)""", RegexOption.IGNORE_CASE).find(u)
-        if (nav != null) {
-            return GCMPlace("Dropped pin", "", nav.groupValues[1].toDouble(), nav.groupValues[2].toDouble())
-        }
-        val q = Regex("""[?&]q=(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)""").find(u)
-        if (q != null) {
-            return GCMPlace("Dropped pin", "", q.groupValues[1].toDouble(), q.groupValues[2].toDouble())
+    }
+
+    private fun extractQueryParam(queryPart: String?, name: String): String? {
+        if (queryPart.isNullOrBlank()) return null
+        for (pair in queryPart.split('&')) {
+            val eq = pair.indexOf('=')
+            if (eq <= 0) continue
+            val k = pair.substring(0, eq)
+            if (k.equals(name, ignoreCase = true)) {
+                val v = decodeUriComponent(pair.substring(eq + 1))
+                if (v.isNotBlank()) return v
+            }
         }
         return null
+    }
+
+    /**
+     * Parses Android Auto navigation URIs (geo:lat,lon, geo:lat,lon?q=Name,
+     * geo:0,0?q=Place+Name, geo:0,0?q=lat,lon(Label), google.navigation:q=...).
+     * Treats (0.0, 0.0) in geo:0,0?... as unspecified coordinates rather than Null Island.
+     */
+    fun parseNavTarget(uri: String?): GCMNavTarget? {
+        if (uri.isNullOrBlank()) return null
+        val u = uri.trim()
+        val coordLabelRe = Regex("""^\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*(?:\((.*)\))?\s*$""")
+
+        if (u.startsWith("geo:", ignoreCase = true)) {
+            val body = u.substring(4)
+            val qIdx = body.indexOf('?')
+            val coordPart = (if (qIdx >= 0) body.substring(0, qIdx) else body).trim()
+            val queryPart = if (qIdx >= 0) body.substring(qIdx + 1) else null
+
+            var baseLat: Double? = null
+            var baseLon: Double? = null
+            if (coordPart.isNotBlank()) {
+                val parts = coordPart.split(',')
+                if (parts.size >= 2) {
+                    val lat = parts[0].trim().toDoubleOrNull()
+                    val lon = parts[1].trim().toDoubleOrNull()
+                    val valid = validLatLon(lat, lon)
+                    if (valid != null && !(valid.first == 0.0 && valid.second == 0.0)) {
+                        baseLat = valid.first
+                        baseLon = valid.second
+                    }
+                }
+            }
+
+            val qRaw = extractQueryParam(queryPart, "q")
+            if (qRaw != null) {
+                val m = coordLabelRe.matchEntire(qRaw)
+                if (m != null) {
+                    val valid = validLatLon(m.groupValues[1].toDoubleOrNull(), m.groupValues[2].toDoubleOrNull())
+                    if (valid != null && !(valid.first == 0.0 && valid.second == 0.0)) {
+                        val label = m.groupValues[3].trim().ifBlank { "Dropped pin" }
+                        return GCMNavTarget(query = null, lat = valid.first, lon = valid.second, label = label)
+                    }
+                }
+                return GCMNavTarget(query = qRaw, lat = baseLat, lon = baseLon, label = qRaw)
+            }
+
+            if (baseLat != null && baseLon != null) {
+                return GCMNavTarget(query = null, lat = baseLat, lon = baseLon, label = "Dropped pin")
+            }
+            return null
+        }
+
+        if (u.startsWith("google.navigation:", ignoreCase = true)) {
+            val body = u.substring("google.navigation:".length)
+            val qRaw = extractQueryParam(body, "q") ?: return null
+            val m = coordLabelRe.matchEntire(qRaw)
+            if (m != null) {
+                val valid = validLatLon(m.groupValues[1].toDoubleOrNull(), m.groupValues[2].toDoubleOrNull())
+                if (valid != null && !(valid.first == 0.0 && valid.second == 0.0)) {
+                    val label = m.groupValues[3].trim().ifBlank { "Dropped pin" }
+                    return GCMNavTarget(query = null, lat = valid.first, lon = valid.second, label = label)
+                }
+            }
+            return GCMNavTarget(query = qRaw, lat = null, lon = null, label = qRaw)
+        }
+
+        val qIdx = u.indexOf('?')
+        if (qIdx >= 0) {
+            val qRaw = extractQueryParam(u.substring(qIdx + 1), "q")
+            if (qRaw != null) {
+                val m = coordLabelRe.matchEntire(qRaw)
+                if (m != null) {
+                    val valid = validLatLon(m.groupValues[1].toDoubleOrNull(), m.groupValues[2].toDoubleOrNull())
+                    if (valid != null && !(valid.first == 0.0 && valid.second == 0.0)) {
+                        val label = m.groupValues[3].trim().ifBlank { "Dropped pin" }
+                        return GCMNavTarget(query = null, lat = valid.first, lon = valid.second, label = label)
+                    }
+                }
+            }
+        }
+        return null
+    }
+
+    fun parseNavIntent(uri: String?): GCMPlace? {
+        val target = parseNavTarget(uri) ?: return null
+        val lat = target.lat ?: return null
+        val lon = target.lon ?: return null
+        return GCMPlace(target.label?.ifBlank { "Dropped pin" } ?: "Dropped pin", "", lat, lon)
     }
 
     private fun maneuvers(arr: JSONArray?): List<GCMManeuver> {
